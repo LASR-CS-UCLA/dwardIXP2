@@ -5,7 +5,10 @@
 
 
 #set title "Throughput"
-#set key right bottom
+set xlabel "Packet Rate (Packets / second)"
+set ylabel "Collisions"
+
+set key top left
 #set xrange [-5:5]
 #set yrange [0:40] 
 
@@ -14,21 +17,22 @@
 set terminal postscript eps "Times-Roman" 20
 set output "connHashInterations.eps"
 
+#set pointsize 0.5
+
+set linestyle 33 lt 0 pt 3
+set linestyle 34 lt 6 pt 6
+set linestyle 35 lt 8 pt 8
+set linestyle 36 lt 4 pt 10
+set linestyle 37 lt 7 pt 12
+
 # Actually Plot the Graphi
-# use this for points only
-#plot \
-#"../throughput.medians.dat" using 1:2 title "ixpDwardNoFwd" with points pt 1, \
-#"../throughput.medians.dat" using 1:4 title "crossover" with points pt 4, \
-#"../throughput.medians.dat" using 1:5 title "crossoverFwd" with points pt 6, \
-#"../throughput.medians.dat" using 1:6 title "linuxDwardFwd" with points pt 8, \
-#"../throughput.medians.dat" using 1:7 title "ixpBridge" with points pt 10
 
 # use this for lines
 plot \
-"iterations.10.graphInput" using 1:3 title "10 Interation" with linespoints pt 4, \
-"iterations.20.graphInput" using 1:3 title "20 Interation" with linespoints pt 6, \
-"iterations.30.graphInput" using 1:3 title "30 Interation" with linespoints pt 8, \
-"iterations.50.graphInput" using 1:3 title "50 Interation" with linespoints pt 10
+"iterations.10.graphInput" using 1:3 title "10 Interation" with linespoints ls 34, \
+"iterations.20.graphInput" using 1:3 title "20 Interation" with linespoints ls 35, \
+"iterations.30.graphInput" using 1:3 title "30 Interation" with linespoints ls 36, \
+"iterations.50.graphInput" using 1:3 title "50 Interation" with linespoints ls 37
 
 #plot \
 #"iterations.1.graphInput" using 1:3:4 title "1 Interation" with yerrorbars pt 1, \

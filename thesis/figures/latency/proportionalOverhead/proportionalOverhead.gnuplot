@@ -8,7 +8,11 @@ set ylabel "Percent Overhead"
 set terminal postscript eps "Times-Roman" 20
 set output "proportionalOverhead.eps"
 
+#set pointsize 0.5
+
+set linestyle 33 lt 3 pt 3
+set linestyle 34 lt 6 pt 6
 
 plot \
-"ixp/ixpOverhead.graphInput" using 1:3:4 title "IXP Dward" with yerrorbars pt 3, \
-"ldward/ldwardOverhead.graphInput" using 1:3:4 title "Linux Dward" with yerrorbars pt 8
+"ixp/ixpOverhead.graphInput" using 1:3:4 title "IXP Dward" with yerrorbars ls 33, \
+"ldward/ldwardOverhead.graphInput" using 1:3:4 title "Linux Dward" with yerrorbars ls 34

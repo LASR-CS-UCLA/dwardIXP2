@@ -14,24 +14,28 @@ set key right bottom
 set terminal postscript eps "Times-Roman" 20
 set output "throughput.eps"
 
-# Actually Plot the Graphi
-# use this for points only
-#plot \
-#"../throughput.medians.dat" using 1:2 title "ixpDwardNoFwd" with points pt 1, \
-#"../throughput.medians.dat" using 1:4 title "crossover" with points pt 4, \
-#"../throughput.medians.dat" using 1:5 title "crossoverFwd" with points pt 6, \
-#"../throughput.medians.dat" using 1:6 title "linuxDwardFwd" with points pt 8, \
-#"../throughput.medians.dat" using 1:7 title "ixpBridge" with points pt 10
+#set pointsize 0.5
 
-# use this for lines
+set linestyle 33 lt 0 pt 3
+set linestyle 34 lt 6 pt 6
+set linestyle 35 lt 8 pt 8
+set linestyle 36 lt 4 pt 10
+set linestyle 37 lt 7 pt 12
+
+# Actually Plot the Graph
+# use this for points only
 plot \
-"idward.graphInput" using 1:2:3 title "iDward" with yerrorbars pt 1, \
-"bridge.graphInput" using 1:2:3 title "ixp bridge" with yerrorbars pt 4, \
-"ldward.graphInput" using 1:2:3 title "lDward" with yerrorbars pt 6, \
-"fwd.graphInput" using 1:2:3 title "fwd" with yerrorbars pt 6, \
-"crossover.graphInput" using 1:2:3 title "crossover" with yerrorbars pt 10
-#, \
-#"../throughput.medians.dat" using 1:5 title "crossoverFwd" with lines, \
+"idward.graphInput" using 1:2:3 title "iDward" with yerrorbars ls 33, \
+"idward.graphInput" using 1:2 notitle with lines ls 33, \
+"bridge.graphInput" using 1:2:3 title "ixp bridge" with yerrorbars ls 34, \
+"bridge.graphInput" using 1:2 notitle with lines ls 34, \
+"ldward.graphInput" using 1:2:3 title "lDward" with yerrorbars ls 35, \
+"ldward.graphInput" using 1:2 notitle with lines ls 35, \
+"fwd.graphInput" using 1:2:3 title "fwd" with yerrorbars ls 36, \
+"fwd.graphInput" using 1:2 notitle with lines ls 36, \
+"crossover.graphInput" using 1:2:3 title "crossover" with yerrorbars ls 37, \
+"crossover.graphInput" using 1:2 notitle with lines ls 37
+
 #"../throughput.medians.dat" using 1:6 title "linuxDwardFwd" with lines, \
 #"../throughput.medians.dat" using 1:7 title "ixpBridge" with lines
 
