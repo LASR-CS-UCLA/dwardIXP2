@@ -1,0 +1,163 @@
+% Greg Prier
+% results.tex
+% Feb 2003
+
+% description of our tests and the results that we see
+
+\section{Testing and Results}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                        Introduction
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\dward{}, as discussed earlier, was originally implemented in a
+linux based router.  Since \proj{} is a port of \dward{} to the
+\ixp{}, the testing phase of the project concerns more
+performance and not the fundamental behavior of the
+system.  The reader would like to know how much overhead does
+\proj{} introduce to the \ixp and how does this compare with
+other systems.  To quantify these costs we measure the latency
+introduced by the \dward{} code on both \ldward{} and \idward{}, as
+well as whether these systems limit the throughput through the
+given systems.  These numbers give an overall picture of the
+tradeoffs associated with using the \ixp{} for \dward{}.
+
+One of the limitations of \ldward{} is the size of its connection
+table.  Since this was stored in the kernel it could only be of a
+limited size.  The \ixp{} allow this table to be larger, and
+therefore we would like to know that effects that a larger table
+has on the system.  The results are actually quite surprising,
+for the number of connections that can be established during an
+attack is generally independent of table size.  These results are
+also presented in this section.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                          Latency        
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Latency}
+
+The latency of packets moving through the system will tell us the
+overhead introduced into packet handling by \dward{}.  For these
+tests I use the test network shown in \fixme{figure here}.  We use
+ping to determine the round trip latency through both \idward{},
+\ldward{}, and the test setup without either of these running. We
+report the median of each 120 second run (\fixme{this long?}),
+because random outliers cause misleading averages. We will
+discuss these shortly.
+
+We see that \idward{} adds between 15 and 20 \usec{} of delay to
+packets travelling through it.  \ldward{} adds between 9 and 15
+\usec{} of delay.  We see no previous increasing or decreasing
+trends, which one would expect.
+
+Table \fixme{blah} shows the confidence intervals for the above
+data.  Notice the random outliers, that often are two orders of
+magnitude more than the normal values.  These values are caused
+by some unknown behavior in part of the test setup.  It isn't in
+either \idward{} or \ldward{}, because we have seen it in the
+base line runs as well.  Table \fixme{blah} shows one example.
+We can see that about every 100 seconds the latency will suddenly
+increase drastically.  Since this doesn't appear to be \idward{}
+or \ldward{} related we can ignore these oddities for the
+analysis.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                          Throughput
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Throughput}
+
+The throughput of the system identifies bottlenecks.  The
+bottlenecks should be something other than the \dward{} code in
+either places.  Testing throughput involves testing each
+subsystem separately to determine which system is the
+bottleneck.  We used the following test setups for throughput
+testing.  Since \idward{} is a bridging implementation is doesn't
+require a router to operate.  \ldward{}, on the other hand, works
+hand in hand with the \linux{} forwarding code and therefore
+requires a router.  Another machine generates traffic and another
+machine accepts this traffic.  
+
+We use UDP traffic for these tests because TCP's congestion
+control mechanisms will introduce other variables into the
+results.  Anecdotal evidence suggests that at these data rates
+TCP data rates have so much variability to not be reliable or
+expressive of what the system under test is really doing.  Iperf
+(\fixme{ref}) generates these numbers by counting how many UDP
+packets sent by its client it make it to its server.  From these
+Iperf is able to calculate the throughput acheived on the link.
+
+The throughput results are shown in Figure \fixme{blah}.  The
+crossover data shows the upper bound on the number of packets
+that can be sent and recieved by the testbed configuration each
+second.  Notice that for small packets this is less than the theorec
+
+We can
+see the maximum sending rate of the test bed without any of the
+\dward{} systems running.  
+
+
+
+
+
+rarely opens its windows far enough to test pur
+
+
+In the best
+possible world these bottlenecks would be the physical 
+
+
+
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+     %%   
+     %%                   Testing Setup    
+     %%
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Testing Setup}
+
+
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+     %%   
+     %%                       Results
+     %%
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Results}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%			New Conn Handling
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{New Connection Handling}
+
+
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+     %%   
+     %%                   Testing Setup    
+     %%
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Testing Setup}
+
+
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+     %%   
+     %%                       Results
+     %%
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Results}
+
