@@ -19794,9 +19794,7 @@ flowTableEntries_t * flowTableEntries;
 
  
  
-
-
-
+ 
 
 
 
@@ -19986,6 +19984,12 @@ scratchStorageArea_t * scratchStorageArea;
  
  
  
+ 
+
+ 
+ 
+
+
 
 
 
@@ -20772,7 +20776,7 @@ my_tick(ix_event *bev)
 	  scratchStorageArea->goodDropped,
 	  scratchStorageArea->badPassed,
 	  scratchStorageArea->badDropped);
-  printf ("tracked deleted: %u   connection lookup misses: %u\n",
+  printf ("tracked deleted: %u   connection lookup collisions: %u\n",
 	  scratchStorageArea->tracked_deleted,
 	  scratchStorageArea->connection_misses);
 

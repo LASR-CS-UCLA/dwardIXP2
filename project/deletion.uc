@@ -73,9 +73,12 @@
 				;; delete if older than DELETE_GOOD_CONNS_TIME
 				immed32 (entryTime_lo, DELETE_GOOD_CONNS_TIME_LO)
 				immed32 (entryTime_hi, DELETE_GOOD_CONNS_TIME_HI)
+			.elif (state == CONN_ENTRY_GOOD)
+				;; delete if older than DELETE_GOOD_CONNS_TIME
+				immed32 (entryTime_lo, DELETE_GOOD_CONNS_TIME_LO)
+				immed32 (entryTime_hi, DELETE_GOOD_CONNS_TIME_HI)
 			.else
-				;; might not used
-				;; must be good, so don't do anything to it
+				;; it is empty
 				br[connLeaveIt#]
 			.endif
 		.elif (pass == 1)

@@ -99,6 +99,9 @@
 	immed32 (limit, CONN_TABLE_CLEANING_THRESH)
 
 	.if ($numConnEntries >= limit) || ($cleanEntries == 1)
+
+		alu[limit, --, B, $numConnEntries]
+
 		cleanConnEntries (limit, $currTime_lo, $currTime_hi)
 
 		;; limit now has the number of entries that are left, 
@@ -124,10 +127,14 @@
 		;;  can only add. This is therefore safe.
 		alu[diff, $numConnEntries, -, original]
 
-		alu[original, original, +, diff]
+//		alu[original, original, +, diff]
+
+		;; limit has the number the table now has.  Add diff into
+		;;  this
+		alu[$numConnEntries, limit, +, diff]
 
 		.endlocal // diff
-		alu[$numConnEntries, --, B, original]
+//		alu[$numConnEntries, --, B, original]
 
 		scratch[write, $numConnEntries, scratchAddress, 3, 1], sig_done
 		waitForScratch ()
@@ -151,6 +158,9 @@
 	.local limit
 	immed32 (limit, FLOW_TABLE_CLEANING_THRESH)
 	.if ($numFlowEntries >= limit) || ($cleanEntries == 1)
+
+		alu[limit, --, B, $numFlowEntries]
+
 		cleanFlowEntries (limit, $currTime_lo, $currTime_hi)
 
 		;; limit now has the number of entries that are left, 
@@ -176,10 +186,14 @@
 		;;  can only add. This is therefore safe.
 		alu[diff, $numFlowEntries, -, original]
 
-		alu[original, original, +, diff]
+//		alu[original, original, +, diff]
+
+		;; limit has the number the table now has.  Add diff into
+		;;  this
+		alu[$numFlowEntries, limit, +, diff]
 
 		.endlocal // diff
-		alu[$numFlowEntries, --, B, original]
+//		alu[$numFlowEntries, --, B, original]
 
 		scratch[write, $numFlowEntries, scratchAddress, 3, 1], sig_done
 		waitForScratch ()

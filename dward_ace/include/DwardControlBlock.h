@@ -294,11 +294,9 @@ flowTableEntries_t * flowTableEntries;
 
 // number of entries in the connection hash table.  Must be a power of
 //  two
+// if change these, change the cleaning constants as well.
 #define CONN_TABLE_SIZE 524288
 #define CONN_TABLE_SIZE_MASK 0x7ffff
-
-
-
 
 #ifndef MICROCODE
 
@@ -384,12 +382,12 @@ connectionEntry_t * connectionEntries;
 #define FLOW_INACTIVE_INTERVAL_DELTA_LO 165032704
 
 // How many entries we collect before we start cleaning the
-//  table.  Guess 95% for now
-#define CONN_TABLE_CLEANING_THRESH 742187
+//  table.  Guess 85% for now
+#define CONN_TABLE_CLEANING_THRESH 445644
 
 // At what level to stop cleaning.
-//  Currently 70% of max
-#define CONN_TABLE_STOP_CLEANING_THRESH 546875
+//  Currently 50% of max
+#define CONN_TABLE_STOP_CLEANING_THRESH 262144
 
 // Transient connections are deleted after this long
 // (6, 2190196224) = 120 s
@@ -486,8 +484,14 @@ scratchStorageArea_t * scratchStorageArea;
 //  pair.  That pair is defined below.  The tracked_deleted reports the
 //  number of times that this pair was deleted from the table.
 // Give a big endian ip in numerical form
-#define CONN_TRACKING_SRC 0x0a010004
-#define CONN_TRACKING_DST 0x0a010001
+// src is local, dst is core (or peer)
+
+//#define CONN_TRACKING_SRC 0x0a010004
+//#define CONN_TRACKING_DST 0x0a010001
+
+#define CONN_TRACKING_SRC 0x83b3bb6a
+#define CONN_TRACKING_DST 0x83b3bb6e
+
 
 /***************************************************************************/
 /*                                                                         */

@@ -90,7 +90,7 @@ nop
     NearReturn#:
 	// End segment hack
 
-	.if (dl_next_block == PASS_PACKET)		
+	.if (dl_next_block == PACKET_PASS)		
 		br[DL_MESink#]
 	.else		
 		br[DL_Drop#]

@@ -68,8 +68,8 @@
 // set dl_next_block to this value to tell the calling function
 //  what to do with this packet after it has been run through
 //  dward
-#define PASS_PACKET 1
-#define DROP_PACKET 2
+//#define PACKET_PASS 1
+//#define DROP_PACKET 2
 
 // byte offsets in the ip header of important stuff
 #define IP_SOURCE_ADDRESS_OFFSET 12
@@ -96,8 +96,8 @@
 //     length and checksum are valid.
 //
 // Returns:
-//     PASS_PACKET if the header if valid
-//     DROP_PACKET if the header is invalid
+//     PACKET_PASS if the header if valid
+//     PACKET_DROP if the header is invalid
 #macro IPHeaderValidate(out_result, in_buf_handle, in_ip_header)
 ; #macro IPHeaderValidate(
 ;                out_result, 
@@ -165,12 +165,12 @@
     br=0[good#]		;; 0 condition code means valid checksum
 	
 fail#:
-	immed32 (out_result, DROP_PACKET)
+	immed32 (out_result, PACKET_DROP)
 	
 	br[endChksum#]
 
 good#:
-	immed32 (out_result, PASS_PACKET)
+	immed32 (out_result, PACKET_PASS)
 
 endChksum#:
 
@@ -344,8 +344,8 @@ ip_packet#:
 	.endlocal // validPacket
 
 	
-//	PASS_PACKET if the header if valid
-//     DROP_PACKET if the header is invalid
+//	PACKET_PASS if the header if valid
+//     PACKET_DROP if the header is invalid
 //    _IPv4UnicastFwd_IPHeaderValidate(dl_next_block, dl_buffer_handle, $$ip_header)
   //  br!=0[end#]
 
@@ -655,6 +655,23 @@ endGetPorts#:
 	;;  added or found this entry
 	connLookup(connEntryAddress, errorCode, coreIPAddress, localIPAddress, ports, IPtype)
 
+	;; have to do this before the error code so that we 
+	;;  set the packetInfo bits either way
+	.local added
+	
+	.if (localIPAddress == 1)
+		;; the entry was added.  Record this so that the flow
+		;;  stuff can track it later
+		immed32 (added, PACKET_YES_ADDED_CONN)
+	.else
+		;; entry wasn't added
+		immed32 (added, PACKET_NO_ADDED_CONN)
+	.endif
+
+	alu[packetInfo, packetInfo, or, added]
+	
+	.endlocal // added
+
 	.if (errorCode != ERROR_OK)
 		// if we have an error on the lookup we want to
 		//  skip the connnection processing stuff
@@ -676,20 +693,6 @@ endGetPorts#:
 
 	.endlocal //errorCode
 
-	.local added
-	
-	.if (localIPAddress == 1)
-		;; the entry was added.  Record this so that the flow
-		;;  stuff can track it later
-		immed32 (added, PACKET_YES_ADDED_CONN)
-	.else
-		;; entry wasn't added
-		immed32 (added, PACKET_NO_ADDED_CONN)
-	.endif
-
-	alu[packetInfo, packetInfo, or, added]
-	
-	.endlocal // added
 
 	;; check the the protocol type of this conn is the same as
 	;;  the protocol type in this packet.  jump to no connection
@@ -1685,7 +1688,7 @@ passUnlock#:
 
 pass#:
 	; We passed
-    immed32[dl_next_block, PASS_PACKET]
+    immed32[dl_next_block, PACKET_PASS]
 	
 	.local scrAddr
 	immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
@@ -1700,7 +1703,7 @@ pass#:
     br[end#]
 
 drop#:
-    immed32[dl_next_block, DROP_PACKET]
+    immed32[dl_next_block, PACKET_DROP]
 
 	.local scrAddr
 	immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)

@@ -97,6 +97,7 @@ alu[outResult2, --, B, $hashVal3]
 //            subnet ip address
 //            OUTPUT:
 //            1 if we added this entry, 0 if we found it
+//			  on error, return 0
 //  ports:    INPUT:
 //            the ports as follows (localPort | (peerPort << 16))
 //            in other words, localPort is the low 16 bits,
@@ -239,6 +240,10 @@ searchLoop#:
 	.if (numberOfTrials == 1)
 		// collided too many times so bail out
 		alu[outError, --, B, ERROR_NOT_FOUND]
+		
+		;; a bit of a stretch
+		alu[localIP, --, B, 0]
+
 		br[endmacroTableLookup#]
 	.endif
 
