@@ -16952,7 +16952,7 @@ ix_error	RmUeSymGet(RmUeSym *);
 
 # 17 "include/DwardMicroAce.h" 2
 
-# 1 "../project/DwardControlBlock.h" 1
+# 1 "include/DwardControlBlock.h" 1
  
  
  
@@ -17425,12 +17425,166 @@ typedef unsigned long long int	uintmax_t;
 
 
 
-# 20 "../project/DwardControlBlock.h" 2
+# 20 "include/DwardControlBlock.h" 2
 
 
 
  
  
+
+
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+
+
+ 
+ 
+
+
+ 
+ 
+
+
+ 
+
+
+
+
+
+
+ 
+ 
+char * flowTableMemoryArea;
+
+
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+
+
+ 
+char * flowTableEntries;
+
+
+
+ 
+ 
+ 
+ 
+ 
+
+
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+typedef struct _scratch_memory_patched_vars
+{
+  uint32_t freeListHead;
+  uint32_t numberOfEntriesUsed;
+} scratchStorageArea_t;
+
+scratchStorageArea_t * scratchStorageArea;
+
+
+
+
+
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+
 
 
 
@@ -17447,9 +17601,10 @@ stats_t *stats;
 
 
 
+
 # 18 "include/DwardMicroAce.h" 2
 
-# 1 "../project/DwardImportVars.h" 1
+# 1 "include/DwardImportVars.h" 1
  
  
  
@@ -17470,16 +17625,35 @@ stats_t *stats;
  
  
 
+ 
+ 
 
+
+
+
+ 
+
+ 
+
+
+
+ 
+ 
+ 
+
+ 
+
+
+ 
+ 
+ 
 
 
  
 
 
 
-
-
-# 38 "../project/DwardImportVars.h"
+# 81 "include/DwardImportVars.h"
 
 
 
@@ -17553,6 +17727,12 @@ ix_error ParseOptions(int argc, char **argv, myAce* thisAce);
 ix_error PrintOptions(void);
 int      ExceptionHandler(void *ctxp, ix_ring ring, ix_buffer buf);
 ix_error my_tick(ix_event *evp);
+ 
+ix_error allocAndPatch (myAce * thisAce, 
+			RmMemoryType memoryType,
+			char ** placeToPutIt,
+			int size,
+			const char [] variableName);
 
  
 

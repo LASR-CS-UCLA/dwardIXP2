@@ -37,6 +37,15 @@
 // The starting location of the table in memory. This is a memory address
 #define FLOW_TABLE_STARTING_LOCATION_STR "_FLOW_TABLE_STARTING_LOCATION"
 
+// The starting location of the flow table entries in memory
+//  This is in scratch and stores the corresponding structure
+//  listed in DwardControlBlock.h
+#define _FLOW_TABLE_ENTRIES_LOCATION_STR "_FLOW_TABLE_ENTRIES_LOCATION"
+
+// The starting location of the flow_table_memory_info structure
+#define _SCRATCH_STORAGE_AREA_LOCATION_STR "_SCRATCH_STORAGE_AREA_LOCATION"
+
+
 #else
 // **********************************************************************
 
@@ -64,6 +73,8 @@
 .import_var COUNT_TAG
 
 .import_var _FLOW_TABLE_STARTING_LOCATION
+
+.import_var _FLOW_TABLE_MEMORY_INFO_LOCATION
 
 #endif
 

@@ -195,9 +195,6 @@ ix_error PrintOptions(void)
 ix_error MicroAceInit(myAce *thisAce)
 {
 
-  uint32_t offset;
-  int meNum,i, meCount=0;
-  RmImportedSymbol linkerVar;
   
   /* In the final running system, _COUNT_STATS_BLOCK will have a value
      obtained from my ACE by allocating scratch memory from the
@@ -237,88 +234,87 @@ IMPORTANT NOTE:
    *    patch count symbols
    *****************************************************************/
 
-  /* Need to do all this before */
-  /* patching */
-  /* ptr=RmMalloc(RM_SCRATCH,.....) */
-  /* offset = RmGetPhysOffset(ptr) */
-  /* RmPatchUengSymbol(...,"_COUNT_STATS_BLOCK", offset) */
- 
-   ECK(RmMalloc(RM_SCRATCH, (unsigned char **)&stats, COUNT_MAX_NUM_INTERFACES * sizeof(stats_t)));
-
-   /* COUNT_MAX_NUM_INTERFACES : since we are accessing it as an array */
-   /* it would be just the maximum number of ports*/
-  /* In 8+1 configuration, gigabit port is port number 16, */
-  /* so it would need to be atleast 16 */
-  
-
-   /* Get the physical offset in words for the memory allocated */
-   /* The function returns the offset in physical memory for the start
-      of a buffer allocated by RmMalloc(). The offset returned is
-      dependent on the type of memory */
-   /* This function is useful because microcode only knows physical
-      offsets */
-   /* So, if a data structure needs to be allocated and the pointer
-      for it stored in the control block, then it needs to be a
-      physical offset */
-   ECK(RmGetPhysOffset(RM_SCRATCH, (unsigned char *)stats, &offset));
-   
-
-   /* Provide an array of imported variables to be patched on the microcode*/
-   /* MicroACEs use this call to specify which imported variables
-      should be patched with what values. The call also specifies the
-      uengine number because the value may be different for different
-      microengines */
-
-   /* Count how many MEs we are loaded on */
-   for(meNum =0;thisAce-> meMask;(thisAce-> meMask) >>=1){
-	if(thisAce->meMask & 1){
-		++meCount;
-	}
-   }
-   for (meNum=0; meNum <meCount; meNum++){
-	linkerVar.meNumber=meNum;
-	strcpy(linkerVar.name, COUNT_STATS_BLOCK_STR);
-	linkerVar.value=offset;
-	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x\n", linkerVar.meNumber, linkerVar.name, linkerVar.value);
-	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
-   }
+  /*
+   * we have to cast arg 3 because it is a structure, not the general
+   * char ** that we need.
+   */
+  allocAndPatch (thisAce, RM_SCRATCH, (char**)&stats, 
+		 COUNT_MAX_NUM_INTERFACES * sizeof(stats_t),
+		 COUNT_STATS_BLOCK_STR);
 
    /**************************************************************
     *
-    *  Get memory for flow table
+    *  Set up non count stuff
     *
     **************************************************************/
 
-   /*
-    * Get the memory from the resource manager
-    *
-    * The flow table will be in SRAM. The flowTableMemoryArea is where
-    * the memory will be placed.  The size is defined from the constants
-    * in CountControlBlock.h 
-    */ 
-   ECK(RmMalloc(RM_SRAM, (unsigned char **)&flowTableMemoryArea,
-		FLOW_TABLE_NUMBER_OF_BUCKETS * FLOW_TABLE_SIZE_OF_BUCKET));
+   allocAndPatch(thisAce, RM_SRAM, (char**)&flowTableMemoryArea,
+		 FLOW_TABLE_NUMBER_OF_BUCKETS * FLOW_TABLE_SIZE_OF_BUCKET,
+		 FLOW_TABLE_STARTING_LOCATION_STR);
 
-   /**************************************************************
-    *
-    *  Patch FLOW_TABLE_STARTING_LOCATION
-    *
-    **************************************************************/
-
-   /* Get the physical offset in words for the memory allocated */
+   allocAndPatch(thisAce, RM_SDRAM, (char **)&flowTableEntries,
+		 FLOW_ENTRY_SIZE * FLOW_ENTRIES_NUMBER_OF_ENTRIES,
+		 _FLOW_TABLE_ENTRIES_LOCATION_STR);
    /* 
-    * The function returns the offset in physical memory for the start
-    * of a buffer allocated by RmMalloc(). The offset returned is
-    * dependent on the type of memory.  This function is useful
-    * because microcode only knows physical offsets So, if a data
-    * structure needs to be allocated and the pointer for it stored in
-    * the control block, then it needs to be a physical offset.
-    *
-    * offset is where this data ends up.
+    * Set up the flow table to its initial configuration
+    * As far as I can tell there should be no problem with doing this
+    * after the variable has been patched.  The microengines should not
+    * have been loaded at this point.
     */
-   ECK(RmGetPhysOffset(RM_SCRATCH, 
-		       (unsigned char *)flowTableMemoryArea, 
-		       &offset));
+   initFlowTableEntries ();
+
+   allocAndPatch (thisAce, RM_SCRATCH, (char **)&scratchStorageArea,
+		  sizeof (scratchStorageArea_t),
+		  _SCRATCH_STORAGE_AREA_LOCATION_STR);
+
+   return 0;
+}
+
+
+
+ix_error
+allocAndPatch (myAce * thisAce,
+	       RmMemoryType memoryType,
+	       char ** placeToPutIt,
+	       int size,
+	       char * variableName)
+{
+
+  uint32_t offset;
+  int meNum,i, meCount=0;
+  RmImportedSymbol linkerVar;
+  
+  /**************************************************************
+   *
+   *  Get memory
+   *
+   **************************************************************/
+  
+  /*
+   * Get the memory from the resource manager
+   */ 
+  ECK(RmMalloc(memoryType, (unsigned char **)placeToPutIt, size));
+  
+  /**************************************************************
+   *
+   *  Patch the variables
+   *
+   **************************************************************/
+  
+  /* Get the physical offset in words for the memory allocated */
+  /* 
+   * The function returns the offset in physical memory for the start
+   * of a buffer allocated by RmMalloc(). The offset returned is
+   * dependent on the type of memory.	This function is useful
+   * because microcode only knows physical offsets So, if a data
+   * structure needs to be allocated and the pointer for it stored in
+   * the control block, then it needs to be a physical offset.
+   *
+   * offset is where this data ends up.
+   */
+  ECK(RmGetPhysOffset(memoryType, 
+		      (unsigned char *)placeToPutIt,
+		      &offset));
    
    /* Provide an array of imported variables to be patched on the
       microcode. MicroACEs use this call to specify which imported
@@ -333,12 +329,12 @@ IMPORTANT NOTE:
    /* Count how many MEs we are loaded on */
    for(meNum =0;thisAce-> meMask;(thisAce-> meMask) >>=1){
 	if(thisAce->meMask & 1){
-		++meCount;
+	  ++meCount;
 	}
    }
    for (meNum=0; meNum <meCount; meNum++){
 	linkerVar.meNumber=meNum;
-	strcpy(linkerVar.name,  FLOW_TABLE_STARTING_LOCATION_STR);
+	strcpy(linkerVar.name,	variableName);
 	linkerVar.value=offset;
 	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x\n", 
 	       linkerVar.meNumber, linkerVar.name, linkerVar.value);
@@ -347,8 +343,37 @@ IMPORTANT NOTE:
 
   return 0;
 
+
 }
 
+void 
+initFlowTableEntries (void)
+{
+  int curr, offset;
+
+  for (curr = 0; curr < (FLOW_ENTRIES_NUMBER_OF_ENTRIES - 1); curr++)
+    {
+      // set the next pointer to the next entry in the table
+      flowTableEntries[curr].recieved_from = (unsigned) curr + 1;
+    }
+
+  // we need to set the null value
+  flowTableEntries[curr].recieved_from = FLOW_ENTRIES_LIST_END;
+
+}
+
+void
+initFlowTable (void)
+{
+  int curr;
+
+  for (curr = 0; curr < FLOW_TABLE_NUMBER_OF_BUCKETS; curr++)
+    {
+      // set both fields to zero
+      flowTableMemoryArea[curr].address = 0;
+      flowTableMemoryArea[curr].info = 0;
+    }
+}
 
 ix_error
 my_tick(ix_event *bev)

@@ -121,6 +121,21 @@ ix_error PrintOptions(void);
 int      ExceptionHandler(void *ctxp, ix_ring ring, ix_buffer buf);
 ix_error my_tick(ix_event *evp);
 
+/*
+ * initialize the data structures
+ */
+void initFlowTableEntries (void);
+void initFlowTable (void);
+
+/*
+ * allocate data for a memory area and then patch this
+ */
+ix_error allocAndPatch (myAce * thisAce, 
+			RmMemoryType memoryType,
+			char ** placeToPutIt,
+			int size,
+			char * variableName);
+
 /**************************************************************************/
 
 
