@@ -15,7 +15,7 @@ middle road between the two extremes seen today in network
 hardware.  One extreme consists of production routers, which use
 custom hardware and chips for high performance packet forwarding.
 On the other side, general purpose processors are getting fast
-enough to route packets in software.  A general purpose linux
+enough to route packets in software.  A general purpose \linux{}
 box, for instance, will route packets at speeds, for a small
 number of network interfaces, comparable to special purpose
 hardware.
@@ -25,7 +25,7 @@ performing the same operations on general purpose processors.
 This is because hardware optimizations can be applied
 specifically to the problem at hand.  General purpose processors
 do not use these optimizations because it is not cost effective to
-devote chip real estate to non common case operations.  The
+devote chip real estate to uncommon operations.  The
 designers rightfully want to support a whole range of operating
 functionality.  The problem with special purpose hardware has
 always been time to market and maintainability.  Bugs are very
@@ -46,10 +46,12 @@ modern general purpose processor.
 \section{\ixptw{}}
 
 The \ixptw{} is a specific IXA series of products.  The \ixptw{}
-contains six \microengines{}, which are processors designed to
-specifically handle packets.  There is also a general purpose
-processor, called the \strongarm{}, that works with the
-\microengines{}.
+contains six \microengines{}, which are processors designed
+specifically to handle packets.  There is also a general purpose
+\strongarm{} processor that works with the \microengines{}.  Even
+though the \strongarm{} processor is not specific only to the
+\ixptw{}, it will be called the \strongarm{} throughout this
+thesis to distinguish it from the \microengines{}.
 
 A lot of today's routers are blade routers.  They have a standard
 chassis with modular components that plug into a backplane.  The
@@ -61,7 +63,7 @@ modular and customizable.  The \ixptw{} would fit into this
 architecture as a part of one of the blades.
 
 Intel chose a different approach for the research version of
-the ixp used for this project.  Instead of putting the
+the \ixptw{} used for this project.  Instead of putting the
 \ixptw{} on a blade, they put it and all of the associated
 chips (\strongarm{}, interfaces, and everything else) onto a PCI
 card called a Bridalveil.  These are made by Radisys and are also
@@ -73,12 +75,12 @@ Bridalveil board.
 In general, the link between the general purpose PC and the
 \bv{} board is for debugging.  It would be possible to do
 application related work on the PC's processor, but the Brideveil
-board should really be thought of a stand alone unit.  Since
+board should really be thought of a stand-alone unit.  Since
 all that the \bv{} really needs from the PC bus is power, it
 could be plugged into a standalone box that provided this and
 would work fine. The programs would have to be loaded into the
-boards firmware and then, on boot, they would be automatically
-started.  This functionality is not needed Since this project involved developing on the board,
+board's firmware and then, on boot, they would be automatically
+started.  Since this project involved developing on the board,
 \idward{} does not deal with this, but the possibility is there is
 anyone ever wanted to continue along that path in the future.
 
@@ -92,18 +94,20 @@ entities that a programmer has to work.  All of the other
 hardware is not relevant for the rest of this
 discussion.
 
-At this point this thesis makes a slight change in notation.  Up
-until this point \ixptw{} has referred to the entire hardware
-architecture as a whole.  This will now just be called \ixp{},
-since the series number is inapplicable to the rest of the
-thesis.
+As the above discussion suggests, the acronyms associated with
+the project can be quite confusing.  In much of the Intel
+documentation, the entire architecture is referred to as the
+\ixp{}.  The versions differ in operating environments and
+configurations, which generally is not relevant to the designer
+or programmer.  The rest of this thesis will therefore refer to
+the entire hardware setup at the \ixp{}.
 
 \subsection{\strongarm{}}
 
 The \strongarm{}, or core processor, is a general purpose RISC
-processor the runs an embedded version of the Linux operating
+processor that runs an embedded version of the Linux operating
 system.  This operating system contains all of the fundamental
-characteristics of an standard operating system, such as
+characteristics of a standard operating system, such as
 processes, virtual memory, etc.  The \strongarm{} part of an
 application consists of standard C code.  Intel
 provides libraries that a special version of gcc links together to
@@ -115,7 +119,7 @@ processes, each controlling a different part of the application.
 The six \microengines{} are separate processors that run in
 parallel.  These are bare processors and run no operating system.
 Each processor has four hardware threads.  These are
-scheduled using a non premptive paradigm, meaning that the
+scheduled using a non-premptive paradigm, meaning that the
 threads have to explicitely give up control when they are done
 computing.  This allows one to easily implement critical sections
 and achieve mutual exclusion, because the thread has a guarantee
@@ -132,9 +136,9 @@ types of transfer registers, SRAM and SDRAM, corresponding to two
 the memory types with the same name.  Each of these registers is
 split into a read and write side.  In other words, each single
 register is really two.  A memory read puts values into the read
-side.  The alu can then operate on these and put values into the
+side.  The ALU can then operate on these and put values into the
 write side, which can then be written back out to memory.  Since
-the read and write sides are separate the only way to move a
+the read and write sides are separate, the only way to move a
 value from the write side to the read side is through memory.
 
 Each \microengine{} contains 128 GPRs, 64 SRAM, and 64 SDRAM
@@ -194,7 +198,7 @@ There is also a 2 K instruction store where the program itself is
 loaded.  This is separate from the other types of memory.  It is
 divided into two segments, each of size 1 K.  Large programs can
 span both segments, but there are restrictions on jump operations
-between the segments.  The processor pipeline for these
+between the segments.  The processor pipeline forces these
 restrictions.  A few judiciously placed NOPs and branch
 instructions generally solve these problems.
 
@@ -205,9 +209,9 @@ slow path and a fast path.  The idea is simple but has far
 reaching effects.  Since what can be put in hardware is
 controlled by size, complexity, and cost, only the most commonly
 used operations are placed there.  These operations should form
-the common case and there be in the fast path.  There are other
-operations that do not need to be completed in timely manner,
-happen so seldom, or are complicated enough that they do not
+the common case and therefore be in the fast path.  There are other
+operations that do not need to be completed in as timely a manner,
+happen seldom, or are complicated enough that they do not
 belong in hardware.  These are delegated to the slow path, which
 often is in software or at least removed from the general packet
 processing pipeline.
@@ -216,18 +220,18 @@ The \ixp{} allows one to split an application in the same way.
 In general, the fast path components are put onto the
 \microengines{} and the slow path components are placed on the
 \strongarm{}.  Since \microcode{} can then be optimized for the
-common case the \strongarm{} handles the exceptions.  This also
+common case, the \strongarm{} handles the exceptions.  This also
 reduces the amount of code on the \microengines{}, which is
 convenient because large applications will not fit into the 2K
 instruction store.
 
 \subsection{\aces{}}
 
-\ace{} stands for Active Computing Element.  These represent an
-attempt to make the code written for the \ixp{} somewhat modular.
+\ace{} stands for Active Computing Element.  Intel designed the
+\ace{} framework to help developers write modular code for the \ixp{}.
 As stated above, an \ixp{} application has two different types of
 code, \microcode{} for the \microengines{} and C code for the
-\strongarm{}.  Furthermore, an application can hopefully be
+\strongarm{}.  Furthermore, an application can usually be
 divided into different logical parts.  The part that reads
 packets from an interface, for example, probably does not need to
 know much about the part running the packets through \dward{}.
@@ -279,8 +283,8 @@ used by the programs.  Once the memory has been allocated, the
 structures.  These constants are then converted into addresses
 for the \microengines{} and are then patched into the
 \microengine{} code so that the \microengines{} can also access
-the data structures.  Depending how the \microengine{} code is
-loaded this process is either done on the fly at loadtime or from
+the data structures.  Depending on how the \microengine{} code is
+loaded, this process is either done on the fly at loadtime or from
 the workbench.
 
 Setting up the system to patch variables is slightly involved.
@@ -289,7 +293,7 @@ but for debugging often the developer would like to quickly
 create a shared variable to get information to the \strongarm{}
 for printing to the screen.  Patching each of these variables is
 time consuming and error prone, so they all are combined into a
-general data structure in scratch.  Please see 
+general data structure in scratch.  See 
 \ref{generalStorageArea} for
 more information.
 
@@ -306,7 +310,7 @@ preprocessor does a simple search and replace, it has no concept
 of scope of registers.  The second is that dividing commonly used
 code into macros does not make the assembled program any smaller.
 The user has to be careful not to include extraneous code in
-these macros to keep the application from getting to large.
+these macros to keep the application from getting too large.
 Register allocation also is a little odd with these macros.
 The allocator does not have a good sense of what registers are
 live for different parts of the program, and the programmer has
@@ -325,26 +329,29 @@ polynomial algorithm, much like a CRC.  These routines are
 accessed much like \scratch{} memory, so the \microengines{} can
 do other operations while the hardware is computing the hash.
 
-The \ixp{} also provides a hardware based clock that the
+The \ixp{} also provides a hardware-based clock that the
 \microengines{} can access to get the current time.  This time is
 a count of the number of \strongarm{} clock cycles since the
 machine booted.  This is a 64 bit value, and with a cycle rate of
-232 \unitsmegahertz{} the time should wrap after about 2510
+232 \unitsmegahertz{} the time should wrap after about 2524
 years.\footnote{This value is different from the values noted in
 the \ixp{} documentation \cite{progRef}.  For the 166
 \unitsmegahertz{} processor, the documentation states that the
 timestamp values will overflow after 83 years.  No justification
-is given for this value.  Anecdotal evidence suggests that the counter is indeed incremented once for each \strongarm{} clock cycle, so
+is given for this value.  Anecdotal evidence suggests that the counter is indeed incremented once for each \strongarm{} clock cycle, as stated in the documentation, so
 83 years appears to be an error.  The value
-of 2510 years was derived from \fixme{add math}
+of 2510 years was derived from $\frac{2^{64} \unit{cycles}}
+{\left({232 \times 10^6} \frac{\unit{cycles}}{\unit{sec}}\right) 
+\left({31.536 \times 10^6}  \frac{\unit{sec}}{\unit{year}}\right)} = 2524\ \unit{years}
+$.
 }  
 This value is used for timestamps stored in the
 data structures.
 
 This timer is reset every time the \microcode{} is loaded onto the
-\microengines{}.  This causes some interesting timer related
+\microengines{}.  This causes some interesting timer-related
 issues during debugging.  It is sometimes possible to reload the
-code onto the \microengines{} after they have been shutdown
+code onto the \microengines{} after they have been stopped
 without restarting the \strongarm{} side of the project.  Since
 the data structures are zeroed by the \strongarm{} during
 initialization, the time stamps stored in the data structures

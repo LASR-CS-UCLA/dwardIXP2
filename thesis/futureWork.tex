@@ -19,7 +19,7 @@ worth while.  Since the performance is currently quite good, this
 probably would yield little overall improvement.  \idward{} does
 not cause a bottleneck for large numbers of packets and adds only
 a nominal amount of latency.  Furthermore, most of the latency is
-seen in the non \idward{} parts of the \ixp{} code.  Even though
+seen in the non-\idward{} parts of the \ixp{} code.  But even though
 optimizing \idward{} might not help much in the overall sense,
 doing so would teach vast amounts about how the
 \ixp{} behaves and the bottlenecks in the system.  This
@@ -35,16 +35,16 @@ large number memory accesses, and furthermore it does not swap out
 for any of these (see section \ref{synchronization}).  At first
 glance this would suggest that \idward{} should have poor
 performance, but the results suggest that it is quite good.  This
-suggests that the performance tradeoffs on the \ixp{} allow much
-more memory accesses then suggested.  Quantitatively determining
-this would allow designers to avoid unecessary optimizations.
+suggests that the performance tradeoffs on the \ixp{} allow many
+more memory accesses than suggested.  Quantitatively determining
+the tradeoffs would allow designers to avoid unecessary optimizations.
 
 The next version of the \ixp1200{}, called the \ixpnew{},
 supports faster network interfaces along with more memory and
 faster processors.  Porting \idward{} to this hardware should not be
-as much of a challenge as porting it from the linux version.
+as much of a challenge as porting it from the \linux{} version.
 It will still require understanding how Intel has changed the
-\ixp{} and how to eak the best performance out of the new
+\ixp{} and how to get the best performance out of the new
 hardware.  Using the results from this thesis, the designer
 should have a good idea of what must be optimized and what can be
 ignored for good performance.

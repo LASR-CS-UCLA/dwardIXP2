@@ -17,10 +17,10 @@ normal, valid services at very intense rates.  The vast number of
 hosts on the Internet and the poor state of security on most of
 them make it easy for an attacker to enlist very large numbers of
 hosts for an attack.  These machines working in unison can send
-much more traffic toward a victim then one machine working alone.
+much more traffic toward a victim than one machine working alone.
 
 Researchers have developed \ddos{} defense systems that operate
-close the victim and in the core.  \dward{}, an implementation of
+close to the victim and in the core.  \dward{}, an implementation of
 which is described in this thesis, takes a different approach.
 It stops the attack traffic close to the source, specifically at
 the exit router for a given subnet.  Stopping the attack close to
@@ -31,13 +31,14 @@ legitimate traffic from attack traffic.
 This thesis does not describe \dward{} itself, but a version of it
 implemented on Intel's \ixp{} network processor.  The original
 \dward{} implementation, known as \ldward{}, was implemented on a
-\linux{} based software router.  It performed quite well, but there
-were some limitations that hopefully could be overcome by using
-the \ixp{}.  Furthermore, developing on the \ixp{} is completely
-different from developing on a general purpose machine, and
-learning how to use the \ixp{} was a big part of the project.
-Most of the time was spent setting up, designing, and debugging
-the code that controls the \ixp{}.
+\linux{}-based software router.  It performed quite well, but there
+were some limitations that the \ixp{} hopefully could surmount.
+A \linux{}-based router is much different from an actual router
+used to move packets on today's networks.  The \ixptw{} provides
+an environment more like that of a production router.
+Implementing \dward{} on the \ixptw{} allows comparisons between
+both versions, and the findings suggest how a \dward{}
+implementation would perform on a full-blown production router.
 
 This thesis is organized as follows.  Chapter \ref{chapterDward}
 introduces the \dward{} system, and chapter \ref{chapterIxp}

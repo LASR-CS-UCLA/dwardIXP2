@@ -8,7 +8,7 @@
 
 \label{chapterDward}
 
-The distributed nature of \ddos{} attacks makes trace back and
+The distributed nature of \ddos{} attacks makes traceback and
 mitigation very challenging. Many approaches have been proposed
 to handle the \ddos{} problem.  Because of the complexity and
 scope of the problem, no single approach is likely to offer a
@@ -97,17 +97,17 @@ distributed responses.
 Attackers follow trends in the network security field and adjust
 their attacks to defeat current DDoS defense mechanisms. Spoofed
 source addresses are used to avoid trace back, and decoy packets
-and encryption (e.g. Stacheldraht \cite{stacheldraht} encrypts
-its control packets) confuse signature-based detection. In
-networks that deploy ingress\footnote{``Ingress'' in this case
-refers to traffic leaving the domain and entering the Internet's
-core, as defined in \cite{ingress}.} filtering to prevent
-spoofing, attackers choose to spoof packets with addresses from
-the local network. Thus they avoid the ingress filter and hide
-the identity of the compromised machines. DDoS attack code and
-automated tools for propagation and deployment can be easily
-downloaded from the Internet. Thus, even novice intruders can
-perform powerful attacks.
+and encryption confuse signature-based detection
+(e.g. Stacheldraht \cite{stacheldraht} encrypts its control
+packets). In networks that deploy ingress\footnote{``Ingress'' in
+this case refers to traffic leaving the domain and entering the
+Internet's core, as defined in \cite{ingress}.} filtering to
+prevent spoofing, attackers choose to spoof packets with
+addresses from the local network. Thus they avoid the ingress
+filter and hide the identity of the compromised machines. DDoS
+attack code and automated tools for propagation and deployment
+can be easily downloaded from the Internet. Thus, even novice
+intruders can perform powerful attacks.
 
 \section{\dward{}}
 \label{dward} 
@@ -116,8 +116,8 @@ Placing DDoS defenses close to the sources of the
 attack has many advantages over placing them further downstream.
 The attack flows can be stopped before they enter the Internet
 core and blend with other flows, thereby creating possible
-congestion.  Being close to the source can facilitate easier trace
-back and investigation of the attack. Due to the low degree of
+congestion.  Being close to the source can facilitate easier 
+traceback and investigation of the attack. Due to the low degree of
 flow aggregation, more complex detection strategies can be
 deployed to achieve higher accuracy. Also, routers closer to the
 sources are likely to relay less traffic than core routers and can
@@ -159,11 +159,11 @@ of the traffic between all hosts on the source network and a
 given host outside of the host network.  A connection represents
 the traffic between a given machine and port combination in the
 source network and a given machine and port combination outside
-of the source network.  Please notice that
+of the source network.  Note that
 \idward{}'s conception of a flow is different from the
 terminology used for many network applications, such as TCP.
-Many applications define flows as the traffic on a \dward{}
-style connection.  \dward{} uses a more encompassing
+Many applications define flows as the traffic on a \dward{}-style 
+connection.  \dward{} uses a more encompassing
 definition.
 
 The \dward{} system detects the attack and responds to it
@@ -185,16 +185,17 @@ enumerates other approaches to preventing
 have been proposed but \dward{} is unique in that it works
 entirely from the source side of the network.
 
-A half year before Intel also gave LASR a grant to setup,
-investigate, and develop software for Intel's \ixptw{}, a
-programmable routers.  The lab implemented another protocol,
-iSave, \cite{ixpSave}, on these routers as well as \idward{}.  This
+\fixme{explain related work....}
+
+The LASR lab implemented another protocol,
+iSave, \cite{ixpSave}, on these routers.  This
 thesis describes the first attempted port of \dward{} onto the
 \ixp{}.
 
 This thesis discusses the design, implementation, and performance
 of \dward{} on the \ixp{}.  The \ixp{} implementation of \dward{}
-is called \idward{}.  System characteristics attributed to
+is called \idward{}, and the \linux{} implementation is called \ldward{}.  
+System characteristics attributed to
 \dward{} hold for both systems, while differences between the
 systems are discussed in light of \ldward{} and \idward{}.  The
 hardware platforms are completely different, and therefore the
@@ -208,5 +209,5 @@ For a complete description of the \ldward{} system and its
 ability to stop \ddos{} attacks, please see \cite{dwardICNP}.
 This thesis is more concerned with the overall performance
 relative to the Linux implementation and will not delve into exactly
-how \dward{} stops \ddos{} attacks.  Rest assured, this is
-convered in the published work mentioned above.
+how \dward{} stops \ddos{} attacks.  This important topic is
+covered in the published work mentioned above.

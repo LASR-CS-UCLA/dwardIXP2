@@ -8,7 +8,7 @@
 \proj{} uses three \aces{}, as shown in figure
 \ref{figAceLayout}.  Two, Ingress and Egress, are provided by
 Intel and handle receiving and sending packets, respectively.
-These did not need any major modifications.  The third ace
+These did not need any major modifications.  The third \ace{}
 implements the entire \dward{} functionality.  It is divided into
 two parts.  The packet handling module operates on packets.
 The data structure cleaning module removes expired entries from the
@@ -22,8 +22,8 @@ the \microengines{}.
 \begin{center}
 \includegraphics[width=\textwidth]{figures/hardwareConfig/aceSetup.eps}
 \caption{\idward{} Ace Layout}
-\end{center} 
 \label{figAceLayout}
+\end{center} 
 \end{figure}
 
 
@@ -58,10 +58,13 @@ working in hardware are greatly reduced by the microengines.
 Program size and a lack of floating point, multiplication, and
 division on the \microengines{} are the only real costs.  The
 clever programmer can work around these restrictions in most
-cases.  The debugging costs really do not exist, and it is 
-actually easier to debug the \microengine{} code then the
-\strongarm{} code.  So, the gap between the fast path and slow
-path is closing.
+cases.  The debugging costs are greatly reduced for the hardware
+components, and it is actually easier to debug the \microengine{}
+code than the \strongarm{} code.  Moving away from custom ASICs
+is a big win from the developement perspective.  If the
+\microengines{} can perform fast enough to replace custom ASICs,
+then the gap between the fast path and slow path should start to
+close.
 
 In light of this closing gap, the terminology changes slightly.
 The fast path now consists of any operation that will operate on
@@ -95,16 +98,16 @@ simple bridging mode.  Only two interfaces are used.  All of the
 IP packets seen on one interface are received, sent through
 \idward{}, and then passed out the other interface, assuming they
 were not dropped because of rate limiting.  Since \idward{} only
-works with IP packets, all non IP packets are automatically let
-through the system.  Passing non IP packets makes the \idward{} a
+works with IP packets, all non-IP packets are automatically let
+through the system.  Passing non-IP packets makes \idward{} a
 much lighter and simpler application.
 
 The \ixp{} interfaces have no MAC addresses and the \ixp{}
 does not rewrite the original MAC addresses in the packet.  They
 therefore do not have to respond to ARP requests, and the \ixp{}
 does not have to support ARP in this instance.  These packets are
-passed through like all other non IP packets, and the other
-machines on the network reply unimpeeded.
+passed through like all other non-IP packets, and the other
+machines on the network reply unimpeded.
 
 Through the \ace{} framework others can add more advanced
 bridging and layer 3 forwarding to the \ixp{}.  Code to do this
@@ -123,11 +126,9 @@ and make configuration changes to the router already in place.
 To give the reader an idea of how the project was organized,
 Table \ref{tableProjectFiles} gives a quick description of each
 file and the approximate number of opcodes and lines of code in
-each file.  These line counts include comments.  Overall, these
-files contain about 1600 instructions. \fixme{check number of
-instructions}
+each file.  These line counts include comments.
 
-\begin{table}
+\begin{table}[t]
 \centering
 %\renewcommand{\baselinestretch}{1}
 
@@ -147,8 +148,13 @@ handleDeletion.uc & 370 &
 Data structure cleaning dispatch loop \\
 mathFunctions.uc & 129 & Assorted math functions \\
 singleHelpers.uc & 398 & 
-Signal control functions and mutex functions \\ \hline
-total & 4337 & \\ \hline
+Signal control functions and mutex functions \\
+connHash.uc & 395 & Connection hash table \\
+flowHash.uc & 935 & Flow hash table \\ \hline
+DwardControlBlock.h & 650 & Project header file \\
+DwardImportVars.h & 92 & Imported variables header file \\ \hline
+init.c & 685 & \strongarm{} core component \\ \hline \hline
+total & 7293 & \\ \hline
 \end{tabular}
 
 \caption{Project File Names and Line Counts}

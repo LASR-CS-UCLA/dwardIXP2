@@ -37,13 +37,11 @@ clustering compared to sequential chaining and like methods.
 \label{doubleHashing}
 
 To double hash, the lookup routine calculates two separate hash
-values for a given data item.  These can come from two completely
-different hash functions or from different seeds to the same hash
-function.  WLOG, call the first hash value $\var{hash1}$ and the
-second value $\var{hash2}$.  The hash table locations are
-calculated as $\var{location} = \left( \left(\var{hash1} * i +
-\var{hash2}\right) \bmod \var{tableSize} \right)$ for $i = 1, 2,
-3, \ldots$.  Each successive hash value gives a location to
+values for a given data item.  These values need to be
+sufficiently random enough to prevent clustering.  Call the first
+hash value $\var{hash1}$ and the second value $\var{hash2}$.  The
+hash table locations are calculated as $\var{location} = \left(
+\left(\var{hash1} * i + \var{hash2}\right) \bmod \var{tableSize} \right)$ for $i = 1, 2, 3, \ldots$.  Each successive hash value gives a location to
 check.  The lookup can either continue until the item is found or
 can be limited to a certain number of successive tries.
 \idward{} employs the latter method.  If the item is not found,
@@ -65,22 +63,22 @@ Over time, the table will converge to having either occupied or
 deleted entries.  The empty entries will gradually disappear.
 This offers a potential optimization for space reasons, for all
 of the entries could be initialized as deleted, and the empty
-state would not be needed.  In the beginning lookups will occur
-quicker but in steady the steady state the system would exhibit
-the a slower lookup time.  \idward{} keeps the empty and deleted
-states separate because \ldward{} did this.  For testing the
-connection table, though, \idward{} initializes all of the states
-to deleted so that the tests reflect the steady state operation
-of the system.
+state would not be needed.  Using an empty state would make the
+lookup faster in the beginning, but in steady state the system
+would exhibit the same lookup time for each implementation.
+\idward{} keeps the empty and deleted states separate because
+\ldward{} did this.  For testing the connection table, though,
+\idward{} initializes all of the states to deleted so that the
+tests reflect the steady state operation of the system.
 
 The hash functions must produce values within the size of the
 table.  In most implementations this is achieved by taking the
 value from a hash function modulo the table size.  The table size
-is generally a prime number to further prevent non randomness in
+is generally a prime number to further prevent non-randomness in
 the hash function from propagating to the resulting table values.
 Most general purpose processors have divide and modulo functions
-that can perform this function.  The ixp does not, and the
-workaround is below.
+that can perform this function.  The \ixp{} does not, so a 
+workaround is required.
 
 Certain dividends allow very easy division in hardware;
 specifically, dividends that are powers of two.  These certainly
@@ -89,8 +87,9 @@ the hash function is random enough then the modulus does not
 matter.  The \ixp{} hardware hashing units use a binary
 polynomial algorithm, much like a CRC, which should be random
 enough to allow us to use a power of 2 as the table size
-\cite{hardwareRef}.  This approach has not caused any problems in
-the implementation.
+\cite{hardwareRef}.  No anecdotal evidence to date suggests that
+the above is not true.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -112,23 +111,22 @@ The \flowtable{} stores information about the flows that have
 currently been identified by \dward{}.  It resides in two
 different types of memory for performance reasons.  The
 \flowhash{} resides in \sram{}.  This allows fast hash table
-lookup.  The information for the flow, or bucket, resides in
-\sdram{}.  These buckets were too large to put in \sram{}, so
-they ended up in \sdram{}.
+lookup.  The information for each flow, or Flow Entry, resides in
+\sdram{}, because it was too large to put into \sdram{}.
 
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=4.0in]{figures/flowTable/flowHash.eps}
-\caption{Flow Hash Format}
-\end{center} 
+\caption{Flow Table Format}
 \label{figFlowHash}
+\end{center} 
 \end{figure}
 
-The \flowhash{} is formed by an array of flow buckets, which
-contain fields denoting whether this bucket is currently used,
+The \flowhash{} is formed by an array of hash table buckets, which
+contain fields denoting whether this entry is currently used,
 free, or deleted, and the index of where to find the flow
-entry.  The buckets are arranged as in figure
-\ref{figFlowHash}.  The address is the address of this flow.
+bucket.  The buckets are arranged as in figure
+\ref{figFlowHash}.  The flow address is the address of this flow.
 Recall that a flow consists of a host outside of the local
 subnet in which machines on the local subnet communicate with.
 The host's IP address is the flow identifier, and it is stored in
@@ -145,28 +143,19 @@ pointer on the \strongarm{}.  Instead, all of the data structures
 store indexes, which are independent of the memory architecture.
 Each side then translates these into memory addresses for access.
 
-Currently, there is a one-to-one mapping between the \flowhash{}
-indexes and the \sdram{} bucket indexes.  This is for simplicity and
-backward compatibility.  Originally, the design called for a non
-one-to-one mapping so that the \flowhash{} could possibly be
-larger than the flow entry table.  The index field was left in
-the table as the design changed.  In the current implementation,
-the index field is not needed, but the status bits force all of
-the 4 bytes to be reserved to double word align that memory
-boundary.  Since the bit are free there is no harm in using them
-for the index field.
+
 
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=4.0in]{figures/flowTable/flowEntry.eps}
 \caption{Flow Entry Format}
-\end{center} 
 \label{figFlowEntry}
+\end{center} 
 \end{figure}
 
-The information for each entry is stored in \sdram{}.  A block of
-memory is broken into buckets, each 128 bytes in length.  Each of
-these buckets carries the information for one flow.  The
+The information for each flow entry is stored in \sdram{}.  A
+block of memory is broken into buckets, each 128 bytes in length.
+Each of these buckets carries the information for one flow.  The
 information is laid out as in figure \ref{figFlowEntry}. Each
 flow stores its flow address, information concerning the total
 number of IP packets and bytes seen for this flow, a timestamp,
@@ -201,7 +190,7 @@ and belonging to this flow.
 Since \sdram{} memory reads occur only on 8 byte boundaries, it is
 wise to waste the last double word in the protocol specific
 parts of the data structure.  This keeps all of the protocol
-specific data quad word aligned.  If this was not done reseting
+specific data quad word aligned.  If this was not done resetting
 certain values would involve reading them in first.  It also
 allows the use of offsets to access the protocol specific values,
 which is much cleaner than special casing them.
@@ -220,10 +209,29 @@ the ability to easily add new classification schemes in the
 future.  The extra space allows for easily incorporating future
 enhancements into \idward{}.
 
-The flow table size is 1024 entries, and previous tests in
-\ldward{} shows that this provides ample space.  The hash algorithm
-will try six times before giving up.  This number was an optimum
-established for the Linux implementation of \dward{}.
+Currently, there is a one-to-one mapping between the \flowhash{}
+indexes and the \sdram{} bucket indexes.  This is for simplicity
+and backward compatibility.  Originally, the design called for a
+non-one-to-one mapping so that the \flowhash{} could possibly be
+larger than the flow entry table.  The index field was left in
+the table as the design changed.  In the current implementation,
+the index field is not needed, but the status bits force all of
+the 4 bytes to be reserved to double word align that memory
+boundary.  Since the bits are free there is no harm in using them
+for the index field.
+
+\idward{} uses double hashing, explained in Section 
+\ref{doubleHashing}, to find entries in the flow hash.  The 
+\ixp{} can hash only in multiples of 48 or 64 bits, so it 
+hashes the 32 bit flow address with 16 bits of padding. The 48
+bit hash value is then broken into two separate 10 bit values,
+which are used for the double hashing algorithm.  10 bit values
+correspond to the table size, which is 1024 entries.  Previous
+tests in \ldward{} shows that this provides ample space.  The
+hash algorithm will try six times to find an empty spot before
+giving up.  This number was an optimum established for the Linux
+implementation of \dward{}.
+
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     %%
@@ -237,26 +245,28 @@ established for the Linux implementation of \dward{}.
 \begin{center}
 \includegraphics[width=2.0in]{figures/flowTable/connHashEntry.eps}
 \caption{Connection Entry Format}
-\end{center} 
 \label{figConnEntry}
+\end{center} 
 \end{figure}
 
 The \conntable{} stores information about the connections that
 \dward{} has identified.  It is a hash table residing in \sdram{}
 memory.  It is an array of buckets, and each bucket is 32 bytes.
 The fields are shown in figure \ref{figConnEntry}.  The hash
-table key consists of the source and destination IP addresses and
-the source and destination ports.  Together, these form 48 bits
-that are passed to the hash unit, which returns another 48 bit
-hash value.  This value is converted into a flow table index as
-described in \ref{doubleHashing}.
+table key consists of the peer and local IP addresses and the
+source and destination ports.  Together, these form 96 bits that
+are passed to the hash unit, which returns another 96 bit hash
+value.  This value is broken into two values, which are then
+masked to the correct length and used as inputs to the double
+hashing algorithm described in \ref{doubleHashing}.  The hash
+unit uses different algorithms and different seeds for the
+connection table and flow table.
 
 For each connection, \dward{} tracks the number of packets
 outbound from the network and the number of packets inbound to the
 network.  These statistics are kept over the observation 
 interval, which is one second.  The timestamp records the last
-time that this connection was updated.  Please note that this is
-different from how timestamps in the \flowhash{} are recorded.
+time that this connection was updated. 
 The statistics are used by the flow classifier to determine when
 the flow is \state{good},
 \state{bad}, or \state{unknown}, and also by the hash lookup
@@ -316,7 +326,7 @@ structures.  Towards the end are some debugging variables and some
 variables used to collect data for tests.  Since deleting old
 values from the data structure necessitates changing all of the
 offsets throughout the \microengine{} code, is much easier to
-just leave old values in and not access them.  There is also,
+just leave old values in and not access them.  There are also,
 therefore, some fields that were used at one time but are now
 unused.
 
@@ -340,14 +350,14 @@ data.
 
 Two paradigms were considered for flow and connection
 classification.  The
-first uses a timer based approach of updating each flow and
+first uses a timer-based approach of updating each flow and
 connection classification every second.  All flows are visited,
 whether they have seen any traffic or not.  Another approach
 updates the information as it is needed.  This lazy evaluation
 occurs when a packet corresponding to this flow or connection
 arrives for processing.  \idward{} uses the
 latter option, which is more in the spirit of the packet
-processing methods used on the ixp.  This method does as little
+processing methods used on the \ixp{}.  This method does as little
 work as possible and allows the classification code to be
 incorporated into the general packet processing pipeline.
 
@@ -357,7 +367,7 @@ time is older than the observation interval, the classification
 code is called and the new flow or connection state is computed.
 In the case when large amounts of packets are seen for a given
 flow and connection, the connection processing times will be on
-the order of a second.  If the inter arrival times are greater
+the order of a second.  If the inter-arrival times are greater
 than the observation interval, then they are still treated
 fairly.  The models are not time based, but instead work from
 incoming and outbound packet ratios.  In this instance, the
@@ -365,11 +375,11 @@ classification code would decide that this connection or flow was
 good, so no harm would be done to legitimate traffic.  If this
 was an attack it is a very ineffective one, since effective
 \ddos{} attack flows by definition will be sending more than a
-few packets per second.  Either way, using a timer based
+few packets per second.  Using a timer-based
 classification model would not improve the classification anyway.
 So, the mechanism is precise for flows with normal and high
 packet rates and imprecise with others, which fits the
-requirements just fine.
+requirements well.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -410,9 +420,9 @@ classifies IP packets only.  \dward{} uses models
 of three very common protocols, TCP, UDP, and ICMP, to determine
 if the flow is misbehaving.  A misbehaving flow is one in which
 the data collected over the previous observation interval does not
-match what the behavior of a correctly behaving flow, as defined
-by the protocol, models.  \dward{} also collects data concerning
-packets that do not fall into the above categories, and this
+match the model of the behavior of a correctly behaving flow.
+\dward{} also collects data concerning
+packets that do not fall into the above categories, but this
 currently is not used for any flow classification.
 
 \subsubsection{TCP Behavior}
@@ -421,8 +431,8 @@ During a TCP session, the data flow is controlled by the constant
 flow of acknowledgments from the receiver.  In normal operation,
 the ratio of the number of packets sent to the host and
 acknowledgements received from the host should be constant.
-Dward compares the ratio of the number of outbound packets to the
-number of inbound packets against a maximum allowed ration,
+\dward{} compares the ratio of the number of outbound packets to the
+number of inbound packets against a maximum allowed ratio,
 ${\mathit{TCP}}_{rto}$.  Any flows that have a ratio larger that
 ${\mathit{TCP}}_{rto}$ are declared attack.
 ${\mathit{TCP}}_{rto} = 3$ reduces the false positives while
@@ -434,7 +444,7 @@ from a excessive amount of traffic.  In non attack operation the
 ratio should be approximately one.  Each packet is generally
 acknowledged with a packet sent back.  As the attacker sends more
 unacknowledged packets out of the network, that ratio will
-increase.  When it gets above three, the flow is declared attack.
+increase.  When it gets above three, the flow is declared as an attack.
 
 The attack traffic might not always be flowing out of the local
 network.  If the overall flow is inbound, this ratio would drop
@@ -492,8 +502,8 @@ the ratio.
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/flowStateTransitionDiagram/flowState.eps}
 \caption{Flow State Transition Diagram}
-\end{center} 
 \label{figFlowStateDiagram}
+\end{center} 
 \end{figure}
 
 After the flow's current behavior has been determined, \proj{}
@@ -535,7 +545,7 @@ value.  Currently, \idward{} uses a minimum of 2000 byte per
 observation interval.
 
 The flow is classified as attack until it is normal for an
-observation interval.  Since this flow has been non compliant
+observation interval.  Since this flow has been non-compliant
 until this point, \dward{} does not have enough information to
 know if it will be good in the future.  Instead of declaring it
 normal, \dward{} puts it into the suspicious category.  \dward{}
@@ -594,7 +604,7 @@ The sticking point is the factor
 $\frac{B_{sent}}{B_{sent}+B_{dropped}}$.  This requires division,
 which is not native to the \microengines{}.  \idward{} implements
 the standard restoring division algorithm to get around this
-problem.\cite{divisionAlg}  Since this value will be immediately be
+problem\cite{divisionAlg}.  Since this value will be immediately be
 multiplied by another integer, these two steps are combined into
 one algorithm.  The answer is the same that would result on a
 general purpose processor with division and multiplication
@@ -638,7 +648,7 @@ respective flow classification.  UDP flow traffic is much harder
 to classify, since it often does not have a guaranteed amount of
 return traffic.  Currently, \dward{} has no good classification
 models for UDP traffic and therefore always leaves these entries
-marked as unknown.  Hopefully, future research will yield better
+marked as unknown.  Future research will hopefully yield better
 models that \dward{} can then use to classify UDP flows.
 
 The UDP flow classification models rely upon an accurate count of
@@ -699,23 +709,24 @@ limiting and all of the statistics stored in the data structures.
 
 \subsection{Table Lookup and Connection Handling}
 
-The core address is used to find the flow entry in the flow
-table.  If the entry currently is not in the table it is added
+The peer address is used to find the flow entry in the flow
+table.  If the entry currently is not in the table, it is added
 during the lookup operation.  If a spot in the table cannot be
 found, the packet is passed.  The core address, local address,
 and the respective ports are then used to find the given
-connection.  If the connection is not present in the table it is
+connection.  If the connection is not present in the table, it is
 added.  If the connection is not found and cannot be added then
 the next block of code dealing with connections is skipped.
 
-If \idward{} found the connection in the connection table, it
-must then check to see whether it needs to be updated.  If it has
+If \idward{} found the connection in the connection table, \idward{}
+must check to see whether the connection 
+needs to be updated.  If the connection has
 not been checked in the last observation interval, the
 classification code discussed in section
-\ref{connectionClassification} is used to determine if it
+\ref{connectionClassification} is used to determine if the connection 
 behaved.  The timestamp is also updated to reflect that this
 connection was last updated at the current time.  Next, the state
-is checked If the packet is part of a good connection, it is let
+is checked.  If the packet is part of a good connection, it is let
 through regardless of the rate limit.  The appropriate flag is set
 so that the later code knows that this packet should be passed.
 
@@ -786,16 +797,16 @@ themselves as good.  The cleaning code runs on a separate
 \microengine{} every second.
 
 The connection table is scanned first.  Each type of connection
-expires after different time intervals.  \state{Unknown} and
+expires after a given number of seconds of inactivity.  \state{Unknown} and
 \state{bad} connections are kept for 5 seconds, and \state{good}
 connections are kept for 360 seconds.  Removing an entry from the
 table involves setting the entry's state to \state{DELETED}.
 After all of the expired entries have been
 deleted, \idward{} checks to see how many spots have been freed.
-If more than 85\% are occupied \fixme{check 85\% threshold} then it goes
-through another pass, deleting all of the connections of
+If more than 85\% are occupied then it does
+another pass, deleting all of the connections of
 \state{unknown} state.  If this still does not clear enough
-spaces, all \state{bad} connections are deleted.  \state{good}
+spaces, all \state{bad} connections are deleted.  Good
 unexpired connections are never deleted from the table.
 
 When a connection entry is deleted, the number of connections for
@@ -843,7 +854,7 @@ how this occurs.
 \section{Synchronization}
 \label{synchronization}
 
-The \ixp{} uses a non preemptive scheduling paradigm.  The current
+The \ixp{} uses a non-preemptive scheduling paradigm.  The current
 thread must explicitly give up control of the processor.  This
 makes all of the code a critical section, unless the programmer
 explicitly tells the thread to give up control of the
@@ -852,13 +863,13 @@ processor. This paradigm is powerful and efficient if used correctly.
 \idward{} uses two \microengines{} and the \strongarm{} core.
 The core plays no part in packet processing and therefore does
 not introduce any synchronization issues into \idward{}.
-\microengine{} zero receives packets and runs them through
-\idward{}.  \microengine{} one handles cleaning the tables.
+\microengine{} Zero receives packets and runs them through
+\idward{}.  \microengine{} One handles cleaning the tables.
 \idward{} requires synchronization between the \idward{} code on
-\microengine{} zero and the cleaning code on \microengine{} one.
+\microengine{} Zero and the cleaning code on \microengine{} One.
 
-Inter thread synchronization on \microengine{} zero is handled in
-the non preemptive scheduling paradigm.  Once the \idward{} code
+Inter-thread synchronization on \microengine{} Zero is handled in
+the non-preemptive scheduling paradigm.  Once the \idward{} code
 has been entered the thread does not give up control of the
 processor until this code has been completed.  This is different
 from most other \ixp{} applications, in which the thread would
@@ -872,10 +883,10 @@ code.  So, waiting for memory accesses to complete instead of
 giving up control of the processor is not as bad an idea as one
 would think.
 
-\microengine{} one runs the cleaning code on one thread only.
+\microengine{} One runs the cleaning code on one thread only.
 The synchronization issues are reduced to interactions between the
-cleaning code on \microengine{} one and the packet processing
-code on \microengine{} zero.  These processors run in parallel,
+cleaning code on \microengine{} One and the packet processing
+code on \microengine{} Zero.  These processors run in parallel,
 so the issues are the same as those encountered on a
 multi-threaded general purpose system.
 
@@ -905,30 +916,30 @@ structures inconsistent.  The packet based nature of the system
 makes the expiration times a little soft anyhow, so this is
 not a problem.
 
-The cleanup code just does not examine entries, it has to delete
+The cleanup code does not just examine entries, it has to delete
 old entries as well.  This requires modifying the table.
 \idward{} achieves mutual exclusion for most of the packet
-processing cycle on \microengine{} zero.  \microengine{} one
+processing cycle on \microengine{} Zero.  \microengine{} One
 needs mutual exclusion only for the actual deletion process,
 because, as described above, reading information causing no
 synchronization issues.  Before deleting an entry, \idward{} must
 make sure that the packet processing code isn't working on this
 entry.  This process is described below.
 
-Each \microengine{} tells the other the current core IP address
+Each \microengine{} tells the other the current peer IP address
 that it is currently working with.  This information is available
-to \microengine{} one from the flow and connection table entries
-and to \microengine{} zero from the packet it is processing.  The
+to \microengine{} One from the flow and connection table entries
+and to \microengine{} Zero from the packet it is processing.  The
 core IP address is used because a connection deletion requires
 looking up the core IP address in the flow table.  So, mutual
 exclusion for the connections requires locking on a flow
-granularity.  These two values are stored in a memory area in
+granularity.  The two peer IP addresses are stored in a memory area in
 \scratch{}.  These values must be read, tested, and set, all in
 one atomic operation.  This operation is made atomic through a
 mutex implemented in another \scratch{} memory location.  The
 \microengines{} use bit-test-and-set operations provided by the
-\ixp{} on this mutex.  During the read, test, and write cycle, If
-either IP address is the same as the one trying to be locked the
+\ixp{} on this mutex.  During the read, test, and write cycle, if
+either IP address is the same as the one trying to be locked, the
 module is working on it and the lock cannot be granted.  If not
 then it saves its value into the unused space and returns.  The
 address is now locked.  Empty entries are marked as zero, which
@@ -938,7 +949,7 @@ The unlock operation removes the given IP address from the shared
 area in \scratch{}.  This read, check, and write cycle again
 requires mutual exclusion to be atomic.
 
-The packet processing code on \microengine{} one locks the core
+The packet processing code on \microengine{} One locks the core
 IP address it is currently working on right before it does the
 flow table lookup.  This is the first time that it interacts with
 the shared data structures.  All of the previous time has been
@@ -962,22 +973,22 @@ it will be much newer than most other entries after the packet
 handling code has released the lock.  There is no good reason to
 delete it at this point and it is left in the table.
 
-Once \microengine{} one has determined that only it is working on
+Once \microengine{} One has determined that only it is working on
 this entry, it deletes the entry by setting the appropriate flag
 to \state{deleted}.  For a flow entry this is as easy as setting
 the classification to \state{deleted}.  As mentioned in
 \ref{doubleHashing}, it cannot be set to \state{empty} because then
 nodes past this one on the hash table chains could not be found.
 If a connection entry in being deleted then the number of
-connections in the appropriate flow must be reduced as well.  This
-is done with a lookup in the flow table.  This lookup will
+connections in the appropriate flow must be reduced as well.
+This is done with a lookup in the flow table.  This lookup will
 only involve reading the table, and since the packet processing
 code can only add values into the flow table there are no
 synchronization issues with having this lookup occur while the
-packet processing code can potentially be adding values into the
-table as well.  The number of connections can be safely
-decremented because this is for a different flow than that which
-the packet processing code is currently working on.
+packet processing code is working.  The number of connections can
+be safely decremented because locking the peer IP address
+guarantees that the packet processing code is not working on this
+flow.
 
 The common refrain underlying this entire synchronization design
 involves keeping the
@@ -1067,10 +1078,10 @@ the view is a memory snapshot and must be treated as such.  The
 chosen by the user.  Since different things are happening at
 different times on the processor, data oddities are often caused
 by the sampling interval and not the underlying system.  One has
-to be very careful to not draw incorrect conclusions from the
+to be very careful not to draw incorrect conclusions from the
 data reported by the \strongarm{}.  In general, the testing
 involved treating \idward{} like a black box for this reason.
-The black box behavior gave much more meaningful than the
+The black box behavior is more easily interpreted than the
 internal behavior.
 
 
