@@ -188,6 +188,10 @@ PATH = ..\..\microace\include\Utils_h.uc
 # Begin Source File
 PATH = ..\..\microace\include\ixpblocks\xbuf.uc
 # End Source File
+
+# Begin Compiler Source File
+PATH = .\mathFunctions.uc
+# End Compiler Source File
 # End Group Source Files
 
 # Begin Group Script Files

@@ -61,10 +61,10 @@
 			alu[result, result, +, reducingValue]
 
 			alu[A, A, -, C]
-		.else
-			alu_shf[A, --, B, A, <<1]
 		.endif
-
+		
+		alu_shf[A, --, B, A, <<1]
+		
 		alu_shf[outputMask, --, B, outputMask, <<1]
 		alu_shf[reducingValue, --, B, reducingValue, >>1]
 	.endw

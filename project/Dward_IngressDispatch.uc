@@ -29,6 +29,8 @@
 #include "DispatchLoopImportVars.h"
 #include "EthernetIngress.uc"
 
+#include "mathFunctions.uc"
+
 #include "Dward.uc"
 
 ;#ifdef SIMULATION
@@ -42,27 +44,10 @@ DL_Init[]
 EthernetIngress_Init[]
 Counter_Init[]
 
-#ifdef UNDEF
-
-.local threadID
-DL_GetThreadID [threadID]
-
-.if (threadID > 1)
-	nop
-	nop
-	.while (1)
-		ctx_arb[voluntary]
-	.endw
-//	ctx_arb[kill]
-	nop
-	nop
-.endif
-.endlocal
-
-#endif
-
 // for testing stuff only
-//br[testing#]
+br[testing#]
+nop
+nop
 
 ////////////////////////////////////////////////////////////////
 
@@ -160,100 +145,12 @@ DL_GetThreadID [threadID]
 .endif
 .endlocal
 
-
-
-.local $$gregtest
-
-immed32[$$gregtest, 4]
-
-alu[$$gregtest, $$gregtest, +, 1]
-alu[$$gregtest, $$gregtest, +, 1]
-
-.endlocal
-
-.local indexOut errorCode val temp3
-
-immed32[val, 0x0a010007]
-
-.while (1)
-
-	immed32 [temp3, 3]
-	tableLookup (indexOut, errorCode, val)
-
-	alu[val, val, - , 1]
-	
-.endw
-
-		tableLookup (indexOut, errorCode, val)
-
-.endlocal //indexOut ...
-
-
 ////////////////////////////////////////////////////
 ///   testing stuff
 ////////////////////////////////////////////////////
 
+testMath ()
 
-
-// testing stuff
-
-.local base
-	// update the list info
-	immed32[base, _SCRATCH_STORAGE_AREA_LOCATION]
-
-	.local $head $number
-	.xfer_order $head $number
-
-	scratch[read, $head, base, 0, 2], no_option
-
-	immed32[$head, 2]
-	alu[$number, --, B, 31]
-
-	scratch[write, $head, base, 0, 2], no_option
-	.endlocal
-
-	// update the first value
-
-	// these appear to be quad word offsets, which isn't
-	//  what the docs say...
-	immed32[base, _FLOW_TABLE_ENTRIES_LOCATION]
-
-	.local $$rec_from $$rec_bytes $$sent_from $$sent_bytes
-	.xfer_order $$rec_from $$rec_bytes $$sent_from $$sent_bytes
-
-	sdram[read, $$rec_from, base, 0, 2], no_option
-
-	immed32[$$rec_from, 5]
-	immed32[$$rec_bytes, 6]
-	immed32[$$sent_from, 7]
-	immed32[$$sent_bytes, 8]
-
-	sdram[write, $$rec_from, base, 0, 2], sig_done ;no_option
-//	ctx_arb[sdram]				// wait for the write to complete
-
-	waitForSdram ()	
-//	wait1#:
-//	br_!signal[sdram, wait#], guess_branch
-//	nop
-//	nop
-	
-	sdram[read, $$rec_from, base, 16, 2], no_option
-
-	immed32[$$rec_from, 10]
-	immed32[$$rec_bytes, 11]
-	immed32[$$sent_from, 12]
-	immed32[$$sent_bytes, 13]
-
-	sdram[write, $$rec_from, base, 16, 2], sig_done ;no_option
-
-	waitForSdram ()
-
-//	ctx_arb[sdram]
-
-	.endlocal
-
-.endlocal
-	
 
 
 
