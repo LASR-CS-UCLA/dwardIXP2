@@ -143,6 +143,35 @@ possible world these bottlenecks would be the physical
 
 \section{New Connection Handling}
 
+Results shown in \fixme{dwardicnp} show that \dward{} does an
+excellant job of controlling attack traffic and giving legitimate
+traffic priority during a connection.  The connection table
+allows \dward{} to pass traffic belonging to good connections
+while rate limiting that belonging either to bad connections or
+connections that \dward{} currently knows nothing about.  The
+latter is the more interesting case, since good connections must
+pass it through it at some point.  A newly added connection will
+be of type \state{UNKNOWN} and it must prove itself good before
+becoming \state{GOOD}.  This is a difficult problem to solve,
+because at this point all of the traffic looks legitimate.  It is
+only in the future that we have enough information to classify
+these connections as good or bad. \fixme{if it is impossible how
+do we do it? contradiction...}
+
+Good connections starting during the attack also have to contend
+with attack traffic taking badly needed spots in the connection
+table.  If the table gets too full it must be cleaned, and this
+cleaning involves removing all of the connections of type
+\state{UNKNOWN}.  It is possible that connections that are
+waiting to be proved good will get removed in this cleaning.
+These types of behavior determine how the system handles good
+connections and how well these do during an attack.
+
+The following results show how good connections that start during
+an attack are handled by \dward{}.  This data is \idward{}
+specific only in that \idward{} allowed larger connection table
+sizes then \ldward{}.  The results are rather surprising, for the
+table size doesn't matter for new connection establishment rates.
 
      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
      %%   
@@ -152,6 +181,35 @@ possible world these bottlenecks would be the physical
 
 \subsection{Testing Setup}
 
+The test setup consisted of two machines with \idward{} in
+between (Figure blah).  Machine one tried to establish 20 TCP
+connections per second with machine eleven, which was running a
+daemon to accept these connections and black hole all of the data
+sent over them.  After pausing a second, machine one would send a
+few bytes of data and then close the connection.  The pause
+guaranteed that \idward{} would see this packet and have the
+opportunity to classify this connection as good.  The 20
+connections per second were spread evenly over the second, so
+that a connection was attempted each 50 \msec{}.
+
+Each connection was attempted with only one SYN, instead of the
+normal TCP policy of retrying with another SYN if the first one
+doesn't get through.  This made the analysis slightly easier
+because we didn't have to include these retries in the
+probability estimates that follows.  Since this is slightly
+different from what a user (say, someone browsing web pages)
+would normally seewe will present these numbers as
+well. \fixme{say how good they are...}
+
+
+While machine one tried to establish good connections it also
+generated attack traffic.  This attack traffic consisted of 64
+byte TCP packets.  We used 64 byte packets because they are
+approximately the same size as TCP SYNs and therefore neither
+will be given an advantage.  The rate limiting in \dward{} is
+unfair in that it will give priority to smaller packets.  Making
+the packets close to the TCP SYN size makes this affect
+negligable.
 
      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
      %%   
@@ -161,3 +219,82 @@ possible world these bottlenecks would be the physical
 
 \subsection{Results}
 
+Figure blah shows the number of successful connections per second
+for different attack packet rates and different connection table
+sizes.  Notice that all of the connection table sizes allow the
+same number of connections per second.  This seems entirely
+counterintuitive, for a larger table will store more packets
+waiting to be confirmed good and therefore should allow more new
+connections through.
+
+The 512K table size case is extremely intriguing.  The maximum
+packet rate for these tests is 70,000 pkts per second.
+\state{UNKNOWN} connections expire after five seconds, so the
+steady state number of used entries is approximately 350,000.
+The table is set to start deleting unexpired entries that are
+\state{UNKNOWN} when the table is 85\% full, which occurs around
+445,000 entries.  In this case no connections are ever removed
+before they could conceivably prove themselves good.  Something
+else must be causing these packets to be dropped.
+
+During an attack the outbound flow traffic is limited to a rate
+determined by the rules defined in \fixme{section blah}.  It is
+this rate limiting that causes such poor connection establishment
+rates during the attack.  No matter how the table behaves, the
+SYN packets still have to compete with attack traffic for a few
+choice spots.  The relative rates of good versus bad traffic
+drastically reduce the probability that the good traffic will
+make it through.  Even the most favorable table does nothing to
+stop the packets being dropped.  This is why the connection
+establishment rates are the same, no matter what the size.  They
+are completely independent.
+
+It isn't true that \dward{} doesn't need the connection table,
+though.  Even though the connection establishment rates for no
+table at all (also shown in figure blah) are the same as with a
+table of optimal size, \dward{} still needs the table to offer
+good service to legitimate connections established before the
+attack.  There might be other ways to determine which starting
+connections are good and these can be used to the new
+connections' advantage.
+
+\subsection{Theorectical Underpinnings}
+
+The above results don't leave much hope for good connections
+trying to establish themselves during the attack.  The astute
+reader will wonder if it really is that bad for these
+connections.  Maybe some other effects are being seen and real
+life traffic won't see this behavior.
+
+It is possible to determine the probability that a given number
+of good connections per second will make it through the rate
+limiting code.  The first observation is that the rate limiting
+code can be modelled as spots that packets, both good and bad,
+are competing for.  During a full blown attack (meaning the flow
+state isn't \state{SUSPICIOUS} \fime{get this right?}) the rate
+limit is 2000 bytes per second.  With 64 bytes of TCP payload
+each IP packet, including header, will have a length of 92
+bytes.  These packets will be competing for 
+
+
+
+
+
+
+
+ Let $s$ be the 
+
+A model of what is going
+
+It is possible to model what is 
+
+
+
+
+
+Figure blah shows this in a pictoral
+form.  Packets must negotiate 
+
+
+
+*** 
