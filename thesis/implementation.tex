@@ -7,100 +7,24 @@
 
 \section{implementation}
 
-\proj{} needs to store information about every valid IP packet
-that flows through it.  Also, every second these statistics are
-used to determine whether the flow and connection classifications
-have changed.  A typical design on a general purpose computer
-would involve a kernel component that would check rate limits and
-route packets and a statistics collection mechanism that would
-determine these rate limits.  In router terms, these two section
-suggest a slow path and a fast path part.  The general rate limit
-checking code would be placed in the fast path and the code to
-determine the rate limits would be placed in the slow path.
+This chapter, as the title suggests, discusses the implementation
+of \proj{} on the \ixp{}.  It starts with a discussion of the
+data structures needed to store the information used to track
+different flows and connections.  Then, it explains what happens
+to packets as they travel through the system.  The specifics of the system
+are discussed in light of the implementation decisions.
+Discussing them together allows the reader to see how the
+tradeoffs associated with the \ixp{} affected the design and
+implementation of the system.
 
-\proj{} is different from a lot of networking applications,
-though, in that it does a good deal of work on each packet.  This
-work consists of updating a set of statistics for the flow and
-connection that this packet belongs to.  This information is
-stored in hash tables, as described below.  Since this
-information is accessed for every packet, it is available for
-what other operations might need to be performed on it.  There is
-no more overhead in going out and getting this information.
-
-This suggests that maybe the fast path and slow path
-differentiation really doesn't apply in this case.  In general,
-the slow path is used for operations that take much longer but
-are seldomly performed.  In our case this would be the ratelimit
-recalculation.  This information is already available in the fast
-path, however, and recalculating the rate limits doesn't take
-that long, relatively speaking, compared to getting the
-information in the first place.  For this reason we decided to do
-both the standard rate limit checking and the flow and connection
-classification all on the \ixp{}.
-
-\dward{} specifies that the flows and connections be reclassified
-every one second.  This period provides the best tradeoff between
-noise reduction in the data and response time to \ddos{} attacks.
-A general purpose computer design would most likely employ a
-separate thread to walk through the data structures,
-reclassifying flows.  This would require both synchronization
-with the code forwarding packets and would tie up the data
-structures as they were being accessed.  The memory traffic
-associated with these operations would hopefully be hidden by
-other overheads in the system.
-
-This implementation probably wouldn't work too well on the
-\ixp{}.  First, the programmer should avoid locking whenever
-necessary, because a thread that is waiting for a lock on a data
-structure can't forward any other packets.  I was afraid that
-allowing the \strongarm{} to read through the data structures
-every second would flood the memory bus with accesses, which
-would then adversely affect the packet forwarding performance.
-It also wasn't obvious how to access the synchronization
-primitives on the \microengines{} from the \strongarm{}.  This
-turned out to be not too hard, but at the time I didn't realize
-this.
-
-Another option, instead of the timer based approach, is a
-timestamp based approach.  In this model the flows and
-connections would be classified whenever the \ixp{} needs
-information concering whether a packet belonging to one of these
-flows or connections is attack or good.  This method removes the
-need for a separately classifying flows and connections.  The
-information needed to do this is already gathered, so we might as
-well use it.  Furthermore, this lazy evaluation helps
-performance, especially under certain attack scenarios.  If an
-attacker is spoofing source IP addresses, then the connection
-table will grow large with connections that only have one packet
-associated with them.  To continually classify all of these
-connections as attack would be inefficient because they would
-never be used again.  It is much better to classify connections
-and flows only as we need them, because then we remove the
-overhead of unneeded operations.  Since the \microengines{} were
-originally designed to work with a packet centric approach, using
-timestamps is the way to go.
-
-The \ixp{} has a hardware based clock that the \microengines{}
-can access to get the current time.  This time is a count of the
-number of clock cycles since the machine booted.  This is a 64
-bit value, and with a cycle rate of 233 \unitsmegahertz{} the
-time should wrap after about 80 years \fixme{check this and ref}.
-Since the time and the \proj{} data structures are reset after
-each shutdown and restart sequence timer wraparound should not be
-a problem.
-
-This timer is reset everytime the \microcode{} is loaded onto the
-\microengines{}.  This causes some interesting timer related
-issues during debugging, though.  It is sometimes possible to
-reload the code onto the \microengines{} after they have been
-shutdown without restarting the \strongarm{} side of the project.
-Remember that the \microcode{} reload resets the internal clock
-on the \microengines{}. Since the data structures are zeroed by
-the \strongarm{}, the time stamps stored in the data structures
-appear to be in the future.  The user must then wait for the
-clock to catch up before the software will work correctly.  This
-is entirely an artifact of debugging, since the true startup
-sequence involves starting the \strongarm{} first.
+As mentioned in the previous chapter, \proj{} users information
+about flows and connections to classify and control \ddos{}
+attacks.  This information is stored in a flow table and
+connection table, respectively.  These are hash tables.  This
+data never gets sorted so hash tables provide the best
+theorectical lookup time, $0(1)$.  The hash tables use a method
+called double hashing \fixme{ref}, which reduces the change of
+collisions compared to chaining and like methods.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -108,24 +32,15 @@ sequence involves starting the \strongarm{} first.
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Data Structures}
+\section{Double Hashing}
 
-\proj{} must maintain information both about flows and
-connections moving through this link.  This information is stored
-in two separate hash tables.  This data never gets sorted so hash
-tables provide the best theorectical lookup time, $0(1)$.  We use
-a method called double hashing \fixme{ref}, which reduces the
-change of collisions compared to chaining and like methods.
-
-\subsection{Double Hashing}
-
-To double hash, a user calculates two separate hash values for a
-given data item.  These can come from two completely different
-hash functions or from different seeds to the same standard
-function type.  WLOG, call the first hash value is $\var{hash1}$
-and the second value is $\var{hash2}$.  The hash table locations
-are calculated as $\var{location} = \var{hash1} * i +
-\var{hash2}$ for $i = 1, 2, 3, \ldots$.  On lookup, each
+To double hash, the lookup routine calculates two separate hash
+values for a given data item.  These can come from two completely
+different hash functions or from different seeds to the same
+standard function type.  WLOG, call the first hash value is
+$\var{hash1}$ and the second value is $\var{hash2}$.  The hash
+table locations are calculated as $\var{location} = \var{hash1} *
+i + \var{hash2}$ for $i = 1, 2, 3, \ldots$.  On lookup, each
 successive hash value gives a location to look.  The lookup can
 either continue until the item is found or can be limited by a
 certain number of successive tries.  If item isn't found, it can
@@ -137,7 +52,7 @@ reached.
 Deletion is little harder in this system, because it is possible
 that buckets exist farther down the chain.  Setting a bucket to
 empty would cut off access to these buckets, removing other
-values from the table.  Instead, we mark this bucket as deleted.
+values from the table.  Instead, the bucket is marked deleted.
 This tells the lookup function to go past it to look for other
 buckets.  If an entry isn't found, we can then add into the first
 deleted entry, if any, found on the chain so that lookups of this item
@@ -174,45 +89,18 @@ with this approach.
 
 The flow table size is 1024 entries, and previous tests in
 \dward{} shows that this provides ample space.  The connection
-hash needs to be as big as possible, because spoofed attacks will
-fill it quite quite quickly.  The available memory on the machine
-allows me to have about 780,000 entries.  The nearest powers of
-2, however, are $2^{19} = 524288$ and $2^{20} = 1048576$.  These
-are nowhere near 780,000, which is the optimum value.  Instead of
-using $2^{19}$, the ixp reduces the hash values as follows.
-
-Assume that $a$ is a number that we want to reduce less than $s$, the
-size of the table.  We can proceed as follows:
-
-\begin{enumerate}
-
-\item{Calculate $c = a \band{} m$, where $m$ is a mask giving the
-number of bits needed to represent $s$.  In our example, $m =
-\hex{000fffff}$, since we need 20 bits to represent 780,000.}
-
-\item{If $c < s$, we are done.  It is less than the table size
-and can be used as a hash table entry.  If not, then calculate $c
-= c - s$.  $c$ is now guarateed to be less than $s$, because the
-upper value is bounded by the next power of 2 greater than $s$.}
-
-\end{enumerate}
-
-This general method allows use to very easily reduce values to
-those less than the hash table size.  It is fast and easy to
-implement using the hardware primitives on the ixp.  It does skew
-the hash distribution a little bit, for the values between 0 and
-$2^{20} - s$ will show up more often then the other values.
-Since the linux implementation of \dward{} had no problems with a
-table size of 100,000, and even this subset is larger than this,
-this shouldn't be a problem.  If it does become a problem we can
-also reduce the cleaning thresholds.
+hash table size actually doesn't affect the system performance as
+one might think.  A discussion of this can be found in the
+results section, \fixme{ref}.  The available memory on the
+\ixp{} allows a table of about 780,000 entries.  The nearest powers of
+2, however, are $2^{19} = 524288$ and $2^{20} = 1048576$.  This
+gives a maximum table size of $524288$.
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     %%
     %%                        Flow Table
     %%
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 
 
 \subsection{Flow Table}
@@ -233,7 +121,7 @@ address of this flow.  Recall that a flow consists of a machine
 outside of the local subnet in which machines on the local subnet
 communicate with.  The machines ip address is the flow
 identifier, so it is stored in the first four bytes.  Next, we
-have another four bytes.  The hi 2 bits represent the state of
+have another four bytes.  The high 2 bits represent the state of
 the flow, which can be \state{EMPTY}, \state{OCCUPIED}, or
 \state{DELETED}.  The other bits carry an index refering to an
 SDRAM entry.  These could be stored as memory addresses
@@ -273,7 +161,7 @@ timestamps.  All of the others are used as described in
 \fixme{where do we do this?}.
 
 Since SDRAM memory reads occur only on 8 byte boundaries, it is
-worth it to waste the last double word in the protocol specific
+wise to waste the last double word in the protocol specific
 parts of the data structure.  This keeps all of the protocol
 specific data quad word aligned.  If we didn't do this reseting
 certain values would involve reading them in first.  It also
@@ -338,12 +226,54 @@ For each connection, \dward{} must track the packets sent and
 packets received for this connection over a given time interval.
 The timestamp records the last time that this connection was
 updated.  Please note that this is different from how timestamps
-in the \flowhash are recorded.  This information is used by the
+in the \flowhash{} are recorded.  This information is used by the
 flow classifier to determine when the flow is \state{GOOD},
 \state{BAD}, or \state{UNKNOWN}.  This information is stored in
 the state field, which also records if this bucket is empty or
 deleted.
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                      Packet vs. Timer Based
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Packet Based Processing}
+
+Statistics for flows are collected over the course of a second.
+At this point, the flows and connections need to be classified to
+determine whether they have been good or bad over the course of
+this time interval.  In the case of flows this information is
+combined with the previous behavior to determine the next state
+of the flow. \fixme{ see which section?}  For connections no
+history is used.  After these models have been updated, the
+statistics are reset to capture the next seconds snapshot of
+data.
+
+There are two options for calculating these statistics.  The
+first uses a timer based approach of updating each flow and
+connection every second.  All flows are visited, whether they
+have seen any traffic or not.  Another approach updates the
+information as it is needed.  \idward{} uses the latter option,
+because it is more in the spirit of pure packet processing.  It
+also only calculates the information when it is needed.
+
+The timestamps in the connection and flow table entries allow the
+system to determine when the packet was last updated.  If this
+time is older than a second, the classification code is called
+and the new flow or connection state is computed.  In the case
+when large amounts of packets are seen for a given flow and
+connection, the connection processing times will be on the order
+of a second.  If packets for a flow or connection arrive with a
+period of more than a second, then they are still treated fairly.
+If a flow shows this behavior, then it won't be classified as an
+attack and all packets will be passed.  In either case, the
+models aren't time dependent, and therefore waiting a long time
+before calculating the ratio won't influence the result.  Since
+in this case the traffic won't be a \ddos{} attack (or, if it is,
+the attack will be extremely ineffective), there are no problems
+associated with this lazy, per packet evaluation scheme.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -405,7 +335,6 @@ and \dward{} raises the bar enough that it hopefully won't be an
 issue.  This will be addressed in future work on \dward{}.
 
 \fixme{do I need to say the above?}
-
 
 \subsubsection{UDP Behavior}
 
@@ -566,6 +495,11 @@ that we can then use to classify UDP flows.  We still collect
 statistics for these so that future incorporation will be that
 much easier.
 
+The UCP flow classification models rely upon an accurate count of
+the number of connections that have been established for a given
+flow.  Whenever a connection is added to or deleted from the
+connection table the appropriate flow statistics must be updated
+as well.  This will be addressed in section \fixme{blah}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -576,18 +510,73 @@ much easier.
 \section{Calculate the Rate Limits}
 
 In the previous sections I listed equations used to calculate the
-rate limit.  By now the reader should realize that stuff isn't
-exactly as easy as it may seem on the \ixp{}, and calculating the
-rate limits is no exception.  The addition is no problem, and the
-constants have been judiciously chosen to make the calculations
-easier in hardware.  The sticking point is the factor
-$\frac{B_{sent}}{B_{sent}+B_{dropped}}$.  This will be a
+rate limit.  The addition is no problem, and the constants have
+been judiciously chosen to make the calculations easier in
+hardware.  The sticking point is the factor
+$\frac{B_{sent}}{B_{sent}+B_{dropped}}$.  This requires division,
+which isn't native to the \microengines{}.  \idward{} implements
+that standard hardware division algorithm to get around this
+problem.  Since this value will be immediately be multiplied by
+another integer, these two steps are combined into one
+algorithm.  The result is the same as would result on a general
+purpose processor with division and multiplication routines.
+
+
+
+
+
+
+
+
+
+
+used to take a
+proportion of another integer,
+
+division aThis ratio is
+calculated from the standard hardware division algorithm, and
+then multiplied against the value that is
+
+This value will be a
 fraction, always between 0 and 1, that tells us how to scale the
 final result.  There is no floating point support on the \ixp{},
-so I need a way to approximate this that isn't too inefficient.
+so \idward{} calculates the new rate limite using the classic
+hardware division method.  Instead of calculating a floating
+point result that is then multiplied by the multicand, the
+intermediate values are combined directly with the multicand to
+form the result.  In other words, since we are taking the ratio
+of a number, we calculate each part of this ratio using the
+division method and add them together.  The result is the same as
+would be given by standard multiply and divide operations on a
+general purpose processor.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+values are taken directly 
+
+so we need an approximation
+that isn't too inefficient.
 
 The answer is to mimick division, but only to the accuracy that
 we need.
+
+how did we do this?
+
+
+
+
+
 
 \fixme{explain this!}
 
@@ -776,3 +765,121 @@ behaving.
 
 
 
+
+
+
+
+
+
+
+
+ every valid IP packet
+seen on the wire.  As mentioned in the previous chapter, 
+
+This data is collected for two different
+entities.  These are called flows and connections.  A flow is
+defined as the traffic to or from a given machine
+
+
+
+.  This data is gathered over the course of one second.  After
+this period of time it is used to classify
+
+
+ Also, every second these statistics are
+used to determine whether the flow and connection classifications
+have changed.  A typical design on a general purpose computer
+would involve a kernel component that would check rate limits and
+route packets and a statistics collection mechanism that would
+determine these rate limits.  In router terms, these two section
+suggest a slow path and a fast path part.  The general rate limit
+checking code would be placed in the fast path and the code to
+determine the rate limits would be placed in the slow path.
+
+\proj{} is different from a lot of networking applications,
+though, in that it does a good deal of work on each packet.  This
+work consists of updating a set of statistics for the flow and
+connection that this packet belongs to.  This information is
+stored in hash tables, as described below.  Since this
+information is accessed for every packet, it is available for
+what other operations might need to be performed on it.  There is
+no more overhead in going out and getting this information.
+
+
+\dward{} specifies that the flows and connections be reclassified
+every one second.  This period provides the best tradeoff between
+noise reduction in the data and response time to \ddos{} attacks.
+A general purpose computer design would most likely employ a
+separate thread to walk through the data structures,
+reclassifying flows.  This would require both synchronization
+with the code forwarding packets and would tie up the data
+structures as they were being accessed.  The memory traffic
+associated with these operations would hopefully be hidden by
+other overheads in the system.
+
+This implementation probably wouldn't work too well on the
+\ixp{}.  First, the programmer should avoid locking whenever
+necessary, because a thread that is waiting for a lock on a data
+structure can't forward any other packets.  I was afraid that
+allowing the \strongarm{} to read through the data structures
+every second would flood the memory bus with accesses, which
+would then adversely affect the packet forwarding performance.
+It also wasn't obvious how to access the synchronization
+primitives on the \microengines{} from the \strongarm{}.  This
+turned out to be not too hard, but at the time I didn't realize
+this.
+
+Another option, instead of the timer based approach, is a
+timestamp based approach.  In this model the flows and
+connections would be classified whenever the \ixp{} needs
+information concering whether a packet belonging to one of these
+flows or connections is attack or good.  This method removes the
+need for a separately classifying flows and connections.  The
+information needed to do this is already gathered, so we might as
+well use it.  Furthermore, this lazy evaluation helps
+performance, especially under certain attack scenarios.  If an
+attacker is spoofing source IP addresses, then the connection
+table will grow large with connections that only have one packet
+associated with them.  To continually classify all of these
+connections as attack would be inefficient because they would
+never be used again.  It is much better to classify connections
+and flows only as we need them, because then we remove the
+overhead of unneeded operations.  Since the \microengines{} were
+originally designed to work with a packet centric approach, using
+timestamps is the way to go.
+
+The \ixp{} has a hardware based clock that the \microengines{}
+can access to get the current time.  This time is a count of the
+number of clock cycles since the machine booted.  This is a 64
+bit value, and with a cycle rate of 233 \unitsmegahertz{} the
+time should wrap after about 80 years \fixme{check this and ref}.
+Since the time and the \proj{} data structures are reset after
+each shutdown and restart sequence timer wraparound should not be
+a problem.
+
+This timer is reset everytime the \microcode{} is loaded onto the
+\microengines{}.  This causes some interesting timer related
+issues during debugging, though.  It is sometimes possible to
+reload the code onto the \microengines{} after they have been
+shutdown without restarting the \strongarm{} side of the project.
+Remember that the \microcode{} reload resets the internal clock
+on the \microengines{}. Since the data structures are zeroed by
+the \strongarm{}, the time stamps stored in the data structures
+appear to be in the future.  The user must then wait for the
+clock to catch up before the software will work correctly.  This
+is entirely an artifact of debugging, since the true startup
+sequence involves starting the \strongarm{} first.
+
+
+
+
+
+
+
+
+
+
+
+There is one scenario in which TCP doesn't get feedback from the destination
+concerning its behavior.  This occurs when TCP tries to establish
+a connection 
