@@ -1,5 +1,0 @@
-#!/bin/tcsh
-
-foreach i ( `ls *.num` )
-sort -n $i | median > $i:r.median
-end

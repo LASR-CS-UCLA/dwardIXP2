@@ -1,5 +1,0 @@
-#!/bin/tcsh
-
-foreach i ( `ls */*.collated` )
-cat $i | mycol 2 | stddev > $i:r.stddev
-end

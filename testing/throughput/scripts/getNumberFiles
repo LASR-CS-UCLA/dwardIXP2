@@ -1,6 +1,0 @@
-#!/bin/tcsh
-
-foreach i ( `ls *payload` )
-#echo $i > $i.num
-sed -e 's/- //' $i | awk ' BEGIN { FS = " " } {a = $7 / 1000000} { print a}'  > $i.num
-end
