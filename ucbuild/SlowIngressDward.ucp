@@ -24310,6 +24310,31 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .line 37 "F:\src\dward\project\Dward.uc"
 
 .line 1 "F:\src\dward\dward_ace\include\DwardImportVars.h"
@@ -24922,6 +24947,231 @@
 
 
 .line 46 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -29611,13 +29861,13 @@ l001_start#:
 	l014_end#: 
 
 .macro_ref 	Counter()
-.line 849 "F:\src\dward\project\Dward.uc"
+.line 1074 "F:\src\dward\project\Dward.uc"
 	.local input_port exception_code stats_addr
 .macro_ref 		DL_GetInputPort[input_port]
 .line 84 "F:\src\dward\project\DispatchLoop_h.uc"
 			alu_shf[input_port, --, B, dl_reg1, >>24]
 .end_macro_ref 		dl_getinputport
-.line 851 "F:\src\dward\project\Dward.uc"
+.line 1076 "F:\src\dward\project\Dward.uc"
 		immed[dl_next_block, 1]
 
 .macro_ref 		immed32[stats_addr, 160]
@@ -29654,7 +29904,7 @@ l001_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 854 "F:\src\dward\project\Dward.uc"
+.line 1079 "F:\src\dward\project\Dward.uc"
 .macro_ref 		Count_IncrementPacketCounter[stats_addr]
 .line 16 "F:\src\dward\project\Dward-internal_h.uc"
 		.local index port
@@ -29667,10 +29917,10 @@ l001_start#:
 
 		.endlocal
 .end_macro_ref 		count_incrementpacketcounter
-.line 855 "F:\src\dward\project\Dward.uc"
+.line 1080 "F:\src\dward\project\Dward.uc"
 
 .macro_ref 		dwardIt()
-.line 547 "F:\src\dward\project\Dward.uc"
+.line 616 "F:\src\dward\project\Dward.uc"
 		.local packetDirection   ;data_ptr
 
 
@@ -29680,11 +29930,11 @@ l001_start#:
 .line 84 "F:\src\dward\project\DispatchLoop_h.uc"
 				alu_shf[incomingPort, --, B, dl_reg1, >>24]
 .end_macro_ref 			dl_getinputport
-.line 553 "F:\src\dward\project\Dward.uc"
+.line 622 "F:\src\dward\project\Dward.uc"
 		        .if (incomingport == 0)
-.line 553 "F:\src\dward\project\Dward.uc"
+.line 622 "F:\src\dward\project\Dward.uc"
         		alu[--,incomingPort,-,0]
-.line 553 "F:\src\dward\project\Dward.uc"
+.line 622 "F:\src\dward\project\Dward.uc"
         		br!=0[l015_01#]
 .macro_ref 		                immed32[packetDirection, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -29720,15 +29970,15 @@ l001_start#:
 
 		                .endlocal
 .end_macro_ref 		                immed32
-.line 555 "F:\src\dward\project\Dward.uc"
+.line 624 "F:\src\dward\project\Dward.uc"
 		        .elif (incomingport == 1)
-.line 555 "F:\src\dward\project\Dward.uc"
+.line 624 "F:\src\dward\project\Dward.uc"
         		br[l015_end#]
-.line 555 "F:\src\dward\project\Dward.uc"
+.line 624 "F:\src\dward\project\Dward.uc"
         		l015_01#: 
-.line 555 "F:\src\dward\project\Dward.uc"
+.line 624 "F:\src\dward\project\Dward.uc"
         		alu[--,incomingPort,-,1]
-.line 555 "F:\src\dward\project\Dward.uc"
+.line 624 "F:\src\dward\project\Dward.uc"
         		br!=0[l015_02#]
 .macro_ref 		                immed32[packetDirection, 1]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -29764,11 +30014,11 @@ l001_start#:
 
 		                .endlocal
 .end_macro_ref 		                immed32
-.line 557 "F:\src\dward\project\Dward.uc"
+.line 626 "F:\src\dward\project\Dward.uc"
 			.else
-.line 557 "F:\src\dward\project\Dward.uc"
+.line 626 "F:\src\dward\project\Dward.uc"
 			br[l015_end#]
-.line 557 "F:\src\dward\project\Dward.uc"
+.line 626 "F:\src\dward\project\Dward.uc"
 			l015_02#: 
 
 
@@ -29807,10 +30057,10 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 562 "F:\src\dward\project\Dward.uc"
+.line 631 "F:\src\dward\project\Dward.uc"
 				br[M154_drop#]
 		        .endif
-.line 563 "F:\src\dward\project\Dward.uc"
+.line 632 "F:\src\dward\project\Dward.uc"
         		l015_end#: 
 
 		    ; Get a pointer to the packet data.  We don't handle the offset 
@@ -29873,12 +30123,12 @@ l001_start#:
 .end_macro_ref 		            _handle_getdata
 .line 238 "F:\src\microace\include\Buf_h.uc"
 .end_macro_ref 		        buf_getdata
-.line 572 "F:\src\dward\project\Dward.uc"
+.line 641 "F:\src\dward\project\Dward.uc"
 .macro_ref 		        DL_GetBufferOffset(data_offset)
 .line 130 "F:\src\dward\project\DispatchLoop_h.uc"
 		        	ld_field_w_clr[data_offset, 0001, dl_reg1, >>16]
 .end_macro_ref 		        dl_getbufferoffset
-.line 573 "F:\src\dward\project\Dward.uc"
+.line 642 "F:\src\dward\project\Dward.uc"
 		        alu[data_ptr, data_ptr, +, data_offset, >>3]
 .macro_ref 		        Debug_Assert(data_offset & 0x7 == 0)
 .line 18 "F:\src\microace\include\Debug_h.uc"
@@ -29898,7 +30148,7 @@ l001_start#:
 
 
 .end_macro_ref 		        debug_assert
-.line 575 "F:\src\dward\project\Dward.uc"
+.line 644 "F:\src\dward\project\Dward.uc"
 		    .endlocal
 
 			.local sourceIP destIP totalLength
@@ -30022,7 +30272,7 @@ l001_start#:
 
 
 .end_macro_ref 		    xbuf_alloc
-.line 594 "F:\src\dward\project\Dward.uc"
+.line 663 "F:\src\dward\project\Dward.uc"
 		    sdram[read, $$ip_header[0], data_ptr, 1, 4], sig_done
 .macro_ref 			waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
@@ -30031,7 +30281,7 @@ l001_start#:
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 596 "F:\src\dward\project\Dward.uc"
+.line 665 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -30431,7 +30681,7 @@ l001_start#:
 
 
 .end_macro_ref 		        xbuf_extract
-.line 616 "F:\src\dward\project\Dward.uc"
+.line 685 "F:\src\dward\project\Dward.uc"
 
 		        immed[expected_type, 0x0800]
 		        alu[--, type, -, expected_type]
@@ -30872,7 +31122,7 @@ l001_start#:
 
 
 .end_macro_ref 			xbuf_extract
-.line 661 "F:\src\dward\project\Dward.uc"
+.line 730 "F:\src\dward\project\Dward.uc"
 .macro_ref 			xbuf_extract(destIP, $$ip_header, 6, 16, 4)
 .line 486 "F:\src\microace\include\ixpblocks\xbuf.uc"
 
@@ -31269,7 +31519,7 @@ l001_start#:
 
 
 .end_macro_ref 			xbuf_extract
-.line 662 "F:\src\dward\project\Dward.uc"
+.line 731 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -31655,7 +31905,7 @@ l001_start#:
 
 
 .end_macro_ref 			xbuf_extract
-.line 668 "F:\src\dward\project\Dward.uc"
+.line 737 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -31667,19 +31917,19 @@ l001_start#:
 
 
 		    .if (packetdirection == packet_inbound)
-.line 678 "F:\src\dward\project\Dward.uc"
+.line 747 "F:\src\dward\project\Dward.uc"
     		alu[--,packetDirection,-,0]
-.line 678 "F:\src\dward\project\Dward.uc"
+.line 747 "F:\src\dward\project\Dward.uc"
     		br!=0[l016_01#]
 				alu[flowAddress, --, B, sourceIP]
 			.else
-.line 680 "F:\src\dward\project\Dward.uc"
+.line 749 "F:\src\dward\project\Dward.uc"
 			br[l016_end#]
-.line 680 "F:\src\dward\project\Dward.uc"
+.line 749 "F:\src\dward\project\Dward.uc"
 			l016_01#: 
 				alu[flowAddress, --, B, destIP]
 			.endif
-.line 682 "F:\src\dward\project\Dward.uc"
+.line 751 "F:\src\dward\project\Dward.uc"
 			l016_end#: 
 
 
@@ -32033,7 +32283,7 @@ l001_start#:
 
 
 .end_macro_ref 			xbuf_extract
-.line 687 "F:\src\dward\project\Dward.uc"
+.line 756 "F:\src\dward\project\Dward.uc"
 
 .macro_ref 			xbuf_free [$$ip_header]
 .line 130 "F:\src\microace\include\ixpblocks\xbuf.uc"
@@ -32105,7 +32355,7 @@ l001_start#:
 
 
 .end_macro_ref 			xbuf_free
-.line 689 "F:\src\dward\project\Dward.uc"
+.line 758 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -32116,7 +32366,7 @@ l001_start#:
 
 
 .macro_ref 			tableLookup(IndexToFlowInfo, errorCode, flowAddress)
-.line 302 "F:\src\dward\project\Dward.uc"
+.line 339 "F:\src\dward\project\Dward.uc"
 
 
 			alu[ errorCode, --, B, 0]
@@ -32232,7 +32482,7 @@ l001_start#:
 			.endlocal
 
 .end_macro_ref 			hash
-.line 333 "F:\src\dward\project\Dward.uc"
+.line 370 "F:\src\dward\project\Dward.uc"
 
 
 .macro_ref 			immed32[mask, 0x3fff]
@@ -32269,7 +32519,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 336 "F:\src\dward\project\Dward.uc"
+.line 373 "F:\src\dward\project\Dward.uc"
 
 
 			alu[hash1Value, hash, AND, mask]
@@ -32322,7 +32572,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 355 "F:\src\dward\project\Dward.uc"
+.line 392 "F:\src\dward\project\Dward.uc"
 
 			M214_searchLoop#:
 
@@ -32371,7 +32621,7 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 370 "F:\src\dward\project\Dward.uc"
+.line 407 "F:\src\dward\project\Dward.uc"
 				sram[read, $hashTableAddress, startingLocation, relativeBucketAddress, 2], sig_done
 .macro_ref 				waitForSram()
 .line 110 "F:\src\dward\project\Dward.uc"
@@ -32380,7 +32630,7 @@ l001_start#:
 					nop
 					nop
 .end_macro_ref 				waitforsram
-.line 372 "F:\src\dward\project\Dward.uc"
+.line 409 "F:\src\dward\project\Dward.uc"
 
 				.endlocal
 
@@ -32420,50 +32670,50 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 378 "F:\src\dward\project\Dward.uc"
+.line 415 "F:\src\dward\project\Dward.uc"
 				alu[status, $hashTableInfo, AND, bucketStatusBits]
 				.endlocal
 
 				.if (status != bucket_status_valid)
-.line 381 "F:\src\dward\project\Dward.uc"
+.line 418 "F:\src\dward\project\Dward.uc"
 				alu_shf[--,status,-,1, <<31]
-.line 381 "F:\src\dward\project\Dward.uc"
+.line 418 "F:\src\dward\project\Dward.uc"
 				br=0[l017_01#]
 
 					br[M214_addEntry#]
 			    .elif ($hashtableaddress == addresstofind)
-.line 384 "F:\src\dward\project\Dward.uc"
+.line 421 "F:\src\dward\project\Dward.uc"
     			br[l017_end#]
-.line 384 "F:\src\dward\project\Dward.uc"
+.line 421 "F:\src\dward\project\Dward.uc"
     			l017_01#: 
-.line 384 "F:\src\dward\project\Dward.uc"
+.line 421 "F:\src\dward\project\Dward.uc"
     			alu[--,$hashTableAddress,-,flowAddress]
-.line 384 "F:\src\dward\project\Dward.uc"
+.line 421 "F:\src\dward\project\Dward.uc"
     			br!=0[l017_02#]
 
 
 					br[M214_foundValidEntry#]
 				.endif
-.line 388 "F:\src\dward\project\Dward.uc"
+.line 425 "F:\src\dward\project\Dward.uc"
 				l017_02#: 
-.line 388 "F:\src\dward\project\Dward.uc"
+.line 425 "F:\src\dward\project\Dward.uc"
 				l017_end#: 
 
 
 
 
 				.if (numberoftrials == 1)
-.line 393 "F:\src\dward\project\Dward.uc"
+.line 430 "F:\src\dward\project\Dward.uc"
 				alu[--,numberOfTrials,-,1]
-.line 393 "F:\src\dward\project\Dward.uc"
+.line 430 "F:\src\dward\project\Dward.uc"
 				br!=0[l018_01#]
 
 					alu[ errorCode, --, B, 1]
 					br[M214_endmacroTableLookup#]
 				.endif
-.line 397 "F:\src\dward\project\Dward.uc"
+.line 434 "F:\src\dward\project\Dward.uc"
 				l018_01#: 
-.line 397 "F:\src\dward\project\Dward.uc"
+.line 434 "F:\src\dward\project\Dward.uc"
 				l018_end#: 
 
 
@@ -32513,7 +32763,7 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 413 "F:\src\dward\project\Dward.uc"
+.line 450 "F:\src\dward\project\Dward.uc"
 				alu[flowTableIndex, addedHash, AND, mask]
 				.endlocal
 
@@ -32712,17 +32962,17 @@ l001_start#:
 					.endlocal
 
 .end_macro_ref 				sdramalloc
-.line 436 "F:\src\dward\project\Dward.uc"
+.line 473 "F:\src\dward\project\Dward.uc"
 				.if (errorval != error_ok)
-.line 436 "F:\src\dward\project\Dward.uc"
+.line 473 "F:\src\dward\project\Dward.uc"
 				alu[--,errorVal,-,0]
-.line 436 "F:\src\dward\project\Dward.uc"
+.line 473 "F:\src\dward\project\Dward.uc"
 				br=0[l020_01#]
 					br [M214_endmacroTableLookup#]
 				.endif
-.line 438 "F:\src\dward\project\Dward.uc"
+.line 475 "F:\src\dward\project\Dward.uc"
 				l020_01#: 
-.line 438 "F:\src\dward\project\Dward.uc"
+.line 475 "F:\src\dward\project\Dward.uc"
 				l020_end#: 
 				.endlocal
 
@@ -32765,8 +33015,185 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 447 "F:\src\dward\project\Dward.uc"
+.line 484 "F:\src\dward\project\Dward.uc"
 				alu_shf[chunkAddress, chunkAddress, +, IndexToFlowInfo, <<4]
+
+
+.macro_ref 				zeroStats (chunkAddress)
+.line 290 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+					.local $$zero0 $$zero1 $$zero2 $$zero3
+					.xfer_order $$zero0 $$zero1 $$zero2 $$zero3
+
+.macro_ref 					immed32[$$zero0, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+					.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+					    immed[$$zero0, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					.endlocal
+.end_macro_ref 					immed32
+.line 299 "F:\src\dward\project\Dward.uc"
+.macro_ref 					immed32[$$zero1, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+					.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+					    immed[$$zero1, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					.endlocal
+.end_macro_ref 					immed32
+.line 300 "F:\src\dward\project\Dward.uc"
+.macro_ref 					immed32[$$zero2, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+					.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+					    immed[$$zero2, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					.endlocal
+.end_macro_ref 					immed32
+.line 301 "F:\src\dward\project\Dward.uc"
+.macro_ref 					immed32[$$zero3, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+					.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+					    immed[$$zero3, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					.endlocal
+.end_macro_ref 					immed32
+.line 302 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+					sdram[write, $$zero0, chunkAddress, 0, 2], ordered
+					sdram[write, $$zero0, chunkAddress, 2, 2], ordered
+					sdram[write, $$zero0, chunkAddress, 4, 2], ordered
+					sdram[write, $$zero0, chunkAddress, 6, 2], ordered
+					sdram[write, $$zero0, chunkAddress, 8, 2], sig_done
+
+
+.macro_ref 					waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+						M237_wait#:
+						br_!signal[sdram, M237_wait#], guess_branch
+						nop
+						nop
+.end_macro_ref 					waitforsdram
+.line 315 "F:\src\dward\project\Dward.uc"
+
+					.endlocal
+
+.end_macro_ref 				zerostats
+.line 488 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -32809,7 +33236,7 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 457 "F:\src\dward\project\Dward.uc"
+.line 497 "F:\src\dward\project\Dward.uc"
 .macro_ref 				immed32[$$zero1, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 				.local immed32_temp
@@ -32844,7 +33271,7 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 458 "F:\src\dward\project\Dward.uc"
+.line 498 "F:\src\dward\project\Dward.uc"
 .macro_ref 				immed32[$$zero2, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 				.local immed32_temp
@@ -32879,7 +33306,7 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 459 "F:\src\dward\project\Dward.uc"
+.line 499 "F:\src\dward\project\Dward.uc"
 .macro_ref 				immed32[$$zero3, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 				.local immed32_temp
@@ -32914,37 +33341,216 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 460 "F:\src\dward\project\Dward.uc"
+.line 500 "F:\src\dward\project\Dward.uc"
+
+
+
+				sdram[write, $$zero0, chunkAddress, 10, 2], sig_done
+.macro_ref 				waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+					M242_wait#:
+					br_!signal[sdram, M242_wait#], guess_branch
+					nop
+					nop
+.end_macro_ref 				waitforsdram
+.line 505 "F:\src\dward\project\Dward.uc"
+
+
+
+				.local $currentTime_lo, $currentTime_hi
+				.xfer_order $currentTime_lo, $currentTime_hi
+
+				; Read current time
+				csr[read, $currentTime_lo, cycle_cnt], sig_done
+.macro_ref 				waitForFBI ()
+.line 139 "F:\src\dward\project\Dward.uc"
+					M243_wait#:
+					br_!signal[fbi, M243_wait#], guess_branch
+					nop
+					nop
+.end_macro_ref 				waitforfbi
+.line 514 "F:\src\dward\project\Dward.uc"
+				alu[$$zero0, --, B, $currentTime_lo]
+				alu[$$zero1, --, B, $currentTime_hi]
+
+				.endlocal
+
+
+
+
+
+.macro_ref 				immed32($$zero2, 1000)
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
 
 
 
 
 
 
-				sdram[write, $$zero0, chunkAddress, 0, 2], ordered
-				sdram[write, $$zero0, chunkAddress, 2, 2], ordered
-				sdram[write, $$zero0, chunkAddress, 4, 2], ordered
-				sdram[write, $$zero0, chunkAddress, 6, 2], ordered
 
-				sdram[write, $$zero0, chunkAddress, 8, 2], ordered
-				sdram[write, $$zero0, chunkAddress, 10, 2], ordered
-				sdram[write, $$zero0, chunkAddress, 12, 2], ordered
-				sdram[write, $$zero0, chunkAddress, 14, 2], sig_done
+
+
+
+				    immed[$$zero2, 1000]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 524 "F:\src\dward\project\Dward.uc"
+			 	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
+
+
+
+
+
+
+
+				.local $$tzero0 $$tzero1 $$tzero2 $$tzero3
+				.xfer_order $$tzero0 $$tzero1 $$tzero2 $$tzero3
+
+.macro_ref 				immed32[$$tzero0, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$tzero0, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 536 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$tzero1, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$tzero1, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 537 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$tzero2, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$tzero2, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 538 "F:\src\dward\project\Dward.uc"
+				alu[$$tzero3, --, B,  flowAddress]
+
+				sdram[write, $$tzero0, chunkAddress, 14, 2], sig_done
+
+				.endlocal
 
 
 
 
 .macro_ref 				waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-					M236_wait#:
-					br_!signal[sdram, M236_wait#], guess_branch
+					M248_wait#:
+					br_!signal[sdram, M248_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforsdram
-.line 480 "F:\src\dward\project\Dward.uc"
+.line 548 "F:\src\dward\project\Dward.uc"
 
 				.endlocal
 				.endlocal
+
 
 
 				.local temp
@@ -32982,7 +33588,7 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 487 "F:\src\dward\project\Dward.uc"
+.line 556 "F:\src\dward\project\Dward.uc"
 				alu[$hashTableInfo, temp, OR, IndexToFlowInfo]
 				.endlocal
 
@@ -33021,16 +33627,16 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 492 "F:\src\dward\project\Dward.uc"
+.line 561 "F:\src\dward\project\Dward.uc"
 				sram[write, $hashTableAddress, relativeBucketAddress, baseLocation, 2], sig_done
 .macro_ref 				waitForSram ()
 .line 110 "F:\src\dward\project\Dward.uc"
-					M239_wait#:
-					br_!signal[sram, M239_wait#], guess_branch
+					M251_wait#:
+					br_!signal[sram, M251_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforsram
-.line 494 "F:\src\dward\project\Dward.uc"
+.line 563 "F:\src\dward\project\Dward.uc"
 				.endlocal
 
 
@@ -33075,7 +33681,7 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 505 "F:\src\dward\project\Dward.uc"
+.line 574 "F:\src\dward\project\Dward.uc"
 				alu[IndexToFlowInfo, $hashTableInfo, AND, mask]
 				.endlocal
 
@@ -33088,21 +33694,21 @@ l001_start#:
 			M214_endmacroTableLookup#:
 
 .end_macro_ref 			tablelookup
-.line 699 "F:\src\dward\project\Dward.uc"
+.line 768 "F:\src\dward\project\Dward.uc"
 
 			.if (errorcode != error_ok)
-.line 700 "F:\src\dward\project\Dward.uc"
+.line 769 "F:\src\dward\project\Dward.uc"
 			alu[--,errorCode,-,0]
-.line 700 "F:\src\dward\project\Dward.uc"
+.line 769 "F:\src\dward\project\Dward.uc"
 			br=0[l021_01#]
 
 
 
 				br[M154_pass#]
 			.endif
-.line 705 "F:\src\dward\project\Dward.uc"
+.line 774 "F:\src\dward\project\Dward.uc"
 			l021_01#: 
-.line 705 "F:\src\dward\project\Dward.uc"
+.line 774 "F:\src\dward\project\Dward.uc"
 			l021_end#: 
 
 			.endlocal
@@ -33148,7 +33754,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 717 "F:\src\dward\project\Dward.uc"
+.line 786 "F:\src\dward\project\Dward.uc"
 			alu_shf[chunkAddress, chunkAddress, +, IndexToFlowInfo, <<4]
 
 
@@ -33156,9 +33762,9 @@ l001_start#:
 			.local offsetToProtocolInfo
 
 			.if (iptype == ip_type_tcp)
-.line 723 "F:\src\dward\project\Dward.uc"
+.line 792 "F:\src\dward\project\Dward.uc"
 			alu[--,IPtype,-,6]
-.line 723 "F:\src\dward\project\Dward.uc"
+.line 792 "F:\src\dward\project\Dward.uc"
 			br!=0[l022_01#]
 .macro_ref 				immed32[offsetToProtocolInfo, 2]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -33194,15 +33800,15 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 725 "F:\src\dward\project\Dward.uc"
+.line 794 "F:\src\dward\project\Dward.uc"
 			.elif (iptype == ip_type_udp)
-.line 725 "F:\src\dward\project\Dward.uc"
+.line 794 "F:\src\dward\project\Dward.uc"
 			br[l022_end#]
-.line 725 "F:\src\dward\project\Dward.uc"
+.line 794 "F:\src\dward\project\Dward.uc"
 			l022_01#: 
-.line 725 "F:\src\dward\project\Dward.uc"
+.line 794 "F:\src\dward\project\Dward.uc"
 			alu[--,IPtype,-,17]
-.line 725 "F:\src\dward\project\Dward.uc"
+.line 794 "F:\src\dward\project\Dward.uc"
 			br!=0[l022_02#]
 .macro_ref 				immed32[offsetToProtocolInfo, 4]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -33238,15 +33844,15 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 727 "F:\src\dward\project\Dward.uc"
+.line 796 "F:\src\dward\project\Dward.uc"
 			.elif (iptype == ip_type_icmp)
-.line 727 "F:\src\dward\project\Dward.uc"
+.line 796 "F:\src\dward\project\Dward.uc"
 			br[l022_end#]
-.line 727 "F:\src\dward\project\Dward.uc"
+.line 796 "F:\src\dward\project\Dward.uc"
 			l022_02#: 
-.line 727 "F:\src\dward\project\Dward.uc"
+.line 796 "F:\src\dward\project\Dward.uc"
 			alu[--,IPtype,-,1]
-.line 727 "F:\src\dward\project\Dward.uc"
+.line 796 "F:\src\dward\project\Dward.uc"
 			br!=0[l022_03#]
 .macro_ref 				immed32[offsetToProtocolInfo, 6]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -33282,11 +33888,11 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 729 "F:\src\dward\project\Dward.uc"
+.line 798 "F:\src\dward\project\Dward.uc"
 			.else
-.line 729 "F:\src\dward\project\Dward.uc"
+.line 798 "F:\src\dward\project\Dward.uc"
 			br[l022_end#]
-.line 729 "F:\src\dward\project\Dward.uc"
+.line 798 "F:\src\dward\project\Dward.uc"
 			l022_03#: 
 .macro_ref 				immed32[offsetToProtocolInfo, 8]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -33322,10 +33928,16 @@ l001_start#:
 
 				.endlocal
 .end_macro_ref 				immed32
-.line 731 "F:\src\dward\project\Dward.uc"
+.line 800 "F:\src\dward\project\Dward.uc"
 			.endif
-.line 731 "F:\src\dward\project\Dward.uc"
+.line 800 "F:\src\dward\project\Dward.uc"
 			l022_end#: 
+
+
+
+
+
+			.local temp_sent_bytes
 
 
 			.local $$received_from $$received_bytes $$sent_to $$sent_bytes
@@ -33339,12 +33951,12 @@ l001_start#:
 			sdram[read, $$received_from, chunkAddress, 0, 2], sig_done
 .macro_ref 			waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-				M246_wait#:
-				br_!signal[sdram, M246_wait#], guess_branch
+				M258_wait#:
+				br_!signal[sdram, M258_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 744 "F:\src\dward\project\Dward.uc"
+.line 819 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -33355,12 +33967,12 @@ l001_start#:
 		 	sdram[read, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
 .macro_ref 			waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-				M247_wait#:
-				br_!signal[sdram, M247_wait#], guess_branch
+				M259_wait#:
+				br_!signal[sdram, M259_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 753 "F:\src\dward\project\Dward.uc"
+.line 828 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -33372,9 +33984,9 @@ l001_start#:
 
 
 		    .if (packetdirection == packet_inbound)
-.line 763 "F:\src\dward\project\Dward.uc"
+.line 838 "F:\src\dward\project\Dward.uc"
     		alu[--,packetDirection,-,0]
-.line 763 "F:\src\dward\project\Dward.uc"
+.line 838 "F:\src\dward\project\Dward.uc"
     		br!=0[l023_01#]
 				alu[$$received_from, $$received_from, +, 1]
 				alu[$$received_bytes, $$received_bytes, +, totalLength]
@@ -33385,10 +33997,12 @@ l001_start#:
 				alu[$$sent_bytes, $$sent_bytes, or, 0]
 				alu[$$p_sent_to, $$p_sent_to, or, 0]
 				alu[$$p_sent_bytes, $$p_sent_bytes, or, 0]
+
+				alu[temp_sent_bytes, --, B, $$sent_bytes]
 			.else
-.line 773 "F:\src\dward\project\Dward.uc"
+.line 850 "F:\src\dward\project\Dward.uc"
 			br[l023_end#]
-.line 773 "F:\src\dward\project\Dward.uc"
+.line 850 "F:\src\dward\project\Dward.uc"
 			l023_01#: 
 				alu[$$received_from, $$received_from, or, 0]
 				alu[$$received_bytes, $$received_bytes, or, 0]
@@ -33399,8 +34013,10 @@ l001_start#:
 				alu[$$sent_bytes, $$sent_bytes, +, totalLength]
 				alu[$$p_sent_to, $$p_sent_to, +, 1]
 				alu[$$p_sent_bytes, $$p_sent_bytes, +, totalLength]
+
+				alu[temp_sent_bytes, $$sent_bytes, +, totalLength]
 			.endif
-.line 783 "F:\src\dward\project\Dward.uc"
+.line 862 "F:\src\dward\project\Dward.uc"
 			l023_end#: 
 
 
@@ -33410,25 +34026,443 @@ l001_start#:
 			sdram[write, $$received_from, chunkAddress, 0, 2], sig_done
 .macro_ref 			waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-				M248_wait#:
-				br_!signal[sdram, M248_wait#], guess_branch
+				M260_wait#:
+				br_!signal[sdram, M260_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 791 "F:\src\dward\project\Dward.uc"
+.line 870 "F:\src\dward\project\Dward.uc"
 		 	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
 .macro_ref 			waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-				M249_wait#:
-				br_!signal[sdram, M249_wait#], guess_branch
+				M261_wait#:
+				br_!signal[sdram, M261_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 793 "F:\src\dward\project\Dward.uc"
+.line 872 "F:\src\dward\project\Dward.uc"
+
+			.endlocal
+
+			.endlocal
+
+
+			.if (packetdirection == packet_inbound)
+.line 878 "F:\src\dward\project\Dward.uc"
+			alu[--,packetDirection,-,0]
+.line 878 "F:\src\dward\project\Dward.uc"
+			br!=0[l024_01#]
+				br[M154_pass#]
+			.endif
+.line 880 "F:\src\dward\project\Dward.uc"
+			l024_01#: 
+.line 880 "F:\src\dward\project\Dward.uc"
+			l024_end#: 
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.local $$timeToBeat_lo, $$timeToBeat_hi, $$rateLimit, $$doubleWord28
+			.xfer_order $$timeToBeat_lo, $$timeToBeat_hi, $$rateLimit, $$doubleWord28
+
+			sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
+.macro_ref 			waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+				M262_wait#:
+				br_!signal[sdram, M262_wait#], guess_branch
+				nop
+				nop
+.end_macro_ref 			waitforsdram
+.line 899 "F:\src\dward\project\Dward.uc"
+
+
+
+
+			.local $currentTime_lo, $currentTime_hi
+			.xfer_order $currentTime_lo, $currentTime_hi
+
+
+
+			; Read current time
+			csr[read, $currentTime_lo, cycle_cnt], sig_done
+.macro_ref 			waitForFBI ()
+.line 139 "F:\src\dward\project\Dward.uc"
+				M263_wait#:
+				br_!signal[fbi, M263_wait#], guess_branch
+				nop
+				nop
+.end_macro_ref 			waitforfbi
+.line 911 "F:\src\dward\project\Dward.uc"
+
+			.local time_lo time_hi
+			alu[time_hi, --, B, $$timeToBeat_hi]
+			alu[time_lo, --, B, $$timeToBeat_lo]
+
+			; Compare hi word
+			.if (time_hi > $currenttime_hi)
+.line 917 "F:\src\dward\project\Dward.uc"
+			alu[--,time_hi,-,$currentTime_hi]
+.line 917 "F:\src\dward\project\Dward.uc"
+			br<=0[l025_01#]
+				br[M154_noreset#]
+			.else
+.line 919 "F:\src\dward\project\Dward.uc"
+			br[l025_end#]
+.line 919 "F:\src\dward\project\Dward.uc"
+			l025_01#: 
+				br[M154_reset#]
+			.endif
+.line 921 "F:\src\dward\project\Dward.uc"
+			l025_end#: 
+
+
+
+
+
+
+
+			; Compare lo word
+			.if (time_lo > $currenttime_lo)
+.line 930 "F:\src\dward\project\Dward.uc"
+			alu[--,time_lo,-,$currentTime_lo]
+.line 930 "F:\src\dward\project\Dward.uc"
+			br<=0[l026_01#]
+				br[M154_noreset#]
+			.endif
+.line 932 "F:\src\dward\project\Dward.uc"
+			l026_01#: 
+.line 932 "F:\src\dward\project\Dward.uc"
+			l026_end#: 
+
+			.endlocal
+
+
+
+
+
+
+			; Reset timer
+		M154_reset#:
+
+			; Calculate new 64-bit time value
+			.local period
+
+.macro_ref 			immed32(period, 166000000)
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					immed_w0[period, ( 166000000 & 0xFFFF)]
+					immed_w1[period, (( 166000000 >> 16) & 0xFFFF)]
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 948 "F:\src\dward\project\Dward.uc"
+			alu[$$timeToBeat_lo, $currentTime_lo, +, period]
+			alu[$$timeToBeat_hi, $currentTime_hi, +carry, 0]
+			.endlocal
+
+
+
+
+
+
+
+
+
+
+
+
+.macro_ref 			zeroStats (chunkAddress)
+.line 290 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+				.local $$zero0 $$zero1 $$zero2 $$zero3
+				.xfer_order $$zero0 $$zero1 $$zero2 $$zero3
+
+.macro_ref 				immed32[$$zero0, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero0, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 299 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$zero1, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero1, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 300 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$zero2, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero2, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 301 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$zero3, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero3, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 302 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+				sdram[write, $$zero0, chunkAddress, 0, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 2, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 4, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 6, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 8, 2], sig_done
+
+
+.macro_ref 				waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+					M270_wait#:
+					br_!signal[sdram, M270_wait#], guess_branch
+					nop
+					nop
+.end_macro_ref 				waitforsdram
+.line 315 "F:\src\dward\project\Dward.uc"
+
+				.endlocal
+
+.end_macro_ref 			zerostats
+.line 964 "F:\src\dward\project\Dward.uc"
+
+
+
+			.local $$sent_to $$sent_bytes
+			.xfer_order $$sent_to $$sent_bytes
+
+			.local $$protocol_sent_to $$protocol_sent_bytes
+			.xfer_order $$protocol_sent_to $$protocol_sent_bytes
+
+			alu[$$sent_to, --, B, 1]
+			alu[$$sent_bytes, --, B, totalLength]
+			alu[$$protocol_sent_to, --, B, 1]
+			alu[$$protocol_sent_bytes, --, B, totalLength]
+
+
+
+
+
+
+			alu[offsetToProtocolInfo, offsetToProtocolInfo, +, 1]
+
+			sdram[write, $$sent_to, chunkAddress, 1, 1], sig_done
+.macro_ref 			waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+				M271_wait#:
+				br_!signal[sdram, M271_wait#], guess_branch
+				nop
+				nop
+.end_macro_ref 			waitforsdram
+.line 987 "F:\src\dward\project\Dward.uc"
+		 	sdram[write, $$protocol_sent_to, chunkAddress, offsetToProtocolInfo, 1], sig_done
+.macro_ref 			waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+				M272_wait#:
+				br_!signal[sdram, M272_wait#], guess_branch
+				nop
+				nop
+.end_macro_ref 			waitforsdram
+.line 989 "F:\src\dward\project\Dward.uc"
+
+			.endlocal
+
+			.endlocal
+
+		M154_noreset#:
+
+
+
+
+
+
+
+
+
+
+
+			.if (temp_sent_bytes > $$ratelimit)
+.line 1006 "F:\src\dward\project\Dward.uc"
+			alu[--,temp_sent_bytes,-,$$rateLimit]
+.line 1006 "F:\src\dward\project\Dward.uc"
+			br<=0[l027_01#]
+
+				br[M154_drop#]
+			.else
+.line 1009 "F:\src\dward\project\Dward.uc"
+			br[l027_end#]
+.line 1009 "F:\src\dward\project\Dward.uc"
+			l027_01#: 
+				br[M154_pass#]
+			.endif
+.line 1011 "F:\src\dward\project\Dward.uc"
+			l027_end#: 
 
 
 
 			.endlocal
+
+
+
+			.endlocal
+
+
 
 			.endlocal
 
@@ -33493,7 +34527,7 @@ l001_start#:
 
 		        .endlocal
 .end_macro_ref 		        immed32
-.line 828 "F:\src\dward\project\Dward.uc"
+.line 1053 "F:\src\dward\project\Dward.uc"
 		        br[M154_end#]
 
 		M154_drop#:
@@ -33531,14 +34565,14 @@ l001_start#:
 
 		    .endlocal
 .end_macro_ref 		    immed32
-.line 832 "F:\src\dward\project\Dward.uc"
+.line 1057 "F:\src\dward\project\Dward.uc"
 		    br[M154_end#]
 
 		M154_end#:
 
 
 .end_macro_ref 		dwardit
-.line 857 "F:\src\dward\project\Dward.uc"
+.line 1082 "F:\src\dward\project\Dward.uc"
 
 	.endlocal
 .end_macro_ref 	counter
@@ -33548,17 +34582,17 @@ l001_start#:
 .line 85 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,dl_next_block,-,1]
 .line 85 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	br!=0[l024_01#]
+	br!=0[l028_01#]
 		br[DL_MESink#]
 	.else
 .line 87 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	br[l024_end#]
+	br[l028_end#]
 .line 87 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	l024_01#: 
+	l028_01#: 
 		br[DL_Drop#]
 	.endif
 .line 89 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	l024_end#: 
+	l028_end#: 
 
 DL_MESink#:
 
@@ -33574,7 +34608,7 @@ DL_MESink#:
 .line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,incomingPort,-,0]
 .line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	br!=0[l025_01#]
+	br!=0[l029_01#]
 .macro_ref 		immed32[outputPort, 1]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
@@ -33612,13 +34646,13 @@ DL_MESink#:
 .line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.elif (incomingport == 1)
 .line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	br[l025_end#]
+	br[l029_end#]
 .line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	l025_01#: 
+	l029_01#: 
 .line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,incomingPort,-,1]
 .line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	br!=0[l025_02#]
+	br!=0[l029_02#]
 .macro_ref 		immed32[outputPort, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
@@ -33656,9 +34690,9 @@ DL_MESink#:
 .line 101 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.endif
 .line 101 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	l025_02#: 
+	l029_02#: 
 .line 101 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	l025_end#: 
+	l029_end#: 
 
 .macro_ref 	DL_SetOutputPort[outputPort]
 .line 477 "F:\src\dward\project\DispatchLoop_h.uc"
@@ -33860,15 +34894,15 @@ DL_MESink#:
 .line 602 "F:\src\microace\include\Buf_h.uc"
 				alu_shf[--,census,-,1, <<7]
 .line 602 "F:\src\microace\include\Buf_h.uc"
-				br!=0[l026_01#]
+				br!=0[l030_01#]
 					immed[full, 1]
 					sram[unlock, --, meta, 2, 1], priority
-					br[M260_end#]
+					br[M283_end#]
 				.endif
 .line 606 "F:\src\microace\include\Buf_h.uc"
-				l026_01#: 
+				l030_01#: 
 .line 606 "F:\src\microace\include\Buf_h.uc"
-				l026_end#: 
+				l030_end#: 
 			.endlocal
 
 			; Calculate the address of the ring data
@@ -34017,13 +35051,13 @@ DL_MESink#:
 
 
 
-		    M260_end#:
+		    M283_end#:
 		    .endlocal
 .end_macro_ref 		buf_enqueue_slow
 .line 706 "F:\src\dward\project\DispatchLoop_h.uc"
 		nop
 		nop
-		br[M256_done_enq#]
+		br[M279_done_enq#]
 	0x0201#:
 .macro_ref 		Buf_Enqueue_Fast[full, queue_grp, queue_num, dl_buffer_handle, dl_reg1]
 .line 495 "F:\src\microace\include\Buf_h.uc"
@@ -34057,7 +35091,7 @@ DL_MESink#:
 		        alu[addr, addr, -, $conscnt]
 
 		        alu[--, addr, -, tempa]
-		        br<0[M277_end#], defer [1], guess_branch
+		        br<0[M300_end#], defer [1], guess_branch
 		        immed[full, 0]
 		        immed[full, 1]
 
@@ -34067,11 +35101,11 @@ DL_MESink#:
 
 
 
-		    M277_end#:
+		    M300_end#:
 		    .endlocal
 .end_macro_ref 		    buf_queuefull
 .line 508 "F:\src\microace\include\Buf_h.uc"
-		    br!=byte[full, 0, 0, M275_full_end#], defer[2]
+		    br!=byte[full, 0, 0, M298_full_end#], defer[2]
 
 		    ; Calculate the address of ring meta data
 .macro_ref 		    immed32[meta, 0]
@@ -34302,9 +35336,9 @@ DL_MESink#:
 
 
 
-			br[M275_end#]
+			br[M298_end#]
 
-			M275_full_end#:
+			M298_full_end#:
 .macro_ref 			DL_WaitAndIncrSeqNum[ ]
 .line 878 "F:\src\dward\project\DispatchLoop_h.uc"
 .macro_ref 			    DL_WaitForSeqNum[ ]
@@ -34346,13 +35380,13 @@ DL_MESink#:
 .end_macro_ref 			dl_waitandincrseqnum
 .line 544 "F:\src\microace\include\Buf_h.uc"
 
-			M275_end#:
+			M298_end#:
 			.endlocal
 .end_macro_ref 		buf_enqueue_fast
 .line 711 "F:\src\dward\project\DispatchLoop_h.uc"
-	M256_done_enq#:
+	M279_done_enq#:
 		alu[--, full, -, 0]
-		br=0[M256_end#], guess_branch
+		br=0[M279_end#], guess_branch
 .macro_ref 		Buf_Dispose[dl_buffer_handle]
 .line 414 "F:\src\microace\include\Buf_h.uc"
 		; macro Buf_Dispose(_buf_handle)
@@ -34396,7 +35430,7 @@ DL_MESink#:
 		;.if (full != 0)
 		;	Buf_Dispose[dl_buffer_handle]
 		;.endif
-	M256_end#:
+	M279_end#:
 	.endlocal
 .end_macro_ref 	dl_mesink
 .line 112 "F:\src\dward\project\Dward_IngressDispatch.uc"
@@ -34524,23 +35558,68 @@ testing#:
 .line 137 "F:\src\dward\project\Dward_IngressDispatch.uc"
 alu[--,threadID,-,0]
 .line 137 "F:\src\dward\project\Dward_IngressDispatch.uc"
-br=0[l027_01#]
+br=0[l031_01#]
 	.while (1)
 .line 138 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	l028_start#: 
+	l032_start#: 
 		ctx_arb[voluntary]
 	.endw
 .line 138 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	l028_cont#: 
+	l032_cont#: 
 .line 138 "F:\src\dward\project\Dward_IngressDispatch.uc"
-	br[l028_start#]
+	br[l032_start#]
 .line 140 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	
 .endif
 .line 141 "F:\src\dward\project\Dward_IngressDispatch.uc"
-l027_01#: 
+l031_01#: 
 .line 141 "F:\src\dward\project\Dward_IngressDispatch.uc"
-l027_end#: 
+l031_end#: 
+.endlocal
+
+
+
+.local $$gregtest
+
+.macro_ref immed32[$$gregtest, 4]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+    immed[$$gregtest, 4]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.endlocal
+.end_macro_ref immed32
+.line 149 "F:\src\dward\project\Dward_IngressDispatch.uc"
+
+alu[$$gregtest, $$gregtest, +, 1]
+alu[$$gregtest, $$gregtest, +, 1]
+
 .endlocal
 
 .local indexOut errorCode val temp3
@@ -34579,11 +35658,11 @@ l027_end#:
 
 .endlocal
 .end_macro_ref immed32
-.line 147 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 158 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 .while (1)
-.line 148 "F:\src\dward\project\Dward_IngressDispatch.uc"
-l029_start#: 
+.line 159 "F:\src\dward\project\Dward_IngressDispatch.uc"
+l033_start#: 
 
 .macro_ref 	immed32 [temp3, 3]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -34619,9 +35698,9 @@ l029_start#:
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 151 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 162 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 	tableLookup (indexOut, errorCode, val)
-.line 302 "F:\src\dward\project\Dward.uc"
+.line 339 "F:\src\dward\project\Dward.uc"
 
 
 	alu[ errorCode, --, B, 0]
@@ -34670,8 +35749,8 @@ l029_start#:
 	csr[write, $hashValue0, hash_multiplier_48_lo], sig_done
 .macro_ref 	waitForFBI()
 .line 139 "F:\src\dward\project\Dward.uc"
-		M303_wait#:
-		br_!signal[fbi, M303_wait#], guess_branch
+		M327_wait#:
+		br_!signal[fbi, M327_wait#], guess_branch
 		nop
 		nop
 .end_macro_ref 	waitforfbi
@@ -34724,8 +35803,8 @@ l029_start#:
 	hash1_48[$hashValue0], sig_done
 .macro_ref 	waitForFBI ()
 .line 139 "F:\src\dward\project\Dward.uc"
-		M305_wait#:
-		br_!signal[fbi, M305_wait#], guess_branch
+		M329_wait#:
+		br_!signal[fbi, M329_wait#], guess_branch
 		nop
 		nop
 .end_macro_ref 	waitforfbi
@@ -34737,7 +35816,7 @@ l029_start#:
 	.endlocal
 
 .end_macro_ref 	hash
-.line 333 "F:\src\dward\project\Dward.uc"
+.line 370 "F:\src\dward\project\Dward.uc"
 
 
 .macro_ref 	immed32[mask, 0x3fff]
@@ -34774,7 +35853,7 @@ l029_start#:
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 336 "F:\src\dward\project\Dward.uc"
+.line 373 "F:\src\dward\project\Dward.uc"
 
 
 	alu[hash1Value, hash, AND, mask]
@@ -34827,9 +35906,9 @@ l029_start#:
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 355 "F:\src\dward\project\Dward.uc"
+.line 392 "F:\src\dward\project\Dward.uc"
 
-	M301_searchLoop#:
+	M325_searchLoop#:
 
 
 
@@ -34876,16 +35955,16 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 370 "F:\src\dward\project\Dward.uc"
+.line 407 "F:\src\dward\project\Dward.uc"
 		sram[read, $hashTableAddress, startingLocation, relativeBucketAddress, 2], sig_done
 .macro_ref 		waitForSram()
 .line 110 "F:\src\dward\project\Dward.uc"
-			M309_wait#:
-			br_!signal[sram, M309_wait#], guess_branch
+			M333_wait#:
+			br_!signal[sram, M333_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsram
-.line 372 "F:\src\dward\project\Dward.uc"
+.line 409 "F:\src\dward\project\Dward.uc"
 
 		.endlocal
 
@@ -34925,51 +36004,51 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 378 "F:\src\dward\project\Dward.uc"
+.line 415 "F:\src\dward\project\Dward.uc"
 		alu[status, $hashTableInfo, AND, bucketStatusBits]
 		.endlocal
 
 		.if (status != bucket_status_valid)
-.line 381 "F:\src\dward\project\Dward.uc"
+.line 418 "F:\src\dward\project\Dward.uc"
 		alu_shf[--,status,-,1, <<31]
-.line 381 "F:\src\dward\project\Dward.uc"
-		br=0[l030_01#]
+.line 418 "F:\src\dward\project\Dward.uc"
+		br=0[l034_01#]
 
-			br[M301_addEntry#]
+			br[M325_addEntry#]
 	    .elif ($hashtableaddress == addresstofind)
-.line 384 "F:\src\dward\project\Dward.uc"
-    	br[l030_end#]
-.line 384 "F:\src\dward\project\Dward.uc"
-    	l030_01#: 
-.line 384 "F:\src\dward\project\Dward.uc"
+.line 421 "F:\src\dward\project\Dward.uc"
+    	br[l034_end#]
+.line 421 "F:\src\dward\project\Dward.uc"
+    	l034_01#: 
+.line 421 "F:\src\dward\project\Dward.uc"
     	alu[--,$hashTableAddress,-,val]
-.line 384 "F:\src\dward\project\Dward.uc"
-    	br!=0[l030_02#]
+.line 421 "F:\src\dward\project\Dward.uc"
+    	br!=0[l034_02#]
 
 
-			br[M301_foundValidEntry#]
+			br[M325_foundValidEntry#]
 		.endif
-.line 388 "F:\src\dward\project\Dward.uc"
-		l030_02#: 
-.line 388 "F:\src\dward\project\Dward.uc"
-		l030_end#: 
+.line 425 "F:\src\dward\project\Dward.uc"
+		l034_02#: 
+.line 425 "F:\src\dward\project\Dward.uc"
+		l034_end#: 
 
 
 
 
 		.if (numberoftrials == 1)
-.line 393 "F:\src\dward\project\Dward.uc"
+.line 430 "F:\src\dward\project\Dward.uc"
 		alu[--,numberOfTrials,-,1]
-.line 393 "F:\src\dward\project\Dward.uc"
-		br!=0[l031_01#]
+.line 430 "F:\src\dward\project\Dward.uc"
+		br!=0[l035_01#]
 
 			alu[ errorCode, --, B, 1]
-			br[M301_endmacroTableLookup#]
+			br[M325_endmacroTableLookup#]
 		.endif
-.line 397 "F:\src\dward\project\Dward.uc"
-		l031_01#: 
-.line 397 "F:\src\dward\project\Dward.uc"
-		l031_end#: 
+.line 434 "F:\src\dward\project\Dward.uc"
+		l035_01#: 
+.line 434 "F:\src\dward\project\Dward.uc"
+		l035_end#: 
 
 
 
@@ -35018,12 +36097,12 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 413 "F:\src\dward\project\Dward.uc"
+.line 450 "F:\src\dward\project\Dward.uc"
 		alu[flowTableIndex, addedHash, AND, mask]
 		.endlocal
 
 
-		br[M301_searchLoop#]
+		br[M325_searchLoop#]
 
 
 
@@ -35034,7 +36113,7 @@ l029_start#:
 	.endlocal
 
 
-	M301_addEntry#:
+	M325_addEntry#:
 
 
 		alu[$hashTableAddress, --, B,  val]
@@ -35095,8 +36174,8 @@ l029_start#:
 			scratch[read, $freeListHead, scratchInfoMemoryArea, 0, 2], sig_done
 .macro_ref 			waitForScratch()
 .line 124 "F:\src\dward\project\Dward.uc"
-				M314_wait#:
-				br_!signal[fbi, M314_wait#], guess_branch
+				M338_wait#:
+				br_!signal[fbi, M338_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforscratch
@@ -35107,14 +36186,14 @@ l029_start#:
 .line 228 "F:\src\dward\project\Dward.uc"
 			alu[--,$freeListHead,+,1]
 .line 228 "F:\src\dward\project\Dward.uc"
-			br!=0[l032_01#]
+			br!=0[l036_01#]
 
 				alu [ errorVal, --, B, 2]
 			.else
 .line 231 "F:\src\dward\project\Dward.uc"
-			br[l032_end#]
+			br[l036_end#]
 .line 231 "F:\src\dward\project\Dward.uc"
-			l032_01#: 
+			l036_01#: 
 
 
 
@@ -35176,8 +36255,8 @@ l029_start#:
 				sdram[read, $$nextValue1, baseLocation, memOffset, 1], sig_done
 .macro_ref 				waitForSdram()
 .line 96 "F:\src\dward\project\Dward.uc"
-					M316_wait#:
-					br_!signal[sdram, M316_wait#], guess_branch
+					M340_wait#:
+					br_!signal[sdram, M340_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforsdram
@@ -35199,8 +36278,8 @@ l029_start#:
 			 	scratch[write, $freeListHead, scratchInfoMemoryArea, 0, 2], sig_done
 .macro_ref 				waitForScratch()
 .line 124 "F:\src\dward\project\Dward.uc"
-					M317_wait#:
-					br_!signal[fbi, M317_wait#], guess_branch
+					M341_wait#:
+					br_!signal[fbi, M341_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -35211,24 +36290,24 @@ l029_start#:
 
 			.endif
 .line 278 "F:\src\dward\project\Dward.uc"
-			l032_end#: 
+			l036_end#: 
 
 			.endlocal
 			.endlocal
 
 .end_macro_ref 		sdramalloc
-.line 436 "F:\src\dward\project\Dward.uc"
+.line 473 "F:\src\dward\project\Dward.uc"
 		.if (errorval != error_ok)
-.line 436 "F:\src\dward\project\Dward.uc"
+.line 473 "F:\src\dward\project\Dward.uc"
 		alu[--,errorVal,-,0]
-.line 436 "F:\src\dward\project\Dward.uc"
-		br=0[l033_01#]
-			br [M301_endmacroTableLookup#]
+.line 473 "F:\src\dward\project\Dward.uc"
+		br=0[l037_01#]
+			br [M325_endmacroTableLookup#]
 		.endif
-.line 438 "F:\src\dward\project\Dward.uc"
-		l033_01#: 
-.line 438 "F:\src\dward\project\Dward.uc"
-		l033_end#: 
+.line 475 "F:\src\dward\project\Dward.uc"
+		l037_01#: 
+.line 475 "F:\src\dward\project\Dward.uc"
+		l037_end#: 
 		.endlocal
 
 
@@ -35270,8 +36349,185 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 447 "F:\src\dward\project\Dward.uc"
+.line 484 "F:\src\dward\project\Dward.uc"
 		alu_shf[chunkAddress, chunkAddress, +, indexOut, <<4]
+
+
+.macro_ref 		zeroStats (chunkAddress)
+.line 290 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+			.local $$zero0 $$zero1 $$zero2 $$zero3
+			.xfer_order $$zero0 $$zero1 $$zero2 $$zero3
+
+.macro_ref 			immed32[$$zero0, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+			    immed[$$zero0, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 299 "F:\src\dward\project\Dward.uc"
+.macro_ref 			immed32[$$zero1, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+			    immed[$$zero1, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 300 "F:\src\dward\project\Dward.uc"
+.macro_ref 			immed32[$$zero2, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+			    immed[$$zero2, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 301 "F:\src\dward\project\Dward.uc"
+.macro_ref 			immed32[$$zero3, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+			    immed[$$zero3, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 302 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+			sdram[write, $$zero0, chunkAddress, 0, 2], ordered
+			sdram[write, $$zero0, chunkAddress, 2, 2], ordered
+			sdram[write, $$zero0, chunkAddress, 4, 2], ordered
+			sdram[write, $$zero0, chunkAddress, 6, 2], ordered
+			sdram[write, $$zero0, chunkAddress, 8, 2], sig_done
+
+
+.macro_ref 			waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+				M348_wait#:
+				br_!signal[sdram, M348_wait#], guess_branch
+				nop
+				nop
+.end_macro_ref 			waitforsdram
+.line 315 "F:\src\dward\project\Dward.uc"
+
+			.endlocal
+
+.end_macro_ref 		zerostats
+.line 488 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -35314,7 +36570,7 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 457 "F:\src\dward\project\Dward.uc"
+.line 497 "F:\src\dward\project\Dward.uc"
 .macro_ref 		immed32[$$zero1, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
@@ -35349,7 +36605,7 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 458 "F:\src\dward\project\Dward.uc"
+.line 498 "F:\src\dward\project\Dward.uc"
 .macro_ref 		immed32[$$zero2, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
@@ -35384,7 +36640,7 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 459 "F:\src\dward\project\Dward.uc"
+.line 499 "F:\src\dward\project\Dward.uc"
 .macro_ref 		immed32[$$zero3, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
@@ -35419,37 +36675,216 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 460 "F:\src\dward\project\Dward.uc"
+.line 500 "F:\src\dward\project\Dward.uc"
+
+
+
+		sdram[write, $$zero0, chunkAddress, 10, 2], sig_done
+.macro_ref 		waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+			M353_wait#:
+			br_!signal[sdram, M353_wait#], guess_branch
+			nop
+			nop
+.end_macro_ref 		waitforsdram
+.line 505 "F:\src\dward\project\Dward.uc"
+
+
+
+		.local $currentTime_lo, $currentTime_hi
+		.xfer_order $currentTime_lo, $currentTime_hi
+
+		; Read current time
+		csr[read, $currentTime_lo, cycle_cnt], sig_done
+.macro_ref 		waitForFBI ()
+.line 139 "F:\src\dward\project\Dward.uc"
+			M354_wait#:
+			br_!signal[fbi, M354_wait#], guess_branch
+			nop
+			nop
+.end_macro_ref 		waitforfbi
+.line 514 "F:\src\dward\project\Dward.uc"
+		alu[$$zero0, --, B, $currentTime_lo]
+		alu[$$zero1, --, B, $currentTime_hi]
+
+		.endlocal
+
+
+
+
+
+.macro_ref 		immed32($$zero2, 1000)
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+		.local immed32_temp
 
 
 
 
 
 
-		sdram[write, $$zero0, chunkAddress, 0, 2], ordered
-		sdram[write, $$zero0, chunkAddress, 2, 2], ordered
-		sdram[write, $$zero0, chunkAddress, 4, 2], ordered
-		sdram[write, $$zero0, chunkAddress, 6, 2], ordered
 
-		sdram[write, $$zero0, chunkAddress, 8, 2], ordered
-		sdram[write, $$zero0, chunkAddress, 10, 2], ordered
-		sdram[write, $$zero0, chunkAddress, 12, 2], ordered
-		sdram[write, $$zero0, chunkAddress, 14, 2], sig_done
+
+
+
+		    immed[$$zero2, 1000]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		.endlocal
+.end_macro_ref 		immed32
+.line 524 "F:\src\dward\project\Dward.uc"
+	 	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
+
+
+
+
+
+
+
+		.local $$tzero0 $$tzero1 $$tzero2 $$tzero3
+		.xfer_order $$tzero0 $$tzero1 $$tzero2 $$tzero3
+
+.macro_ref 		immed32[$$tzero0, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+		.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+		    immed[$$tzero0, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		.endlocal
+.end_macro_ref 		immed32
+.line 536 "F:\src\dward\project\Dward.uc"
+.macro_ref 		immed32[$$tzero1, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+		.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+		    immed[$$tzero1, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		.endlocal
+.end_macro_ref 		immed32
+.line 537 "F:\src\dward\project\Dward.uc"
+.macro_ref 		immed32[$$tzero2, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+		.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+		    immed[$$tzero2, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		.endlocal
+.end_macro_ref 		immed32
+.line 538 "F:\src\dward\project\Dward.uc"
+		alu[$$tzero3, --, B,  val]
+
+		sdram[write, $$tzero0, chunkAddress, 14, 2], sig_done
+
+		.endlocal
 
 
 
 
 .macro_ref 		waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-			M323_wait#:
-			br_!signal[sdram, M323_wait#], guess_branch
+			M359_wait#:
+			br_!signal[sdram, M359_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
-.line 480 "F:\src\dward\project\Dward.uc"
+.line 548 "F:\src\dward\project\Dward.uc"
 
 		.endlocal
 		.endlocal
+
 
 
 		.local temp
@@ -35487,7 +36922,7 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 487 "F:\src\dward\project\Dward.uc"
+.line 556 "F:\src\dward\project\Dward.uc"
 		alu[$hashTableInfo, temp, OR, indexOut]
 		.endlocal
 
@@ -35526,24 +36961,24 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 492 "F:\src\dward\project\Dward.uc"
+.line 561 "F:\src\dward\project\Dward.uc"
 		sram[write, $hashTableAddress, relativeBucketAddress, baseLocation, 2], sig_done
 .macro_ref 		waitForSram ()
 .line 110 "F:\src\dward\project\Dward.uc"
-			M326_wait#:
-			br_!signal[sram, M326_wait#], guess_branch
+			M362_wait#:
+			br_!signal[sram, M362_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsram
-.line 494 "F:\src\dward\project\Dward.uc"
+.line 563 "F:\src\dward\project\Dward.uc"
 		.endlocal
 
 
 
 
-		br[M301_endmacroTableLookup#]
+		br[M325_endmacroTableLookup#]
 
-	M301_foundValidEntry#:
+	M325_foundValidEntry#:
 
 		.local mask
 .macro_ref 		immed32 [mask, 0x3fff]
@@ -35580,7 +37015,7 @@ l029_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 505 "F:\src\dward\project\Dward.uc"
+.line 574 "F:\src\dward\project\Dward.uc"
 		alu[indexOut, $hashTableInfo, AND, mask]
 		.endlocal
 
@@ -35590,23 +37025,23 @@ l029_start#:
 	.endlocal
 	.endlocal
 
-	M301_endmacroTableLookup#:
+	M325_endmacroTableLookup#:
 
 .end_macro_ref 	tablelookup
-.line 152 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 163 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 	alu[val, val, - , 1]
 
 .endw
-.line 148 "F:\src\dward\project\Dward_IngressDispatch.uc"
-l029_cont#: 
-.line 148 "F:\src\dward\project\Dward_IngressDispatch.uc"
-br[l029_start#]
-.line 155 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 159 "F:\src\dward\project\Dward_IngressDispatch.uc"
+l033_cont#: 
+.line 159 "F:\src\dward\project\Dward_IngressDispatch.uc"
+br[l033_start#]
+.line 166 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 
 .macro_ref 		tableLookup (indexOut, errorCode, val)
-.line 302 "F:\src\dward\project\Dward.uc"
+.line 339 "F:\src\dward\project\Dward.uc"
 
 
 		alu[ errorCode, --, B, 0]
@@ -35655,8 +37090,8 @@ br[l029_start#]
 		csr[write, $hashValue0, hash_multiplier_48_lo], sig_done
 .macro_ref 		waitForFBI()
 .line 139 "F:\src\dward\project\Dward.uc"
-			M330_wait#:
-			br_!signal[fbi, M330_wait#], guess_branch
+			M366_wait#:
+			br_!signal[fbi, M366_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforfbi
@@ -35709,8 +37144,8 @@ br[l029_start#]
 		hash1_48[$hashValue0], sig_done
 .macro_ref 		waitForFBI ()
 .line 139 "F:\src\dward\project\Dward.uc"
-			M332_wait#:
-			br_!signal[fbi, M332_wait#], guess_branch
+			M368_wait#:
+			br_!signal[fbi, M368_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforfbi
@@ -35722,7 +37157,7 @@ br[l029_start#]
 		.endlocal
 
 .end_macro_ref 		hash
-.line 333 "F:\src\dward\project\Dward.uc"
+.line 370 "F:\src\dward\project\Dward.uc"
 
 
 .macro_ref 		immed32[mask, 0x3fff]
@@ -35759,7 +37194,7 @@ br[l029_start#]
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 336 "F:\src\dward\project\Dward.uc"
+.line 373 "F:\src\dward\project\Dward.uc"
 
 
 		alu[hash1Value, hash, AND, mask]
@@ -35812,9 +37247,9 @@ br[l029_start#]
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 355 "F:\src\dward\project\Dward.uc"
+.line 392 "F:\src\dward\project\Dward.uc"
 
-		M328_searchLoop#:
+		M364_searchLoop#:
 
 
 
@@ -35861,16 +37296,16 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 370 "F:\src\dward\project\Dward.uc"
+.line 407 "F:\src\dward\project\Dward.uc"
 			sram[read, $hashTableAddress, startingLocation, relativeBucketAddress, 2], sig_done
 .macro_ref 			waitForSram()
 .line 110 "F:\src\dward\project\Dward.uc"
-				M336_wait#:
-				br_!signal[sram, M336_wait#], guess_branch
+				M372_wait#:
+				br_!signal[sram, M372_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsram
-.line 372 "F:\src\dward\project\Dward.uc"
+.line 409 "F:\src\dward\project\Dward.uc"
 
 			.endlocal
 
@@ -35910,51 +37345,51 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 378 "F:\src\dward\project\Dward.uc"
+.line 415 "F:\src\dward\project\Dward.uc"
 			alu[status, $hashTableInfo, AND, bucketStatusBits]
 			.endlocal
 
 			.if (status != bucket_status_valid)
-.line 381 "F:\src\dward\project\Dward.uc"
+.line 418 "F:\src\dward\project\Dward.uc"
 			alu_shf[--,status,-,1, <<31]
-.line 381 "F:\src\dward\project\Dward.uc"
-			br=0[l034_01#]
+.line 418 "F:\src\dward\project\Dward.uc"
+			br=0[l038_01#]
 
-				br[M328_addEntry#]
+				br[M364_addEntry#]
 		    .elif ($hashtableaddress == addresstofind)
-.line 384 "F:\src\dward\project\Dward.uc"
-    		br[l034_end#]
-.line 384 "F:\src\dward\project\Dward.uc"
-    		l034_01#: 
-.line 384 "F:\src\dward\project\Dward.uc"
+.line 421 "F:\src\dward\project\Dward.uc"
+    		br[l038_end#]
+.line 421 "F:\src\dward\project\Dward.uc"
+    		l038_01#: 
+.line 421 "F:\src\dward\project\Dward.uc"
     		alu[--,$hashTableAddress,-,val]
-.line 384 "F:\src\dward\project\Dward.uc"
-    		br!=0[l034_02#]
+.line 421 "F:\src\dward\project\Dward.uc"
+    		br!=0[l038_02#]
 
 
-				br[M328_foundValidEntry#]
+				br[M364_foundValidEntry#]
 			.endif
-.line 388 "F:\src\dward\project\Dward.uc"
-			l034_02#: 
-.line 388 "F:\src\dward\project\Dward.uc"
-			l034_end#: 
+.line 425 "F:\src\dward\project\Dward.uc"
+			l038_02#: 
+.line 425 "F:\src\dward\project\Dward.uc"
+			l038_end#: 
 
 
 
 
 			.if (numberoftrials == 1)
-.line 393 "F:\src\dward\project\Dward.uc"
+.line 430 "F:\src\dward\project\Dward.uc"
 			alu[--,numberOfTrials,-,1]
-.line 393 "F:\src\dward\project\Dward.uc"
-			br!=0[l035_01#]
+.line 430 "F:\src\dward\project\Dward.uc"
+			br!=0[l039_01#]
 
 				alu[ errorCode, --, B, 1]
-				br[M328_endmacroTableLookup#]
+				br[M364_endmacroTableLookup#]
 			.endif
-.line 397 "F:\src\dward\project\Dward.uc"
-			l035_01#: 
-.line 397 "F:\src\dward\project\Dward.uc"
-			l035_end#: 
+.line 434 "F:\src\dward\project\Dward.uc"
+			l039_01#: 
+.line 434 "F:\src\dward\project\Dward.uc"
+			l039_end#: 
 
 
 
@@ -36003,12 +37438,12 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 413 "F:\src\dward\project\Dward.uc"
+.line 450 "F:\src\dward\project\Dward.uc"
 			alu[flowTableIndex, addedHash, AND, mask]
 			.endlocal
 
 
-			br[M328_searchLoop#]
+			br[M364_searchLoop#]
 
 
 
@@ -36019,7 +37454,7 @@ br[l029_start#]
 		.endlocal
 
 
-		M328_addEntry#:
+		M364_addEntry#:
 
 
 			alu[$hashTableAddress, --, B,  val]
@@ -36080,8 +37515,8 @@ br[l029_start#]
 				scratch[read, $freeListHead, scratchInfoMemoryArea, 0, 2], sig_done
 .macro_ref 				waitForScratch()
 .line 124 "F:\src\dward\project\Dward.uc"
-					M341_wait#:
-					br_!signal[fbi, M341_wait#], guess_branch
+					M377_wait#:
+					br_!signal[fbi, M377_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -36092,14 +37527,14 @@ br[l029_start#]
 .line 228 "F:\src\dward\project\Dward.uc"
 				alu[--,$freeListHead,+,1]
 .line 228 "F:\src\dward\project\Dward.uc"
-				br!=0[l036_01#]
+				br!=0[l040_01#]
 
 					alu [ errorVal, --, B, 2]
 				.else
 .line 231 "F:\src\dward\project\Dward.uc"
-				br[l036_end#]
+				br[l040_end#]
 .line 231 "F:\src\dward\project\Dward.uc"
-				l036_01#: 
+				l040_01#: 
 
 
 
@@ -36161,8 +37596,8 @@ br[l029_start#]
 					sdram[read, $$nextValue1, baseLocation, memOffset, 1], sig_done
 .macro_ref 					waitForSdram()
 .line 96 "F:\src\dward\project\Dward.uc"
-						M343_wait#:
-						br_!signal[sdram, M343_wait#], guess_branch
+						M379_wait#:
+						br_!signal[sdram, M379_wait#], guess_branch
 						nop
 						nop
 .end_macro_ref 					waitforsdram
@@ -36184,8 +37619,8 @@ br[l029_start#]
 				 	scratch[write, $freeListHead, scratchInfoMemoryArea, 0, 2], sig_done
 .macro_ref 					waitForScratch()
 .line 124 "F:\src\dward\project\Dward.uc"
-						M344_wait#:
-						br_!signal[fbi, M344_wait#], guess_branch
+						M380_wait#:
+						br_!signal[fbi, M380_wait#], guess_branch
 						nop
 						nop
 .end_macro_ref 					waitforscratch
@@ -36196,24 +37631,24 @@ br[l029_start#]
 
 				.endif
 .line 278 "F:\src\dward\project\Dward.uc"
-				l036_end#: 
+				l040_end#: 
 
 				.endlocal
 				.endlocal
 
 .end_macro_ref 			sdramalloc
-.line 436 "F:\src\dward\project\Dward.uc"
+.line 473 "F:\src\dward\project\Dward.uc"
 			.if (errorval != error_ok)
-.line 436 "F:\src\dward\project\Dward.uc"
+.line 473 "F:\src\dward\project\Dward.uc"
 			alu[--,errorVal,-,0]
-.line 436 "F:\src\dward\project\Dward.uc"
-			br=0[l037_01#]
-				br [M328_endmacroTableLookup#]
+.line 473 "F:\src\dward\project\Dward.uc"
+			br=0[l041_01#]
+				br [M364_endmacroTableLookup#]
 			.endif
-.line 438 "F:\src\dward\project\Dward.uc"
-			l037_01#: 
-.line 438 "F:\src\dward\project\Dward.uc"
-			l037_end#: 
+.line 475 "F:\src\dward\project\Dward.uc"
+			l041_01#: 
+.line 475 "F:\src\dward\project\Dward.uc"
+			l041_end#: 
 			.endlocal
 
 
@@ -36255,8 +37690,185 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 447 "F:\src\dward\project\Dward.uc"
+.line 484 "F:\src\dward\project\Dward.uc"
 			alu_shf[chunkAddress, chunkAddress, +, indexOut, <<4]
+
+
+.macro_ref 			zeroStats (chunkAddress)
+.line 290 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+				.local $$zero0 $$zero1 $$zero2 $$zero3
+				.xfer_order $$zero0 $$zero1 $$zero2 $$zero3
+
+.macro_ref 				immed32[$$zero0, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero0, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 299 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$zero1, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero1, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 300 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$zero2, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero2, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 301 "F:\src\dward\project\Dward.uc"
+.macro_ref 				immed32[$$zero3, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+				.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+				    immed[$$zero3, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.end_macro_ref 				immed32
+.line 302 "F:\src\dward\project\Dward.uc"
+
+
+
+
+
+				sdram[write, $$zero0, chunkAddress, 0, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 2, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 4, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 6, 2], ordered
+				sdram[write, $$zero0, chunkAddress, 8, 2], sig_done
+
+
+.macro_ref 				waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+					M387_wait#:
+					br_!signal[sdram, M387_wait#], guess_branch
+					nop
+					nop
+.end_macro_ref 				waitforsdram
+.line 315 "F:\src\dward\project\Dward.uc"
+
+				.endlocal
+
+.end_macro_ref 			zerostats
+.line 488 "F:\src\dward\project\Dward.uc"
 
 
 
@@ -36299,7 +37911,7 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 457 "F:\src\dward\project\Dward.uc"
+.line 497 "F:\src\dward\project\Dward.uc"
 .macro_ref 			immed32[$$zero1, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
@@ -36334,7 +37946,7 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 458 "F:\src\dward\project\Dward.uc"
+.line 498 "F:\src\dward\project\Dward.uc"
 .macro_ref 			immed32[$$zero2, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
@@ -36369,7 +37981,7 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 459 "F:\src\dward\project\Dward.uc"
+.line 499 "F:\src\dward\project\Dward.uc"
 .macro_ref 			immed32[$$zero3, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
@@ -36404,37 +38016,216 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 460 "F:\src\dward\project\Dward.uc"
+.line 500 "F:\src\dward\project\Dward.uc"
+
+
+
+			sdram[write, $$zero0, chunkAddress, 10, 2], sig_done
+.macro_ref 			waitForSdram ()
+.line 96 "F:\src\dward\project\Dward.uc"
+				M392_wait#:
+				br_!signal[sdram, M392_wait#], guess_branch
+				nop
+				nop
+.end_macro_ref 			waitforsdram
+.line 505 "F:\src\dward\project\Dward.uc"
+
+
+
+			.local $currentTime_lo, $currentTime_hi
+			.xfer_order $currentTime_lo, $currentTime_hi
+
+			; Read current time
+			csr[read, $currentTime_lo, cycle_cnt], sig_done
+.macro_ref 			waitForFBI ()
+.line 139 "F:\src\dward\project\Dward.uc"
+				M393_wait#:
+				br_!signal[fbi, M393_wait#], guess_branch
+				nop
+				nop
+.end_macro_ref 			waitforfbi
+.line 514 "F:\src\dward\project\Dward.uc"
+			alu[$$zero0, --, B, $currentTime_lo]
+			alu[$$zero1, --, B, $currentTime_hi]
+
+			.endlocal
+
+
+
+
+
+.macro_ref 			immed32($$zero2, 1000)
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
 
 
 
 
 
 
-			sdram[write, $$zero0, chunkAddress, 0, 2], ordered
-			sdram[write, $$zero0, chunkAddress, 2, 2], ordered
-			sdram[write, $$zero0, chunkAddress, 4, 2], ordered
-			sdram[write, $$zero0, chunkAddress, 6, 2], ordered
 
-			sdram[write, $$zero0, chunkAddress, 8, 2], ordered
-			sdram[write, $$zero0, chunkAddress, 10, 2], ordered
-			sdram[write, $$zero0, chunkAddress, 12, 2], ordered
-			sdram[write, $$zero0, chunkAddress, 14, 2], sig_done
+
+
+
+			    immed[$$zero2, 1000]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 524 "F:\src\dward\project\Dward.uc"
+		 	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
+
+
+
+
+
+
+
+			.local $$tzero0 $$tzero1 $$tzero2 $$tzero3
+			.xfer_order $$tzero0 $$tzero1 $$tzero2 $$tzero3
+
+.macro_ref 			immed32[$$tzero0, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+			    immed[$$tzero0, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 536 "F:\src\dward\project\Dward.uc"
+.macro_ref 			immed32[$$tzero1, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+			    immed[$$tzero1, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 537 "F:\src\dward\project\Dward.uc"
+.macro_ref 			immed32[$$tzero2, 0]
+.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+			.local immed32_temp
+
+
+
+
+
+
+
+
+
+
+			    immed[$$tzero2, 0]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.end_macro_ref 			immed32
+.line 538 "F:\src\dward\project\Dward.uc"
+			alu[$$tzero3, --, B,  val]
+
+			sdram[write, $$tzero0, chunkAddress, 14, 2], sig_done
+
+			.endlocal
 
 
 
 
 .macro_ref 			waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-				M350_wait#:
-				br_!signal[sdram, M350_wait#], guess_branch
+				M398_wait#:
+				br_!signal[sdram, M398_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 480 "F:\src\dward\project\Dward.uc"
+.line 548 "F:\src\dward\project\Dward.uc"
 
 			.endlocal
 			.endlocal
+
 
 
 			.local temp
@@ -36472,7 +38263,7 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 487 "F:\src\dward\project\Dward.uc"
+.line 556 "F:\src\dward\project\Dward.uc"
 			alu[$hashTableInfo, temp, OR, indexOut]
 			.endlocal
 
@@ -36511,24 +38302,24 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 492 "F:\src\dward\project\Dward.uc"
+.line 561 "F:\src\dward\project\Dward.uc"
 			sram[write, $hashTableAddress, relativeBucketAddress, baseLocation, 2], sig_done
 .macro_ref 			waitForSram ()
 .line 110 "F:\src\dward\project\Dward.uc"
-				M353_wait#:
-				br_!signal[sram, M353_wait#], guess_branch
+				M401_wait#:
+				br_!signal[sram, M401_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsram
-.line 494 "F:\src\dward\project\Dward.uc"
+.line 563 "F:\src\dward\project\Dward.uc"
 			.endlocal
 
 
 
 
-			br[M328_endmacroTableLookup#]
+			br[M364_endmacroTableLookup#]
 
-		M328_foundValidEntry#:
+		M364_foundValidEntry#:
 
 			.local mask
 .macro_ref 			immed32 [mask, 0x3fff]
@@ -36565,7 +38356,7 @@ br[l029_start#]
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 505 "F:\src\dward\project\Dward.uc"
+.line 574 "F:\src\dward\project\Dward.uc"
 			alu[indexOut, $hashTableInfo, AND, mask]
 			.endlocal
 
@@ -36575,10 +38366,10 @@ br[l029_start#]
 		.endlocal
 		.endlocal
 
-		M328_endmacroTableLookup#:
+		M364_endmacroTableLookup#:
 
 .end_macro_ref 		tablelookup
-.line 158 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 169 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 .endlocal
 
@@ -36627,7 +38418,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 173 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 184 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 	.local $head $number
 	.xfer_order $head $number
@@ -36668,7 +38459,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 180 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 191 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[$number, --, B, 31]
 
 	scratch[write, $head, base, 0, 2], no_option
@@ -36712,7 +38503,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 190 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 201 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 	.local $$rec_from $$rec_bytes $$sent_from $$sent_bytes
 	.xfer_order $$rec_from $$rec_bytes $$sent_from $$sent_bytes
@@ -36753,7 +38544,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 197 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 208 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 	immed32[$$rec_bytes, 6]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
@@ -36788,7 +38579,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 198 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 209 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 	immed32[$$sent_from, 7]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
@@ -36823,7 +38614,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 199 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 210 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 	immed32[$$sent_bytes, 8]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
@@ -36858,19 +38649,19 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 200 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 211 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 	sdram[write, $$rec_from, base, 0, 2], sig_done ;no_option
 
 
 .macro_ref 	waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-		M362_wait#:
-		br_!signal[sdram, M362_wait#], guess_branch
+		M410_wait#:
+		br_!signal[sdram, M410_wait#], guess_branch
 		nop
 		nop
 .end_macro_ref 	waitforsdram
-.line 205 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 216 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 
 
@@ -36912,7 +38703,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 213 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 224 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 	immed32[$$rec_bytes, 11]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
@@ -36947,7 +38738,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 214 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 225 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 	immed32[$$sent_from, 12]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
@@ -36982,7 +38773,7 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 215 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 226 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 	immed32[$$sent_bytes, 13]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
@@ -37017,18 +38808,18 @@ br[l029_start#]
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 216 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 227 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 	sdram[write, $$rec_from, base, 16, 2], sig_done ;no_option
 
 .macro_ref 	waitForSdram ()
 .line 96 "F:\src\dward\project\Dward.uc"
-		M367_wait#:
-		br_!signal[sdram, M367_wait#], guess_branch
+		M415_wait#:
+		br_!signal[sdram, M415_wait#], guess_branch
 		nop
 		nop
 .end_macro_ref 	waitforsdram
-.line 220 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 231 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 
 
@@ -37040,15 +38831,15 @@ br[l029_start#]
 
 
 .while (1)
-.line 230 "F:\src\dward\project\Dward_IngressDispatch.uc"
-l038_start#: 
+.line 241 "F:\src\dward\project\Dward_IngressDispatch.uc"
+l042_start#: 
 ctx_arb[voluntary]
 .endw
-.line 230 "F:\src\dward\project\Dward_IngressDispatch.uc"
-l038_cont#: 
-.line 230 "F:\src\dward\project\Dward_IngressDispatch.uc"
-br[l038_start#]
-.line 232 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 241 "F:\src\dward\project\Dward_IngressDispatch.uc"
+l042_cont#: 
+.line 241 "F:\src\dward\project\Dward_IngressDispatch.uc"
+br[l042_start#]
+.line 243 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 
 

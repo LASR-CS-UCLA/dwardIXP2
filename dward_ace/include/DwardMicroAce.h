@@ -136,6 +136,10 @@ ix_error allocAndPatch (myAce * thisAce,
 			int size,
 			char * variableName);
 
+char *
+intIPtoDotIP (uint32_t intIP, char * dotIP);
+
+
 /**************************************************************************/
 
 

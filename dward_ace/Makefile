@@ -8,7 +8,7 @@
 
 XNAME=	DwardMicroAce
 ISRCD=  include ${IXROOT}/src/microace/common/resource_manager/include ../project
-XCSRC=	init	action	
+XCSRC=	init	action
 XLIB2=	rm ue ix
 XLIB3=	pthread
 

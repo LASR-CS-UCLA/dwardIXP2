@@ -21,6 +21,8 @@ ix_init(int argc, char **argv, ix_ace **acep)
   
   myAce *thisAce;
 
+  char temp[17];
+
   ix_time then[1];
 
   /* Allocate an ace structure */
@@ -39,9 +41,8 @@ ix_init(int argc, char **argv, ix_ace **acep)
   /* Set a timestamp value to represent an elapsed time of a specified
      number of seconds and nanoseconds */
   // ECK(ix_time_set(thisAce->tick->period, 0 , 666666666));
- ECK(ix_time_set(thisAce->tick->period, 4, 0));
-
-
+ ECK(ix_time_set(thisAce->tick->period, 10, 0));
+ 
   
   /* Initialize the microace portion */
 
@@ -314,7 +315,9 @@ allocAndPatch (myAce * thisAce,
    * Get the memory from the resource manager
    */ 
   ECK(RmMalloc(memoryType, (unsigned char **)placeToPutIt, size));
-  
+
+  printf ("\t\t memory handle is %u.\n", *placeToPutIt);
+
   /**************************************************************
    *
    *  Patch the variables
@@ -368,8 +371,8 @@ allocAndPatch (myAce * thisAce,
 	linkerVar.meNumber=meNum;
 	strcpy(linkerVar.name,	variableName);
 	linkerVar.value=offset;
-	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x\n", 
-	       linkerVar.meNumber, linkerVar.name, linkerVar.value);
+	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x type = %u\n", 
+	       linkerVar.meNumber, linkerVar.name, linkerVar.value, memoryType);
 	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
    }
 
@@ -407,6 +410,40 @@ initFlowTable (void)
     }
 }
 
+
+char *
+intIPtoDotIP (uint32_t intIP, char * dotIP)
+{  
+  char * ipCast;
+  uint32_t vals[4];
+  uint32_t netIntIP;
+  
+  //  netIntIP = htonl (intIP);     /* the intIP is in the host byte order.  We 
+  /*                               are going to pull the parts out in 
+                                   big-endian order so we need to convert it
+                                   to network byte order (which is always big
+                                   endian).
+                                 */
+  // ipCast = (char * ) &netIntIP;
+  
+  vals[0] = 0xff & (intIP >> 24);
+  vals[1] = 0xff & (intIP >> 16);
+  vals[2] = 0xff & (intIP >> 8);
+  vals[3] = 0xff & (intIP >> 0);
+
+  /*
+   * use snprintf so that we don't overwrite the memory area.  16 should be
+   * all the room that is needed for an IPv4 dot delimited address including 
+   * the null term.  If the conversion routines above goof this will keep us
+   * from seg faulting
+   */
+  snprintf (dotIP, 16, "%u.%u.%u.%u", vals[0], vals[1], vals[2], vals[3]);
+
+  return (dotIP);
+
+}
+
+
 ix_error
 my_tick(ix_event *bev)
 {
@@ -425,6 +462,8 @@ my_tick(ix_event *bev)
   int freeList[FLOW_ENTRIES_NUMBER_OF_ENTRIES];
 
   unsigned int currEntry;	/* entry we are currently working on */
+
+  char ipAddress[16];		/* ip address in string form */
 
   ev = (my_event *)bev;
   acep = ev->acep;
@@ -511,7 +550,7 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].OTHER_sent_to,
 		   flowTableEntries[i].OTHER_sent_bytes);
 	  printf ( "%s\n",
-		   "              TCP_conns   UDP_conns   ICMP_conns "
+		   "        TCP_conns   UDP_conns   ICMP_conns "
 		   "  OTH_conns");
 	  printf ( "%s %12d %12d %12d %12d\n", 
 		   "        ",
@@ -519,6 +558,13 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].UDP_conns,
 		   flowTableEntries[i].ICMP_conns,
 		   flowTableEntries[i].OTHER_conns);
+
+	  /* find the string form of the ip so that we can print it
+	   * out
+	   */
+	  intIPtoDotIP (flowTableEntries[i].doubleWord31, ipAddress);
+	  printf ( "%u  %s\n", flowTableEntries[i].doubleWord31, ipAddress);
+
 	}
     }
 

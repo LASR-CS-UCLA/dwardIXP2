@@ -141,6 +141,17 @@ DL_GetThreadID [threadID]
 .endif
 .endlocal
 
+
+
+.local $$gregtest
+
+immed32[$$gregtest, 4]
+
+alu[$$gregtest, $$gregtest, +, 1]
+alu[$$gregtest, $$gregtest, +, 1]
+
+.endlocal
+
 .local indexOut errorCode val temp3
 
 immed32[val, 0x0a010007]

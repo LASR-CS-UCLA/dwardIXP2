@@ -282,6 +282,43 @@ alu[outHashValue1, --, B, $hashValue1]
 
 #endm  //sdramAlloc
 
+// zero the stats part of a flow entry.  This doesn't touch
+//  anything starting with and continuing below the connections
+//  stuff
+// address is the quad word address at which to write the values
+#macro zeroStats (address)
+
+	// allocate 8 bytes of registers to load zeros in memory.  I would 
+	//  like to use larger chunks but we don't have the registers at this
+	//  point to do it.
+	//  FIX ME gotto be a better way to do this
+	.local $$zero0 $$zero1 $$zero2 $$zero3
+	.xfer_order $$zero0 $$zero1 $$zero2 $$zero3
+
+	immed32[$$zero0, 0]
+	immed32[$$zero1, 0]
+	immed32[$$zero2, 0]
+	immed32[$$zero3, 0]
+	// FIX ME: there has to be a cleaner way to do this
+
+	// 128 bytes = 16 quad-words
+	//  we write 2 quad-words at a time
+	//  that translates into 8 calls
+	sdram[write, $$zero0, address, 0, 2], ordered
+	sdram[write, $$zero0, address, 2, 2], ordered
+	sdram[write, $$zero0, address, 4, 2], ordered
+	sdram[write, $$zero0, address, 6, 2], ordered
+	sdram[write, $$zero0, address, 8, 2], sig_done
+
+	// since ordered, wait for the last to complete
+	waitForSdram ()
+
+	.endlocal //$$zero....
+
+#endm //zeroStats
+
+
+
 
 /////////////////////////////////////////////////////////////////
 //                                                             //
@@ -438,13 +475,16 @@ addEntry#:
 	.endif
 	.endlocal //errorVal
 
-	// zero the memory that we just allocated
+	// set up the the memory that we just allocated
 
 	// calculate the offset to the start of the entry 
 	//  that we want
 	.local chunkAddress
 	immed32[chunkAddress, _FLOW_TABLE_ENTRIES_LOCATION]
 	alu_shf[chunkAddress, chunkAddress, +, ptrToFlowTableEntry, <<4]
+
+	// zero the stats part of the block
+	zeroStats (chunkAddress)
 
 	// allocate 8 bytes of registers to load zeros in memory.  I would 
 	//  like to use larger chunks but we don't have the registers at this
@@ -459,19 +499,47 @@ addEntry#:
 	immed32[$$zero3, 0]
 	// FIX ME: there has to be a cleaner way to do this
 
+	// initialize the connection counts to zero
+	sdram[write, $$zero0, chunkAddress, 10, 2], sig_done
+	waitForSdram ()
 
-	// 128 bytes = 16 quad-words
-	//  we write 2 quad-words at a time
-	//  that translates into 8 calls
-	sdram[write, $$zero0, chunkAddress, 0, 2], ordered
-	sdram[write, $$zero0, chunkAddress, 2, 2], ordered
-	sdram[write, $$zero0, chunkAddress, 4, 2], ordered
-	sdram[write, $$zero0, chunkAddress, 6, 2], ordered
+	// initialize the rate limiting stuff
+	// get the current time
+	.local $currentTime_lo, $currentTime_hi
+	.xfer_order $currentTime_lo, $currentTime_hi
 
-	sdram[write, $$zero0, chunkAddress, 8, 2], ordered
-	sdram[write, $$zero0, chunkAddress, 10, 2], ordered
-	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
-	sdram[write, $$zero0, chunkAddress, 14, 2], sig_done
+	; Read current time
+	csr[read, $currentTime_lo, cycle_cnt], sig_done
+	waitForFBI ()
+	alu[$$zero0, --, B, $currentTime_lo]
+	alu[$$zero1, --, B, $currentTime_hi]
+
+	.endlocal //$currentTime_lo ....
+
+	// rate limiting doesn't start out until the flow 
+	// becomes not normal, so start it at zero for now
+	// FIX ME: when we do classification this should 
+	//  change
+	immed32($$zero2, DEBUG_STARTING_RATE_LIMIT)
+ 	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
+
+	// FIX ME
+	// Dirty hack for debugging, so that we can figure out
+	//  for which values the memory area corresponds to
+
+	// use diff regs because the regs can't change while the
+	// mem is begin written
+	.local $$tzero0 $$tzero1 $$tzero2 $$tzero3
+	.xfer_order $$tzero0 $$tzero1 $$tzero2 $$tzero3
+		
+	immed32[$$tzero0, 0]
+	immed32[$$tzero1, 0]
+	immed32[$$tzero2, 0]
+	alu[$$tzero3, --, B, addressToFind]
+
+	sdram[write, $$tzero0, chunkAddress, 14, 2], sig_done
+
+	.endlocal //tzero ...
 
 	// wait for the last one to finish.  Since they are 
 	//  ordered when the last one finishes we know that the
@@ -480,6 +548,7 @@ addEntry#:
 	
 	.endlocal //zero ...
 	.endlocal // chunkAddress
+
 
 	// load this location into the hash bucket
 	.local temp
@@ -730,6 +799,12 @@ ip_packet#:
 		immed32[offsetToProtocolInfo, 8]
 	.endif
 
+	// the number of bytes we have sent to the destination for
+	//  this flow.  We can't pull this from the transfer regs 
+	//  because the updates won't appear until the values are 
+	//  written out and pulled back in
+	.local temp_sent_bytes
+
 	// registers to store the high level flow information in
 	.local $$received_from $$received_bytes $$sent_to $$sent_bytes
 	.xfer_order $$received_from $$received_bytes $$sent_to $$sent_bytes
@@ -770,6 +845,8 @@ ip_packet#:
 		alu[$$sent_bytes, $$sent_bytes, or, 0]
 		alu[$$p_sent_to, $$p_sent_to, or, 0]
 		alu[$$p_sent_bytes, $$p_sent_bytes, or, 0]
+
+		alu[temp_sent_bytes, --, B, $$sent_bytes]
 	.else
 		alu[$$received_from, $$received_from, or, 0]
 		alu[$$received_bytes, $$received_bytes, or, 0]
@@ -780,6 +857,8 @@ ip_packet#:
 		alu[$$sent_bytes, $$sent_bytes, +, totalLength]
 		alu[$$p_sent_to, $$p_sent_to, +, 1]
 		alu[$$p_sent_bytes, $$p_sent_bytes, +, totalLength]
+
+		alu[temp_sent_bytes, $$sent_bytes, +, totalLength]
 	.endif
 
 	// FIX ME: We really need to decide if the packet is 
@@ -791,11 +870,157 @@ ip_packet#:
  	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
 	waitForSdram ()
 
-
-
 	.endlocal //$$p_received_from $$p_received_bytes ...
 
 	.endlocal // $$received_from $$received_bytes ...
+
+	//All inbound packets are passed, no matter what
+	.if (packetDirection == PACKET_INBOUND)
+		br[pass#]
+	.endif
+
+	// if we reach this point in the code the packet must be
+	// outbound
+
+
+	//////////////////////// 
+	//    rate limiting code
+
+
+//#ifdef UNDEF
+
+	// we need to read the rate limiting information from
+	//  the entry
+	.local $$timeToBeat_lo, $$timeToBeat_hi, $$rateLimit, $$doubleWord28
+	.xfer_order $$timeToBeat_lo, $$timeToBeat_hi, $$rateLimit, $$doubleWord28
+
+	sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
+	waitForSdram ()
+
+//#ifdef UNDEF
+
+	// get the current time 
+	.local $currentTime_lo, $currentTime_hi
+	.xfer_order $currentTime_lo, $currentTime_hi
+
+//#ifdef UNDEF
+
+	; Read current time
+	csr[read, $currentTime_lo, cycle_cnt], sig_done
+	waitForFBI ()
+
+	.local time_lo time_hi
+	alu[time_hi, --, B, $$timeToBeat_hi]
+	alu[time_lo, --, B, $$timeToBeat_lo]
+
+	; Compare hi word
+	.if (time_hi > $currentTime_hi)
+		br[noreset#]
+	.else
+		br[reset#]
+	.endif
+
+//	alu[--, $$timeToBeat_hi, -, $currentTime_hi]
+//	br>0[noreset#]
+//	br<0[reset#]
+
+
+
+	; Compare lo word
+	.if (time_lo > $currentTime_lo)
+		br[noreset#]
+	.endif
+
+	.endlocal //time_lo...
+
+
+
+//	alu[--, $$timeToBeat_lo, -, $currentTime_lo]
+//	br>0[noreset#]
+
+	; Reset timer
+reset#:
+
+	; Calculate new 64-bit time value
+	.local period
+
+	immed32(period, RATE_LIMIT_RESOLUTION)
+	alu[$$timeToBeat_lo, $currentTime_lo, +, period]
+	alu[$$timeToBeat_hi, $currentTime_hi, +carry, 0]
+	.endlocal //period
+
+	
+	// reset all of the values to zero, except for the 
+	//  corrresponding to this packet
+	// FIX ME:  if we are always inbound these never get
+	//     reset and will wrap.  Is this a problem?
+
+
+
+	// take the wholesale approach.  Zero all of the stats
+	//  first, and then reset those that correspond to the
+	//  current packet
+	zeroStats (chunkAddress)
+
+//#ifdef UNDEF
+
+	.local $$sent_to $$sent_bytes
+	.xfer_order $$sent_to $$sent_bytes
+
+	.local $$protocol_sent_to $$protocol_sent_bytes
+	.xfer_order $$protocol_sent_to $$protocol_sent_bytes
+	 
+	alu[$$sent_to, --, B, 1]
+	alu[$$sent_bytes, --, B, totalLength]
+	alu[$$protocol_sent_to, --, B, 1]
+	alu[$$protocol_sent_bytes, --, B, totalLength]	
+
+	// write this data out to memory
+	// we are writing into the sent information part of the
+	//  data structure, and these all appear on the odd number
+	//  fields
+	// we have to adjust offsetToProtocolInfo accordingly
+	alu[offsetToProtocolInfo, offsetToProtocolInfo, +, 1]
+
+	sdram[write, $$sent_to, chunkAddress, 1, 1], sig_done
+	waitForSdram ()
+ 	sdram[write, $$protocol_sent_to, chunkAddress, offsetToProtocolInfo, 1], sig_done
+	waitForSdram ()
+
+	.endlocal //$$protocol_sent_to ....
+
+	.endlocal //$$sent_to
+//#endif
+noreset#:
+	// now, we need to check and see if we have room 
+	//  in this time period to send this packet without
+	//  overextending the rate limit
+
+	// $rateLimit has the maximum bytes we can send in
+	//  this interval.  We need to compare this against
+	//  the flow total
+
+//	.local temp_sent_bytes
+//	alu [temp_sent_bytes, --, B, $$sent_bytes]
+
+	.if (temp_sent_bytes > $$rateLimit)
+		// we drop it
+		br[drop#]
+	.else
+		br[pass#]
+	.endif
+
+//#endif
+
+	.endlocal // $$currentTime_lo ....
+
+//#endif
+
+	.endlocal // $$timeToBeat_lo ....
+
+//#endif
+
+	.endlocal // temp_sent_bytes
 
 	.endlocal // offsetToProtocolInfo
 

@@ -27,6 +27,22 @@
 
 /***************************************************************************/
 /*                                                                         */
+/*                        Rate Limiting Constants                          */
+/*                                                                         */
+/***************************************************************************/
+
+// How often the rate the limit values are reset.  This is defined in clock
+//  cycles, with 166 MHZ being the standard
+#define RATE_LIMIT_RESOLUTION 166000000
+
+// use this for now until we start doing flow classification
+//  the flow should start out with this not mattering but with
+//  our current testing method it will
+// FIX ME
+#define DEBUG_STARTING_RATE_LIMIT 1000
+
+/***************************************************************************/
+/*                                                                         */
 /*                         Flow Hash Table Stuff                           */
 /*                                                                         */
 /***************************************************************************/
@@ -128,6 +144,9 @@ flowTableMemoryArea_t * flowTableMemoryArea;
 // This structure must be the size of the the flow entries.  If this
 //  changes the #define up above must change as well.
 
+// Since we keep stats relative the core, these values are all
+//  relative to the core
+
 #ifndef MICROCODE
 
 typedef struct _flow_table_entries
@@ -169,6 +188,14 @@ typedef struct _flow_table_entries
   uint32_t ICMP_conns;
   uint32_t OTHER_conns;
 
+  /*
+   * these will be for rate limiting
+   */
+  uint32_t doubleWord24;	/* numbered from zero */
+  uint32_t doubleWord25;
+  uint32_t doubleWord26;
+  uint32_t doubleWord27;
+
   /* The current classification of this flow.  This determines how
    * good behavior is treated.
    */
@@ -177,10 +204,6 @@ typedef struct _flow_table_entries
   /* How long the flow has been compliant, in seconds */
   uint32_t compliant;                    // 8 bits
 
-  uint32_t doubleWord26;	/* numbered from zero */
-  uint32_t doubleWord27;
-  uint32_t doubleWord28;
-  uint32_t doubleWord29;
   uint32_t doubleWord30;
   uint32_t doubleWord31;
 
@@ -239,6 +262,8 @@ typedef struct _scratch_memory_patched_vars
 {
   uint32_t flowEntriesFreeListHead;
   uint32_t flowEntriesNumberOfEntriesUsed;
+  
+  //  uint32_t debugErrors;
 } scratchStorageArea_t;
 
 scratchStorageArea_t * scratchStorageArea;
