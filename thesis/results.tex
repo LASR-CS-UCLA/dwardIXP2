@@ -33,6 +33,9 @@ for the number of connections that can be established during an
 attack is generally independent of table size.  These results are
 also presented in this section.
 
+
+\fixme{question whether we can compare these}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
 %%                          Latency        
@@ -41,31 +44,89 @@ also presented in this section.
 
 \section{Latency}
 
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/latency/machineSetup.eps}
+\end{center} 
+\caption{Absolute \dward{} Latency}
+\label{figLatencyTestSetup}
+\end{figure}
+
+
 The latency of packets moving through the system will tell us the
-overhead introduced into packet handling by \dward{}.  For these
-tests I use the test network shown in \fixme{figure here}.  We use
-ping to determine the round trip latency through both \idward{},
-\ldward{}, and the test setup without either of these running. We
-report the median of each 120 second run (\fixme{this long?}),
-because random outliers cause misleading averages. We will
-discuss these shortly.
+overhead introduced into system by \dward{}.  The test network is
+shown in Figure \ref{figLatencyTestSetup}.  The upper part of the
+figure represents the test network used for the ixp testing and
+the bottom network is for linux testing. They differ only in the
+unit under test.  The ping utility reports the round
+trip latency through the test setup, and the one way latency is
+calculated from this.  The \idward{} baseline is a set of test
+runs with the dward code not enabled on the ixp but the ixp still
+bridging packets.  The \ldward{} baseline consists of a set of
+test runs with \ldward{} not enabled on the linux box.  The
+packets, again, don't travel through dward.  These give
+the cost of everything included in the test except for the
+respective \dward{} implementations.
 
-We see that \idward{} adds between 15 and 20 \usec{} of delay to
-packets travelling through it.  \ldward{} adds between 9 and 15
-\usec{} of delay.  We see no previous increasing or decreasing
-trends, which one would expect.
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/latency/diffFromBaseline/diffFromBaseline.oneway.eps}
+\end{center} 
+\caption{Absolute \dward{} Latency}
+\label{figAbsoluteDwardLatency}
+\end{figure}
 
-Table \fixme{blah} shows the confidence intervals for the above
-data.  Notice the random outliers, that often are two orders of
-magnitude more than the normal values.  These values are caused
-by some unknown behavior in part of the test setup.  It isn't in
-either \idward{} or \ldward{}, because we have seen it in the
-base line runs as well.  Table \fixme{blah} shows one example.
-We can see that about every 100 seconds the latency will suddenly
-increase drastically.  Since this doesn't appear to be \idward{}
-or \ldward{} related we can ignore these oddities for the
-analysis.
+The added \dward{} latency is shown in Figure
+\ref{figAbsoluteDwardLatency}.  \idward{} has about 8 to 11
+\usec{} of one-way latency, and these numbers show no trends
+relative to packet size.  \ldward{} adds about 9 to 18 \usec of
+latency, depending upon packet size.  The latency increases with
+increasing packet size, which suggests that something in
+\ldward{} is visiting every byte in the packet.  We don't know of
+anything that is doing this and it is a mystery at this point.
+Since the baseline should isolate all of the other effects in the
+test setup this seems to definitely be \ldward{} specific.  Since
+this thesis concerns the behavior of the \ixp{} implementation it
+isn't too problematic that \ldward{} displays this odd
+behavior. \fixme{do we know why}
 
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/latency/baseline/baseline.oneway.eps}
+\end{center} 
+\caption{\dward{} Latency Testing Baselines}
+\label{figBaselineLatency}
+\end{figure}
+
+To give a sense of the total one-way latencies seen during the
+tests, Figure \ref{figBaselineLatency} shows the absolute values
+of the baselines for \idward{} and \ldward{}.  These numbers don't
+include any \dward{} code.  The latencies increase, as expected,
+with packet size because the packets must be copied while being
+handled in the machines.
+
+\idward{} appears to do better than \ldward{}, but this is
+misleading because the two can not be compared.  The two setups
+do different operations: the \ixp{} bridges and the linux version
+forwards.\fixme{does bridging fit in this case?}  These are two
+different operations and would be expected to take different
+times.
+
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/latency/proportionalOverhead/proportionalOverhead.eps}
+\end{center} 
+\caption{Proportional \dward{} Overhead}
+\label{figProportionalLatency}
+\end{figure}
+
+Figure \ref{figProportionalLatency} shows the proportional
+overhead incurred by running \dward{} on the given platform.  It
+decreases with packet size, as one would expect, because the cost
+of \dward{} is admortized over a longer baseline latency.  Again,
+these two curves cannot be used to conclude that one platform is
+more efficient then the other, because the platforms are doing
+different operations and cannot be compared.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -92,47 +153,68 @@ results.  Anecdotal evidence suggests that at these data rates
 TCP data rates have so much variability to not be reliable or
 expressive of what the system under test is really doing.  Iperf
 (\fixme{ref}) generates these numbers by counting how many UDP
-packets sent by its client it make it to its server.  From these
-Iperf is able to calculate the throughput acheived on the link.
+packets sent by its client it make it to its server.  Each of
+these has a fixed UDP payload, and the number of UDP packets
+times by the payload length is the throughput acheived on the
+link.  This is the data throughput, and doesn't include any
+headers or other overhead.
 
-The throughput results are shown in Figure \fixme{blah}.  The
-crossover data shows the upper bound on the number of packets
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/throughput/throughput.eps}
+\end{center} 
+\caption{Proportional \dward{} Overhead}
+\label{figThroughput}
+\end{figure}
+
+The throughput results are shown in Figure \ref{figThroughput}.
+The crossover data shows the upper bound on the number of packets
 that can be sent and recieved by the testbed configuration each
-second.  Notice that for small packets this is less than the theorec
+second.  Notice that for small packets this is less than the
+theorectical maximum for 100BaseT ethernet, which is 100 Mbps.
+At this point the protocol headers contribute a huge amount of
+overhead, which isn't shown in Figure \ref{figThroughput}.  In
+all of these test cases, the added overhead from the UDP header,
+IP header, and ethernet header is 54 bytes.  With a UDP data
+payload of 64 bytes, the throughput seen on the ethernet segment
+is 70.06 Mbps, compared to the data throughput of 38 Mbps.  This
+is still less than the theorectical maximum of 100 bps, because
+the the linux boxes used for generating and receiving the UDP
+packets in these tests cannot move packets at a faster rate.
 
-We can
-see the maximum sending rate of the test bed without any of the
-\dward{} systems running.  
+For the largest packet size, 1468 bytes, we see a crossover data
+throughput rate of 95.6 Mbps.  This translates into a wire speed
+of 99.7 Mbps, which is practically the theorectical maximum of
+100 Mbps.  In this case, the bottleneck is the ethernet segment
+and not the machines generating the packets.
 
+The \ixp{} bridge numbers show the throughput achieved through
+the ixp bridging code without \dward{}.  The \idward{} numbers
+are within error of the \ixp{} bridging numbers, showing the the
+\dward{} code isn't the bottleneck on the \ixp{} implementation.
+The same is true for the linux implementation, except for the 128
+B packet case.  Here, throughput suffers about 3 Mbps because of
+the \ldward{} code.
 
+Another interesting feature of this graph is the transistion
+between the 128 B packet case and the 256 B packet case.  For
+smaller packets sizes the \ixp{} is more efficient and for larger
+packet sizes the linux forwarding code is more efficient.  Since
+the \microengines{} don't have an operating system and they have
+been optimized for only passing packet they can handle more
+packets per second.  The \ixp{} is probably limited in memory bus
+space \fixme{bus speeds?}, so for handling larger packets it is
+slower then the linux box, which has faster memory buses
+\fixme{true?}.  For larger packet sizes less packets per second
+are needed to achieve the same throughput, and therefore the
+linux machine's limitations aren't the bottleneck.
 
-
-
-rarely opens its windows far enough to test pur
-
-
-In the best
-possible world these bottlenecks would be the physical 
-
-
-
-     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-     %%   
-     %%                   Testing Setup    
-     %%
-     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{Testing Setup}
-
-
-     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-     %%   
-     %%                       Results
-     %%
-     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{Results}
-
+The numbers above show that \idward{} doesn't add a bottleneck
+onto the \ixp{}.  Attempts to optimize for better throughput
+should therefore be directed at the \ixp{} bridging code, not
+\dward{}.  The \ixp{} doesn't seem to be able to run at line
+speed, but is quite close.  \ldward{} doesn't add a bottleneck
+except for packets around 128 bytes.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
