@@ -333,10 +333,10 @@ it into the $s$ while competing with $b$ other attack packets.
 The formula is:
 
 \begin{equation}
-\frac{\nchoosek{s}{n}
-\nchoosek{g}{n}
+\frac{{s \choose n}
+{g \choose n}
 \left( n! \right)
-\nchoosek{b}{s - n}
+{ b \choose s - n}
 \left( s - n \right) !
 \label{equConnectionProbs}}
 {\frac{\big(g+b\big) \displaystyle !}{\big(g+b-s\big)}}
@@ -348,14 +348,16 @@ The top part represents the number of possible combinations
 containing $n$ good packets.  The bottom part is the total number
 of possible combinations.  Imagine trying to fill $s$ spots with
 $g$ good packets.  One would first choose which spots had the
-good packets, which yeilds the first term.  Next, choosing which
-good packets are being placed in these slots yields the second
-term, and placing these good packets in the chosen slots yeilds
-$n!$ combinations, which is the third term.  Now, the bad packets
-must be placed.  There spots have already been decided by the
-process of elimination, so they are chosen (the forth term) and
-placed (the fifth term).  Multiplying these together yeilds the
-number of possible combinations containing $n$ good packets.
+good packets, which yeilds ${s \choose n}$ possible combinations.
+Next, choosing which good packets are being placed in these slots
+yields ${g \choose n}$ combinations, and placing these good
+packets in the chosen slots yeilds $n!$ combinations.  Now, the
+bad packets must be placed.  There spots have already been
+selected by the process of elimination, so the packets themselves
+are chosen, yielding ${ b \choose s - n}$ combinations, and
+placed, yielding $\left( s - n \right) !$.  Multiplying these
+together yeilds the number of possible combinations containing
+$n$ good packets.
 
 The bottom is just the total number of packet combinations.  The
 first spot will have $(g + b)$, the second $(g + b - 1)$, etc.,
