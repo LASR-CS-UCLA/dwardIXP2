@@ -1,0 +1,38 @@
+% conclusion.tex
+% Greg Prier
+% 9 April 2003
+
+\chapter{Conclusion}
+
+\ddos{} attacks are currently causing massive problems on the
+Internet.  \dward{} was designed to stop these attacks at the
+source network, thereby exploiting the lack of aggregation in the
+traffic and removing the attack traffic from the network as soon
+as possible.  \idward{}, which this thesis describes, implements
+\dward{} on the \ixp{}.  The \idward{} design and implementation
+follows the \ldward{} implementation where ever possible,
+deviating only when features of the \ixp{} make it more efficient
+to use a different method of doing things.
+
+The performance of \idward{} has been determined and compared to
+the \linux{} version.  \idward{} offers lower latency for all but
+the smallest packets, at which it offers comparable latency.
+\idward{} doesn't introduce a bottleneck into the system for
+large numbers of packets.  Establishing new connections for a
+given flow during an attack is problematic, and this will have to
+be addressed in a future version of \dward{}.  This is not
+\idward{} specific, though, for the problem originates in the
+\dward{} protocol itself.
+
+The results show that deploying a \ddos{} defense at the source
+network is indeed feasible and offers a good method of
+controlling \ddos{} attacks.  As the Internet is used for more
+infrastructure critical tasks protecting it has become more and
+more important.  \dward{}, along with other systems and good
+common sense, can go a long way to protect the critical
+infrastructure that today's world relies upon for success and
+prosperity.
+
+
+
+
