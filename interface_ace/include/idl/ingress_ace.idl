@@ -1,0 +1,115 @@
+/*
+**                      INTEL CORPORATION PROPRIETARY INFORMATION
+**      This software is supplied under the terms of a license agreement or
+**      nondisclosure agreement with Intel Corporation and may not be copied
+**      or disclosed except in accordance with the terms of that agreement.
+**              Copyright (C) 2000 Intel Corporation. All rights Reserved.
+*/
+
+/*
+ * IDL Interface Exported by Ingress ACE 
+ *
+ */
+ 
+/*
+ * data structures 
+ */
+
+#define	MAX_IFNAME_LEN	128
+ 
+
+struct tPortConfig
+{
+    long    portNum;
+    long	portType;
+    long   	mtu;
+    long    cost;
+    octet  	mac[6];
+    long   	flags;
+};
+
+
+struct tIfConfig
+{
+	long portNum;
+	unsigned long ifNum;
+    unsigned long ipV4Addr;
+    unsigned long ipV4Mask;
+    unsigned long flags;
+	char     name[MAX_IFNAME_LEN];
+};
+
+struct tPortSnmpStats 
+{
+    unsigned long rcvdFramesOk;
+    unsigned long sentFramesOk;
+    unsigned long rcvdBytes;
+    unsigned long sentBytes;
+    unsigned long sentMCastFrames;
+    unsigned long rcvdMCastFrames;
+    unsigned long sentBCastFrames;
+    unsigned long rcvdBCastFrames;
+};
+
+struct tMacAddr
+{
+	octet	mac[6];
+};
+
+typedef sequence<tPortConfig> tAPortConfig;
+typedef sequence<tIfConfig> tAIfConfig;
+
+/*
+ * Physical Interface calls 
+ * ------------------------
+ */
+
+
+interface portMgmt
+{
+    deferred void portGetPorts (out tAPortConfig ports);    
+    deferred void portGetConfig(in long portNum, out tPortConfig portConfig);
+    oneway void   portSetConfig(in long portNum, in tPortConfig portConfig);
+    oneway void   portEnable(in long portNum);
+    oneway void   portDisable(in long portNum);
+    deferred void portGetFlags(in long portNum, out unsigned long flags);
+    oneway void   portSetFlags(in long portNum, in unsigned long flags);
+    oneway void   portAddMacAddrFilter(in long portNum, in tMacAddr addr);
+    oneway void   portRemoveMacAddrFilter(in long portNum, in tMacAddr addr);
+    oneway void   portSetMacAddr(in long portNum, in tMacAddr addr);
+    deferred void portGetMacAddr(in long portNum, out tMacAddr addr);
+    oneway void   portSetPromiscMode(in long portNum);
+    oneway void   portClearPromiscMode(in long portNum);
+    oneway void   portClearStats(in long portNum);
+    deferred void portGetSnmpStats(in long portNum, out tPortSnmpStats stats);
+};
+
+/*
+ * Logical Interface calls
+ * -----------------------
+ */
+
+
+interface logicalIfMgmt
+{
+    deferred void ifGetIfs(in long portNum, out tAIfConfig if);
+    deferred void ifGetConfig(in long portNum, in long ifNum,out tIfConfig ifCfg);
+    oneway void   ifSetConfig(in long portNum, in long ifNum, in tIfConfig ifCfg);
+    oneway void   ifSetFlags(in long portNum, in long ifNum, in unsigned long flags);
+    deferred void ifGetFlags(in long portNum, in long ifNum, out unsigned long flags);
+    oneway void ifAddIf(in long portNum, in long ifNum, in string name, 
+		in unsigned long ipV4Addr, in unsigned long ipV4Mask);
+    oneway void   ifRemoveIf(in long portNum, in long ifNum, 
+		in unsigned long ipV4Addr, in unsigned long ipV4Mask);
+};
+
+
+/*
+ * Event Notification
+ */
+
+interface event
+{
+  oneway void eventRegister(in string aceName);
+  oneway void eventUnregister(in string aceName);
+};

@@ -1,0 +1,38 @@
+#
+#           INTEL CORPORATION PROPRIETARY INFORMATION
+#  This software is supplied under the terms of a license agreement or
+#  nondisclosure agreement with Intel Corporation and may not be copied
+#  or disclosed except in accordance with the terms of that agreement.
+#      Copyright (c) 1999-2000 Intel Corporation.  All Rights Reserved.
+#//////////////////////////////////////////////////////////////////////////////
+# To use this makefile, define IXPSDKROOT to be the base directory
+# of the IXP1200 SDK, e.g, C:\IXP1200
+IXPSDKROOT=C:/ixp1200
+INCLUDEPATH = 	-I../../microace/include \
+                -I../../microace/include/IXPblocks \
+                -I../../../include \
+	        -I../interface_ace/microblock/ \
+                -I../interface_ace/include \
+		-I../project/
+
+L3FWDR_DEFINES = 
+INGRESS_DEFINES = -DMICROCODE -DDEBUG_INGRESS -DSPECTACLE_ISLAND $(L3FWDR_DEFINES)
+EGRESS_DEFINES = -DMICROCODE -DSPECTACLE_ISLAND
+
+DWARD_DISPATCH		= ../project
+SLOWEGRESS_DISPATCH	= ../project
+
+UCA = $(IXPSDKROOT)/bin/uca
+UCLD = $(IXPSDKROOT)/bin/ucld
+
+all: SlowIngressDward SlowEgressDward
+
+SlowIngressDward: FORCE
+	$(UCA) $(INCLUDEPATH) $(INGRESS_DEFINES) -DSLOWPORT -O -o SlowIngressDward.list $(DWARD_DISPATCH)/Dward_IngressDispatch.uc
+	$(UCLD) -c -u 0 SlowIngressDward.list
+
+SlowEgressDward: FORCE
+	$(UCA) $(INCLUDEPATH) $(EGRESS_DEFINES) -DSLOWPORT -O -o SlowEgressDward.list $(SLOWEGRESS_DISPATCH)/RR_EgressDispatch.uc
+	$(UCLD) -c -u 0 SlowEgressDward.list
+
+FORCE:

@@ -1,0 +1,69 @@
+
+/*
+**                      INTEL CORPORATION PROPRIETARY INFORMATION
+**      This software is supplied under the terms of a license agreement or
+**      nondisclosure agreement with Intel Corporation and may not be copied
+**      or disclosed except in accordance with the terms of that agreement.
+**              Copyright (C) 2000 Intel Corporation. All rights Reserved.
+*/
+
+This directory contains files for 21440 Octal MAC Controller driver 
+under Linux.
+
+The files are organized as follows.
+
+octmac.c - source file
+octmac.h - header file 
+Makefile - Makefile to compile the driver
+
+Description	
+===========
+The driver is implemented as a simple character device driver.
+
+Main functionality of the driver is to configure the device 
+and gather runtime RMON/SNMP statistics.
+
+Howto Compile Driver
+====================
+A simple 'make' is enough.
+$ make
+
+
+How to Install
+==============
+The driver supports 8 MAC ports present in 21440. Each of these ports
+require an Ethernet address to work properly. These addresses can be
+passed as arguments to 'insmod' command or can be setup later using an
+'ioctl'. In addition, each device requires a Minor number to register 
+with kernel. The start of successive minor numbers is passed as an 
+argument to 'insmod'. The syntax for 'insmod' command is as follows.
+
+$ insmod octmac.o minorStart=xyz [mac[0-7]="xx:yy:zz:aa:bb:cc"]
+
+The driver doesn't need a major number, as the devices are registered
+under Major number '10'. (misc devices).
+
+After insmod, the ports can be installed under /dev tree as follows.
+
+$ mknod /dev/mac[0-7] c 10 [minorStart - minorStart+7]
+
+After this, each device can be operated with 'open', 'close' & 'ioctl'
+calls. 
+
+How to Use
+==========
+Once the driver is installed, a typical usage scenario 
+is as follows.
+
+1. fd = open "/dev/mac2" /* using port 2 */
+2. ioctl (fd,Configure device)
+3. other 'ioctl' to start/stop/reset etc during operation.
+4. close (fd)
+
+Limitations
+===========
+*) Multiple applications can 'open' same port.
+*) Driver doesn't support interrupts, although the code to autodetect
+   IRQ and ISR exist. They are not tested.
+*) Status flags are not updated.
+
