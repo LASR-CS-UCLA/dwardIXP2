@@ -179,7 +179,7 @@ endChksum#:
 
 ///////////////////////////////////////////////////////////
 
-//////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////	
 
 
 //////////////////////////////////////////////////////////
@@ -217,7 +217,15 @@ endChksum#:
 #define PACKET_PASS  0x4
 #define PACKET_DROP 0x8
 
+// for data collection
+#define DATA_GOOD 1
+#define DATA_BAD 0
+
 #macro dwardIt()
+
+// for stats gathering
+.local data_collection
+
 .local packetInfo
 
 	;; start out with this zeroed
@@ -382,6 +390,19 @@ ip_packet#:
 	//  must add the two values
 	xbuf_extract(totalLength, $$ip_header, 6, IP_LENGTH, 2)
 
+	
+	;; for data statistics gathering only
+	.local tosField
+	xbuf_extract(tosField, $$ip_header, 6, 1, 1)
+
+	.if (tosField == 0xff)
+		alu[data_collection, --, B, DATA_BAD]
+	.else
+		alu[data_collection, --, B, DATA_GOOD]
+	.endif
+
+	.endlocal // tosField
+		
 //	.local headerLength	
 //    THIS IS NOT CORRECT!  PULING THE WRONG BITS FROM THE HEADER!
 //	xbuf_extract(headerLength, $$ip_header, 6, IP_HEADER_LENGTH, 1)
@@ -441,6 +462,7 @@ getPortsTCPUDP#:
 	;; get one byte at the start of the ip header
 	xbuf_extract (headerLength, $$ip_header, 6, IP_HEADER_VERSION_LENGTH, 1)	
 
+	;; FIX ME : comment is incorrect!
 	;; most sig. four nibbles (16 bits) are version, least
 	;;  sig 2 bytes are the header
 	;;  length (in words), so grab the lower 16 bits
@@ -494,7 +516,7 @@ getPortsTCPUDP#:
 		;; load the remainder with the part of the offset
 		;;  the we need to remove to make it quad-word
 		;;  aligned.  Mask it to get the last 3 bits
-		alu[remainder, ipPayloadByteOffset, and, 0x3]
+		alu[remainder, ipPayloadByteOffset, and, 0x7]
 
 		;; divide the byte offset by 8 to get a quad-word
 		;;  sdram address
@@ -538,13 +560,33 @@ getPortsTCPUDP#:
 
 		;; put the upper 16 into the lower 16 of ports
 		alu_shf[ports, ports, or, twoPorts, >>16]
+	.else
+		alu[ports, --, B, twoPorts]
 	.endif
+
 	
 	.endlocal //info
 
 	.endlocal // twoPorts
 
 	.endlocal //headerLength	
+
+
+	;;;;;; debug
+
+	.local t
+	immed32 (t, 0xffff)
+	alu[t, t, and, ports]
+
+	.if (ports < 5) && (ports > 0)
+		nop
+		nop
+		nop
+		nop
+		nop
+		nop
+	.endif
+	.endlocal // t
 
 	br[endGetPorts#]
 
@@ -1651,15 +1693,38 @@ passUnlock#:
 pass#:
 	; We passed
     immed32[dl_next_block, PASS_PACKET]
+	
+	.local scrAddr
+	immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
+	
+	.if (data_collection == DATA_GOOD)
+		scratch[incr, --, scrAddr, 9, 1], no_signal
+	.else
+		scratch[incr, --, scrAddr, 11, 1], no_signal
+	.endif
+
+	.endlocal //scrAddr
     br[end#]
 
 drop#:
     immed32[dl_next_block, DROP_PACKET]
+
+	.local scrAddr
+	immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
+	
+	.if (data_collection == DATA_GOOD)
+		scratch[incr, --, scrAddr, 10, 1], no_signal
+	.else
+		scratch[incr, --, scrAddr, 12, 1], no_signal
+	.endif
+
+	.endlocal //scrAddr
+
     br[end#]
 
 end#:
 
-
+.endlocal // data_collection
 #endm
 
 
@@ -1681,7 +1746,7 @@ end#:
 
 .endlocal
 
-	dwardIt()
+//	dwardIt()
 #endm
 
 #endif

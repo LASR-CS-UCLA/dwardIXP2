@@ -444,6 +444,12 @@ typedef struct _scratch_memory_patched_vars
 
   uint32_t numEntriesLock;	/* offset 8 */
   //  uint32_t debugErrors;
+
+  uint32_t goodPassed;		/* offset 9 */
+  uint32_t goodDropped;
+  uint32_t badPassed;		/* offset 11 */
+  uint32_t badDropped;
+
 } scratchStorageArea_t;
 
 scratchStorageArea_t * scratchStorageArea;

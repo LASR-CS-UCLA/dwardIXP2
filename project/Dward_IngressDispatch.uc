@@ -67,6 +67,8 @@ nop
 		br[DL_Drop#]
 	.endif
 
+    Counter()
+
 	// since our code is more than 1024 instructions,
 	//  we need it to span multiple segments
 	//  We have to explicitely tell the assembler
@@ -78,10 +80,8 @@ nop
     br[FarEntry#]
 .segment 1
     FarEntry#:
-
-    Counter()
-
- 
+	
+	dwardIt()
 
     nop
     br[NearReturn#]
@@ -90,12 +90,12 @@ nop
     NearReturn#:
 	// End segment hack
 
-	.if (dl_next_block == PASS_PACKET)
+	.if (dl_next_block == PASS_PACKET)		
 		br[DL_MESink#]
-	.else
+	.else		
 		br[DL_Drop#]
 	.endif
-
+	
 DL_MESink#:
 
 	; we are going to send packets inbound on port 1 to 
@@ -131,7 +131,7 @@ nop
 
 
 
-//#ifdef UNDEF
+#ifdef UNDEF
 
 testing#:
 
@@ -231,6 +231,7 @@ unlockIP (ipToLock)
 .endlocal
 .endlocal
 
+#endif
 
 //testMath ()
 

@@ -296,6 +296,14 @@ IMPORTANT NOTE:
    scratchStorageArea->lock = 0;
    scratchStorageArea->numEntriesLock = 0;
 
+   /*
+    * for data collection
+    */
+   scratchStorageArea->goodPassed = 0;
+   scratchStorageArea->goodDropped = 0;
+   scratchStorageArea->badPassed = 0;
+   scratchStorageArea->badDropped = 0;
+
    return 0;
 }
 
@@ -594,11 +602,12 @@ my_tick(ix_event *bev)
 		  connectionEntries[i].peerPort,
 		  connectionEntries[i].localPort,
 		  connectionEntries[i].state);
-	  printf ("  sent: %u   recv: %u  time_hi: %u,  time_lo: %u\n",
+	  printf ("  sent: %u   recv: %u  time_hi: %u,  time_lo: %u     "
+		  "entryNum: %u\n",
 		  connectionEntries[i].packetsSent,
 		  connectionEntries[i].packetsRecv,
 		  connectionEntries[i].timeStamp_hi,
-		  connectionEntries[i].timeStamp_lo);
+		  connectionEntries[i].timeStamp_lo, i);
 
 	} //if
     } //for
@@ -624,6 +633,12 @@ my_tick(ix_event *bev)
 	  scratchStorageArea->currIPLock1,
 	  scratchStorageArea->currIPLock2
 	  );
+  printf ("goodPassed: %u   goodDropped: %u   "
+	  "badPassed: %u   badDropped:  %u\n",
+	  scratchStorageArea->goodPassed,
+	  scratchStorageArea->goodDropped,
+	  scratchStorageArea->badPassed,
+	  scratchStorageArea->badDropped);
 
   fflush (stdout);
 
