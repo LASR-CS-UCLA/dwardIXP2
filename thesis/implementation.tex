@@ -352,7 +352,8 @@ something that probably didn't need need fixing.
 
 \fixme{we want to argue that since it worked fine with the
 original dward it will work fine with this dward.  Since we have
-a much larger table we get lucky.}
+a much larger table we get lucky.  might have to do two hash
+table accesses in this region instead of one.}
 
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -373,22 +374,432 @@ to the hash unit, which returns another 48 bit hash value.  This
 value is converted into a flow table index as described in
 \fixme{what section?}.
 
-For each connection, \dward{} must track the 
-
-explain what dward tracks for each connection....
-
-The \conntable{} consists of an array of buckets in SDRAM.  E
-
-
-
-
-
-
+For each connection, \dward{} must track the packets sent and
+packets received for this connection over a given time interval.
+The timestamp records the last time that this connection was
+updated.  Please note that this is different from how timestamps
+in the \flowhash are recorded.  This information is used by the
+flow classifier to determine when the flow is \state{GOOD},
+\state{BAD}, or \state{UNKNOWN}.  This information is stored in
+the state field, which also records if this bucket is empty or
+deleted.
 
 
- 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                      Flow Classification
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-  Addition and Below we discuss their design 
+\section{Flow Classification}
+
+After a given time interval, every flow's behavior must be
+checked.  This process is called flow classification, and it uses
+the statistics gathered for the flow and for each protocol that
+composes this flow.  Each protocol is checked individually
+against models associated with that protocol.  The time interval
+is called the observation interval, and in the current
+implementation is one second.  These statistics are reset after
+the flow has been checked, so they represent a snapshot of what
+the flow is currently doing.  The flow's previous history is
+represented in the state field of the flow.  The statistics have
+nothing to do with this history.  The current state combined with
+the most recent behavior allows the \proj{} to classify and rate
+limit bad flows while letting good flows pass.
+
+\subsection{Current Behavior}
+
+The first step in classifying a flow involves finding its current
+behavior.  The current behavior is defined as the behavior over
+the last observation interval.  The current implementation
+classifies IP packets only.  Each protocol using IP has a certain
+behavior that represents normal operation.  \dward{} uses models
+of three very common protocols, TCP, UDP, and ICMP, to determine
+if the flow is misbehaving.  A misbehaving flow is one in which
+the data collected over the previous observation interval doesn't
+match what the behavior of a correctly behaving flow, as defined
+by the protocol models.  \dward{} also collects data concerning
+packets that don't fall into the above catagories, and this
+currently isn't used for any flow classification.
+
+\subsubsection{TCP Behavior}
+
+During a TCP session, the data flow is controlled by the constant
+flow of acknowledgments from the receiver.  In normal operation,
+the ratio of the number of packets sent to the host and
+acknowledgements recieved from the host should be constant.  We
+define the maximum allowed ratio as ${\mathit{TCP}}_{rto}$.  Any
+flows that have a packets sent to packets recieved ratio larger
+than this for a given observation period are classified as
+attack.  We have found that ${\mathit{TCP}}_{rto} = 3$ reduces
+the false positives while quickly identifying flows that are
+misbehaving.
+
+The astute reader will notice that TCP acknowledgements will not
+always be flowing into our network.  If someone is sending data
+from the core into a machine in the local subnet, the
+acknowledgements will flow the other way.  This is a weakness in
+this classification approach, and is discussed here\fixme{icnp
+ref}.  In general, this is a problem only in very limited cases,
+and \dward{} raises the bar enough that it hopefully won't be an
+issue.  This will be addressed in future work on \dward{}.
+
+\fixme{do I need to say the above?}
+
+
+\subsubsection{UDP Behavior}
+
+The UDP protocol is used for unreliable message delivery and in
+general does not require any reverse packets for its proper
+operation. Many applications that communicate through UDP packets
+generate a relatively constant packet rate, but the maximum rate
+depends heavily on the underlying application.  UDP traffic also
+usually occupies a small percentage of all network traffic and is
+conducted via a few connections. We use this observation to
+define the UDP flow model as a set of thresholds: $n_{conn}$---an
+upper bound on the number of allowed connections per destination
+and $p_{conn}$---a lower bound on the number of allowed packets
+per connection.  The model classifies a flow as an attack when at
+least one of these thresholds has been breached.  The first two
+thresholds help identify a UDP attack through spoofed
+connections, while the third identifies a UDP attack through a
+few very aggressive, non-spoofed connections.
+
+\subsubsection{ICMP Behavior}
+
+The ICMP protocol specifies many different message types. During
+normal operation the ``timestamp,'' ``information request,'' and
+``echo'' messages should be paired with the corresponding
+reply. Using this observation, the normal ICMP flow model defines
+${\mathit{ICMP}}_{rto}$---the maximum allowed ratio of the number
+of ICMP packets sent and received in the aggregate flow to the
+peer.  The frequency of other ICMP messages, such as
+``destination unreachable,'' ``source quench,'' ``redirect,''
+etc., is expected to be so small that a predefined rate limit can
+be used to control that portion of the traffic.
+
+The original \dward{} implementation set ${\mathit{ICMP}}_{rto} =
+1.1$ It is much easier to calculate these ratios on the \ixp{} if
+we use powers of 2, so ${\mathit{ICMP}}_{rto}$ becomes $1
+\frac{1}{8} = 1.125$.  This allows us to use shifts instead of
+floating point to calculate the ratio.
+
+\subsection{Classification}
+
+After the current behavior of the flow has been determined,
+\proj{} uses the previous state of the flow to determine if this
+flow must be rate limited and what this rate limit should be.
+The rules used are best explained by the state transition diagram
+\fixme{diagram here}.  A prose explanation follows.
+
+Normal flows have no rate limit, since they are behaving
+correctly.  Once a flow is flagged as attack, a rate limit is
+chosen that is one half of the previous sending rate.  The flow
+is now marked as attack so that the rate limit is actually
+observed and so that future classification sweeps know to treat
+it differently from normal flows.
+
+When a flow has been marked as attack, it must show good behavior
+for a given period of time before we allow it to return to
+normal.  While the flow is still behaving like an attack,
+\dward{} reduces the rate limit during each subsequent
+observation interval as follows:
+
+\begin{equation}\label{expdec}
+    rl=min(rl,rate)*f_{dec}*\frac{B_{sent}}{B_{sent}+B_{dropped}}
+\end{equation}
+
+We never want the rate limit to reach zero, though, because then
+we will never allow the flow to prove itself good because all
+packets will be dropped.  For this reason we put a lower limit on
+the rate limit.  \proj{} sets that limit at 2000 Bps.
+
+This reduction happens until the flow is normal for an
+observation interval.  Since this flow has been attacking up
+until this point, \dward{} doesn't have enough information to
+know if it will be good in the future.  Instead of declaring it
+normal, \dward{} put it into the suspicious category.  We will
+slowly release the rate limit, allowing the machines to send more
+packets for this flow.  If the flow behaves, we can conclude that
+it is now good and remove the rate limit entirely.
+
+Suspicious flows recover in two phases.  The first involves
+slowly removing the rate limit, and is called
+\state{SUSPICIOUS\_SLOW}.  For each observation interval in which
+the flow remains normal, the rate limit is recalculated as
+follows:
+
+\begin{equation}\label{lininc}
+    rl=rl+rate_{inc}*\frac{B_{sent}}{B_{sent}+B_{dropped}}
+\end{equation}
+
+This continues until the flow has been normal for \fixme{how
+many} observation intervals.  At this point the flow moves into
+the \state{SUSPICIOUS\_FAST} phase.  The rate limit is then
+released according to the function:
+
+\begin{equation}\label{expinc}
+    rl=rl*(1 + f_{inc}*\frac{B_{sent}}{B_{sent}+B_{dropped}})
+\end{equation}
+
+When the allowed rate increases above \fixme{what level}, we then
+declare that the flow has proved itself good and set the history
+back to \state{NORMAL}.
+
+If, at any point during the recovery period, the flow is
+classified as attack, the history is moved back to attack and the
+rate limit is determined accordingly.  Flow must be good for the
+entire suspicious process before they are returned back to
+normal.
+
+To conclude, this process generates a new rate limit and,
+possibly, a new state for the flow.  These are stored in the flow
+data structure and used to control the flow of each packet seen
+by \dward{}.  This classification process doesn't take place for
+every packet, but after a given time interval.
+
+\fixme{gets confusing about interval vs. histoyr.  fix this}
+
+\fixme{move constants into place...}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                        Connection Classification
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Connection Classification}
+
+Connection classification uses many of the same principles as
+flow classification.  After every observation interval both are
+classified as \state{NORMAL} or as \state{ATTACK}.  The
+difference lies in what we do with this information.  While flow
+classification is concerned with rate limits, connection
+classification only tracks whether a connection is behaving or
+misbehaving.  Behaving, or \state{GOOD}, connections are given
+preferential treatment.  All of their traffic is passed,
+regardless of the rate limit.  Misbehaving, or \state{BAD},
+connections, have to compete with everyone else in their flow.
+
+Connection classification proceeds on a protocol by protocol
+basis.  Since the connection can only be of one type, only that
+protocol test is used.  
+
+Again, if any of the protocol tests concludes that the
+connection is bad, the connection is declared \state{BAD}.  No
+previous history is incorporated into the calculation.  The
+connection can also be classified as \state{UNKNOWN}, which means
+that we don't have enough information to classify this
+connection.  In one observation interval, \dward{} must have seen
+at least three packets leave the local subnet or one packet enter
+into the subnet to be classified.  Once a flow has been
+classified as \state{GOOD} or \state{BAD} it can't be classified
+as \state{UNKNOWN}.
+
+TCP and UDP connection classification uses the same models as the
+respective flow classification.  UDP flow traffic is much harder
+to classify, since it often doesn't have a guaranteed amount of
+return traffic.  Currently, we don't have good classification
+models for UDP traffic and therefore always leave these entries
+as unknown.  Hopefully, future research will yeild better models
+that we can then use to classify UDP flows.  We still collect
+statistics for these so that future incorporation will be that
+much easier.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                  Calculating Rate Limits
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Calculate the Rate Limits}
+
+In the previous sections I listed equations used to calculate the
+rate limit.  By now the reader should realize that stuff isn't
+exactly as easy as it may seem on the \ixp{}, and calculating the
+rate limits is no exception.  The addition is no problem, and the
+constants have been judiciously chosen to make the calculations
+easier in hardware.  The sticking point is the factor
+$\frac{B_{sent}}{B_{sent}+B_{dropped}}$.  This will be a
+fraction, always between 0 and 1, that tells us how to scale the
+final result.  There is no floating point support on the \ixp{},
+so I need a way to approximate this that isn't too inefficient.
+
+The answer is to mimick division, but only to the accuracy that
+we need.
+
+\fixme{explain this!}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{1.0in}
+
+
+\dward{} is
+concerned only with good connections, because
+
+
+
+the
+connection is 
+
+happen much like flow classification
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%5 important....
+
+explain the packet  driven nature of this beast and why the
+ratios still work
+
+explain how the rate limits are used.... actually handling
+packets.... maybe move this before this entire section.....
+
+
+
+
+
+
+
+
+
+
+
+
+
+when the flow is classified as suspicious, the
+flow
+
+
+Throughout the entire suspicious period, the flow's history is
+still classified as attack.  The flow might not currently be
+attacking but \dward{} doesn't have enough information to know if
+it will do so in the future.  If the flow ever starts attacking
+again the flow state will move back to attack
+
+
+
+
+when do we rate limit????????
+
+
+
+
+
+
+oves normal,
+increasing the rate limit
+
+
+
+
+then we will release the rate limit even more until
+the flow has proved itself good.
+
+
+
+
+more packets to flo start allowing more packets 
+
+for
+the flow
+
+
+
+
+
+
+
+The original \dward{} implementation used an 
+
+
+
+
+  An
+attacker can still get enough traffic past the thresholds to
+perpetrate an attack if he chooses to spoof a small number of
+addresses consistently and distributes the attack sufficiently so
+that each source network sees only a small portion of the traffic.
+
+
+
+
+
+This case is discussed
+
+and received
+in the aggregate TCP flow to the peer. The flow is classified as
+an attack flow if its packet ratio is above the threshold;
+otherwise, it is considered a compliant flow.
+
+
+
+\dward{} uses models of given
+behavior for 
+
+time period
+
+
+
+The classification behavior is best described by the state
+transistion diagram given in \fixme{diagram here}.  The
+transistions refer to 
+
+
+%In the discussion below the source network is the local network
+%and the destination network is everything else.  This is
+%different from the standard notation on IP packets, which define
+%a source address and a destination address.  In 
+
+  Since a flow is
+denoted by its local network address
+
+
+
+
+tells the
+classification algorithm how to respond
+
+
+since packet based, do this whenever we need to
+
+state transition machine
+
+
+
+
+
 
 
 
