@@ -1,0 +1,10 @@
+number of numbers: 120
+sum of the squares: 650
+sum of the numbers: 266
+average is: 2.21666666666667
+standard deviation is: 0.709264094365107
+standard error is: 0.0647466572853736
+90% confidence interval: delta = 0.10650825123444  
+90%  actual = (2.11015841543223, 2.32317491790111)
+95% confidence interval: delta = 0.126903448279332  
+95%  actual = (2.08976321838733, 2.343570114946)
