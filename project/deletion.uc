@@ -6,6 +6,11 @@
 
 #include "signalHelpers.uc"
 
+#include "DwardControlBlock.h"
+#include "DwardImportVars.h"
+
+#include "flowHash.uc"
+
 // clean the connection entry hash table.  Remove enough 
 //  stuff to get it below the level specified in the 
 //  defines.
@@ -14,13 +19,6 @@
 //                   cleaning it
 #macro cleanConnEntries (numOfUsedEntries, $currentTime_lo, $currentTime_hi)
 	
-	;; for each entry, check if it is too old
-	.local $currentTime_lo $currentTime_hi
-
-	; Read current time
-	csr[read, $currentTime_lo, cycle_cnt], sig_done
-	waitForFBI ()
-
 	.local currentEntry
 	immed32 (currentEntry, 0)
 
@@ -28,75 +26,246 @@
 	//  as the bucket address
 	.local bucketAddress
 	immed32 (bucketAddress, _CONN_TABLE_LOCATION)
-			
+
+	;; we need to use three passes to remove as much as possible
+	;;  remove different things on each pass
+	.local pass
+	alu[pass, --, B, 0]
+
+	.while (pass < 3)
+					
 	.local upperLimit
 	immed32 (upperLimit, CONN_TABLE_SIZE)
-	.while (currentEntry < 	upperLimit)
-		
-		.local $$connState $$peerIP $$localIP $$ports $$sent $$recv $$timeStamp_hi $$timeStamp_lo
+
+	.local entriesThresh
+	immed32 (entriesThresh, FLOW_TABLE_STOP_CLEANING_THRESH)
+
+	.while (currentEntry < 	upperLimit) && (numOfUsedEntries > entriesThresh)
+
+		;; register allocation trick.  We need the first two throughout this
+		;;  macro and need the other only through the time check below.  We 
+		;;  use two locals but make sure they are all contiguous.  We then
+		;;  endlocal the second set, keeping the first set contiguous for use
+		;;  later on.				
+		.local $$connState $$peerIP
+		.local $$localIP $$ports $$sent $$recv $$timeStamp_hi $$timeStamp_lo
 		.xfer_order $$connState $$peerIP $$localIP $$ports $$sent $$recv $$timeStamp_hi $$timeStamp_lo
 		
 		sdram[read, $$connState, bucketAddress, 0, 4], sig_done
 		waitForSdram()
 
+		.local entryTime_hi entryTime_lo
+
 		.local state
 		immed32 (state, CONN_ENTRY_MASK)
 		alu[state, state, and, $$connState]
+	
+		.if (pass == 0)
+			;; delete if too old	
+			.if (state == CONN_ENTRY_UNKNOWN)
+				;; delete if older than DELETE_TRANS_CONNS_TIME
+				immed32 (entryTime_lo, DELETE_TRANS_CONNS_TIME_LO)
+				immed32 (entryTime_hi, DELETE_TRANS_CONNS_TIME_HI)
+			.elif (state == CONN_ENTRY_BAD)
+				;; delete if older than DELETE_GOOD_CONNS_TIME
+				immed32 (entryTime_lo, DELETE_GOOD_CONNS_TIME_LO)
+				immed32 (entryTime_hi, DELETE_GOOD_CONNS_TIME_HI)
+			.else
+				;; must be good, so don't do anything to it
+				br[connLeaveIt#]
+			.endif
+		.elif (pass == 1)
+			;; delete all bad connections
+			.if (state == CONN_ENTRY_BAD)
+				br[connRemoveIt#]
+			.else
+				br[connLeaveIt#]
+			.endif
+		.elif (pass == 2)
+			;; delete all unknown connections
+			.if (state == CONN_ENTRY_UNKNOWN)
+				br[connRemoveIt#]
+			.else
+				br[connLeaveIt#]
+			.endif
+		.endif
+
+		;; add in the time that we read, so that we can 
+		;;  compare the result against the current time
+		alu[entryTime_lo, entryTime_lo, +, $$timeStamp_lo]
+		alu[entryTime_hi, entryTime_hi, +carry, $$timeStamp_hi]
+
+		.if ($currentTime_hi > entryTime_hi)
+			;; The entry isn't old enough
+			br[connLeaveIt#]
+		.elif ($currentTime_hi < entryTime_hi)
+			;; Entry is old so remove it
+			br[connRemoveIt#]
+		.else
+			;; equal, so check lo bits
+			;; this is unneeded in the current implementation
+			;;  because DELETE_TRANS_CONNS_TIME is > 17 s
+			;;  and therefore the difference will show in the
+			;;  high bits.  We put it in anyhow for completeness
+			.if ($currentTime_lo > entryTime_lo)
+				;; The entry isn't old enough
+				br[connLeaveIt#]
+			.elif ($currentTime_lo < entryTime_lo)
+				;; Entry is old so remove it
+				br[connRemoveIt#]
+			.else
+				;; they are equal, which should never happen,
+				;;  but if it does leave it
+				br[connLeaveIt#]
+			.endif
+		.endif // time check
+
+		.endlocal // state
+		.endlocal // entryTime_hi ...
+
+		.endlocal // $$localIP ports.....
+
+connRemoveIt#:
+		;; record that we are deleting this entry
+		alu[numOfUsedEntries, numOfUsedEntries, -, 1]
+
+		;; lookup the flow entry for this connection.  We need
+		;;  to reduce the per protocol connection stats
+		.local flowTableEntriesAddress
+
+		.local offsetToProtocolInfo
+
+		.local addressToLock
+
+		.local outError lookupAddress flowTableEntryIndex
+
+		alu[lookupAddress, --, B, $$peerIP]
+
+		tableLookupNoAdd (flowTableEntryIndex, outError, lookupAddress)
+
+		.if (outError != ERROR_OK)
+			;; we shouldn't get an error because the entry
+			;;  should already exist.  Flows are added
+			;;  before connections and we are working in 
+			;;  the reverse here.  If we do get an error
+			;;  spin forever so that it will get noticed
+			.while (1)
+			.endw
+		.endif
+
+		;; now, we have the index of the entry in the flow 
+		;;  entries data structure.  We need to read
+		;;  these values into registers
+
+		immed32[flowTableEntriesAddress, _FLOW_TABLE_ENTRIES_LOCATION]
+		alu_shf[flowTableEntriesAddress, flowTableEntriesAddress, +, flowTableEntryIndex, <<4]
+
+		.endlocal // outError ...
 		
-		.if (state == CONN_ENTRY_UKNOWN)
-			;; delete if older than DELETE_TRANS_CONNS_TIME
-			
-			
-			
-					
+		;; figure out the offset to the correct protocol
+		;;  fields
+		.local IPtype
+		immed32 (IPtype, CONN_TYPE_MASK)
+		alu[IPtype, IPtype, and, $$connState]
+
+		.if (IPtype == CONN_TYPE_TCP)
+			immed32[offsetToProtocolInfo, 3]
+		.elif (IPtype == CONN_TYPE_UDP)
+			immed32[offsetToProtocolInfo, 5]
+		.elif (IPtype == CONN_TYPE_ICMP)
+			immed32[offsetToProtocolInfo, 7]
+		.else // CONN_TYPE_OTHER
+			immed32[offsetToProtocolInfo, 9]
+		.endif
+		
+		.endlocal // IPtype
 
 
+		;; lock the data structure
+		;;  we don't have to do it before because these 
+		;;  are all reads.  We are now getting ready to
+		;;  change stuff
+		
+//		.local addressToLock
+		alu[addressToLock, --, B, $$peerIP]
 
+		lockIP (addressToLock)
 
-			;; convert the index into an address
-	alu_shf[relativeBucketAddress, --, B, freeBucketIndex, <<2]
+//		.endlocal //addressToLock
+
+		;; now in a critical section
+
+		.local $$conns $$junk
+		.xfer_order $$conns $$junk
+
+		sdram[read, $$conns, flowTableEntriesAddress, offsetToProtocolInfo, 1], sig_done
+		waitForSdram()
+
+		;; decrement is by 1 because have one less connection
+		alu[$$conns, $$conns, -, 1]
+
+		;; write it back out
+		sdram[write, $$conns, flowTableEntriesAddress, offsetToProtocolInfo, 1], sig_done
+		waitForSdram()
+	
+		immed32 ($$connState, CONN_ENTRY_DELETED)
+		;; reset to zero for completeness.  Doesn't matter
+		immed32 ($$peerIP, 0)
+
+		;; write out only the state info
+		sdram[write, $$connState, bucketAddress, 0, 1], sig_done
+		waitForSdram()		
+
+		;; unlock this ip
+		unlockIP (addressToLock);
+				
+		;; end of critical section	
+
+		.endlocal // conns ...
+
+		.endlocal //addressToLock
+
+		.endlocal // offsetToProtocolInfo
+
+		.endlocal // flowTableEntrieAddress
+
+connLeaveIt#:
+		;; advance to the next entry
+		
+		;; each connection entry is 32 bytes, doing 8 bytes 
+		;;  reads, so advance by 4
+		alu[bucketAddress, bucketAddress, +, 4]
+
+		;; for loop counter
+		alu[currentEntry, currentEntry, +, 1]
+
+		.endlocal // $$connState ...
+
 	.endw
 
+	// move to the next pass
+	alu[pass, pass, +, 1]
 	
-	  /* used buckets - current state of the flow (good, bad, transient)
-     empty buckets - whether the entry is empty or deleted - 4 bytes */
-  uint32_t state;		/* offset 0 */
-
-  /* uniquely identifies the flow - 12 bytes */
-  uint32_t peerIP;		
-  uint32_t localIP;		/* offset 1 */
-  uint16_t peerPort;		
-  uint16_t localPort;
-
-  /* number of packets sent and received - 8 bytes */
-  uint32_t packetsSent;		/* offset 2 */
-  uint32_t packetsRecv;
-  
-  /* time when last updated - 8 bytes */
-  uint32_t timeStamp_hi;	/* offset 3 */
-  uint32_t timeStamp_lo;
+	.endw // pass < 3
 		
+	.endlocal // entriesThresh
+
+	.endlocal // upperLimit
 	
-// number of entries in the connection hash table.
-//  this is chosen such that we use 25*10^6 B of memory
-#define CONN_TABLE_SIZE 781250
+	.endlocal // pass
 
-
-
-	#define DELETE_TRANS_CONNS_TIME_HI 19
-#define DELETE_TRANS_CONNS_TIME_LO 2275621376
-
-
-
-
-	#define DELETE_GOOD_CONNS_TIME_HI 19
-#define DELETE_GOOD_CONNS_TIME_LO 2275621376
-
-
-
+	.endlocal // bucketAddress
+	
+	.endlocal // currentEntry
+		
 
 #endm
 
 #macro cleanFlowEntries (limit)
+
+	
+
+
+
 
 #endm

@@ -382,8 +382,8 @@ connectionEntry_t * connectionEntries;
 // Good connections are deleted after this long
 // (6, 2190196224) = 120 s
 // (19, 2275621376) = 360 s
-#define DELETE_TRANS_CONNS_TIME_HI 19
-#define DELETE_TRANS_CONNS_TIME_LO 2275621376
+#define DELETE_GOOD_CONNS_TIME_HI 19
+#define DELETE_GOOD_CONNS_TIME_LO 2275621376
 
 
 /***************************************************************************/
@@ -417,6 +417,14 @@ typedef struct _scratch_memory_patched_vars
   // 0 if we don't need to clean the entries, 1 if we do
   uint32_t connCleanEntries;
 
+  // 0 if not working on anything, set to the ip
+  //  address that we are working on
+  // must use bts ops to change this, except on the initial
+  //  set (when no microcode is running)
+  uint32_t currIPLock1;		/* offset 5 */
+  uint32_t currIPLock2;
+
+  uint32_t lock;		/* offset 7 */
   //  uint32_t debugErrors;
 } scratchStorageArea_t;
 

@@ -71,4 +71,181 @@
 	nop
 #endm
 
+/////////////////////////////////////////////////////////////////
+//                                                             //
+//                   Synchronization Primitives                //
+//                                                             //
+/////////////////////////////////////////////////////////////////
+
+#macro down ()
+
+	.local scrAddr
+	immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
+
+	.local $lockVal
+		
+	alu[$lockVal, --, B, 0x1]
+
+tryAgain#:
+
+	scratch[bit_wr, $lockVal, scrAddr, 7, test_and_set_bits], sig_done
+	waitForScratch()
+
+	.if ($lockVal == 0x1)
+		br[tryAgain#]
+	.endif
+
+	;; at this point we have a critical section, because no one
+	;;  else is working on this ip
+
+	.endlocal //$lockVal
+	
+	.endlocal // scratchAddress
+	
+#endm
+
+#macro up ()
+
+	.local scrAddr
+	immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
+
+	.local $lockVal
+		
+	alu[$lockVal, --, B, 0x1]
+
+	scratch[bit_wr, $lockVal, scrAddr, 7, clear_bits], sig_done
+	waitForScratch()
+	
+	;; at this point we are out of the critical section.
+
+	.endlocal //$lockVal
+	
+	.endlocal // scratchAddress
+
+#endm
+
+#macro lockIP (ip)
+
+	.local scrAddress
+	immed32 (scrAddress, _SCRATCH_STORAGE_AREA_LOCATION)
+
+	.local $lockIP1 $lockIP2
+	.xfer_order $lockIP1 $lockIP2
+
+tryAgain#:
+	down ()
+
+	scratch[read, $lockIP1, scrAddress, 5, 2], sig_done
+	waitForScratch()
+
+	.if (ip == $lockIP1) || (ip == $lockIP2)
+		up ()
+		br[tryAgain#]
+	.endif
+
+	.if ($lockIP1 == 0)
+		alu[$lockIP1, --, B, ip]
+		alu[$lockIP2, --, B, $lockIP2]
+	.else
+		alu[$lockIP1, --, B, $lockIP1]
+		alu[$lockIP2, --, B, ip]
+	.endif
+
+	scratch[write, $lockIP1, scrAddress, 5, 2], sig_done
+	waitForScratch ()
+
+	up ()
+
+	;; at this point we have a critical section, because no one
+	;;  else is working on this ip
+
+	.endlocal //$lockIP
+	
+	.endlocal // scratchAddress
+
+#endm
+
+#macro unlockIP (ip)
+
+	.local scrAddress
+	immed32 (scrAddress, _SCRATCH_STORAGE_AREA_LOCATION)
+
+	.local $otherIP1 $otherIP2
+	.xfer_order $otherIP1 $otherIP2
+
+	down ()
+	scratch[read, $otherIP1, scrAddress, 5, 2], sig_done
+	waitForScratch()
+	
+	;; unlock only yours
+	.if ($otherIP1 == ip)
+		alu[$otherIP1, --, B, 0]
+		alu[$otherIP2, --, B, $otherIP2]
+	.else
+		alu[$otherIP1, --, B, $otherIP1]
+		alu[$otherIP2, --, B, 0]
+	.endif
+	
+	scratch[write, $otherIP1, scrAddress, 5, 2], sig_done
+	waitForScratch()
+	
+	up ()
+
+	;; at this point we are out of the critical section.
+
+	.endlocal //$lockIP
+	
+	.endlocal // scratchAddress
+
+#endm
+
+
+/////////////////////////////////////////////////////////////////
+//                                                             //
+//                     Timing Functions                        //
+//                                                             //
+/////////////////////////////////////////////////////////////////
+
+// sleep a certain number of seconds.  spin lock
+//  time is modified
+#macro spinSleep (time)
+
+sleepStart#:
+
+	.local cycleCounter
+	alu[cycleCounter, --, B, 0]
+	
+	;; one second
+	.local limit
+	immed32 (limit, 233000000)
+
+secondStart#:
+	alu[--, limit, -, cycleCounter]
+	br<=0[secondEnd#]
+	;; five stage pipeline, so add some nops so that we
+	;;  don't have to guess how many instructions
+	;;  the above branch will take
+	nop
+	nop
+	nop
+	nop
+	alu[cycleCounter, cycleCounter, +, 7]
+	br[secondStart#]
+
+secondEnd#:
+	alu[time, time, -, 1]
+
+	.if (time == 0)
+		br[sleepDone#]
+	.endif
+
+	br[sleepStart#]
+sleepDone#:
+
+	.endlocal // limit
+	.endlocal // cycleCounter
+
+#endm // spinSleep
+
+
 #endif // SIGNAL_HELPERS_UC

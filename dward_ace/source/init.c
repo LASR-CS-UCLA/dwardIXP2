@@ -288,6 +288,12 @@ IMPORTANT NOTE:
 
    initConnTable ();
 
+   /*
+    * initialize the lock to unlocked.
+    */
+   scratchStorageArea->currIPLock1 = 0;
+   scratchStorageArea->currIPLock2 = 0;
+   scratchStorageArea->lock = 0;
 
    return 0;
 }
@@ -645,6 +651,10 @@ my_tick(ix_event *bev)
 	  scratchStorageArea->flowEntriesNumberOfEntriesUsed);
   printf ("connNumberOfEntriesUsed is %d\n",
  	  scratchStorageArea->connNumberOfEntriesUsed);
+  printf ("currIPLock1 is %u  currIPLock2 is %u\n",
+	  scratchStorageArea->currIPLock1,
+	  scratchStorageArea->currIPLock2
+	  );
 
   fflush (stdout);
 

@@ -46,6 +46,10 @@ PATH = ..\..\microace\include\Debug_h.uc
 # End Source File
 
 # Begin Source File
+PATH = .\deletion.uc
+# End Source File
+
+# Begin Source File
 PATH = .\DispatchLoop_h.uc
 # End Source File
 
@@ -111,6 +115,10 @@ PATH = ..\interface_ace\include\FastIngressImportVars.h
 
 # Begin Source File
 PATH = ..\..\microace\include\ixpblocks\field.uc
+# End Source File
+
+# Begin Source File
+PATH = .\flowHash.uc
 # End Source File
 
 # Begin Source File

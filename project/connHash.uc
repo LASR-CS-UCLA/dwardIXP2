@@ -359,7 +359,7 @@ addEntry#:
 	.local startingLocation
 	immed32 (startingLocation, _SCRATCH_STORAGE_AREA_LOCATION)
 
-	scratch[incr, --, startingLocation, 2, 1]
+	scratch[incr, --, startingLocation, 3, 1]
 	.endlocal //startingLocation
 	
 foundValidEntry#:

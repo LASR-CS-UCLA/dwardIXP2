@@ -21,8 +21,8 @@
 
 ; Do initialization
 ;initialize the variables for the dispatch loop
-DL_Init[]
-EthernetIngress_Init[]
+;;DL_Init[]
+;;EthernetIngress_Init[]
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
@@ -32,18 +32,27 @@ EthernetIngress_Init[]
 ///////////////////////////////////////////////////
 
 .local threadID
-DL_GetThreadID [threadID]
+;;DL_GetThreadID [threadID]
+
+;;#macro thread_id(out_tid, in_ueng_id)
+	.local	_thread_mask
+		immed[_thread_mask, 3]
+		local_csr_rd[ACTIVE_CTX_STS]
+		alu[out_tid, _thread_mask, and, 0]	// 0 here is replaced by ctx#
+		alu[threadID, --, B, out_tid]
+	.endlocal
+
 
 ;; the thread id is different for each microengine
 ;;  Since four threads per microengine, we can pull
 ;;  out the relative thread id by grabbing the first
 ;;  two bits.  In other words, threadID % 4
 
-.local mask
-immed32 (mask, 0x3)
-alu[threadID, threadID, and, mask]
+;;.local mask
+;;immed32 (mask, 0x3)
+;;alu[threadID, threadID, and, mask]
 
-.endlocal // mask
+;;.endlocal // mask
 
 .if (threadID != 0)
 	.while (1)
@@ -54,6 +63,10 @@ alu[threadID, threadID, and, mask]
 .endif
 .endlocal // threadID
 
+
+// testing
+br[testing#]
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;;        General Control Loop
@@ -63,11 +76,11 @@ alu[threadID, threadID, and, mask]
 .while (1)
 
 	// get the current time
-	.local $currentTime_lo, $currentTime_hi
-	.xfer_order $currentTime_lo, $currentTime_hi
+	.local $currTime_lo, $currTime_hi
+	.xfer_order $currTime_lo, $currTime_hi
 
 	; Read current time
-	csr[read, $currentTime_lo, cycle_cnt], sig_done
+	csr[read, $currTime_lo, cycle_cnt], sig_done
 	waitForFBI ()
 
 	.local scratchAddress
@@ -84,7 +97,7 @@ alu[threadID, threadID, and, mask]
 	immed32 (limit, CONN_TABLE_CLEANING_THRESH)
 
 	.if ($numConnEntries >= limit) || ($cleanEntries == 1)
-		cleanConnEntries (limit)
+		cleanConnEntries (limit, $currTime_lo, $currTime_hi)
 	.endif
 	.endlocal // limit
 
@@ -124,19 +137,19 @@ alu[threadID, threadID, and, mask]
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 	.local cycleCounter
-	alu[cycleCounter, --, B, $currentTime_lo]
+	alu[cycleCounter, --, B, $currTime_lo]
 	
 	;; Read current time again
-	csr[read, $currentTime_lo, cycle_cnt], sig_done
+	csr[read, $currTime_lo, cycle_cnt], sig_done
 	waitForFBI ()
 
-	.if ($currentTime_lo > cycleCounter)
-		alu[cycleCounter, $currentTime_lo, -, cycleCounter]
+	.if ($currTime_lo > cycleCounter)
+		alu[cycleCounter, $currTime_lo, -, cycleCounter]
 	.else
 		.local rest
 		immed32 (rest, 0xffffffff)
 		alu[rest, rest, -, cycleCounter]
-		alu[cycleCounter, rest, +, $currentTime_lo]
+		alu[cycleCounter, rest, +, $currTime_lo]
 		.endlocal //rest
 	.endif
 
@@ -163,8 +176,60 @@ sleepEnd#:
 
 	.endlocal // limit
 
-	.endlocal // $currentTime_lo ...
+	.endlocal // $currTime_lo ...
 .endw
+
+
+// testing area
+testing#:
+	;; wait 17 seconds
+	.local sleepTime
+	.local ipToLock
+
+	immed32 (sleepTime, 17)
+	spinSleep(sleepTime)
+
+	immed32 (ipToLock, 1)
+	lockIP (ipToLock)
+
+	immed32 (sleepTime, 9)
+	spinSleep(sleepTime)
+
+	immed32 (ipToLock, 1)
+	unlockIP (ipToLock)
+
+
+	immed32 (sleepTime, 13)
+	spinSleep(sleepTime)
+
+	immed32 (ipToLock, 4)
+	lockIP (ipToLock)
+
+.local addr
+immed32 (addr, _SCRATCH_STORAGE_AREA_LOCATION)
+
+.local $x
+immed32 ($x, 20)
+
+scratch[write, $x, addr, 3, 1], sig_done
+waitForScratch()
+
+.endlocal
+.endlocal
+
+	immed32 (sleepTime, 12)
+	spinSleep(sleepTime)
+
+	immed32 (ipToLock, 4)
+	unlockIP (ipToLock)
+
+	.while (1)
+		nop
+	.endw
+
+	.endlocal
+	.endlocal
+
 
 .endlocal // reg1
 .endlocal // default regs

@@ -47,7 +47,7 @@ EthernetIngress_Init[]
 Counter_Init[]
 
 // for testing stuff only
-//br[testing#]
+br[testing#]
 nop
 nop
 
@@ -156,10 +156,79 @@ DL_GetThreadID [threadID]
 ////////////////////////////////////////////////////
 
 
-.local m1 m2 m3 m4 m5 m6 m7 m8
+// test locking stuff
 
-//connLookup(m1, m2, m3, m4, m5, m6, m7, m8)
+.local sleepTime
+immed32 (sleepTime, 9)
+spinSleep (sleepTime)
 
+.local ipToLock
+
+;; grab the lock
+immed32 (ipToLock, 2)
+lockIP (ipToLock)
+
+;; wait 4 sec
+
+immed32 (sleepTime, 4)
+spinSleep (sleepTime)
+
+;; unlock
+immed32 (ipToLock, 2)
+unlockIP (ipToLock)
+
+immed32 (sleepTime, 4)
+spinSleep (sleepTime)
+
+immed32 (sleepTime, 6)
+spinSleep (sleepTime)
+
+immed32 (ipToLock, 3)
+lockIP (ipToLock)
+
+;; wait 6 sec
+immed32 (sleepTime, 6)
+spinSleep (sleepTime)
+
+immed32 (ipToLock, 3)
+unlockIP (ipToLock)
+
+immed32 (sleepTime, 6)
+spinSleep (sleepTime)
+
+immed32 (sleepTime, 4)
+spinSleep (sleepTime)
+
+
+immed32 (sleepTime, 6)
+spinSleep (sleepTime)
+
+;; lock ip.  we should have to wait on this one
+immed32 (ipToLock, 4)
+lockIP (ipToLock)
+
+.local addr
+immed32 (addr, _SCRATCH_STORAGE_AREA_LOCATION)
+
+.local $x
+immed32 ($x, 34)
+
+scratch[write, $x, addr, 3, 1], sig_done
+waitForScratch()
+
+.endlocal
+.endlocal
+
+;; wait six
+immed32 (sleepTime, 6)
+spinSleep (sleepTime)
+
+;; unlock
+immed32 (ipToLock, 4)
+unlockIP (ipToLock)
+
+;; done with test
+.endlocal
 .endlocal
 
 
