@@ -146,14 +146,20 @@ DL_GetThreadID [threadID]
 .endif
 .endlocal
 
+.local indexOut errorCode val temp
 
-.local indexOut errorCode val
+immed32[val, 0x0a010007]
 
-immed32[val, 0x0a010004]
-tableLookup (indexOut, errorCode, val)
+.while (1)
 
-immed32[val, 0x0a010001]
-tableLookup (indexOut, errorCode, val)
+	immed32 [temp, 3]
+	tableLookup (indexOut, errorCode, val)
+
+	alu[val, val, - , 1]
+	
+.endw
+
+	tableLookup (indexOut, errorCode, val)
 
 .endlocal //indexOut ...
 

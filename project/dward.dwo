@@ -270,42 +270,42 @@ ENABLED = FALSE
 # Begin Breakpoint
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
-LINE_NUMBER = 2606
-ENABLED = TRUE
-# End Breakpoint
-
-# Begin Breakpoint
-CHIP_NAME = IXAEDU
-MICROENGINE_NUMBER = 0
-LINE_NUMBER = 2660
+LINE_NUMBER = 2629
 ENABLED = FALSE
 # End Breakpoint
 
 # Begin Breakpoint
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
-LINE_NUMBER = 2725
+LINE_NUMBER = 2667
 ENABLED = FALSE
 # End Breakpoint
 
 # Begin Breakpoint
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
-LINE_NUMBER = 2838
-ENABLED = TRUE
-# End Breakpoint
-
-# Begin Breakpoint
-CHIP_NAME = IXAEDU
-MICROENGINE_NUMBER = 0
-LINE_NUMBER = 2758
+LINE_NUMBER = 2731
 ENABLED = FALSE
 # End Breakpoint
 
 # Begin Breakpoint
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
-LINE_NUMBER = 2742
+LINE_NUMBER = 2840
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2762
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2748
 ENABLED = FALSE
 # End Breakpoint
 
@@ -320,13 +320,20 @@ ENABLED = FALSE
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
 LINE_NUMBER = 3082
-ENABLED = TRUE
+ENABLED = FALSE
 # End Breakpoint
 
 # Begin Breakpoint
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
 LINE_NUMBER = 2034
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2084
 ENABLED = FALSE
 # End Breakpoint
 # End Location Breakpoint List
@@ -337,23 +344,7 @@ ENABLED = FALSE
 # Start Sdram Watches
 
 # Start Memory Watch
-MEMORY_WATCH_NAME = sdram[88115665]
-
-# Begin Chip 
-CHIP_NAME = IXAEDU
-# End Chip
-# End Memory Watch
-
-# Start Memory Watch
-MEMORY_WATCH_NAME = sdram[4457832]
-
-# Begin Chip 
-CHIP_NAME = IXAEDU
-# End Chip
-# End Memory Watch
-
-# Start Memory Watch
-MEMORY_WATCH_NAME = sdram[4457832:+100]
+MEMORY_WATCH_NAME = sdram[4096:+62]
 
 # Begin Chip 
 CHIP_NAME = IXAEDU

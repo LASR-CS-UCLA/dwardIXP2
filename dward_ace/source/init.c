@@ -275,6 +275,7 @@ IMPORTANT NOTE:
     */
    initFlowTableEntries ();
 
+   initFlowTable ();
    allocAndPatch (thisAce, RM_SCRATCH, (char **)&scratchStorageArea,
 		  sizeof (scratchStorageArea_t),
 		  _SCRATCH_STORAGE_AREA_LOCATION_STR);

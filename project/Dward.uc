@@ -233,7 +233,7 @@ alu[outHashValue1, --, B, $hashValue1]
 
 		// copy the allocated memory location into the 
 		// outgoing register
-		alu [$outMemoryLocation, --, B, $freeListHead]
+		alu [outMemoryLocation, --, B, $freeListHead]
 				
 		// freeListHead has the offset to the first free block
 		//  we need to save this and move freeListHead to the next free
@@ -338,6 +338,10 @@ immed32[mask, FLOW_TABLE_PTR_MASK]
 alu[hash1Value, hash, AND, mask]
 // remember that the B operand is shifted before the op
 alu_shf[hash2Value, mask, AND, hash, >>FLOW_TABLE_PTR_LENGTH]
+
+// for debugging only
+//immed32[hash1Value, 0]
+//immed32[hash2Value, 1]
 .endlocal //hash
 
 // load the first hash value as the first place to look
@@ -433,6 +437,49 @@ addEntry#:
 		br [endmacroTableLookup#]
 	.endif
 	.endlocal //errorVal
+
+	// zero the memory that we just allocated
+
+	// calculate the offset to the start of the entry 
+	//  that we want
+	.local chunkAddress
+	immed32[chunkAddress, _FLOW_TABLE_ENTRIES_LOCATION]
+	alu_shf[chunkAddress, chunkAddress, +, ptrToFlowTableEntry, <<4]
+
+	// allocate 8 bytes of registers to load zeros in memory.  I would 
+	//  like to use larger chunks but we don't have the registers at this
+	//  point to do it.
+	//  FIX ME gotto be a better way to do this
+	.local $$zero0 $$zero1 $$zero2 $$zero3
+	.xfer_order $$zero0 $$zero1 $$zero2 $$zero3
+
+	immed32[$$zero0, 0]
+	immed32[$$zero1, 0]
+	immed32[$$zero2, 0]
+	immed32[$$zero3, 0]
+	// FIX ME: there has to be a cleaner way to do this
+
+
+	// 128 bytes = 16 quad-words
+	//  we write 2 quad-words at a time
+	//  that translates into 8 calls
+	sdram[write, $$zero0, chunkAddress, 0, 2], ordered
+	sdram[write, $$zero0, chunkAddress, 2, 2], ordered
+	sdram[write, $$zero0, chunkAddress, 4, 2], ordered
+	sdram[write, $$zero0, chunkAddress, 6, 2], ordered
+
+	sdram[write, $$zero0, chunkAddress, 8, 2], ordered
+	sdram[write, $$zero0, chunkAddress, 10, 2], ordered
+	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
+	sdram[write, $$zero0, chunkAddress, 14, 2], sig_done
+
+	// wait for the last one to finish.  Since they are 
+	//  ordered when the last one finishes we know that the
+	//  rest have completed
+	waitForSdram ()
+	
+	.endlocal //zero ...
+	.endlocal // chunkAddress
 
 	// load this location into the hash bucket
 	.local temp
@@ -718,20 +765,22 @@ ip_packet#:
 		alu[$$received_bytes, $$received_bytes, +, totalLength]
 		alu[$$p_received_from, $$p_received_from, +, 1]
 		alu[$$p_received_bytes, $$p_received_from, +, totalLength]
+
+		alu[$$sent_to, $$sent_to, or, 0]
+		alu[$$sent_bytes, $$sent_bytes, or, 0]
+		alu[$$p_sent_to, $$p_sent_to, or, 0]
+		alu[$$p_sent_bytes, $$p_sent_to, or, 0]
 	.else
+		alu[$$received_from, $$received_from, or, 0]
+		alu[$$received_bytes, $$received_bytes, or, 0]
+		alu[$$p_received_from, $$p_received_from, or, 0]
+		alu[$$p_received_bytes, $$p_received_from, or, 0]
+
 		alu[$$sent_to, $$sent_to, +, 1]
 		alu[$$sent_bytes, $$sent_bytes, +, totalLength]
 		alu[$$p_sent_to, $$p_sent_to, +, 1]
 		alu[$$p_sent_bytes, $$p_sent_to, +, totalLength]
 	.endif
-
-
-this is wrong.  we need to initialize all of the outbound transfer
-regs.  with this code we trash the values that we don't want to change.
-trickyyyy!!!!!
-
-really two regs,n ot one
-
 
 	// FIX ME: We really need to decide if the packet is 
 	//  over the limits at this point... do this later
