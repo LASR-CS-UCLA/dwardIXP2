@@ -1,0 +1,10 @@
+number of numbers: 120
+sum of the squares: 19
+sum of the numbers: 19
+average is: 0.158333333333333
+standard deviation is: 0.365053268563492
+standard error is: 0.0333246516472027
+90% confidence interval: delta = 0.0548190519596484  
+90%  actual = (0.103514281373685, 0.213152385292982)
+95% confidence interval: delta = 0.0653163172285172  
+95%  actual = (0.0930170161048161, 0.223649650561851)

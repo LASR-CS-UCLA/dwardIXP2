@@ -1,0 +1,10 @@
+number of numbers: 120
+sum of the squares: 40
+sum of the numbers: 34
+average is: 0.283333333333333
+standard deviation is: 0.503046275759552
+standard error is: 0.0459216321170785
+90% confidence interval: delta = 0.0755410848325941  
+90%  actual = (0.207792248500739, 0.358874418165927)
+95% confidence interval: delta = 0.0900063989494739  
+95%  actual = (0.193326934383859, 0.373339732282807)

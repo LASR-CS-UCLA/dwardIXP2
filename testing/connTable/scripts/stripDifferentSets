@@ -1,0 +1,39 @@
+#!/usr/bin/perl
+
+# strip out the different connection sets
+# assume that the incoming list is sorted
+
+if ($#ARGV == 0)
+  {
+    $prefix = $ARGV[0];
+  }
+else
+  {
+    print "one arg needed: the name of the file name prefix\n";
+    print "the file is read on stdin\n";
+    exit (1);
+  }
+
+      
+$current = -1;
+
+while ($line = <STDIN>)
+{
+  ($section) = split (/[\s]+/, $line);
+
+  if ($current != $section)
+    {
+      $fname = sprintf "%s.section%02u", $prefix, $section;
+
+      open (OUTFILE, ">", $fname) or
+	die "couldn't open file";
+
+      $current = $section;
+
+    }
+      
+  printf OUTFILE $line;
+  
+}
+
+  

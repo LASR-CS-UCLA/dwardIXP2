@@ -1,0 +1,10 @@
+number of numbers: 120
+sum of the squares: 8
+sum of the numbers: 8
+average is: 0.0666666666666667
+standard deviation is: 0.249443825784929
+standard error is: 0.0227710017021324
+90% confidence interval: delta = 0.0374582978000079  
+90%  actual = (0.0292083688666588, 0.104124964466675)
+95% confidence interval: delta = 0.0446311633361796  
+95%  actual = (0.0220355033304871, 0.111297830002846)

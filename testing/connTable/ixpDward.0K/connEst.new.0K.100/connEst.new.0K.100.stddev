@@ -1,0 +1,10 @@
+number of numbers: 120
+sum of the squares: 1065
+sum of the numbers: 351
+average is: 2.925
+standard deviation is: 0.565132727772866
+standard error is: 0.0515893238309375
+90% confidence interval: delta = 0.0848644377018923  
+90%  actual = (2.84013556229811, 3.00986443770189)
+95% confidence interval: delta = 0.101115074708638  
+95%  actual = (2.82388492529136, 3.02611507470864)

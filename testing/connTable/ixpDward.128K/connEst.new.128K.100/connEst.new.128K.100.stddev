@@ -1,0 +1,10 @@
+number of numbers: 120
+sum of the squares: 1189
+sum of the numbers: 373
+average is: 3.10833333333333
+standard deviation is: 0.496585563847986
+standard error is: 0.045331852508494
+90% confidence interval: delta = 0.0745708973764726  
+90%  actual = (3.03376243595686, 3.18290423070981)
+95% confidence interval: delta = 0.0888504309166482  
+95%  actual = (3.01948290241669, 3.19718376424998)

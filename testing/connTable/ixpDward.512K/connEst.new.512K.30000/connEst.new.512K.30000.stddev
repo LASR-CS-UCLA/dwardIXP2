@@ -1,0 +1,10 @@
+number of numbers: 120
+sum of the squares: 23
+sum of the numbers: 23
+average is: 0.191666666666667
+standard deviation is: 0.393612189287318
+standard error is: 0.0359317124969429
+90% confidence interval: delta = 0.0591076670574711  
+90%  actual = (0.132558999609196, 0.250774333724138)
+95% confidence interval: delta = 0.0704261564940081  
+95%  actual = (0.121240510172659, 0.262092823160675)
