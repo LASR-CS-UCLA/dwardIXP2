@@ -41,7 +41,7 @@ ix_init(int argc, char **argv, ix_ace **acep)
   /* Set a timestamp value to represent an elapsed time of a specified
      number of seconds and nanoseconds */
   // ECK(ix_time_set(thisAce->tick->period, 0 , 666666666));
- ECK(ix_time_set(thisAce->tick->period, 10, 0));
+ ECK(ix_time_set(thisAce->tick->period, 2, 0));
  
   
   /* Initialize the microace portion */
@@ -558,6 +558,12 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].UDP_conns,
 		   flowTableEntries[i].ICMP_conns,
 		   flowTableEntries[i].OTHER_conns);
+
+
+	  printf ( "time lo:%u time hi:%u  rateLimit: %u\n",
+		   flowTableEntries[i].timeToBeat_lo,
+		   flowTableEntries[i].timeToBeat_hi,
+		   flowTableEntries[i].rateLimit);
 
 	  /* find the string form of the ip so that we can print it
 	   * out

@@ -33,13 +33,18 @@
 
 // How often the rate the limit values are reset.  This is defined in clock
 //  cycles, with 166 MHZ being the standard
-#define RATE_LIMIT_RESOLUTION 166000000
+// this is only a 32 bit field, so 24 seconds is the largest that we can
+//  currently store
+// 1 second = 166 M cycles
+// 20 second = 3320 M 
+//#define RATE_LIMIT_RESOLUTION 3320000000
+#define RATE_LIMIT_RESOLUTION 233000000
 
 // use this for now until we start doing flow classification
 //  the flow should start out with this not mattering but with
 //  our current testing method it will
 // FIX ME
-#define DEBUG_STARTING_RATE_LIMIT 1000
+#define DEBUG_STARTING_RATE_LIMIT 8000000
 
 /***************************************************************************/
 /*                                                                         */
@@ -191,9 +196,9 @@ typedef struct _flow_table_entries
   /*
    * these will be for rate limiting
    */
-  uint32_t doubleWord24;	/* numbered from zero */
-  uint32_t doubleWord25;
-  uint32_t doubleWord26;
+  uint32_t timeToBeat_lo;
+  uint32_t timeToBeat_hi;
+  uint32_t rateLimit;
   uint32_t doubleWord27;
 
   /* The current classification of this flow.  This determines how

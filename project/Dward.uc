@@ -886,9 +886,6 @@ ip_packet#:
 	//////////////////////// 
 	//    rate limiting code
 
-
-//#ifdef UNDEF
-
 	// we need to read the rate limiting information from
 	//  the entry
 	.local $$timeToBeat_lo, $$timeToBeat_hi, $$rateLimit, $$doubleWord28
@@ -897,13 +894,9 @@ ip_packet#:
 	sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
 	waitForSdram ()
 
-//#ifdef UNDEF
-
 	// get the current time 
 	.local $currentTime_lo, $currentTime_hi
 	.xfer_order $currentTime_lo, $currentTime_hi
-
-//#ifdef UNDEF
 
 	; Read current time
 	csr[read, $currentTime_lo, cycle_cnt], sig_done
@@ -916,15 +909,13 @@ ip_packet#:
 	; Compare hi word
 	.if (time_hi > $currentTime_hi)
 		br[noreset#]
-	.else
+	.elif (time_hi < $currentTime_hi)
 		br[reset#]
 	.endif
 
 //	alu[--, $$timeToBeat_hi, -, $currentTime_hi]
 //	br>0[noreset#]
 //	br<0[reset#]
-
-
 
 	; Compare lo word
 	.if (time_lo > $currentTime_lo)
@@ -962,8 +953,6 @@ reset#:
 	//  current packet
 	zeroStats (chunkAddress)
 
-//#ifdef UNDEF
-
 	.local $$sent_to $$sent_bytes
 	.xfer_order $$sent_to $$sent_bytes
 
@@ -987,10 +976,19 @@ reset#:
  	sdram[write, $$protocol_sent_to, chunkAddress, offsetToProtocolInfo, 1], sig_done
 	waitForSdram ()
 
+	// twiddle the rate limit so that we initialize the
+	//  write side of the tran reg
+//	alu[$rateLimit, --, B, $rateLimit]
+
+
+	// don't write the rate limit back out
+	sdram[write, $$timeToBeat_lo, chunkAddress, 12, 1], sig_done
+	waitForSdram ()
+
 	.endlocal //$$protocol_sent_to ....
 
 	.endlocal //$$sent_to
-//#endif
+
 noreset#:
 	// now, we need to check and see if we have room 
 	//  in this time period to send this packet without
@@ -1010,15 +1008,9 @@ noreset#:
 		br[pass#]
 	.endif
 
-//#endif
-
 	.endlocal // $$currentTime_lo ....
 
-//#endif
-
 	.endlocal // $$timeToBeat_lo ....
-
-//#endif
 
 	.endlocal // temp_sent_bytes
 

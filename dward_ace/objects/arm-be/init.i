@@ -19534,6 +19534,26 @@ typedef unsigned long long int	uintmax_t;
  
  
  
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
 
  
  
@@ -19628,6 +19648,9 @@ flowTableMemoryArea_t * flowTableMemoryArea;
  
  
 
+ 
+ 
+
 
 
 typedef struct _flow_table_entries
@@ -19672,15 +19695,19 @@ typedef struct _flow_table_entries
    
 
 
+  uint32_t timeToBeat_lo;
+  uint32_t timeToBeat_hi;
+  uint32_t rateLimit;
+  uint32_t doubleWord27;
+
+   
+
+
   uint32_t classification;    
 
    
   uint32_t compliant;                     
 
-  uint32_t doubleWord26;	 
-  uint32_t doubleWord27;
-  uint32_t doubleWord28;
-  uint32_t doubleWord29;
   uint32_t doubleWord30;
   uint32_t doubleWord31;
 
@@ -19739,6 +19766,8 @@ typedef struct _scratch_memory_patched_vars
 {
   uint32_t flowEntriesFreeListHead;
   uint32_t flowEntriesNumberOfEntriesUsed;
+  
+   
 } scratchStorageArea_t;
 
 scratchStorageArea_t * scratchStorageArea;
@@ -19953,7 +19982,7 @@ ix_init(int argc, char **argv, ix_ace **acep)
    
 
    
- do {	ix_error	__e;	__e = ( ix_time_set(thisAce->tick->period, 10, 0) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 44	, "ix_time_set(thisAce->tick->period, 10, 0)"	);	}	} while (0) ;
+ do {	ix_error	__e;	__e = ( ix_time_set(thisAce->tick->period, 2, 0) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 44	, "ix_time_set(thisAce->tick->period, 2, 0)"	);	}	} while (0) ;
  
   
    
@@ -20471,6 +20500,12 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].ICMP_conns,
 		   flowTableEntries[i].OTHER_conns);
 
+
+	  printf ( "time lo:%u time hi:%u  rateLimit: %u\n",
+		   flowTableEntries[i].timeToBeat_lo,
+		   flowTableEntries[i].timeToBeat_hi,
+		   flowTableEntries[i].rateLimit);
+
 	   
 
 
@@ -20499,18 +20534,18 @@ my_tick(ix_event *bev)
   fflush (stdout );
 
    
-  do {	ix_error	__e;	__e = ( ix_time_add(then, &bev->when, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 590	, "ix_time_add(then, &bev->when, ev->period)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_add(then, &bev->when, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 596	, "ix_time_add(then, &bev->when, ev->period)"	);	}	} while (0) ;
   then->nsec -= then->nsec % ev->period->nsec;
 
    
 
-  do {	ix_error	__e;	__e = ( ix_time_curr(curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 595	, "ix_time_curr(curr)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_curr(curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 601	, "ix_time_curr(curr)"	);	}	} while (0) ;
   less = 0;
-  do {	ix_error	__e;	__e = ( ix_time_compare(then, &less, curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 597	, "ix_time_compare(then, &less, curr)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_compare(then, &less, curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 603	, "ix_time_compare(then, &less, curr)"	);	}	} while (0) ;
   if(less)
-    do {	ix_error	__e;	__e = ( ix_time_add(then, then, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 599	, "ix_time_add(then, then, ev->period)"	);	}	} while (0) ;
+    do {	ix_error	__e;	__e = ( ix_time_add(then, then, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 605	, "ix_time_add(then, then, ev->period)"	);	}	} while (0) ;
   
-  do {	ix_error	__e;	__e = ( ix_event_schedule(acep->base->cap, acep->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 601	, "ix_event_schedule(acep->base->cap, acep->tick->base, then)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_event_schedule(acep->base->cap, acep->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 607	, "ix_event_schedule(acep->base->cap, acep->tick->base, then)"	);	}	} while (0) ;
   return 0;
 
 } 

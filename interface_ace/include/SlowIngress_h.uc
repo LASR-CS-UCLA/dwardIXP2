@@ -280,6 +280,9 @@
     _SlowIngress_ProcessMpkt(dl_buffer_handle, rcv_cntrl, port, mac_filters_addr, flags, local_thread_num)
 
     INCR_PKT_CNTR(dl_buffer_handle, port)
+
+	nop		; segment br prob fix
+	nop		; segment br prob fix
     br[end#]
 .endlocal
 

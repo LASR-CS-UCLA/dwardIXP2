@@ -1,4 +1,4 @@
-.line 1 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 1 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
 
 
@@ -28,7 +28,7 @@
 .local dl_reg1 dl_reg2 dl_reg3 dl_buffer_handle dl_next_block rr_active_port
 
 
-.line 1 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 1 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 
 
 
@@ -40,7 +40,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
@@ -79,7 +79,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\constants.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\constants.uc"
 
 
 
@@ -217,7 +217,7 @@
 
 
 
-.line 39 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 39 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
@@ -1159,9 +1159,9 @@
 
 
 
-.line 12 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 12 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 
-.line 1 "F:\src\microace\include\Utils_h.uc"
+.line 1 "F:\SRC\microace\include\Utils_h.uc"
 
 
 
@@ -1184,7 +1184,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
@@ -2164,7 +2164,7 @@
 
 
 
-.line 23 "F:\src\microace\include\Utils_h.uc"
+.line 23 "F:\SRC\microace\include\Utils_h.uc"
 
 
 
@@ -2251,9 +2251,9 @@
 
 
 
-.line 13 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 13 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 
-.line 1 "F:\src\microace\include\Buf_h.uc"
+.line 1 "F:\SRC\microace\include\Buf_h.uc"
 
 
 
@@ -2303,7 +2303,7 @@
 
 
 
-.line 1 "F:\src\microace\include\Common.h"
+.line 1 "F:\SRC\microace\include\Common.h"
 
 
 
@@ -2338,7 +2338,7 @@
 
 
 
-.line 50 "F:\src\microace\include\Buf_h.uc"
+.line 50 "F:\SRC\microace\include\Buf_h.uc"
 
 .line 1 "F:\include\ix/asl/constants.h"
 
@@ -2398,7 +2398,7 @@
 
 
 
-.line 51 "F:\src\microace\include\Buf_h.uc"
+.line 51 "F:\SRC\microace\include\Buf_h.uc"
 
 .line 1 "F:\include\ix/asl/internal/internal-constants.h"
 
@@ -2584,9 +2584,9 @@
 
 
 
-.line 52 "F:\src\microace\include\Buf_h.uc"
+.line 52 "F:\SRC\microace\include\Buf_h.uc"
 
-.line 1 "F:\src\microace\include\Debug_h.uc"
+.line 1 "F:\SRC\microace\include\Debug_h.uc"
 
 
 
@@ -2654,9 +2654,9 @@
 
 
 
-.line 53 "F:\src\microace\include\Buf_h.uc"
+.line 53 "F:\SRC\microace\include\Buf_h.uc"
 
-.line 1 "F:\src\microace\include\ixpblocks\xbuf.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\xbuf.uc"
 
 
 
@@ -2691,7 +2691,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\field.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\field.uc"
 
 
 
@@ -2726,7 +2726,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\endian.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\endian.uc"
 
 
 
@@ -3807,7 +3807,7 @@
 
 
 
-.line 35 "F:\src\microace\include\ixpblocks\field.uc"
+.line 35 "F:\SRC\microace\include\ixpblocks\field.uc"
 
 
 
@@ -4185,7 +4185,7 @@
 
 
 
-.line 35 "F:\src\microace\include\ixpblocks\xbuf.uc"
+.line 35 "F:\SRC\microace\include\ixpblocks\xbuf.uc"
 
 
 
@@ -5324,7 +5324,7 @@
 
 
 
-.line 54 "F:\src\microace\include\Buf_h.uc"
+.line 54 "F:\SRC\microace\include\Buf_h.uc"
 
 .line 1 "F:\include\ix/microace/internal/rmconfig.h"
 
@@ -5422,7 +5422,7 @@
 
 
 
-.line 55 "F:\src\microace\include\Buf_h.uc"
+.line 55 "F:\SRC\microace\include\Buf_h.uc"
 
 
 
@@ -6507,9 +6507,9 @@
 
 
 
-.line 14 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 14 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 
-.line 1 "F:\src\microace\include\ixpblocks\packetq.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\packetq.uc"
 
 
 
@@ -6553,7 +6553,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\port.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\port.uc"
 
 
 
@@ -6589,7 +6589,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\critsect.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\critsect.uc"
 
 
 
@@ -6670,7 +6670,7 @@
 
 
 
-.line 36 "F:\src\microace\include\ixpblocks\port.uc"
+.line 36 "F:\SRC\microace\include\ixpblocks\port.uc"
 
 
 
@@ -7066,7 +7066,7 @@
 
 
 
-.line 44 "F:\src\microace\include\ixpblocks\packetq.uc"
+.line 44 "F:\SRC\microace\include\ixpblocks\packetq.uc"
 
 
 
@@ -7244,7 +7244,7 @@
 
 
 
-.line 15 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 15 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 
 ; Global variables for the dispatch loop are packed into 3 registers as shown below
 ;
@@ -8181,9 +8181,9 @@
 
 
 
-.line 30 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 30 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
-.line 1 "F:\src\dward\project\DispatchLoopImportVars.h"
+.line 1 "F:\SRC\DWARD\PROJECT\DispatchLoopImportVars.h"
 
 
 
@@ -8298,9 +8298,9 @@
 
 
 
-.line 31 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 31 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
-.line 1 "F:\src\dward\interface_ace\microblock\EthernetEgress.uc"
+.line 1 "F:\SRC\DWARD\interface_ace\microblock\EthernetEgress.uc"
 
 
 
@@ -8321,7 +8321,7 @@
 
 
 
-.line 1 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 1 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
 
 
@@ -8350,7 +8350,7 @@
 
 
 
-.line 1 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
@@ -9330,9 +9330,9 @@
 
 
 
-.line 29 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 29 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
-.line 1 "F:\src\microace\include\ixpblocks\field.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\field.uc"
 
 
 
@@ -9744,9 +9744,9 @@
 
 
 
-.line 30 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 30 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
-.line 1 "F:\src\microace\include\ixpblocks\xbuf.uc"
+.line 1 "F:\SRC\microace\include\ixpblocks\xbuf.uc"
 
 
 
@@ -10919,9 +10919,9 @@
 
 
 
-.line 31 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 31 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
-.line 1 "F:\src\microace\include\Buf_h.uc"
+.line 1 "F:\SRC\microace\include\Buf_h.uc"
 
 
 
@@ -12060,9 +12060,9 @@
 
 
 
-.line 32 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 32 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
-.line 1 "F:\src\microace\include\Utils_h.uc"
+.line 1 "F:\SRC\microace\include\Utils_h.uc"
 
 
 
@@ -12171,7 +12171,7 @@
 
 
 
-.line 33 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 33 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
 
 
@@ -12583,7 +12583,7 @@
 
 
 
-.line 21 "F:\src\dward\interface_ace\microblock\EthernetEgress.uc"
+.line 21 "F:\SRC\DWARD\interface_ace\microblock\EthernetEgress.uc"
 
 
 
@@ -12596,7 +12596,7 @@
 
 
 
-.line 1 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 1 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 
 
 
@@ -12653,9 +12653,9 @@
 
 
 
-.line 33 "F:\src\dward\interface_ace\microblock\EthernetEgress.uc"
+.line 33 "F:\SRC\DWARD\interface_ace\microblock\EthernetEgress.uc"
 
-.line 1 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 1 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 
 
@@ -13212,13 +13212,13 @@
 
 
 
-.line 34 "F:\src\dward\interface_ace\microblock\EthernetEgress.uc"
+.line 34 "F:\SRC\DWARD\interface_ace\microblock\EthernetEgress.uc"
 
-.line 32 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 32 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
 ; Do initialization
 .macro_ref DL_Init[ ]
-.line 839 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 839 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 	immed[dl_reg1, 0]
 	immed[dl_reg2, 0]
 	immed[dl_reg3, 0]
@@ -13231,21 +13231,21 @@
 	.local SAcount queue_grp
 	immed[SAcount, 0]
 .macro_ref 	DL_SetSAcount[SAcount]
-.line 242 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 242 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		ld_field[dl_reg2, 0010, SAcount, <<8]
 .end_macro_ref 	dl_setsacount
-.line 851 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 851 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 	immed[queue_grp, 0]
 .macro_ref 	DL_SetQueueGrp[queue_grp]
-.line 395 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 395 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		ld_field[dl_reg3, 0100, queue_grp, <<16]
 .end_macro_ref 	dl_setqueuegrp
-.line 853 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 853 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 	.endlocal
 .end_macro_ref dl_init
-.line 35 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 35 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 .macro_ref EgressInit[]
-.line 44 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 44 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	; If we are running in isolation, we need to set up the IX Bus
 
 
@@ -13259,7 +13259,7 @@
 	; Find our thread ID and store it in a global
 	.local myTID thread thread_max temp
 .macro_ref 	thread_id[myTID, 5]
-.line 634 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 634 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local	_thread_mask
 			immed[_thread_mask, 3]
 			local_csr_rd[ACTIVE_CTX_STS]
@@ -13267,21 +13267,21 @@
 			alu[myTID, myTID, +,  5, <<2]
 		.endlocal
 .end_macro_ref 	thread_id
-.line 57 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 57 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 	DL_SetThreadID[myTID]
-.line 563 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 563 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		ld_field[dl_reg4, 0100, myTID, <<16]
 .end_macro_ref 	dl_setthreadid
-.line 58 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 58 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 	; Since the fill threads signal each other in a round-robin order, we will
 	; set up a resister so each fill thread knows the thread ID of the next 
 	; fill thread.  The last thread in the microengine needs to signal relative 
 	; thread 1.
 .macro_ref 	add[nextTID, myTID, 1]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 	alu_op[nextTID,  myTID, +,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 	.local _tempa _tempb
 
 
@@ -13315,13 +13315,13 @@
 
 	.endlocal
 .end_macro_ref 	alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 	add
-.line 64 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 64 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 	and_shf_left[temp, nextTID, 0x3, 0]
-.line 494 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 494 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_shf_left[temp,  nextTID, AND,  0x3,  0]
-.line 451 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 451 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _temp
 
 
@@ -13355,18 +13355,18 @@
 
 		.endlocal
 .end_macro_ref 		alu_shf_left
-.line 495 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 495 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 	and_shf_left
-.line 65 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 65 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	.if (temp == 0)
-.line 65 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 65 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	alu[--,temp,-,0]
-.line 65 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 65 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	br!=0[l000_01#]
 .macro_ref 		sub[nextTID, nextTID, 3]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[nextTID,  nextTID, -,  3]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -13400,22 +13400,22 @@
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		sub
-.line 67 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 67 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	.endif
-.line 67 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 67 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l000_01#: 
-.line 67 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 67 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l000_end#: 
 
     ; one thread does the work and signals the others
     .if(ctx() == 0)
-.line 70 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 70 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     br!=ctx[0,l001_01#]
 		; Initialize the port state
 .macro_ref 		immed32[@egress_state_valid_sop0, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13448,9 +13448,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 73 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 73 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr0, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13483,9 +13483,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 74 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 74 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size0, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13518,9 +13518,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 75 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 75 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle0, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13553,9 +13553,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 76 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 76 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_valid_sop1, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13588,9 +13588,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 77 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 77 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr1, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13623,9 +13623,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 78 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 78 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size1, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13658,9 +13658,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 79 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 79 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle1, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13693,9 +13693,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 80 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 80 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_valid_sop2, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13728,9 +13728,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 81 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 81 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr2, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13763,9 +13763,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 82 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 82 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size2, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13798,9 +13798,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 83 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 83 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle2, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13833,9 +13833,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 84 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 84 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_valid_sop3, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13868,9 +13868,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 85 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 85 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr3, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13903,9 +13903,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 86 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 86 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size3, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13938,9 +13938,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 87 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 87 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle3, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -13973,9 +13973,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 88 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 88 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_valid_sop4, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14008,9 +14008,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 89 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 89 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr4, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14043,9 +14043,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 90 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 90 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size4, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14078,9 +14078,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 91 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 91 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle4, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14113,9 +14113,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 92 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 92 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_valid_sop5, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14148,9 +14148,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 93 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 93 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr5, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14183,9 +14183,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 94 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 94 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size5, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14218,9 +14218,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 95 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 95 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle5, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14253,9 +14253,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 96 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 96 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_valid_sop6, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14288,9 +14288,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 97 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 97 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr6, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14323,9 +14323,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 98 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 98 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size6, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14358,9 +14358,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 99 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 99 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle6, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14393,9 +14393,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 100 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 100 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_valid_sop7, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14428,9 +14428,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 101 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 101 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_ptr7, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14463,9 +14463,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 102 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 102 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_buf_size7, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14498,9 +14498,9 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 103 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 103 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		immed32[@egress_state_handle7, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
 
@@ -14533,11 +14533,11 @@
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 104 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 104 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
         ; signal all of the threads
 .macro_ref         shf_left[thread, 5, 2]
-.line 313 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 313 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
         .local shf_left_temp_src shf_left_temp_shf
 
 
@@ -14565,11 +14565,11 @@
 
         .endlocal
 .end_macro_ref         shf_left
-.line 107 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 107 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref         add[thread_max, thread, 4]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref         alu_op[thread_max,  thread, +,  4]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
         .local _tempa _tempb
 
 
@@ -14603,18 +14603,18 @@
 
         .endlocal
 .end_macro_ref         alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref         add
-.line 108 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 108 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         .while(thread < thread_max)
-.line 108 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 108 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         alu[--,thread,-,thread_max]
-.line 108 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 108 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         br>=0[l002_end#]
-.line 108 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 108 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         l002_start#: 
 .macro_ref             _Signal[thread]
-.line 100 "F:\src\microace\include\Utils_h.uc"
+.line 100 "F:\SRC\microace\include\Utils_h.uc"
             ; macro _Signal(_who)
             .local indirect_val
             	alu[indirect_val, --, B, 1, <<15] ; set the override bit
@@ -14622,11 +14622,11 @@
             	fast_wr[0, inter_thd_sig], indirect_ref
             .endlocal
 .end_macro_ref             _signal
-.line 110 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 110 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref             add[thread, thread, 1]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref             alu_op[thread,  thread, +,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
             .local _tempa _tempb
 
 
@@ -14660,22 +14660,22 @@
 
             .endlocal
 .end_macro_ref             alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref             add
-.line 111 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 111 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         .endw
-.line 108 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 108 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         l002_cont#: 
-.line 108 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 108 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         alu[--,thread,-,thread_max]
-.line 108 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 108 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         br<0[l002_start#], guess_branch
-.line 111 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 111 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
         l002_end#: 
     .endif
-.line 112 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 112 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     l001_01#: 
-.line 112 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 112 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     l001_end#: 
 
     ctx_arb[inter_thread]
@@ -14686,7 +14686,7 @@
 	; any other work, we initialize their fifo values to the one before the 
 	; first one we want them to work on.
 .macro_ref 	immed32[fifo, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
 
 
@@ -14719,11 +14719,11 @@
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 122 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 122 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 	add[fifo, fifo, 16]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 	alu_op[fifo,  fifo, +,  16]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 	.local _tempa _tempb
 
 
@@ -14757,16 +14757,16 @@
 
 	.endlocal
 .end_macro_ref 	alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 	add
-.line 123 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 123 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	.if (ctx() == 1)
-.line 123 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 123 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	br!=ctx[1,l003_01#]
 .macro_ref 		sub[fifo, fifo, 1]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, -,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -14800,13 +14800,13 @@
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		sub
-.line 125 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 125 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		sub[fifo, fifo, 1]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, -,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -14840,13 +14840,13 @@
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		sub
-.line 126 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 126 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		sub[fifo, fifo, 1]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, -,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -14880,11 +14880,11 @@
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		sub
-.line 127 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 127 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		_Signal[myTID] ; This gets the signal rotation going
-.line 100 "F:\src\microace\include\Utils_h.uc"
+.line 100 "F:\SRC\microace\include\Utils_h.uc"
 		; macro _Signal(_who)
 		.local indirect_val
 			alu[indirect_val, --, B, 1, <<15] ; set the override bit
@@ -14892,19 +14892,19 @@
 			fast_wr[0, inter_thd_sig], indirect_ref
 		.endlocal
 .end_macro_ref 		_signal
-.line 128 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 128 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	.endif
-.line 128 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 128 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l003_01#: 
-.line 128 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 128 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l003_end#: 
 	.if (ctx() == 2)
-.line 129 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 129 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	br!=ctx[2,l004_01#]
 .macro_ref 		sub[fifo, fifo, 1]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, -,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -14938,13 +14938,13 @@
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		sub
-.line 131 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 131 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		sub[fifo, fifo, 1]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, -,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -14978,21 +14978,21 @@
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		sub
-.line 132 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 132 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	.endif
-.line 132 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 132 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l004_01#: 
-.line 132 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 132 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l004_end#: 
 	.if (ctx() == 3)
-.line 133 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 133 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	br!=ctx[3,l005_01#]
 .macro_ref 		sub[fifo, fifo, 1]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, -,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -15026,22 +15026,22 @@
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		sub
-.line 135 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 135 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	.endif
-.line 135 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 135 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l005_01#: 
-.line 135 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 135 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 	l005_end#: 
 
 	.endlocal
 .end_macro_ref egressinit
-.line 36 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 36 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 .macro_ref RoundRobin_Init[]
-.line 18 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 18 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 .macro_ref 	immed32[rr_active_port, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 	.local immed32_temp
 
 
@@ -15074,63 +15074,63 @@
 
 	.endlocal
 .end_macro_ref 	immed32
-.line 19 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 19 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 .end_macro_ref roundrobin_init
-.line 37 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 37 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
 ; Only relative thread 0 runs the dispatch loop.  The others fill TFIFOs
 .if (ctx()!=0)
-.line 39 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 39 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 br=ctx[0,l006_01#]
 	br[fill#]
 .endif
-.line 41 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 41 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 l006_01#: 
-.line 41 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 41 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 l006_end#: 
 
 ; Run the dispatch loop for the scheduler thread (thread 0)
 .while(1)
-.line 44 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 44 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 l007_start#: 
 	; SA consume
 .macro_ref 	DL_SASource[ ]
-.line 748 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 748 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 	.local tempa buffer_length frame_offset fastport_seqnum SAcount $meta meta_ptr output_port input_port myTID
 		immed[dl_buffer_handle, 0]
 .macro_ref 		DL_GetThreadID[myTID]
-.line 583 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 583 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 			ld_field_w_clr[myTID, 0001, dl_reg4, >>16]
 .end_macro_ref 		dl_getthreadid
-.line 751 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 751 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		alu[--, myTID, -, 20]
 		br!=0[M068_end#], guess_branch
 .macro_ref 			DL_IncrAndGetSAcount[SAcount]
-.line 284 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 284 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 				DL_GetSAcount[SAcount]
-.line 263 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 263 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 					ld_field_w_clr[SAcount, 0001, dl_reg2, >>8]
 .end_macro_ref 				dl_getsacount
-.line 285 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 285 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 				alu[SAcount, SAcount, +8, 1]
 .macro_ref 				DL_SetSAcount[SAcount]
-.line 242 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 242 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 					ld_field[dl_reg2, 0010, SAcount, <<8]
 .end_macro_ref 				dl_setsacount
-.line 287 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 287 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .end_macro_ref 			dl_incrandgetsacount
-.line 754 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 754 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 			immed[tempa, 63]
 			alu[--, tempa, -, SAcount]
 			br!=0[M068_end#], guess_branch
 				immed[SAcount, 0]
 .macro_ref 				DL_SetSAcount[SAcount]
-.line 242 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 242 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 					ld_field[dl_reg2, 0010, SAcount, <<8]
 .end_macro_ref 				dl_setsacount
-.line 759 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 759 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 				Buf_GetFromSA[dl_buffer_handle, dl_next_block, frame_offset, buffer_length]
-.line 904 "F:\src\microace\include\Buf_h.uc"
+.line 904 "F:\SRC\microace\include\Buf_h.uc"
 				; macro Buf_GetFromSA[_buf_handle, _ace_tag, _buf_offset, _buf_length]
 				.local $prod $cons cons temp meta data $$ring_data1 $$ring_data2 ring_handle
 				.xfer_order $prod $cons
@@ -15138,7 +15138,7 @@ l007_start#:
 
 				    ; First, load the meta data for the ring
 .macro_ref 				    immed32[ring_handle, 21]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 				    .local immed32_temp
 
 
@@ -15171,9 +15171,9 @@ l007_start#:
 
 				    .endlocal
 .end_macro_ref 				    immed32
-.line 911 "F:\src\microace\include\Buf_h.uc"
+.line 911 "F:\SRC\microace\include\Buf_h.uc"
 .macro_ref 				    immed32[meta, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 				    .local immed32_temp
 
 
@@ -15206,34 +15206,34 @@ l007_start#:
 
 				    .endlocal
 .end_macro_ref 				    immed32
-.line 912 "F:\src\microace\include\Buf_h.uc"
+.line 912 "F:\SRC\microace\include\Buf_h.uc"
 				    alu_shf[meta, meta, +, ring_handle, <<2]
 
 				    sram[read, $prod, meta, 2, 2], ctx_swap
 .macro_ref 				    move[temp, $prod]
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 				    	    alu[temp, --, b,  $prod]
 
 .end_macro_ref 				    move
-.line 916 "F:\src\microace\include\Buf_h.uc"
+.line 916 "F:\SRC\microace\include\Buf_h.uc"
 				    .if(temp == $cons)
-.line 916 "F:\src\microace\include\Buf_h.uc"
+.line 916 "F:\SRC\microace\include\Buf_h.uc"
     				alu[--,temp,-,$cons]
-.line 916 "F:\src\microace\include\Buf_h.uc"
+.line 916 "F:\SRC\microace\include\Buf_h.uc"
     				br!=0[l008_01#]
 				        immed[dl_buffer_handle, 0]
 				        br[M074_end#]
 				    .endif
-.line 919 "F:\src\microace\include\Buf_h.uc"
+.line 919 "F:\SRC\microace\include\Buf_h.uc"
     				l008_01#: 
-.line 919 "F:\src\microace\include\Buf_h.uc"
+.line 919 "F:\SRC\microace\include\Buf_h.uc"
     				l008_end#: 
 				    ; Now we need to find the SDRAM address of the data to consume
 .macro_ref 				    immed32[data, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 				    .local immed32_temp
 
 
@@ -15266,10 +15266,10 @@ l007_start#:
 
 				    .endlocal
 .end_macro_ref 				    immed32
-.line 922 "F:\src\microace\include\Buf_h.uc"
+.line 922 "F:\SRC\microace\include\Buf_h.uc"
 				    alu_shf[data, data, +, ring_handle, <<7]
 .macro_ref 				    immed32[temp, (128 - 1)]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 				    .local immed32_temp
 
 
@@ -15302,7 +15302,7 @@ l007_start#:
 
 				    .endlocal
 .end_macro_ref 				    immed32
-.line 924 "F:\src\microace\include\Buf_h.uc"
+.line 924 "F:\SRC\microace\include\Buf_h.uc"
 				    alu[cons, $cons, AND, temp]
 
 				    sdram[read, $$ring_data1, data, cons, 1], ctx_swap
@@ -15320,112 +15320,112 @@ l007_start#:
 				M074_end#:
 				.endlocal
 .end_macro_ref 				buf_getfromsa
-.line 760 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 760 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 				; Read the buffer meta word containing the output_port
 				.if (dl_buffer_handle != ix_buffer_null)
-.line 761 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 761 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 				alu[--,dl_buffer_handle,-,0]
-.line 761 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 761 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 				br=0[l009_01#]
 					immed[fastport_seqnum, 31]
 .macro_ref 					DL_SetBufferOffset[frame_offset]
-.line 108 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 108 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 						ld_field[dl_reg1, 0100, frame_offset, <<16]
 .end_macro_ref 					dl_setbufferoffset
-.line 764 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 764 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 					DL_SetSeqNum[fastport_seqnum]
-.line 308 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 308 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 						ld_field[dl_reg2, 0100, fastport_seqnum, <<16]
 .end_macro_ref 					dl_setseqnum
-.line 765 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 765 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 					DL_SetBufferLength[buffer_length]
-.line 154 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 154 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 						ld_field[dl_reg1, 0011, buffer_length]
 .end_macro_ref 					dl_setbufferlength
-.line 766 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 766 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 					Buf_GetMeta[meta_ptr, dl_buffer_handle]
-.line 214 "F:\src\microace\include\Buf_h.uc"
+.line 214 "F:\SRC\microace\include\Buf_h.uc"
 					; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
 .macro_ref 					    _Handle_GetMeta(meta_ptr,  dl_buffer_handle)
-.line 100 "F:\src\microace\include\Buf_h.uc"
+.line 100 "F:\SRC\microace\include\Buf_h.uc"
 					    ; macro _Handle_GetMeta(
 					    ;               out_meta_ptr, 
 					    ;               in_handle)
 .macro_ref 					        move(meta_ptr,   dl_buffer_handle)
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 					        	    alu[meta_ptr, --, b,    dl_buffer_handle]
 
 .end_macro_ref 					        move
-.line 104 "F:\src\microace\include\Buf_h.uc"
+.line 104 "F:\SRC\microace\include\Buf_h.uc"
 .end_macro_ref 					    _handle_getmeta
-.line 216 "F:\src\microace\include\Buf_h.uc"
+.line 216 "F:\SRC\microace\include\Buf_h.uc"
 .end_macro_ref 					buf_getmeta
-.line 767 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 767 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 					sram[read, $meta, meta_ptr, 7, 1], ctx_swap
 					alu[input_port, 0, +8, $meta]
 					alu[output_port, 0, +8, $meta, >>8]
 .macro_ref 					DL_SetInputPort[input_port]
-.line 62 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 62 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 						ld_field[dl_reg1, 1000, input_port, <<24]
 .end_macro_ref 					dl_setinputport
-.line 771 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 771 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 					DL_SetQueueNum[output_port]
-.line 435 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 435 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 						ld_field[dl_reg3, 0011, output_port]
 .end_macro_ref 					dl_setqueuenum
-.line 772 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 772 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 				.endif
-.line 772 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 772 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 				l009_01#: 
-.line 772 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 772 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 				l009_end#: 
 	M068_end#:
 	.endlocal
 .end_macro_ref 	dl_sasource
-.line 47 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 47 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	.if (dl_buffer_handle == ix_buffer_null)
-.line 47 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 47 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	alu[--,dl_buffer_handle,-,0]
-.line 47 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 47 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br!=0[l010_01#]
 		br[Main_Dispatch#]
 	.elif (dl_next_block == egress_tag)
-.line 49 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 49 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br[l010_end#]
-.line 49 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 49 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	l010_01#: 
-.line 49 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 49 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	alu[--,dl_next_block,-,1]
-.line 49 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 49 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br!=0[l010_02#]
 		br[DL_EgressSink#]
 	.else
-.line 51 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 51 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br[l010_end#]
-.line 51 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 51 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	l010_02#: 
 		br[DL_Drop#]
 	.endif
-.line 53 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 53 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	l010_end#: 
 
 Main_Dispatch#:
     ctx_arb[voluntary]
 .macro_ref 	RoundRobinSource[ ]
-.line 22 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 22 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 	.local $active_bitvec queue_grp queue_num
 
 		immed[dl_buffer_handle, 0]
 
 		; Read the active bit vector for the group of queues
 .macro_ref 		DL_GetQueueGrp[queue_grp]
-.line 415 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 415 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 			ld_field_w_clr[queue_grp, 0001, dl_reg3, >>16]
 .end_macro_ref 		dl_getqueuegrp
-.line 28 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 28 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 
 
 
@@ -15441,21 +15441,21 @@ Main_Dispatch#:
 
 
 .macro_ref 		Buf_Dequeue[queue_grp, rr_active_port, dl_buffer_handle, dl_reg1]
-.line 661 "F:\src\microace\include\Buf_h.uc"
+.line 661 "F:\SRC\microace\include\Buf_h.uc"
 		.local $prod $cons cons temp meta data ring_handle queue_cnt
 		.xfer_order $prod $cons
 
 		    ; Calculate the ring_handle
 .macro_ref 		    Buf_GetQueue[ring_handle, queue_grp,  rr_active_port]
-.line 987 "F:\src\microace\include\Buf_h.uc"
+.line 987 "F:\SRC\microace\include\Buf_h.uc"
 		        alu_shf[ring_handle, --, B,  queue_grp, <<16]
 		        alu_shf[ring_handle, ring_handle, +16,   rr_active_port]
 .end_macro_ref 		    buf_getqueue
-.line 666 "F:\src\microace\include\Buf_h.uc"
+.line 666 "F:\SRC\microace\include\Buf_h.uc"
 
 		    ; Get the address of the ring meta data
 .macro_ref 		    immed32[meta, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		    .local immed32_temp
 
 
@@ -15488,7 +15488,7 @@ Main_Dispatch#:
 
 		    .endlocal
 .end_macro_ref 		    immed32
-.line 669 "F:\src\microace\include\Buf_h.uc"
+.line 669 "F:\SRC\microace\include\Buf_h.uc"
 		    alu_shf[meta, meta, +, ring_handle, <<2]
 
 
@@ -15583,30 +15583,30 @@ Main_Dispatch#:
 
 		    sram[read, $prod, meta, 2, 2], ctx_swap
 .macro_ref 		    move[temp, $prod]
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 		    	    alu[temp, --, b,  $prod]
 
 .end_macro_ref 		    move
-.line 763 "F:\src\microace\include\Buf_h.uc"
+.line 763 "F:\SRC\microace\include\Buf_h.uc"
 		    .if(temp == $cons)
-.line 763 "F:\src\microace\include\Buf_h.uc"
+.line 763 "F:\SRC\microace\include\Buf_h.uc"
     		alu[--,temp,-,$cons]
-.line 763 "F:\src\microace\include\Buf_h.uc"
+.line 763 "F:\SRC\microace\include\Buf_h.uc"
     		br!=0[l011_01#]
 		        immed[ dl_buffer_handle, 0]
 		        br[M090_end#]
 		    .endif
-.line 766 "F:\src\microace\include\Buf_h.uc"
+.line 766 "F:\SRC\microace\include\Buf_h.uc"
     		l011_01#: 
-.line 766 "F:\src\microace\include\Buf_h.uc"
+.line 766 "F:\SRC\microace\include\Buf_h.uc"
     		l011_end#: 
 
 		    ; Now we need to find the SDRAM address of the data to consume
 .macro_ref 		    immed32[data, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		    .local immed32_temp
 
 
@@ -15639,11 +15639,11 @@ Main_Dispatch#:
 
 		    .endlocal
 .end_macro_ref 		    immed32
-.line 770 "F:\src\microace\include\Buf_h.uc"
+.line 770 "F:\SRC\microace\include\Buf_h.uc"
 		    alu_shf[data, data, +, ring_handle, <<7]
 
 .macro_ref 		    immed32[temp, (128 - 1)]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		    .local immed32_temp
 
 
@@ -15676,29 +15676,29 @@ Main_Dispatch#:
 
 		    .endlocal
 .end_macro_ref 		    immed32
-.line 773 "F:\src\microace\include\Buf_h.uc"
+.line 773 "F:\SRC\microace\include\Buf_h.uc"
 		    alu[cons, $cons, AND, temp]
 
 		    sdram[read, $$ring_data1, data, cons, 1], ctx_swap
 
 .macro_ref 			move( dl_buffer_handle, $$ring_data2)
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 				    alu[ dl_buffer_handle, --, b,  $$ring_data2]
 
 .end_macro_ref 			move
-.line 778 "F:\src\microace\include\Buf_h.uc"
+.line 778 "F:\SRC\microace\include\Buf_h.uc"
 .macro_ref 			move( dl_reg1, $$ring_data1)
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 				    alu[ dl_reg1, --, b,  $$ring_data1]
 
 .end_macro_ref 			move
-.line 779 "F:\src\microace\include\Buf_h.uc"
+.line 779 "F:\SRC\microace\include\Buf_h.uc"
 
 		    ; Now, we need to increment the consumer index
 		    alu[$cons, $cons, +, 1]
@@ -15720,22 +15720,22 @@ Main_Dispatch#:
 		M090_end#:
 		.endlocal
 .end_macro_ref 		buf_dequeue
-.line 43 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 43 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 .macro_ref 		DL_SetQueueNum[rr_active_port]
-.line 435 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 435 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 			ld_field[dl_reg3, 0011, rr_active_port]
 .end_macro_ref 		dl_setqueuenum
-.line 44 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 44 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 
 	M088_incr_port#:
 		; Increment active_port based on the ports assigned to this dispatch loop
 		.if (rr_active_port == rr_end_port)
-.line 47 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 47 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 		alu[--,rr_active_port,-,3]
-.line 47 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 47 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 		br!=0[l012_01#]
 .macro_ref 			immed32[rr_active_port, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
 
 
@@ -15768,72 +15768,72 @@ Main_Dispatch#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 49 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 49 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 		.else
-.line 49 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 49 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 		br[l012_end#]
-.line 49 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 49 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 		l012_01#: 
 			alu[rr_active_port, rr_active_port, +, 1]
 		.endif
-.line 51 "F:\src\dward\project\RoundRobinSource_h.uc"
+.line 51 "F:\SRC\DWARD\PROJECT\RoundRobinSource_h.uc"
 		l012_end#: 
 
 		immed[dl_next_block, 1]
 	.endlocal
 
 .end_macro_ref 	roundrobinsource
-.line 58 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 58 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
     ctx_arb[voluntary]
 	.if (dl_buffer_handle == ix_buffer_null)
-.line 59 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 59 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	alu[--,dl_buffer_handle,-,0]
-.line 59 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 59 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br!=0[l013_01#]
 		.continue
-.line 60 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 60 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 		br[l007_cont#]
 	.endif
-.line 61 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 61 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	l013_01#: 
-.line 61 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 61 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	l013_end#: 
 
 	.if (dl_next_block == 1)
-.line 63 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 63 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	alu[--,dl_next_block,-,1]
-.line 63 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 63 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br!=0[l014_01#]
 		br[DL_EgressSink#]
 	.else
-.line 65 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 65 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br[l014_end#]
-.line 65 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 65 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	l014_01#: 
 		br[DL_Drop#]
 	.endif
-.line 67 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 67 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	l014_end#: 
 
 DL_EgressSink#:
 .macro_ref 	DL_EgressSink[ ]
-.line 794 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 794 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 	.local output_port temp
 .macro_ref 		DL_GetQueueNum[output_port]
-.line 456 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 456 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 			alu[output_port, 0, +16, dl_reg3]
 .end_macro_ref 		dl_getqueuenum
-.line 796 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 796 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 		EgressAssign[dl_buffer_handle, output_port]
-.line 157 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 157 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 			; Get the buffer pointer and size for this buffer. Then wait for the
 			; state to be invalid and set it up
 			.local buf_ptr buf_size state_valid control_block byte_offset rel_port
 .macro_ref 				Buf_GetData[buf_ptr, dl_buffer_handle]
-.line 236 "F:\src\microace\include\Buf_h.uc"
+.line 236 "F:\SRC\microace\include\Buf_h.uc"
 				; macro Buf_GetData(out_data_ptr, in_buf_handle)
 .macro_ref 				    _Handle_GetData(buf_ptr,  dl_buffer_handle, 7, 11, 0)
-.line 134 "F:\src\microace\include\Buf_h.uc"
+.line 134 "F:\SRC\microace\include\Buf_h.uc"
 				    ; #macro _Handle_GetData(
 				    ;               out_data_ptr, 
 				    ;               in_handle, 
@@ -15843,7 +15843,7 @@ DL_EgressSink#:
 
 				    .local offset
 .macro_ref 				        immed32(offset,  0)
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 				        .local immed32_temp
 
 
@@ -15876,31 +15876,31 @@ DL_EgressSink#:
 
 				        .endlocal
 .end_macro_ref 				        immed32
-.line 143 "F:\src\microace\include\Buf_h.uc"
+.line 143 "F:\SRC\microace\include\Buf_h.uc"
 				        alu[buf_ptr, offset, +,   dl_buffer_handle, <<3]
 				    .endlocal
 
 .end_macro_ref 				    _handle_getdata
-.line 238 "F:\src\microace\include\Buf_h.uc"
+.line 238 "F:\SRC\microace\include\Buf_h.uc"
 .end_macro_ref 				buf_getdata
-.line 161 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 161 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 				DL_GetBufferOffset[byte_offset]
-.line 130 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 130 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 					ld_field_w_clr[byte_offset, 0001, dl_reg1, >>16]
 .end_macro_ref 				dl_getbufferoffset
-.line 162 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 162 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 				DL_GetBufferLength[buf_size]
-.line 174 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 174 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 					alu[buf_size, 0, +16, dl_reg1]
 .end_macro_ref 				dl_getbufferlength
-.line 163 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 163 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				alu[buf_ptr, byte_offset, +, buf_ptr, <<3]
 
 				; Turn the port number into a relative port number.
 .macro_ref 				sub[rel_port,  output_port, 0]
-.line 259 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 259 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 				alu_op[rel_port,   output_port, -,  0]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 				.local _tempa _tempb
 
 
@@ -15934,29 +15934,29 @@ DL_EgressSink#:
 
 				.endlocal
 .end_macro_ref 				alu_op
-.line 260 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 260 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 				sub
-.line 167 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 167 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 				; Now we wait for the port state to become invalid so we can write
 				; new data
 				immed[state_valid, 1]
 				.while (state_valid != 0)
-.line 171 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 171 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				alu[--,state_valid,-,0]
-.line 171 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 171 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				br=0[l015_end#]
-.line 171 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 171 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				l015_start#: 
 .macro_ref 					SlowEgress_GetPortState[state_valid, --, --, --, --, rel_port]
-.line 367 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 367 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 						.local gps_temp
 							; Since we can't access registers like arrays, here we have to jump
 							; based on the port number to code that will load the correct state
 							; into registers.  We shift the port by 3 because the set of 
 							; instructions for each port is 8 instructions long.
 .macro_ref 							shf_left[gps_temp,  rel_port, 3]
-.line 313 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 313 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 							.local shf_left_temp_src shf_left_temp_shf
 
 
@@ -15984,7 +15984,7 @@ DL_EgressSink#:
 
 							.endlocal
 .end_macro_ref 							shf_left
-.line 373 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 373 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 							jump[gps_temp, M108_port0#], targets [M108_port0#, M108_port1#, M108_port2#, M108_port3#, M108_port4#, M108_port5#, M108_port6#, M108_port7#]
 
 							M108_port0#:
@@ -16065,22 +16065,22 @@ DL_EgressSink#:
 						.endlocal
 
 .end_macro_ref 					slowegress_getportstate
-.line 173 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 173 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		            ctx_arb[voluntary]
 				.endw
-.line 171 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 171 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				l015_cont#: 
-.line 171 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 171 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				alu[--,state_valid,-,0]
-.line 171 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 171 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				br!=0[l015_start#], guess_branch
-.line 174 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 174 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				l015_end#: 
 
 				; Now that the port state is invalid, we write the new buffer into its
 				; state
 .macro_ref 				SlowEgress_SavePortState[1, 1, buf_size, buf_ptr, dl_buffer_handle, rel_port]
-.line 472 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 472 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 					.local gps_temp, jump_index
 						; Since we can't access registers like arrays, here we have to jump
 						; based on the port number to code that will load the correct state
@@ -16089,7 +16089,7 @@ DL_EgressSink#:
 						alu[gps_temp, --, B,  1]
 						alu[gps_temp, gps_temp, OR, 1, <<1]
 .macro_ref 						shf_left[jump_index,  rel_port, 3]
-.line 313 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 313 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 						.local shf_left_temp_src shf_left_temp_shf
 
 
@@ -16117,7 +16117,7 @@ DL_EgressSink#:
 
 						.endlocal
 .end_macro_ref 						shf_left
-.line 480 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 480 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 						jump[jump_index, M110_port0#], targets [M110_port0#, M110_port1#, M110_port2#, M110_port3#, M110_port4#, M110_port5#, M110_port6#, M110_port7#]
 
 						M110_port0#:
@@ -16195,31 +16195,31 @@ DL_EgressSink#:
 					.endlocal
 
 .end_macro_ref 				slowegress_saveportstate
-.line 179 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 179 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 			.endlocal
 
 .end_macro_ref 		egressassign
-.line 797 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 797 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		;immed32[temp, 0x19]
 		;scratch[incr, --, temp, 0, 1]
 	.endlocal
 .end_macro_ref 	dl_egresssink
-.line 71 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 71 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	egress_done#:		; for simulation performance measurements
 		nop
 	.continue
-.line 73 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 73 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 	br[l007_cont#]
 
 DL_Drop#:
 .macro_ref 	DL_Drop[ ]
-.line 818 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 818 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 	; macro DL_Drop[ ]
 .macro_ref 		DL_WaitAndIncrSeqNum[ ]
-.line 878 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 878 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 		    DL_WaitForSeqNum[ ]
-.line 901 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 901 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 
 
 
@@ -16235,9 +16235,9 @@ DL_Drop#:
 
 
 .end_macro_ref 		    dl_waitforseqnum
-.line 879 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 879 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 		    DL_IncrSeqNum[ ]
-.line 936 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 936 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 
 
 
@@ -16253,34 +16253,34 @@ DL_Drop#:
 
 
 .end_macro_ref 		    dl_incrseqnum
-.line 880 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 880 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .end_macro_ref 		dl_waitandincrseqnum
-.line 820 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 820 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 		Buf_Dispose[dl_buffer_handle]
-.line 414 "F:\src\microace\include\Buf_h.uc"
+.line 414 "F:\SRC\microace\include\Buf_h.uc"
 		; macro Buf_Dispose(_buf_handle)
 		.local meta_ptr active_status $temp
 .macro_ref 		    Buf_GetMeta[meta_ptr, dl_buffer_handle]
-.line 214 "F:\src\microace\include\Buf_h.uc"
+.line 214 "F:\SRC\microace\include\Buf_h.uc"
 		    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
 .macro_ref 		        _Handle_GetMeta(meta_ptr,  dl_buffer_handle)
-.line 100 "F:\src\microace\include\Buf_h.uc"
+.line 100 "F:\SRC\microace\include\Buf_h.uc"
 		        ; macro _Handle_GetMeta(
 		        ;               out_meta_ptr, 
 		        ;               in_handle)
 .macro_ref 		            move(meta_ptr,   dl_buffer_handle)
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 		            	    alu[meta_ptr, --, b,    dl_buffer_handle]
 
 .end_macro_ref 		            move
-.line 104 "F:\src\microace\include\Buf_h.uc"
+.line 104 "F:\SRC\microace\include\Buf_h.uc"
 .end_macro_ref 		        _handle_getmeta
-.line 216 "F:\src\microace\include\Buf_h.uc"
+.line 216 "F:\SRC\microace\include\Buf_h.uc"
 .end_macro_ref 		    buf_getmeta
-.line 417 "F:\src\microace\include\Buf_h.uc"
+.line 417 "F:\SRC\microace\include\Buf_h.uc"
 
 
 
@@ -16294,16 +16294,16 @@ DL_Drop#:
 		    sram[push, --, meta_ptr, 0, 1]
 		.endlocal
 .end_macro_ref 		buf_dispose
-.line 821 "F:\src\dward\project\DispatchLoop_h.uc"
+.line 821 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .end_macro_ref 	dl_drop
-.line 77 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 77 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
 .endw
-.line 44 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 44 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 l007_cont#: 
-.line 44 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 44 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 br[l007_start#]
-.line 78 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 78 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
 nop
 nop
@@ -16314,11 +16314,11 @@ nop
 fill#:
 
 .while (1)
-.line 87 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 87 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 l016_start#: 
 	;ctx_arb[voluntary]
 .macro_ref 	EgressFill[ ]
-.line 201 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 201 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		.local valid chunk_ptr chunk_size sop eop abs_port rel_port buf_handle
 		; We need to get a fifo to work on and a packet chunk to work on.  
 
@@ -16327,9 +16327,9 @@ l016_start#:
 
 		; Compute the FIFO this thread should work on.
 .macro_ref 		add[fifo, fifo, 1]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, +,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -16363,13 +16363,13 @@ l016_start#:
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		add
-.line 209 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 209 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		add[fifo, fifo, 1]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, +,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -16403,13 +16403,13 @@ l016_start#:
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		add
-.line 210 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 210 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		add[fifo, fifo, 1]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 		alu_op[fifo,  fifo, +,  1]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local _tempa _tempb
 
 
@@ -16443,13 +16443,13 @@ l016_start#:
 
 		.endlocal
 .end_macro_ref 		alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		add
-.line 211 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 211 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		and_shf_right[fifo, fifo, 0xf, 0]
-.line 428 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 428 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 			alu_shf_right[fifo,  fifo, AND,  0xf,  0]
-.line 389 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 389 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 			.local _tempa
 
 
@@ -16479,16 +16479,16 @@ l016_start#:
 
 			.endlocal
 .end_macro_ref 			alu_shf_right
-.line 429 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 429 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 		and_shf_right
-.line 212 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 212 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 .macro_ref 		SlowEgress_ComputePort[abs_port, rel_port, fifo]
-.line 289 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 289 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 			.local shft
 
 .macro_ref 			immed32[shft, 0]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
 
 
@@ -16521,11 +16521,11 @@ l016_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 292 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 292 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 			and_shf_right[ rel_port, 0x7,  fifo, shft]
-.line 428 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 428 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 				alu_shf_right[ rel_port,  0x7, AND,   fifo,  shft]
-.line 389 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 389 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 				.local _tempa
 
 
@@ -16555,13 +16555,13 @@ l016_start#:
 
 				.endlocal
 .end_macro_ref 				alu_shf_right
-.line 429 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 429 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 			and_shf_right
-.line 293 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 293 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 			add[abs_port, 0,  rel_port]
-.line 229 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 229 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .macro_ref 			alu_op[abs_port,  0, +,   rel_port]
-.line 184 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 184 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 			.local _tempa _tempb
 
 
@@ -16595,31 +16595,31 @@ l016_start#:
 
 			.endlocal
 .end_macro_ref 			alu_op
-.line 230 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 230 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .end_macro_ref 			add
-.line 294 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 294 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 			.endlocal
 .end_macro_ref 		slowegress_computeport
-.line 214 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 214 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		; Get a packet chunk to work on.  This chunk comes from the port state
 		; stored in global registers.  The state is initially put there by the 
 		; fill macro and then retrieved and updated by this macro.
 .macro_ref 		SlowEgress_GetPacketChunk[valid, chunk_ptr, chunk_size, sop, eop, buf_handle, rel_port]
-.line 320 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 320 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		    .local new_bytes_left new_valid new_chunk_ptr
 
 			; Read the state for this port
 .macro_ref 			SlowEgress_GetPortState[valid,  sop,  chunk_size,  chunk_ptr,  buf_handle,  rel_port]
-.line 367 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 367 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				.local gps_temp
 					; Since we can't access registers like arrays, here we have to jump
 					; based on the port number to code that will load the correct state
 					; into registers.  We shift the port by 3 because the set of 
 					; instructions for each port is 8 instructions long.
 .macro_ref 					shf_left[gps_temp,   rel_port, 3]
-.line 313 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 313 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 					.local shf_left_temp_src shf_left_temp_shf
 
 
@@ -16647,7 +16647,7 @@ l016_start#:
 
 					.endlocal
 .end_macro_ref 					shf_left
-.line 373 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 373 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 					jump[gps_temp, M130_port0#], targets [M130_port0#, M130_port1#, M130_port2#, M130_port3#, M130_port4#, M130_port5#, M130_port6#, M130_port7#]
 
 					M130_port0#:
@@ -16728,7 +16728,7 @@ l016_start#:
 				.endlocal
 
 .end_macro_ref 			slowegress_getportstate
-.line 324 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 324 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 			; Check and see if there is a valid packet in the state
 			alu[--, valid, -, 0]
@@ -16737,16 +16737,16 @@ l016_start#:
 			; If the cuunk size is <= 64, this is EOP and the state can be cleared.
 			; Otherwise, the chunk is not EOP and the state must be properly updated.
 		    .if(out_chunk_size <= 64)
-.line 331 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 331 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     		alu_shf[--,chunk_size,-,1, <<6]
-.line 331 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 331 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     		br>0[l017_01#]
 		        immed[ eop, 1]
 				immed[new_valid, 0]
 		    .else
-.line 334 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 334 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     		br[l017_end#]
-.line 334 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 334 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     		l017_01#: 
 			    immed[ eop, 0]
 				immed[new_valid, 1]
@@ -16754,11 +16754,11 @@ l016_start#:
 		        immed[ chunk_size, 64]
 		        alu[new_chunk_ptr,  chunk_ptr, +, 1, <<6]
 		    .endif
-.line 340 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 340 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
     		l017_end#: 
 
 .macro_ref 			SlowEgress_SavePortState[new_valid, 0, new_bytes_left, new_chunk_ptr,  buf_handle,  rel_port]
-.line 472 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 472 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 				.local gps_temp, jump_index
 					; Since we can't access registers like arrays, here we have to jump
 					; based on the port number to code that will load the correct state
@@ -16767,7 +16767,7 @@ l016_start#:
 					alu[gps_temp, --, B,  0]
 					alu[gps_temp, gps_temp, OR, new_valid, <<1]
 .macro_ref 					shf_left[jump_index,   rel_port, 3]
-.line 313 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 313 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 					.local shf_left_temp_src shf_left_temp_shf
 
 
@@ -16795,7 +16795,7 @@ l016_start#:
 
 					.endlocal
 .end_macro_ref 					shf_left
-.line 480 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 480 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 					jump[jump_index, M132_port0#], targets [M132_port0#, M132_port1#, M132_port2#, M132_port3#, M132_port4#, M132_port5#, M132_port6#, M132_port7#]
 
 					M132_port0#:
@@ -16873,13 +16873,13 @@ l016_start#:
 				.endlocal
 
 .end_macro_ref 			slowegress_saveportstate
-.line 343 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 343 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 			M129_done#:
 
 		    .endlocal
 .end_macro_ref 		slowegress_getpacketchunk
-.line 219 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 219 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		fill_got_packet_chunk#:
 
@@ -16889,10 +16889,10 @@ l016_start#:
 		fill_writing_tfifo#:
 		; Write the packet chunk to the tfifo.  
 .macro_ref 		Egress_WriteFifo[chunk_ptr, chunk_size, fifo, abs_port, sop, eop]
-.line 280 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 280 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .local temp1 quadwords last_bytes control_word offset data
 .macro_ref 		    xbuf_alloc[$fifo_control, 2]
-.line 63 "F:\src\microace\include\ixpblocks\xbuf.uc"
+.line 63 "F:\SRC\microace\include\ixpblocks\xbuf.uc"
 
 
 
@@ -16947,7 +16947,7 @@ l016_start#:
 
 
 .end_macro_ref 		    xbuf_alloc
-.line 282 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 282 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
 		    ; Figure out the number of quadwords - 1
 		    alu[temp1,  chunk_size, -, 1]
@@ -16976,14 +16976,14 @@ l016_start#:
 		    alu[control_word, control_word, +, last_bytes, <<10]
 
 .macro_ref 		    move[$fifo_control[0], control_word]
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 		    	    alu[$fifo_control[0], --, b,  control_word]
 
 .end_macro_ref 		    move
-.line 310 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 310 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    immed[temp1, 128]
 		    alu[temp1, temp1, +,  fifo, <<1]
 		    t_fifo_wr[$fifo_control[0], temp1, 0, 1], ctx_swap
@@ -16996,7 +16996,7 @@ l016_start#:
 		    ;ctx_arb[sdram]
 
 .macro_ref 		    xbuf_free[$fifo_control]
-.line 130 "F:\src\microace\include\ixpblocks\xbuf.uc"
+.line 130 "F:\SRC\microace\include\ixpblocks\xbuf.uc"
 
 
 
@@ -17032,17 +17032,17 @@ l016_start#:
 		    	.endlocal
 
 .end_macro_ref 		    xbuf_free
-.line 322 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 322 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .endlocal
 .end_macro_ref 		egress_writefifo
-.line 228 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 228 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		; We have a critical section around WaitForFifo to prevent other fill 
 		; threads from unneccesarily beating up on the XMIT_PTR.
 		; wait for our turn
 		ctx_arb[inter_thread]
 .macro_ref 		Egress_WaitForFifo[fifo, 8]
-.line 133 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 133 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .local $status_reg diff
 
 		    ; The MACs only allow a certain amount of data and a certain number of
@@ -17068,11 +17068,11 @@ l016_start#:
 				br>=0[M137_read_register#]
 		    .endlocal
 .end_macro_ref 		egress_waitforfifo
-.line 234 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 234 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		; Signal next thread to go
 .macro_ref 		_Signal[nextTID]
-.line 100 "F:\src\microace\include\Utils_h.uc"
+.line 100 "F:\SRC\microace\include\Utils_h.uc"
 		; macro _Signal(_who)
 		.local indirect_val
 			alu[indirect_val, --, B, 1, <<15] ; set the override bit
@@ -17080,18 +17080,18 @@ l016_start#:
 			fast_wr[0, inter_thd_sig], indirect_ref
 		.endlocal
 .end_macro_ref 		_signal
-.line 237 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 237 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		; Wait for the assigned port to be ready for data.
 .macro_ref 		Egress_WaitForPortReady[abs_port]
-.line 199 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 199 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .local $status_reg
 
 		    ; Wait for this port to be ready
 			M139_check_xmit_rdy#:
 		    csr[read, $status_reg, XMIT_RDY_LO], ctx_swap
 .macro_ref 		    alu_shf_right[--, 0x1, AND, $status_reg, abs_port]
-.line 389 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 389 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		    .local _tempa
 
 
@@ -17121,19 +17121,19 @@ l016_start#:
 
 		    .endlocal
 .end_macro_ref 		    alu_shf_right
-.line 205 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 205 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 			br=0[M139_check_xmit_rdy#]
 
 		    .endlocal
 .end_macro_ref 		egress_waitforportready
-.line 240 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 240 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		; This is the sdram signal generated by Egress_WriteFifo
 		ctx_arb[sdram]
 
 		; And then validate the fifo so the data goes out on the wire
 .macro_ref 		Egress_ValidateFifo[fifo]
-.line 338 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 338 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .local temp1
 
 		    ; Now validate the tfifo
@@ -17142,39 +17142,39 @@ l016_start#:
 		    fast_wr[0, xmit_validate], indirect_ref
 		    .endlocal
 .end_macro_ref 		egress_validatefifo
-.line 246 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 246 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 	    ; If this packet is complete, we discard it
 		.if (eop == 1)
-.line 248 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 248 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		alu[--,eop,-,1]
-.line 248 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 248 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		br!=0[l018_01#]
 .macro_ref 			Buf_Dispose[buf_handle]
-.line 414 "F:\src\microace\include\Buf_h.uc"
+.line 414 "F:\SRC\microace\include\Buf_h.uc"
 			; macro Buf_Dispose(_buf_handle)
 			.local meta_ptr active_status $temp
 .macro_ref 			    Buf_GetMeta[meta_ptr, buf_handle]
-.line 214 "F:\src\microace\include\Buf_h.uc"
+.line 214 "F:\SRC\microace\include\Buf_h.uc"
 			    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
 .macro_ref 			        _Handle_GetMeta(meta_ptr,  buf_handle)
-.line 100 "F:\src\microace\include\Buf_h.uc"
+.line 100 "F:\SRC\microace\include\Buf_h.uc"
 			        ; macro _Handle_GetMeta(
 			        ;               out_meta_ptr, 
 			        ;               in_handle)
 .macro_ref 			            move(meta_ptr,   buf_handle)
-.line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
+.line 148 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 
 
 
 			            	    alu[meta_ptr, --, b,    buf_handle]
 
 .end_macro_ref 			            move
-.line 104 "F:\src\microace\include\Buf_h.uc"
+.line 104 "F:\SRC\microace\include\Buf_h.uc"
 .end_macro_ref 			        _handle_getmeta
-.line 216 "F:\src\microace\include\Buf_h.uc"
+.line 216 "F:\SRC\microace\include\Buf_h.uc"
 .end_macro_ref 			    buf_getmeta
-.line 417 "F:\src\microace\include\Buf_h.uc"
+.line 417 "F:\SRC\microace\include\Buf_h.uc"
 
 
 
@@ -17188,11 +17188,11 @@ l016_start#:
 			    sram[push, --, meta_ptr, 0, 1]
 			.endlocal
 .end_macro_ref 			buf_dispose
-.line 250 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 250 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		.endif
-.line 250 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 250 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		l018_01#: 
-.line 250 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 250 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 		l018_end#: 
 
 		br[fill_end#]
@@ -17203,10 +17203,10 @@ l016_start#:
 
 		; This basically writes an error control word in the fifo and validates it.
 .macro_ref 		Egress_SkipFifo[fifo]
-.line 362 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 362 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .local temp1 temp2
 .macro_ref 		    xbuf_alloc[$fifo_control, 2]
-.line 63 "F:\src\microace\include\ixpblocks\xbuf.uc"
+.line 63 "F:\SRC\microace\include\ixpblocks\xbuf.uc"
 
 
 
@@ -17261,7 +17261,7 @@ l016_start#:
 
 
 .end_macro_ref 		    xbuf_alloc
-.line 364 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 364 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 
 		    ; To skip this tfifo, we just assert ERR in the control word.  This will
 		    ; cause the transmit state machine to skip this tfifo
@@ -17272,7 +17272,7 @@ l016_start#:
 		    t_fifo_wr[$fifo_control[0], temp1, 0, 1], ctx_swap
 
 .macro_ref 		    xbuf_free[$fifo_control]
-.line 130 "F:\src\microace\include\ixpblocks\xbuf.uc"
+.line 130 "F:\SRC\microace\include\ixpblocks\xbuf.uc"
 
 
 
@@ -17308,16 +17308,16 @@ l016_start#:
 		    	.endlocal
 
 .end_macro_ref 		    xbuf_free
-.line 374 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 374 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .endlocal
 .end_macro_ref 		egress_skipfifo
-.line 260 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 260 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		; Even when skipping, we need to participate in the signalling mutual
 		; exclusion scheme mentioned above.
 		ctx_arb[inter_thread]
 .macro_ref 		Egress_WaitForFifo[fifo, 8]
-.line 133 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 133 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .local $status_reg diff
 
 		    ; The MACs only allow a certain amount of data and a certain number of
@@ -17343,9 +17343,9 @@ l016_start#:
 				br>=0[M148_read_register#]
 		    .endlocal
 .end_macro_ref 		egress_waitforfifo
-.line 265 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 265 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 .macro_ref 		_Signal[nextTID]
-.line 100 "F:\src\microace\include\Utils_h.uc"
+.line 100 "F:\SRC\microace\include\Utils_h.uc"
 		; macro _Signal(_who)
 		.local indirect_val
 			alu[indirect_val, --, B, 1, <<15] ; set the override bit
@@ -17353,10 +17353,10 @@ l016_start#:
 			fast_wr[0, inter_thd_sig], indirect_ref
 		.endlocal
 .end_macro_ref 		_signal
-.line 266 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 266 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 .macro_ref 		Egress_ValidateFifo[fifo]
-.line 338 "F:\src\dward\interface_ace\include\Egress_h.uc"
+.line 338 "F:\SRC\DWARD\interface_ace\include\Egress_h.uc"
 		    .local temp1
 
 		    ; Now validate the tfifo
@@ -17365,19 +17365,19 @@ l016_start#:
 		    fast_wr[0, xmit_validate], indirect_ref
 		    .endlocal
 .end_macro_ref 		egress_validatefifo
-.line 268 "F:\src\dward\interface_ace\include\SlowEgress_h.uc"
+.line 268 "F:\SRC\DWARD\interface_ace\include\SlowEgress_h.uc"
 
 		fill_end#:
 
 		.endlocal
 .end_macro_ref 	egressfill
-.line 90 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 90 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 .endw
-.line 87 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 87 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 l016_cont#: 
-.line 87 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 87 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 br[l016_start#]
-.line 90 "F:\src\dward\project\RR_EgressDispatch.uc"
+.line 90 "F:\SRC\DWARD\PROJECT\RR_EgressDispatch.uc"
 
 nop
 nop

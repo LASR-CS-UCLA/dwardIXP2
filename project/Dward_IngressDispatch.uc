@@ -80,7 +80,24 @@ DL_GetThreadID [threadID]
 		br[DL_Drop#]
 	.endif
 
-	Counter()
+	// since our code is more than 1024 instructions,
+	//  we need it to span multiple segments
+	//  We have to explicitely tell the assembler
+	//  which segment to put the code into, and we
+	//  do that here
+
+	// Begin segment hack   
+    nop
+    br[FarEntry#]
+.segment 1
+    FarEntry#:
+    Counter()
+    nop
+    br[NearReturn#]
+
+.segment 0
+    NearReturn#:
+	// End segment hack
 
 	.if (dl_next_block == PASS_PACKET)
 		br[DL_MESink#]
@@ -137,6 +154,8 @@ DL_GetThreadID [threadID]
 .if (threadID != 0)
 	.while (1)
 		ctx_arb[voluntary]
+		nop		; segment br prob fix
+		nop		; segment br prob fix
 	.endw
 .endif
 .endlocal
@@ -240,6 +259,8 @@ immed32[val, 0x0a010007]
 
 .while (1)
 ctx_arb[voluntary]
+nop		; segment br prob fix
+nop		; segment br prob fix
 .endw
 
 //#endif //UNDEF
