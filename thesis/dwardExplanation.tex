@@ -8,89 +8,79 @@
 
 \label{chapterDward}
 
-footnote that this came from the icnp paper?
+The distributed nature of \ddos{} attacks makes trace back and
+mitigation very challenging. Many approaches have been proposed
+to handle the \ddos{} problem.  Because of the complexity and
+scope of the problem, no single approach is likely to offer a
+complete solution. 
 
-Distributed denial-of-service attacks are comprised of packet
-streams from disparate sources. These streams converge on the
-victim, consuming some key resource and rendering it unavailable
-to legitimate clients. The overload can be carried out by
-exploiting vulnerabilities in systems or protocols
-(\emph{vulnerability attacks}) at the victim network, or by merely
-requesting normal services at intense rates (\emph{flooding
-attacks}). The vast number of Internet machines and the poor
-security of many of them make it easy for an attacker to enlist
-very large numbers of sites to participate in an attack.
-
-The cooperation of distributed machines that generate attack
-flows makes trace back and mitigation very challenging. Many
-approaches have been proposed to handle the DDoS problem.
-Because of the complexity and scope of the problem, no single
-approach is likely to offer a complete solution. Some defense
-mechanisms concentrate on detecting the attack close to the
-victim machine, characterizing it and filtering out the attack
-packets. While the detection accuracy of these mechanisms is
-high, the traffic is usually so aggregated that it is difficult
-to distinguish legitimate packets from attack packets. More
-importantly, the attack volume can be larger than the system can
-handle.  Several distributed DDoS defense systems have been
-proposed that deploy cooperation among core routers to suppress
-attack streams. These routers are augmented to monitor traffic
-and grant requests for rate limiting or filtering of the streams
-they deliver to their peers. Requests are usually initiated from
-the vicinity of the victim and propagated upstream toward the
-sources. Even when partially deployed, these mechanisms can
-significantly reduce attack volume and lessen the impact on the
-victim. Unfortunately, core routers can spare only
-limited resources for attack detection and response.  The routers
-use a very simple model of suspicious traffic, and therefore
-legitimate flows are often marked as suspicious and suffer
-collateral damage.  The required cooperation of routers is hard
-to achieve due to distributed Internet management and strictly
-autonomous operation of administrative domains. Securing and
-authenticating the communication channels also incurs a high cost
-if the number of participants is large.
+Some defense mechanisms concentrate on
+detecting the attack close to the victim machine, characterizing
+it and filtering out the attack packets. While the detection
+accuracy of these mechanisms is high, the traffic is usually so
+aggregated that it is difficult to distinguish legitimate packets
+from attack packets. Since the attack volume can often overwhelm
+the defense system, the attacker still succeeds, but at a
+different point in the network. Several distributed DDoS defense
+systems have been proposed that deploy cooperation among core
+routers to suppress attack streams. These routers are augmented
+to monitor traffic and grant requests for rate limiting or
+filtering of the streams they deliver to their peers. Requests
+are usually initiated from the vicinity of the victim and
+propagated upstream toward the sources. Even when partially
+deployed, these mechanisms can significantly reduce attack volume
+and lessen the impact on the victim. Unfortunately, core routers
+can spare only limited resources for attack detection and
+response.  The routers use a very simple model of suspicious
+traffic, and therefore legitimate flows are often marked as
+suspicious and suffer collateral damage.  The required
+cooperation of routers is hard to achieve due to distributed
+Internet management and strictly autonomous operation of
+administrative domains. Securing and authenticating the
+communication channels also incurs a high cost if the number of
+participants is large.
 
 Ideally, DDoS attacks should be stopped as close to the sources
 as possible. This would preserve network resources and reduce
 congestion, while removing the DDoS defense overhead from core
-routers. In this paper we propose a DDoS defense system called
-D-WARD that is deployed at the source-end networks (stub network
-or an ISP network) and prevents their machines from participating
-in DDoS attacks. D-WARD is configured with a set of addresses
-whose outgoing traffic it should police---its
+routers. The system should also be autonomous to eliminate the
+problems associated with cooperation between administrative
+domains.  \dward{} fills both of these requirements.  \dward{} is
+deployed at the source-end networks (stub network or an ISP
+network) and prevents their machines from participating in DDoS
+attacks. \dward{} is configured with a set of addresses whose
+outgoing traffic it should police---its
 \emph{police address set}. This set identifies, for example, all
-machines in the stub network or all customers of an ISP. D-WARD
+machines in the stub network or all customers of an ISP. \dward{}
 monitors two-way traffic between the police address set and the
 rest of the Internet. Online traffic statistics are compared to
 predefined models of normal traffic, and non-complying flows are
 rate-limited. The imposed rate limit is dynamically adjusted as
 flow behavior changes, facilitating fast recovery of misclassified
 legitimate flows while severely limiting ill-behaved aggressive
-flows that are likely part of the attack. D-WARD strives to
+flows that are likely part of the attack. \dward{} strives to
 guarantee good service to legitimate traffic by profiling
 individual connections and serving those that are classified as
 good, regardless of the imposed rate-limit.
 
-The D-WARD approach requires that many routers at different
+The \dward{} approach requires that many routers at different
 network entry points each independently run the system, since each
-D-WARD router only polices data flows originating from its own
+\dward{} router only polices data flows originating from its own
 network.  However, incremental deployment brings incremental
-benefit, since each deployed D-WARD router reduces the number of
+benefit, since each deployed \dward{} router reduces the number of
 effective attack machines available on the Internet. The major
-challenge in a D-WARD deployment is motivation, since the direct
+challenge in a \dward{} deployment is motivation, since the direct
 benefit of the system is felt by the victim, not by the deploying
 network.
 
 \section{DDoS Attacks}
+\label{attacks} 
 
-\label{attacks} We define a DDoS attack as a set of packet streams
+A DDoS attack is a set of packet streams
 from disparate sources that consume some critical resource at the
-victim, thus disrupting its normal operation.\footnote{Note that
-this definition encompasses not only malicious attacks but also
-``flash crowds,'' situations where a multitude of legitimate
-requests overwhelms a popular Web site.} While vulnerability
+victim, thus disrupting its normal operation.  While vulnerability
 attacks are frequently low-volume attacks performed through
-malformed packets that can be detected and filtered by the victim,
+malformed packets that can be detected and filtered,
 there are no common characteristics of streams comprising flooding
 attacks that can facilitate a similar defense. Each separate
 stream can have a low volume of packets and can vary packet fields
@@ -109,19 +99,20 @@ their attacks to defeat current DDoS defense mechanisms. Spoofed
 source addresses are used to avoid trace back, and decoy packets
 and encryption (e.g. Stacheldraht \cite{stacheldraht} encrypts
 its control packets) confuse signature-based detection. In
-networks that deploy ingress\footnote{We use the term ``ingress''
-here as defined in \cite{ingress}.  ``Ingress'' in this case
+networks that deploy ingress\footnote{``Ingress'' in this case
 refers to traffic leaving the domain and entering the Internet's
-core.} filtering to prevent spoofing, attackers choose to spoof
-packets with addresses from the local network. Thus they avoid
-the ingress filter and hide the identity of the compromised
-machines. DDoS attack code and automated tools for propagation
-and deployment can be easily downloaded from the Internet. Thus,
-even novice intruders can perform powerful attacks.
+core, as defined in \cite{ingress}.} filtering to prevent
+spoofing, attackers choose to spoof packets with addresses from
+the local network. Thus they avoid the ingress filter and hide
+the identity of the compromised machines. DDoS attack code and
+automated tools for propagation and deployment can be easily
+downloaded from the Internet. Thus, even novice intruders can
+perform powerful attacks.
 
-\section{D-WARD}
+\section{\dward{}}
+\label{dward} 
 
-\label{dward} Placing DDoS defenses close to the sources of the
+Placing DDoS defenses close to the sources of the
 attack has many advantages over placing them further downstream.
 The attack flows can be stopped before they enter the Internet
 core and blend with other flows, thereby creating possible
@@ -132,33 +123,33 @@ deployed to achieve higher accuracy. Also, routers closer to the
 sources are likely to relay less traffic than core routers and can
 dedicate more of their resources to DDoS defense.
 
-The D-WARD system is installed at the exit router that serves as
+The \dward{} system is installed at the exit router that serves as
 a gateway between the deploying network (\emph{local network})
 and the rest of the Internet.  \dward{} assumes that all of the
 machines from the police address set use the source router as the
 ``exit router'' to reach a particular set of destination networks
 and to receive traffic from these destination networks. (This
 condition will not hold when the asymmetric routing is present,
-and this case is discussed in \ref{dward-icnp}.) The D-WARD
+and this case is discussed in \ref{dward-icnp}.) The \dward{}
 system is in a unique position to protect these networks from
 denial-of-service attacks originating at the source network, by
 policing the outgoing traffic flows.
 
-D-WARD detects the attack by observing two-way communications
+\dward{} detects the attack by observing two-way communications
 between machines in the source network and the outside hosts.
-Through these observations, D-WARD monitors the behavior of each
+Through these observations, \dward{} monitors the behavior of each
 peer with whom the source network communicates, looking for signs
 of communication difficulties, such as a reduction in the number
 of response packets or longer inter-arrival times. These
 difficulties can signal a denial-of-service attack or severe
-network congestion on the route to a peer.  D-WARD periodically
+network congestion on the route to a peer.  \dward{} periodically
 compares the observed values of the two-way traffic statistics
 for each peer against a predefined model of normal traffic. If
-the comparison reveals the possibility of a DDoS attack, D-WARD
+the comparison reveals the possibility of a DDoS attack, \dward{}
 responds by imposing a rate limit on the suspicious outgoing flow
 for this peer. The outcome of subsequent observation intervals
 either confirms or refutes this hypothesis. Upon confirmation,
-D-WARD restricts the allowed rate-limit further.  Refutation
+\dward{} restricts the allowed rate-limit further.  Refutation
 would lead to a slow increase of the allowable traffic for the
 flow.
 
@@ -168,24 +159,21 @@ of the traffic between all hosts on the source network and a
 given host outside of the host network.  A connection represents
 the traffic between a given machine and port combination in the
 source network and a given machine and port combination outside
-of the source network.  A given flow is composed of a bunch of
-connections, as shown in figure \fixme{blah}.  Please notice that
+of the source network.  Please notice that
 \idward{}'s conception of a flow is different from the
 terminology used for many network applications, such as TCP.
-Many applications define flows as the traffic on what \dward{}
-defines as a connection.  \dward{} uses a more encompassing
+Many applications define flows as the traffic on a \dward{}
+style connection.  \dward{} uses a more encompassing
 definition.
 
-The D-WARD system detects the attack and responds to it
+The \dward{} system detects the attack and responds to it
 autonomously, without communication with other routers or human
-intervention.  No secure communication and cooperation amoung
+intervention.  No secure communication and cooperation among
 nodes or organization entities is needed.
 
 \section{Related Work}
 
-The related work concerning this project occurs on the \dward{}
-side of things.  \dward{} was originally conceived by Jelena
-Mirkovic \fixme{her last name latexed}, a Ph.D. student in the
+\dward{} was originally conceived by \jelena{}, a Ph.D. student in the
 Laboratory for Advanced Systems Research (LASR) at the University
 of California, Los Angeles.  The design work and implementation
 of the first version was completed in the spring of 2002.  This
@@ -196,11 +184,11 @@ year?}.  This paper enumerates other approaches to preventing
 have been proposed but \dward{} is unique in that it works
 entirely from the source side of the network.
 
-A half year before Intel also gave LASR a grant to
-setup. investigate, and develop software for a couple of
-programmable routers, known as \ixp{}s.  The lab implemented
-another protocol, iSave, \ref{iSave}, on the routers as well as
-\idward{}.  This is the first attempted port of \dward{} onto the
+A half year before Intel also gave LASR a grant to setup,
+investigate, and develop software for Intel's \ixptw{}, a
+programmable routers.  The lab implemented another protocol,
+iSave, \ref{iSave}, on these routers as well as \idward{}.  This
+thesis describes the first attempted port of \dward{} onto the
 \ixp{}.
 
 This thesis discusses the design, implementation, and performance
@@ -216,16 +204,8 @@ systems.
 
 In most cases \idward{} follows the \ldward{} whenever possible.
 For a complete description of the \ldward{} system and its
-ability to stop \ddos{} attacks, please see \ref{dwardICNP}.
+ability to stop \ddos{} attacks, please see \cite{dwardICNP}.
 This thesis is more concerned with the overall performance
-relative to the Linux implementation and won't delve into exactly
+relative to the Linux implementation and will not delve into exactly
 how \dward{} stops \ddos{} attacks.  Rest assured, this is
 convered in the published work mentioned above.
-
-This thesis continues as follows.  Chapter blah gives a
-description of the features of the \ixp{} that have a direct
-bearing on the \idward{} design, implementation, and
-performance.  Chapter blah discusses the implementation of
-\idward{}, and chapter blah discuess the performance of the
-system.  Chapter blah mentions some future work that should be
-persued, and chapter blah concludes the paper.

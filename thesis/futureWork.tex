@@ -3,6 +3,7 @@
 % 9 April 2003
 
 \chapter{Future Work}
+\label{chapterFutureWork}
 
 Future work on \idward{] follows two tracks.  The first involves
 improvements to the protocol itself.  As seen in
@@ -16,7 +17,7 @@ From the implementation and performance standpoint, a system such
 as \idward{} can often be tested an optimized for a very long
 time.  The performance right now is quite good, though, so this
 probably would yield little overall improvement.  \idward{]
-doesn't cause a bottleneck for large numbers of packets and adds
+does not cause a bottleneck for large numbers of packets and adds
 only a nominal amount of latency.  Furthermore, most of the
 latency is seen in the non \idward{} parts of the \ixp{} code.
 Even though optimizing \idward{} might not help much in the
@@ -28,9 +29,9 @@ for other projects in the future.
 One area lacking in the literature on the \ixp{} concerns how
 memory accesses affect the performance of a system.  Most of the
 documents suggest that one should avoid memory accesses whenever
-possible but the literature doesn't give a good idea of what the
+possible but the literature does not give a good idea of what the
 tradeoffs are.  For instance, \idward{} does do a relatively
-large number memory accesses, and furthermore it doesn't swap out
+large number memory accesses, and furthermore it does not swap out
 for any of these (see section \ref{synchronization}).  At first
 glance this would suggest that \idward{} should have terrible
 performance, but the results suggest that it is quite good.  This
@@ -42,7 +43,7 @@ optimized code.
 
 The next version of the \ixp1200{}, called the \ixpnew{},
 supports faster network interfaces along with more memory and
-faster processors.  Porting \idward{} to this hardware shouldn't be
+faster processors.  Porting \idward{} to this hardware should not be
 as much of a challenge as porting it from the linux version.
 It will still require understanding how Intel has changed the
 \ixp{} and how to eak the best performance out of the new

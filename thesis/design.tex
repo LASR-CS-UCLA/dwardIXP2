@@ -4,15 +4,14 @@
 
 \chapter{General \idward{} Design}
 
-\proj{} uses three \aces{}, and shown in figure
+\proj{} uses three \aces{}, as shown in figure
 \ref{figAceLayout}.  Two, Ingress and Egress, are provided by
 Intel and handle receiving and sending packets, respectively.
-These didn't need any major modifications.  The third ace
+These did not need any major modifications.  The third ace
 implements the entire \dward{} functionality.  It is divided into
-two parts.  The packet handling modules works with the packets.
-The data structure cleaning part removes expired entries from the
-data structures.  These parts are discussed in great detail in
-\ref{blah}.  These two modules run on separate \microengines{},
+two parts.  The packet handling module operates on packets.
+The data structure cleaning module removes expired entries from the
+data structures.  These two modules run on separate \microengines{},
 because for performance reasons cleaning the data structures
 should occur while the other \microengine{} is still forwarding
 packets.  The arrows in the figure show the packet flow between
@@ -31,12 +30,12 @@ As for the slow path and fast path division discussed earlier,
 all of the main project code ended up on the \microengines{}.
 This occured for a few reasons.  \dward{}
 has to do a lot of work on each packet.  Very few operations can
-be thought of as exceptions, and even these don't take too long
+be thought of as exceptions, and even these do not take too long
 relatively speaking.  For example, adding new information to the
 data structures happens infrequently, but since the data
 structures are hash tables, all of the information needed to add
 an entry to a data structure is available after determining that
-the value isn't already in the table.  At this point, it makes
+the value is not already in the table.  At this point, it makes
 more sense to take a little more time to add the data value then
 to ask the \strongarm{} to add it, which would require the
 \strongarm{} doing the complete search again.  
@@ -44,10 +43,10 @@ to ask the \strongarm{} to add it, which would require the
 Along the same lines, cleaning the data structures could have
 been done in the slow path, but for synchonization issues it was
 easier to put this on a spare \microengine{}.  Keep in mind that
-we have half of the \microengines{} doing nothing at all in this
-design, so this isn't too much of a tradeoff.  These tradeoffs
+half of the \microengines{} are not being used in the \idward{}
+design, so this is not too much of a tradeoff.  These tradeoffs
 will be further discussed in the implementation sections
-\fixme{number}.
+\ref{synchronization}.
 
 The above raises an interesting question concerning whether the
 slow path and fast path terminology is still valid for systems
@@ -58,17 +57,17 @@ working in hardware are greatly reduced by the microengines.
 Program size and a lack of floating point, multiplication, and
 division on the \microengines{} are the only real costs.  The
 clever programmer can work around these restrictions in most
-cases.  The debugging costs really don't exist, and we found it
+cases.  The debugging costs really do not exist, and it is 
 actually easier to debug the \microengine{} code then the
 \strongarm{} code.  So, the gap between the fast path and slow
 path is closing.
 
-In light of this closing gap, we can change the terminology a
-little bit.  The fast path now consists of any operation that will
-operate on most of the packets.  The slow path is for exceptions
-and operations that don't operate on a per packet basis.  In this
+In light of this closing gap, the terminology changes slightly.
+The fast path now consists of any operation that will operate on
+most of the packets.  The slow path is for exceptions and
+operations that do not operate on a per packet basis.  In this
 division the fast path should be on the \microengines{} for
-performance reasons.  The slow path code doesn't have to
+performance reasons.  The slow path code does not have to
 automatically be on the \strongarm{}, though.  In the \proj{}
 implementation it is advantagous to keep the slow path processing
 on the \microengines{}.
@@ -84,8 +83,8 @@ layer in the standard, switching packets here is often called
 layer 2 switching (or layer 2 forwarding, to make things even
 more confusing) and switching packets at the network layer is
 called layer 3 forwarding.  In practice, bridging means switching
-based from ethernet addresses and headers while forwarding means
-using IP addresses and headers.
+based on ethernet information while forwarding means switching
+from internet protocol (IP) information.
 
 \ldward{}, the original \dward{} implementation, worked in the
 layer 3 forwarding area of the \linux{} software router.  This
@@ -94,15 +93,15 @@ development.  \idward{} currently runs on an \ixp{} running in a
 simple bridging mode.  Only two interfaces are used.  All of the
 IP packets seen on one interface are received, sent through
 \idward{}, and then passed out the other interface, assuming they
-weren't dropped because of rate limiting.  Since \idward{} only
+were not dropped because of rate limiting.  Since \idward{} only
 works with IP packets, all non IP packets are automatically let
 through the system.  Passing non IP packets makes the \idward{} a
 much lighter and simpler application.
 
 The \ixp{} interfaces have no MAC addresses and the \ixp{}
-doesn't rewrite the original MAC addresses in the packet.  They
-therefore don't have to respond to ARP requests, and the \ixp{}
-doesn't have to support ARP in this instance.  These packets are
+does not rewrite the original MAC addresses in the packet.  They
+therefore do not have to respond to ARP requests, and the \ixp{}
+does not have to support ARP in this instance.  These packets are
 passed through like all other non IP packets, and the other
 machines on the network reply unimpeeded.
 
@@ -121,8 +120,11 @@ and make configuration changes to the router already in place.
 \section{File Layout}
 
 To give the reader an idea of how the project was organized,
-Table \ref{tableProjectFiles} gives a quick description of each file and the
-approximate number of opcodes and lines of code in each file.
+Table \ref{tableProjectFiles} gives a quick description of each
+file and the approximate number of opcodes and lines of code in
+each file.  These line counts include comments.  Overall, these
+files contain about 1600 instructions. \fixme{check number of
+instructions}
 
 \begin{table}
 \centering

@@ -5,6 +5,7 @@
 % description of the ixp, and how it applies to what we are doing
 
 \chapter{\ixp{}}
+\label{chapterIxp}
 
 The IXP 1200 is a general purpose network processor.  It is part
 of the IXA, or Internet Exchange Architecture, which is a
@@ -14,51 +15,50 @@ middle road between the two extremes seen today in network
 hardware.  One extreme consists of production routers, which use
 custom hardware and chips for high performance packet forwarding.
 On the other side, general purpose processors are getting fast
-enough to route packets in software.  A general purpose linux box,
-for instance, will route packets at speeds, for a small number of
-ethernet 100BaseT cards, comparable to special purpose hardware.
+enough to route packets in software.  A general purpose linux
+box, for instance, will route packets at speeds, for a small
+number of network interfaces, comparable to special purpose
+hardware.
 
 Special purpose hardware is generally faster than software
 performing the same operations on general purpose processors.
-This is because hardware optimizations that can be applied
-specificallly to the problem at hand.  General purpose processors
-don't use these optimizations because they would only work in a
-few of the common cases, and the designers want to support a
-whole range of operating functionality.  The problem with special
-purpose hardware has always been time to market and
-maintainability.  Bugs are very hard to fix because changing
-hardware is much more difficult then changing software.  While
-software fixes generally require a recompile and can be
-distributed on electronically, hardware fixes involve completely
-remanufacturing the chips.  This is a time consuming and very
-expensive process.
+This is because hardware optimizations can be applied
+specifically to the problem at hand.  General purpose processors
+do not use these optimizations because it is not cost effective to
+devote chip real estate to non common case operations.  The
+designers rightfully want to support a whole range of operating
+functionality.  The problem with special purpose hardware has
+always been time to market and maintainability.  Bugs are very
+hard to fix because changing hardware is much more difficult then
+changing software.  While software fixes generally require a
+recompile and can be distributed electronically, hardware
+fixes involve completely remanufacturing the chips.  This is a
+time consuming and very expensive process.
 
 The IXA architecture strives to bridge this divide with general
 purpose network processors that are optimized for typical network
 operations.  These combine both a hardware component for speed
 and a software component for configurability and
-programmibility.  The users get the benefit of fast, optimized
+programmability.  The users get the benefit of fast, optimized
 operations in hardware as well as programmability, much like a
 modern general purpose processor.
 
 \section{\ixptw{}}
 
-The \ixptw{} is a specific model in the series of processors
-that Intel produces.  These processors contain \microengines{},
-which are packet processing modules.  They are little micro
-processors designed to specifically handle packets.  There is
-also a general purpose processor, called the \strongarm{}, that
-works with the \microengines{}.
+The \ixptw{} is a specific IXA series of products.  The \ixptw{}
+contains six \microengines{}, which are processors designed to
+specifically handle packets.  There is also a general purpose
+processor, called the \strongarm{}, that works with the
+\microengines{}.
 
 A lot of today's routers are blade routers.  They have a standard
-chassis that one then buys components for and plugs them into
-what is called a backplane.  The backplane provides power and a
-bus for moving data between the blades.  A blade might consist of
-processors or network interfaces.  These interfaces might be
-GigEthernet, 10/100 ethernet, ATM, etc.  Using a blade allows the
-router companies to make their units modular and costomizable.
-The \ixptw{} would fit into this architecture as a part of one of
-the blades.
+chassis with modular components that plug into a backplane.  The
+backplane provides power and a bus for moving data between the
+blades.  A blade might consist of processors or network
+interfaces.  These interfaces might be GigEthernet, 10/100
+ethernet, ATM, etc.  Using a blade architecture makes the router
+modular and customizable.  The \ixptw{} would fit into this
+architecture as a part of one of the blades.
 
 Intel chose a different approach for the research version of
 the ixp used for this project.  Instead of putting the
@@ -72,24 +72,23 @@ port on the Bridalveil board.
 In general, the link between the general purpose PC and the
 \bv{} board is for debugging.  It would be possible to do
 application related work on the PC's processor, but the Brideveil
-board should really be thought of a stand alone module.  Since
+board should really be thought of a stand alone unit.  Since
 all that the \bv{} really needs from the PC bus is power, it
 could be plugged into a standalone box that provided this and
 would work fine. The programs would have to be loaded into the
 boards firmware and then, on boot, they would be automatically
-started.  Since this project involved developing on the board,
-\idward{} doesn't deal with this, but the possibility is there is
+started.  This functionality is not needed Since this project involved developing on the board,
+\idward{} does not deal with this, but the possibility is there is
 anyone ever wanted to continue along that path in the future.
 
 The above suggests a rather complicated hardware architecture.
 Luckily, the application developer can avoid most of the above
 once the boards and corresponding software is correctly
-installed.  All of the above hardware can be reduced, for this
-dicussion, down to six \microengines{}, one \strongarm{}
+installed.  All of the above hardware can be abstracted, for this
+discussion, to six \microengines{}, one \strongarm{}
 processor, and a shared memory area between them.  These are the
 entities that a programmer has to work.  All of the other
-hardware can, for this project, be ignored.  It is still there
-doing its job, but is not relevant for the rest of this
+hardware is not relevant for the rest of this
 discussion.
 
 At this point this thesis makes a slight change in notation.  Up
@@ -106,7 +105,7 @@ system.  This operating system contains all of the fundamental
 characteristics of an standard operating system, such as
 processes, virtual memory, etc.  The \strongarm{} part of an
 application consists of standard C code.  Intel
-provides libraries that a special versin of gcc links together to
+provides libraries that a special version of gcc links together to
 form the application.  The application often consists of many
 processes, each controlling a different part of the application.
 
@@ -114,13 +113,13 @@ processes, each controlling a different part of the application.
 
 The six \microengines{} are separate processors that run in
 parallel.  These are bare processors and run no operating system.
-Each processor does have four hardware threads.  These are
+Each processor has four hardware threads.  These are
 scheduled using a non premptive paradigm, meaning that the
 threads have to explicitely give up control when they are done
 computing.  This allows one to easily implement critical sections
 and achieve mutual exclusion, because the thread has a guarantee
-that it won't be switched from the processor.  This design also
-forces the designer to think about mutual exclusion is a
+that it will not be switched from the processor.  This design also
+forces the designer to think about mutual exclusion in a
 completely different way.
 
 Each \microengine{} has access to three different types of
@@ -141,7 +140,7 @@ Each \microengine{} contains 128 GPRs, 64 SRAM, and 64 SDRAM
 registers.  These can either be thread specific or globally
 addressed.  Each set is also divided into two banks.  These
 restrictions limits how many registers are available for each
-threadon a given \microengine{}.  The programmer has to be
+thread on a given \microengine{}.  The programmer has to be
 careful to structure the program in such a way that it always has
 enough of these registers for all of the current live values.
 The assembler should do this better but for whatever reason it
@@ -154,7 +153,7 @@ to assembly.  The assembler then converts this into \microcode{},
 which is loaded onto the \microengines{} by the \strongarm{}
 when the application is started.
 
-\subsection{shared mem}
+\subsection{Shared Memory}
 
 \begin{table}
 \centering
@@ -169,8 +168,8 @@ when the application is started.
 \hline
 {\centering
  Memory Type} & 
-{\centering{ Addressable Unit}} & 
-{\centering Total Size \newline (Bytes)}\\ \hline
+{\centering{ Addressable Unit (bytes)}} & 
+{\centering Total Size \newline (bytes)}\\ \hline
 \scratch{} & 4 & 4K \\ \hline
 \sram{} & 4 & 8M \\ \hline
 \sdram{} & 8 & 256M \\ \hline
@@ -182,7 +181,7 @@ when the application is started.
 
 There are three types of user accessible memory on the \ixp{}:
 \scratch{}, \sram{}, and \sdram{}.  The sizes and addressable units
-are listed in table \ref{tableMemoryTypes}.  The addressable
+are listed in table \ref{tableMemTypes}.  The addressable
 units are important, for none of this memory is byte addressable.
 Memory is either double word or quad word addressable, as stated
 in the table.  A word is 2 bytes on the \ixp{}.  The memory
@@ -194,20 +193,20 @@ There is also a 2 K instruction store where the program itself is
 loaded.  This is separate from the other types of memory.  It is
 divided into two segments, each of size 1 K.  Large programs can
 span both segments, but there are restrictions on jump operations
-between the segments.  The restrictions come from problems
-clearing the processor pipeline.  A few judiciously placed NOPs
-and branch instructions generally solve these problems.
+between the segments.  The processor pipeline for these
+restrictions.  A few judiciously placed NOPs and branch
+instructions generally solve these problems.
 
 \section{Application Development}
 
-Routers generally have the concept of a slow path versus a fast
-path.  The idea is simple but has far reaching effects.  Since
-what can be put in hardware is controlled by size, complexity, and
-cost, only the most commonly used operations are placed there.
-These operations should form the common case and be operations
-that practically every packet needs to use.  There are other
-operations that don't need to be completed in timely manner,
-happen so seldom, or are complicated enough that they don't
+The packet flow through a router can generally be divided into a
+slow path and a fast path.  The idea is simple but has far
+reaching effects.  Since what can be put in hardware is
+controlled by size, complexity, and cost, only the most commonly
+used operations are placed there.  These operations should form
+the common case and there be in the fast path.  There are other
+operations that do not need to be completed in timely manner,
+happen so seldom, or are complicated enough that they do not
 belong in hardware.  These are delegated to the slow path, which
 often is in software or at least removed from the general packet
 processing pipeline.
@@ -218,7 +217,7 @@ In general, the fast path components are put onto the
 \strongarm{}.  Since \microcode{} can then be optimized for the
 common case the \strongarm{} handles the exceptions.  This also
 reduces the amount of code on the \microengines{}, which is
-convenient because large applications won't fit into the 2K
+convenient because large applications will not fit into the 2K
 instruction store.
 
 \subsection{\aces{}}
@@ -226,13 +225,14 @@ instruction store.
 \ace{} stands for Active Computing Element.  These represent an
 attempt to make the code written for the \ixp{} somewhat modular.
 As stated above, an \ixp{} application has two different types of
-code, \microcode{} and C code for the \strongarm{}.  Furthermore,
-an application can probably be divided into different logical
-parts.  The part that reads packets from an interface, for
-example, probably doesn't need to know much about the part
-running the packets through \dward{}.  Each block of
-functionality can be encapsulated into an \ace{}.  \aces{}
-include both code for the \microengines{} and \strongarm{}.
+code, \microcode{} for the \microengines{} and C code for the
+\strongarm{}.  Furthermore, an application can hopefully be
+divided into different logical parts.  The part that reads
+packets from an interface, for example, probably does not need to
+know much about the part running the packets through \dward{}.
+Each block of functionality can be encapsulated into an \ace{}.
+\aces{} include both code for the \microengines{} and
+\strongarm{}.
 
 Since each \ace{}'s \strongarm{} code runs as a separate
 process, keeping these logically separate is rather easy.
@@ -249,7 +249,7 @@ communicate with other \aces{} both on and off this
 \microengine{}, other \aces{} on other \microengines{}, and any
 \aces{} on the \strongarm{}.
 
-The \ace{} framework is a good idea, but unfortunately it isn't
+The \ace{} framework is a good idea, but unfortunately it is not
 very well documented.  Luckily, there were some examples that can
 be leveraged and extend.  Specifically, Intel provided a
 simple application that counted packets.  This became the base
@@ -258,14 +258,14 @@ framework, but there are a few oddities.  The first is that the
 \proj{} \ace{} spans two \microengines{}.  Normal \aces{} can
 only span one.  The second is that the dispatch loops no longer
 have the code needed for direct communication with the
-\strongarm{} because this coded wasn't needed for our
+\strongarm{} because this code was not needed for our
 application.
 
 \subsection{Patching Variables}
 
 The \strongarm{} and the \microengines{} share data through
-memory.  They must have some way to tell share the addresses of
-these variables, or this be a fruitless mess.  This is
+memory.  They must have some way to share the memory addresses of
+this data, or it could never be shared..  This is
 accomplished through patching variables.  Patching variables is a
 misnomer, since really these are constant values, usually
 representing memory locations.
@@ -273,7 +273,7 @@ representing memory locations.
 Starting an \ixp{} application involves starting the \strongarm{}
 programs first and then starting the \microengines{}.  The
 \strongarm{} normally allocates memory for the data structures
-used by the programs.  Once the memory has been allocated the
+used by the programs.  Once the memory has been allocated, the
 \strongarm{} knows the memory addresses of the start of the data
 structures.  These constants are then converted into addresses
 for the \microengines{} and are then patched into the
@@ -282,21 +282,20 @@ the data structures.  Depending how the \microengine{} code is
 loaded this process is either done on the fly at loadtime or from
 the workbench.
 
-\fixme{could add a debugging sub section here}
-
 Setting up the system to patch variables is slightly involved.
 All of the main data structures have their own patched variables,
 but for debugging often the developer would like to quickly
 create a shared variable to get information to the \strongarm{}
 for printing to the screen.  Patching each of these variables is
 time consuming and error prone, so they all are combined into a
-general data structure in scratch.  Please see \ref{blah} for
+general data structure in scratch.  Please see 
+\ref{generalStorageArea} for
 more information.
 
 \section{Macros and Register Allocation}
 
-The \ixp{} doesn't natively support functions, because this would
-require a stack, which it doesn't have.  The code is all
+The \ixp{} does not natively support functions, because this would
+require a stack, which it does not have.  The code is all
 preprocessed, luckily, so one can still use macros to keep it
 modularized.  These macros are inlined by the preprocessor, and
 the resulting code is assembled.  This inlining produces some
@@ -304,11 +303,11 @@ interesting affects.  The first is that overlapping register
 names can trigger warnings from the assembler.  Since the
 preprocessor does a simple search and replace, it has no concept
 of scope of registers.  The second is that dividing commonly used
-code into macros doesn't make the assembled program any smaller.
+code into macros does not make the assembled program any smaller.
 The user has to be careful not to include extraneous code in
 these macros to keep the application from getting to large.
-Register allocation also gets a little odd with these macros.
-The allocator doesn't have a good sense of what registers are
+Register allocation also is a little odd with these macros.
+The allocator does not have a good sense of what registers are
 live for different parts of the program, and the programmer has
 to be very careful to avoid allocating to many registers.  For
 \proj{}, a good deal of time was spent reordering the code so
@@ -319,7 +318,7 @@ registers.
 
 The \ixp{} provides hardware hashing routines.  These operate on
 either 48 bit or 64 bit values and convert them to hashed values
-of the same size.  Each hash call can compute one through three
+of the same size.  Each hash call can compute one to three
 different hashes.  The hardware hashing units use a binary
 polynomial algorithm, much like a CRC.  These routines are
 accessed much like \scratch{} memory, so the \microengines{} can
@@ -330,8 +329,8 @@ The \ixp{} also provides a hardware based clock that the
 a count of the number of \strongarm{} clock cycles since the
 machine booted.  This is a 64 bit value, and with a cycle rate of
 233 \unitsmegahertz{} the time should wrap after about 80 years
-\fixme{check this and ref}.  This value is used for timestamps
-stored in the data structures.
+\fixme{check timestamp overflow this and ref}.  This value is
+used for timestamps stored in the data structures.
 
 This timer is reset every time the \microcode{} is loaded onto the
 \microengines{}.  This causes some interesting timer related
