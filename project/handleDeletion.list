@@ -2,7 +2,7 @@
 +switches:  
 +uca_version: 2.01a.212
 +uca_date: Mar 18 2002 14:43:56
-+current_date: Sun Mar 16 19:23:00 2003
++current_date: Mon Mar 17 15:09:44 2003
 
 .cpu_version 0x00000001 3 15
 
@@ -454,17 +454,17 @@
 .18 DE000000 common_code
 	.%line 56 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 			nop
-.19 D800CCB6 common_code
+.19 D8019986 common_code
 	.%line 57 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 	.end_macro_ref 	waitforscratch
 	.%line 98 "F:\SRC\DWARD\PROJECT\handleDeletion.uc" 1
 		.local l0007!limit
 	.%line 99 "F:\SRC\DWARD\PROJECT\handleDeletion.uc" 1
-	.macro_ref 	immed32 (l0007!limit, 55705)
+	.macro_ref 	immed32 (l0007!limit, 6963)
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0008!immed32_temp
 	.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
-		    immed[l0007!limit, 55705]
+		    immed[l0007!limit, 6963]
 .20 02C00030 common_code
 	.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.endlocal
@@ -482,7 +482,7 @@
 	.%line 29 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
 				.local l0010!entriesthresh
 	.%line 30 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
-	.macro_ref 			immed32 (l0010!entriesthresh, 32768)
+	.macro_ref 			immed32 (l0010!entriesthresh, 4096)
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				.local l0011!immed32_temp
 	.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
@@ -500,10 +500,10 @@
 	.%line 103 "F:\SRC\DWARD\PROJECT\handleDeletion.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
 			alu[l0007!limit, --, b, $l0006!numconnentries]
-.24 DA000020 common_code
+.24 DA000004 common_code
 	.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
-				    immed[l0010!entriesthresh, 32768]
+				    immed[l0010!entriesthresh, 4096]
 .25 9E080048 common_code
 	.%line 32 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
 				alu[--,l0007!limit,-,l0010!entriesthresh]
@@ -529,7 +529,7 @@
 				l003_start#: 
 	.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				    immed[l0012!currententry, 0]
-.30 DA668000 common_code
+.30 DA600008 common_code
 	.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
@@ -547,11 +547,11 @@
 	.%line 43 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
 				.local l0016!upperlimit
 	.%line 44 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
-	.macro_ref 			immed32 (l0016!upperlimit, 65536)
+	.macro_ref 			immed32 (l0016!upperlimit, 8192)
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				.local l0017!immed32_temp
-	.%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
-				    immed[l0016!upperlimit, 256, <<8]
+	.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+				    immed[l0016!upperlimit, 8192]
 .31 9E0821C8 common_code
 	.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				.endlocal

@@ -647,6 +647,18 @@ endGetPorts#:
 	;;
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+#ifdef CONN_TABLE_DISABLED
+	// needed later on so that conns are handled
+	//  correctly on the tcp side
+	.local added
+	immed32 (added, PACKET_NO_ADDED_CONN)
+	alu[packetInfo, packetInfo, or, added]
+	.endlocal //added
+
+	br[noConnectionFound#]
+
+#endif
+
 	.local errorCode
 
 	;; this is tricky!  Because of a lack of registers we are
@@ -1240,7 +1252,6 @@ reset#:
 	.endlocal // t
 
 	.endlocal // $$tcpRecPackets $$tcpSentPackets
-
 
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;;        check icmp

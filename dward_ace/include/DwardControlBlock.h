@@ -304,7 +304,11 @@ flowTableEntries_t * flowTableEntries;
 //#define CONN_TABLE_512K
 //#define CONN_TABLE_256K
 //#define CONN_TABLE_128K
-#define CONN_TABLE_64K
+//#define CONN_TABLE_64K
+//#define CONN_TABLE_32K
+//#define CONN_TABLE_16K
+//#define CONN_TABLE_8K
+#define CONN_TABLE_DISABLED
 
 #ifdef CONN_TABLE_512K
 #define CONN_TABLE_SIZE 524288
@@ -324,6 +328,29 @@ flowTableEntries_t * flowTableEntries;
 #ifdef CONN_TABLE_64K
 #define CONN_TABLE_SIZE 65536
 #define CONN_TABLE_SIZE_MASK 0xffff
+#endif
+
+#ifdef CONN_TABLE_32K
+#define CONN_TABLE_SIZE 32768
+#define CONN_TABLE_SIZE_MASK 0x7fff
+#endif
+
+#ifdef CONN_TABLE_16K
+#define CONN_TABLE_SIZE 16384
+#define CONN_TABLE_SIZE_MASK 0x3fff
+#endif
+
+#ifdef CONN_TABLE_8K
+#define CONN_TABLE_SIZE 8192
+#define CONN_TABLE_SIZE_MASK 0x1fff
+#endif
+
+// be safe, because this is needed for some 
+//  of the code.  We use ifdefs to comment out
+//  the code that we don't need.
+#ifdef CONN_TABLE_DISABLED
+#define CONN_TABLE_SIZE 8192
+#define CONN_TABLE_SIZE_MASK 0x1fff
 #endif
 
 #ifndef CONN_TABLE_SIZE
@@ -441,6 +468,28 @@ connectionEntry_t * connectionEntries;
 #ifdef CONN_TABLE_64K
 #define CONN_TABLE_CLEANING_THRESH 55705
 #define CONN_TABLE_STOP_CLEANING_THRESH 32768
+#endif
+
+#ifdef CONN_TABLE_32K
+#define CONN_TABLE_CLEANING_THRESH 27852
+#define CONN_TABLE_STOP_CLEANING_THRESH 16384
+#endif
+
+#ifdef CONN_TABLE_16K
+#define CONN_TABLE_CLEANING_THRESH 13926
+#define CONN_TABLE_STOP_CLEANING_THRESH 8192
+#endif
+
+#ifdef CONN_TABLE_8K
+#define CONN_TABLE_CLEANING_THRESH 6963
+#define CONN_TABLE_STOP_CLEANING_THRESH 4096
+#endif
+
+// be safe, here...don't know what setting these
+//  to zero will do
+#ifdef CONN_TABLE_DISABLED
+#define CONN_TABLE_CLEANING_THRESH 6963
+#define CONN_TABLE_STOP_CLEANING_THRESH 4096
 #endif
 
 #ifndef CONN_TABLE_CLEANING_THRESH
@@ -563,9 +612,16 @@ scratchStorageArea_t * scratchStorageArea;
 /*                                                                         */
 /***************************************************************************/
 
+
+#ifndef CONN_TABLE_DISABLED
+
 // if want to see info about the connections define this
 //#define PRINT_CONNECTIONS
 #undef PRINT_CONNECTIONS
+
+#else
+#undef PRINT_CONNECTIONS
+#endif
 
 // how often we print out stats
 #define PRINT_INTERVAL_SECONDS 2
