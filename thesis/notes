@@ -1,0 +1,225 @@
+random notes, todo, etc
+
+change flow table name to reflect more of what they actually do.
+explain them better
+
+
+
+mention how we have to separate the interfaces into outgoing and incoming.
+
+
+explain the packet  driven nature of this beast and why the
+ratios still work
+
+explain how the rate limits are used.... actually handling
+packets.... maybe move this before this entire section.....
+
+
+explain synchro....how we don't swap out....
+
+explain how we do simple stuff...can add ingress filtering, etc,
+but we don't.....
+
+data structure updating....have to read both if updating one...
+
+
+explain rate limiting
+ not fair
+ works from ip hdr + payload size.
+
+
+\fixme{mention in dward that inbound are never
+dropped...philosophy..mention that ixp has four interfaces}
+
+explain how we do timing for the fsm transitions...do we need to
+explain this?
+
+explain how we rate limit...this might already be covered.
+
+set off the state with a different font??????
+
+
+mention big endian all over....
+
+do we need to explain how to update registers?  Can't just write
+out to them.
+
+
+
+mention that we don't swap out during memory calls....the
+tradeoffs...how we do synchro....or put this in
+implementation..
+
+explicitely lay out what goes on what microengine
+
+
+
+One of the interesting parts of using completely new hardware for
+projects is a lack of experience about the tradeoffs and the best
+way of doing things.  Most general purpose processors give the
+application programmer one interface to access memory.  The
+\ixp{} is completely different in that the user does all of this
+his or herself.  Putting the onus on the user is powerful but
+introduces tradeoffs that must be considered.  The \flowhash{}
+was put in SRAM to make it fast to lookup values on multiple
+collisions.  It does provide more overhead because once, the
+correct entry is found in the \flowhash{}, the information must
+be accessed in SDRAM.  The code would have been simple to do the
+lookup in SDRAM, but multiple collisions would have resulted in
+slower access times.  I still question whether this was a good
+design decision.  As it stands, the connection table is entirely
+in SDRAM and it works with no problems.  Would the same have been
+true with the flow table?  It is an interesting question, but
+debugged and working code is valuable and I chose not break
+something that probably didn't need need fixing.
+
+\fixme{what am I saying?  Do I need to say this}
+
+\fixme{we want to argue that since it worked fine with the
+original dward it will work fine with this dward.  Since we have
+a much larger table we get lucky.  might have to do two hash
+table accesses in this region instead of one.}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+code storage
+##########################################333
+
+
+might need these:
+
+\newcommand{\ucommentsA}[1]{\begin{array}{c}\mathnorm{#1}\end{array}}
+\newcommand{\ucommentsB}[2]{\begin{array}{c}\mathnorm{#1} \\
+\mathnorm{#2}
+\end{array}}
+\newcommand{\ucommentsC}[3]{\begin{array}{c}\mathnorm{#1} \\
+\mathnorm{#2} \\
+\mathnorm{#3}
+\end{array}}
+
+\begin{displaymath}
+\underbrace{\nchoosek{s}{n}}_{\ucommentsC{Choose}{good}{spots}}
+\underbrace{\nchoosek{g}{n}}_{\ucommentsC{Choose\ good}{packets\ for}
+{these\ spots}}\!\!
+\underbrace{\big(n!\big)}_{\ucommentsC{Place}{good}{packets}}
+\underbrace{\nchoosek{b}{s - n}}_{\ucommentsC{Choose}{bad}{packets}}
+\left( s - n \right) !
+\end{displaymath}
+
+
+
+
+\proj{} needs to store information about every valid IP packet
+seen on the wire.  This data is collected for two different
+entities.  These are called flows and connections.  A flow is
+defined as the traffic to or from a given machine
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% old parts
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+ Also, every second these statistics are
+used to determine whether the flow and connection classifications
+have changed.  A typical design on a general purpose computer
+would involve a kernel component that would check rate limits and
+route packets and a statistics collection mechanism that would
+determine these rate limits.  In router terms, these two section
+suggest a slow path and a fast path part.  The general rate limit
+checking code would be placed in the fast path and the code to
+determine the rate limits would be placed in the slow path.
+
+\proj{} is different from a lot of networking applications,
+though, in that it does a good deal of work on each packet.  This
+work consists of updating a set of statistics for the flow and
+connection that this packet belongs to.  This information is
+stored in hash tables, as described below.  Since this
+information is accessed for every packet, it is available for
+what other operations might need to be performed on it.  There is
+no more overhead in going out and getting this information.
+
+
+\dward{} specifies that the flows and connections be reclassified
+every one second.  This period provides the best tradeoff between
+noise reduction in the data and response time to \ddos{} attacks.
+A general purpose computer design would most likely employ a
+separate thread to walk through the data structures,
+reclassifying flows.  This would require both synchronization
+with the code forwarding packets and would tie up the data
+structures as they were being accessed.  The memory traffic
+associated with these operations would hopefully be hidden by
+other overheads in the system.
+
+This implementation probably wouldn't work too well on the
+\ixp{}.  First, the programmer should avoid locking whenever
+necessary, because a thread that is waiting for a lock on a data
+structure can't forward any other packets.  I was afraid that
+allowing the \strongarm{} to read through the data structures
+every second would flood the memory bus with accesses, which
+would then adversely affect the packet forwarding performance.
+It also wasn't obvious how to access the synchronization
+primitives on the \microengines{} from the \strongarm{}.  This
+turned out to be not too hard, but at the time I didn't realize
+this.
+
+Another option, instead of the timer based approach, is a
+timestamp based approach.  In this model the flows and
+connections would be classified whenever the \ixp{} needs
+information concering whether a packet belonging to one of these
+flows or connections is attack or good.  This method removes the
+need for a separately classifying flows and connections.  The
+information needed to do this is already gathered, so we might as
+well use it.  Furthermore, this lazy evaluation helps
+performance, especially under certain attack scenarios.  If an
+attacker is spoofing source IP addresses, then the connection
+table will grow large with connections that only have one packet
+associated with them.  To continually classify all of these
+connections as attack would be inefficient because they would
+never be used again.  It is much better to classify connections
+and flows only as we need them, because then we remove the
+overhead of unneeded operations.  Since the \microengines{} were
+originally designed to work with a packet centric approach, using
+timestamps is the way to go.
+
+The \ixp{} has a hardware based clock that the \microengines{}
+can access to get the current time.  This time is a count of the
+number of clock cycles since the machine booted.  This is a 64
+bit value, and with a cycle rate of 233 \unitsmegahertz{} the
+time should wrap after about 80 years \fixme{check this and ref}.
+Since the time and the \proj{} data structures are reset after
+each shutdown and restart sequence timer wraparound should not be
+a problem.
+
+This timer is reset everytime the \microcode{} is loaded onto the
+\microengines{}.  This causes some interesting timer related
+issues during debugging, though.  It is sometimes possible to
+reload the code onto the \microengines{} after they have been
+shutdown without restarting the \strongarm{} side of the project.
+Remember that the \microcode{} reload resets the internal clock
+on the \microengines{}. Since the data structures are zeroed by
+the \strongarm{}, the time stamps stored in the data structures
+appear to be in the future.  The user must then wait for the
+clock to catch up before the software will work correctly.  This
+is entirely an artifact of debugging, since the true startup
+sequence involves starting the \strongarm{} first.
+
+
+
+
+
+
+
+
+
+
+
+There is one scenario in which TCP doesn't get feedback from the destination
+concerning its behavior.  This occurs when TCP tries to establish
+a connection 

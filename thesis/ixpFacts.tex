@@ -390,4 +390,34 @@ approximate number of opcodes and lines of code in each file.
 \fixme{table here}
 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                      IXP Organization
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\ixp{} Organization}
+
+\fixme{move up??????}
+
+The \idward{} code runs on two \microengines{} and the \strongarm{}
+processor.  One of the \microengines{} handles packet processing, and
+therefore most of the \idward{} functionality.  The other
+\microengine{} handles deleting expired information from the data
+structures.  The \strongarm{} allocates memory for the data structures
+and initializes them.  It then prints out debugging information.
+
+\fixme{move below someplace else...need general design section}
+
+Passing non IP packets makes the \idward{} a much lighter and simpler
+application.  Specifically, it doesn't have to support ARP, a
+procotol that maps ethernet addresses to IP addresses.  Since
+\idward{} passes all ARP packets it doesn't exist from the ethernet
+point of view.  It therefore doesn't put its MAC addresses into
+packets and doesn't have to respond to ARP requests.  This is the
+beauty of a bridging solution.
+
+\fixme{need general design section....whole ball of wax....explained}
+
+
 \fixme{transition into next chapter????}
