@@ -492,19 +492,21 @@ my_tick(ix_event *bev)
    */
   currEntry = scratchStorageArea->flowEntriesFreeListHead;
 
-  printf ("Free List: ");
+
+  //  printf ("Free List: ");
 
   while (currEntry != FLOW_ENTRIES_LIST_END)
     {
       freeList[currEntry] = 0;
 
-      printf ("%d, ", currEntry);
+      //  printf ("%d, ", currEntry);
 
 				/* get the next free cell */
       currEntry = flowTableEntries[currEntry].received_from;
     }
   
-  printf ("END\n");
+  //  printf ("END\n");
+
 
   /*
    * now, freeList has a 1 for cells that are used and a 0 for
@@ -518,7 +520,7 @@ my_tick(ix_event *bev)
 
 	  printf ( 
 		   "%2d            Recv pkts   Recv byts   Snt pkts "
-		   "    Snt byts   (IPhdr + proto)\n");
+		   "    Snt byts   (IPhdr + proto)\n", i);
 	  printf ( "%s %12d %12d %12d %12d\n", 
 		   "General:",
 		   flowTableEntries[i].received_from,
@@ -560,7 +562,7 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].OTHER_conns);
 
 
-	  printf ( "time lo: %u time hi: %u  rateLimit: %u  class: %x\n",
+	  printf ( "time lo: %u time hi: %u  rateLimit: %u  class: 0x%x\n",
 		   flowTableEntries[i].timeToBeat_lo,
 		   flowTableEntries[i].timeToBeat_hi,
 		   flowTableEntries[i].rateLimit,

@@ -60,6 +60,13 @@
 //  is defined below in Bps
 #define BACK_TO_NORMAL_THRESHOLD 1000000 
 
+// If we allow the rate limit to drop to zero then we will never
+//  get into the recovery phase.  We define a lowest possible
+//  rate limit to at least let some packets through.  Units
+//  are Bps
+#define LOWEST_POSSIBLE_RATE_LIMIT 2000
+
+
 /***************************************************************************/
 /*                                                                         */
 /*                         Flow Hash Table Stuff                           */

@@ -871,7 +871,14 @@ ip_packet#:
 		br[noreset#]
 	.endif
 
+	;; need to calculate this to aid flow classification
+	;;  later on.  We only use 30 bits, so set that up
+	;;  as well
 	dbl_shf[shiftedTime, time_hi, time_lo, >>26]
+	.local mask
+	immed32 (mask, 0x3fffffff)
+	alu[shiftedTime, shiftedTime, and, mask]
+	.endlocal //mask
 
 	.endlocal //time_lo...
 
@@ -1025,6 +1032,9 @@ reset#:
 
 	.if (actualClass == FLOW_NORMAL)
 		.if (currentBehavior == BEHAVING_ATTACK)
+			;; change the classification to attack
+			immed32(flowClassification, FLOW_ATTACK)
+
 			br[newAttack#]
 		.endif
 			;; else, do nothing because still normal
@@ -1033,6 +1043,12 @@ reset#:
 		.if (currentBehavior == BEHAVING_ATTACK)
 			br[oldAttack#]
 		.else  // currentBehavior == BEHAVING_NORMAL
+			;; change the classification to suspicious
+			immed32(flowClassification, FLOW_SUSPICIOUS_SLOW)
+
+			;; start the timer
+			alu[flowClassification, flowClassification, or, shiftedTime]
+
 			br[suspiciousSlow#]
 		.endif 
 	.elif (actualClass == FLOW_SUSPICIOUS_SLOW)
@@ -1105,9 +1121,6 @@ reset#:
 newAttack#:
 	;; grab 1/2 of the previous sent rate
 	alu_shf[rateLimit, --, B, genSentBytes, >>1]
-
-	;; change the classification to attack
-	immed32(flowClassification, FLOW_ATTACK)
 	
 	br[endOfStateHandling#]
 	
@@ -1144,7 +1157,8 @@ suspiciousFast#:
 	;; quickly bump up the allowed rate limit
 
 	.local addens
-	alu_shf[addens, --, B, rateLimit, >>1]
+	;; finc is 1 in this case
+	alu[addens, --, B, rateLimit]
 
 	AoverAplusB (addens, addens, genSentBytes, droppedBytes)
 
@@ -1156,6 +1170,16 @@ suspiciousFast#:
 				
 endOfStateHandling#:
 
+	;; we never want the rate limit to drop below a certain
+	;;  point.  If the rate limit hits zero then no 
+	;;  recovery will be possible.  So, after deciding on the
+	;;  rate limit, make sure it is above this certain point
+	.local thresh
+	immed32 (thresh, LOWEST_POSSIBLE_RATE_LIMIT)
+	.if (rateLimit < thresh)
+		alu[rateLimit, --, B, thresh]
+	.endif
+	.endlocal // thresh
 
 	.endlocal //droppedBytes
 

@@ -34,7 +34,7 @@
 	.endif
 
 	.if (inputB == 0)
-		alu[result, --, B, inputA]
+		alu[result, --, B, inputValue]
 		br[endC#]
 	.endif
 
