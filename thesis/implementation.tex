@@ -11,10 +11,10 @@ This chapter, as the title suggests, discusses the implementation
 of \proj{} on the \ixp{}.  It starts with a discussion of the
 data structures needed to store the information used to track
 different flows and connections.  Then, it explains what happens
-to packets as they travel through the system.  The specifics of the system
-are discussed in light of the implementation decisions.
-Discussing them together allows the reader to see how the
-tradeoffs associated with the \ixp{} affected the design and
+to packets as they travel through the system.  The specifics of
+the system are discussed in light of the implementation
+decisions.  Discussing them together allows the reader to see how
+the tradeoffs associated with the \ixp{} affected the design and
 implementation of the system.
 
 As mentioned in the previous chapter, \proj{} users information
@@ -33,6 +33,9 @@ collisions compared to chaining and like methods.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Double Hashing}
+
+
+\fixme{mention that we use 50 interations}
 
 To double hash, the lookup routine calculates two separate hash
 values for a given data item.  These can come from two completely
@@ -87,14 +90,7 @@ enough to allow us to use a power of 2 as the table size
 (\fixme{ref to ixp manual}).  I haven't seen any problems yet
 with this approach.
 
-The flow table size is 1024 entries, and previous tests in
-\dward{} shows that this provides ample space.  The connection
-hash table size actually doesn't affect the system performance as
-one might think.  A discussion of this can be found in the
-results section, \fixme{ref}.  The available memory on the
-\ixp{} allows a table of about 780,000 entries.  The nearest powers of
-2, however, are $2^{19} = 524288$ and $2^{20} = 1048576$.  This
-gives a maximum table size of $524288$.
+
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     %%
@@ -102,8 +98,9 @@ gives a maximum table size of $524288$.
     %%
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-
 \subsection{Flow Table}
+
+\fixme{explain what is in each bucket}
 
 The \flowtable{} stores information about the flows that have
 currently been identified by \dward{}.  It resides in two
@@ -203,6 +200,10 @@ original dward it will work fine with this dward.  Since we have
 a much larger table we get lucky.  might have to do two hash
 table accesses in this region instead of one.}
 
+The flow table size is 1024 entries, and previous tests in
+\ldward{} shows that this provides ample space.  The hash algorithm
+will try six times before giving up.  This number was an optimum
+established for the Linux implementation of \dward{}.
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     %%
@@ -211,6 +212,9 @@ table accesses in this region instead of one.}
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Connection Table}
+
+\fixme{what is stored in each bucket}
+
 
 The \conntable{} stores information about the connections that
 \dward{} has identified.  It is a hash table residing in SDRAM
@@ -231,6 +235,26 @@ flow classifier to determine when the flow is \state{GOOD},
 \state{BAD}, or \state{UNKNOWN}.  This information is stored in
 the state field, which also records if this bucket is empty or
 deleted.
+
+
+The available memory on the
+\ixp{} allows a table of about 780,000 entries.  The nearest powers of
+2, however, are $2^{19} = 524288$ and $2^{20} = 1048576$.  This
+gives a maximum table size of $524288$.
+
+The hash algorithm will tolerate 50 collisions before giving up.
+As shown in \fixme{section}, this number offer a good chance of
+new connections finding spots in the table, even as it gets full.
+Keep in mind that in standard operation with good traffic this
+limit won't be reached, since the entries should be found within
+a few interations because the table won't be too full.  The
+\ldward{} implementation visited the entries in the hash table
+until either the sought entry was found, a free or deleted entry
+denoted the end of the chain, or a previously visited node had
+been accessed again.  The latter case signaled that the search
+process was in a loop and therefore was unsuccessful.  Since this
+possibly has a very large running time the \idward{}, limiting
+the number of possible iterations to 50 is a good tradeoff.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -282,6 +306,8 @@ associated with this lazy, per packet evaluation scheme.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Flow Classification}
+
+\label{flowClassification}
 
 After a given time interval, every flow's behavior must be
 checked.  This process is called flow classification, and it uses
@@ -451,6 +477,8 @@ every packet, but after a given time interval.
 
 \fixme{move constants into place...}
 
+\fixme{put in FSM here}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
 %%                        Connection Classification
@@ -458,6 +486,7 @@ every packet, but after a given time interval.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Connection Classification}
+\label{connectionClassification}
 
 Connection classification uses many of the same principles as
 flow classification.  After every observation interval both are
@@ -520,6 +549,348 @@ problem.  Since this value will be immediately be multiplied by
 another integer, these two steps are combined into one
 algorithm.  The result is the same as would result on a general
 purpose processor with division and multiplication routines.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                      IXP Organization
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\ixp{} Organization}
+
+The \idward{} code runs on two \microengines{} and the \strongarm{}
+processor.  One of the \microengines{} handles packet processing, and
+therefore most of the \idward{} functionality.  The other
+\microengine{} handles deleting expired information from the data
+structures.  The \strongarm{} allocates memory for the data structures
+and initializes them.  It then prints out debugging information.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                      Packet Handling
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Packet Handling}
+
+Packet handling begins when the packet arrives on one of the two
+interfaces associated with \idward{}.  The \microengine{} reads this
+packet from the interface into memory and transfers control to the
+\dward{} code.  \idward{} uses the incoming interface information to
+determine whether this packet is inbound to the local subnet or
+outbound to the rest of the internet.  The treatment is the same
+except that inbound packets are never dropped.  If the packet arrived
+on either of the two unused interfaces then it is dropped.
+
+\ixp{} packets are stored in ethernet format.  The interface code
+validates the ethernet header \fixme{does this happen}.  \idward{}
+first makes sure that the packet is an IP packet.  If it isn't the
+packet is automatically passed.  If it is the IP header checksum is
+validated.  If the checksum is incorrect the packet is dropped.
+
+\fixme{move below someplace else}
+
+Passing non IP packets makes the \idward{} a much lighter and simpler
+application.  Specifically, it doesn't have to support ARP, a
+procotol that maps ethernet addresses to IP addresses.  Since
+\idward{} passes all ARP packets it doesn't exist from the ethernet
+point of view.  It therefore doesn't put its MAC addresses into
+packets and doesn't have to respond to ARP requests.  This is the
+beauty of a bridging solution.
+
+
+Next, \idward{} extracts information from the IP header.  The source
+and destination addresses of the packet along with the port that the
+packet arrived on allow \idward{} to determine the local subnet
+address and the core address of the flow.  \idward{} then extracts the
+port numbers.  For UDP and TCP packets these are in the same place, so
+the same code extracts these values.  ICMP packets and packets with
+unsupported protocol types are assigned source and destination ports
+equal to zero.  The protcol checksums aren't checked, because these
+must be computed over the entire packet and therefore the overhead
+would depend on packet length.  The added cost of checking the
+checksum isn't worth the added overhead of checking it on each packet.
+Checking checksums won't prevent the attackers from overflowing
+\idward{}'s data structures if they so desired, and a smart attacker
+would try to make packets look as legitimate as possible anyhow.  Most
+\ddos{} attacks don't come from packets with invalid checksums, so it
+isn't worth it to spend the overhead of checking the TCP, UDP, and
+ICMP checksums in \idward{}.
+
+\fixme{also extract length - this include ip header as well}
+
+\fixme{also argument of where dward should sit in the
+network...routers don't do it so why should we?...not really dward
+functionality}
+
+\subsection{Table Lookup and Connection Handling}
+
+The core address is used to find the flow entry in the flow
+table.  If the entry currently isn't in the table it is added by
+this function.  If a spot in the table cannot be found, the
+packet is passed.  The core address, local address, and the
+respective ports are then used to find the given connection.  If
+the connection isn't present in the table it is added.  If the
+connection isn't found and cannot be added then the next block of
+code dealing with connections is skipped.
+
+If \idward{} found the connection in the connection table, it
+must then check to see the state of this connection and whether
+it needs to be updated.  Every second the connections must be
+checked to see if they have been good or bad.  This is done using
+the classification code discussed in Section
+\ref{connectionClassification}.  The timestamp is also updated to
+reflect that this connection was last updated at the current
+time.  If the packet is part of a good connection, it is let
+through regardless of the rate limit.  The appropiate flag is set
+so that the later code knows that this packet should be passed.
+
+The final step involves updating the statistics for this flow.
+The incoming port is used to determine which direction the packet
+is traveling and the appropiate stats are updated.  At this point
+the connection handling is completed, and \idward{} moves to
+checking the flow.
+
+\subsection{Flow Handling}
+
+Flow handling proceeds must the same way as connection handling.
+Since reads to memory are more efficient if done in blocks,
+\idward{} reads in the timestamp, rate limit, and current flow
+classification to begin with.  The rate limit and flow
+classification are stored in registers that are changed as need
+be throughout the code.  The timestamp is checked to make sure
+that this flow hasn't expired.  Expired flows have not been used
+for more than 360s.  If the flow is expired it is reset and
+reused, just as if it has been deleted and then added.  Next,
+\idward{} determines if the flow state needs to be recalculated.
+This process is explained in Section \ref{flowClassification}.
+If either a new rate limit or flow state is calculated these are
+written out to memory.
+
+The flow classifiction is used to determine whether this packet
+is automatically passed.  \idward{} then reads the fields of the
+flow entry for the flow's general statistics and those
+corresponding to the protocol that this packet belongs to.  If
+this packet created a new connection entry in the connection
+table the number of connections for this flow must be updated as
+well.  The given fields are then updated and written back out to
+memory.  If the packet hasn't already been marked \state{GOOD}
+and the flow is classified as not \state{NORMAL} then it must
+compete with other packets for bandwidth.  The rate limit and the
+current statistics tell how many bytes are left for packets in
+this interval.  If there is room that packet is passed.  If not
+it is dropped.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                      Data structure cleaning
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Data Structure Cleaning}
+
+The flow table and connection table must be cleaned of expired
+entries.  During an attack certain entries in the connection
+table are also removed if the table gets too full.  This allows
+newer packets to enter and hopefully establish themselves as
+good.  The cleaning cycles occur once every second.
+
+The connection table is scanned first.  Each type of connection
+expires after different time intervals.  \state{UNKNOWN} and
+\state{BAD} connections are kept for 5 seconds, and \state{GOOD}
+connections are kept for 360 seconds.  Removing an entry from the
+table involves setting the entry's state to \state{DELETED}. (see
+\fixme{blah})  After all of the expired entries have been
+deleted, \idward{} checks to see how many spots have been freed.
+If more than 85% are occupied \fixme{check this} then it goes
+through another pass, deleting all of the connections of
+\state{UNKNOWN} state.  If this still doesn't clear enough
+spaces, all \state{BAD} connections are deleted.  \state{GOOD}
+unexpired connections are never deleted from the table.
+
+The flow table is scanned next.  Flows have expired when they
+haven't been used for 360 seconds.  These are removed.  If the
+flows haven't been used for this long then the connection
+associated with this flow will have been removed as well,
+because the flow expiration time of 360 seconds is greater
+than the connection expiration time of 5 seconds.  So, orphaned
+connections won't be left in the table when flows are deleted.
+
+All of the above numbers were used in the Linux \dward{}
+implementation with success, and no problems have been seen using
+them in \idward{}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                      Synchronization
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Synchronization}
+
+The \ixp{} has a non preemptive scheduling paradigm.  The current
+thread must explicitely give up control of the processor.  This
+makes all of the code a critical section, unless the programmer
+explicitely tells the thread to give up control of the
+processor. This paradigm is powerful but complicated.
+
+\idward{} uses three \microengines{} and the \strongarm{} core.
+The core plays no part in packet processing and doesn't play into
+this discussion.  \microengine{} zero recieves packets and runs
+them through \idward{}.  \microengine{} five sends the packets
+back onto the wire.  \microengine{} one handles cleaning the
+tables.  \idward{} introduces no synchronization issues between
+\microengine{} five and the other \microengines{}.  \idward{}
+requires synchronization between \microengine{} zero and
+\microengine{} one.
+
+Inter thread synchronization on \microengine{} zero is handled in
+the non preemptive scheduling paradigm.  Once the \idward{} code
+has been entered the thread doesn't give up control of the
+processor until this code has been completed.  This is different
+from most other \ixp{} applications, in which the thread would
+give up processor control on each memory access.  \idward{}
+cannot do this because the data structures could become corrupted
+\fixme{word commonly uses here?}.  Furthermore, even though there
+appears to a a good deal of code in the \idward{} module, most of
+this is executed infrequently.  The normal packet processing
+pipeline doesn't involve the flow and connection updates, which
+is the bulk of the code.  So, waiting for memory accesses to
+complete instead of giving up control of the processor isn't as
+bad an idea as one would think.
+
+\microengine{} one runs the cleaning code on one thread only.
+This removes synchronization issues betweens the threads on the
+\microengine{}.  Left are synchronization issues between the
+cleaning code on \microengine{} one and the packet processing
+code on \microengine{} zero.  These processors run in parallel,
+so that issues are the same as though encountered on a
+multithreaded general purpose system.
+
+The cleaning code only reads timestamps and the current entry
+state (deleted, empty, etc) from connections and flows.  Read
+operations on memory are atomic, even if multiple words are being
+accessed.  The packet processing code initializes a new entry in
+the flow and connection tables by writing out the timestamp and
+the flow classification or connection state in one memory call.
+Furthermore, at no time does the packet processing code set a
+table entry to \state{UNUSED} or \state{DELETED}, and the
+timestamp will always be relatively current.  So, these will
+always by synchronized with each other.  When the cleaning code
+is only reading and not writing these values no critical sections
+are needed.
+
+It is possible that that the packet processing code might try to
+update an entry while the cleaning code is deciding that this
+entry is too old.  This will only happen if there have been no
+packets for this flow or connection for most of the interval when
+it is still considered valid.  It would be very odd in this case
+for a packet to suddenly arrive right as the cleanup code was
+examining the connection or flow.  Since this should happen very 
+seldomly in normal operation, it is permissible to delete this
+flow or connection.  Since the expiration times are a little soft
+anyhow because of the packet based nature of the system, this
+isn't a problem.
+
+As long as the cleanup code is only reading connection and flow
+table information in the above manner no synchronization is
+needed.  The cleanup code has to delete old entries as well,
+though, and this requires modifying the table.  \idward{}
+establishess critical sections for the entire packet processing
+cycle on \microengine{} zero and for only the deletion part of
+the cleanup code on \microengine{} one.
+
+Each \microengine{} tells the other the current core IP address
+that it is working on.  This information is available to
+\microengine{} one from the flow and connection table entries and
+to \microengine{} zero from the packet it is processing.  These
+two values are stored in a memory area in \scratch{}.  These
+values must be read, tested, and set, all in one atomic
+operation.  This operation is made atomic through mutex
+implementated in a \scratch{} memory location.  The
+\microengines{} can use bit-test-and-set provided by the \ixp{}
+on this mutex.  During the read, test, and write cycle, the
+\microengine{} makes sure that neither value is the same as the
+one that it is trying to lock.  If either is it tries again.  If
+not then it saves its value into the unused space and returns.
+The address is now locked.  Empty entries are marked as zero,
+which should never be a valid IP address.
+
+The unlock operation removes the given IP address from the shared
+area.  This read, check, and write cycle again requires the mutex
+to keep it atomic.
+
+The packet processing code on \microengine{} one locks the core
+IP address it is currently working on right before it does the
+flow table lookup.  This is the first time that it interacts with
+the shared data sturtures.  All of the previous time has been
+spent gathering packet information.  It is very improbable at
+this point that the packet processing code would be denied the
+lock.  The core address would have to be already in the table and
+the cleaning code would have to be deleting this entry at the
+exact same time.  In all but the most pathalogical cases the
+packet processing code will get the lock and continue
+unhindered.  If the lock is currently help by the cleaning code,
+the packet processing code will wait until it has been given up
+before continuing.
+
+The cleaning code tries to grab the lock for the entry that it
+has determined needs to be deleted.  It doesn't grab it when it
+is just reading entries because it doesn't need to.  This lock
+operation uses a one-shot version of the lock operation.  If the
+lock can be grabbed on the first try then the IP address is locked.
+If not, then the address remains unlocked and the macro returns.
+In this case the packet processing code is working on this entry
+and it shouldn't be deleted, so it is left.  Maybe it was too
+old, but it isn't worth it to have an inconsistent data structure
+to delete one entry.
+
+Once \microengine{} one has determined that it won't delete an
+entry that the packet processing code is currently using, it
+deletes the entry by setting the appropiate flag to
+\state{DELETED}.  For a flow entry this is as easy as setting the
+classification to \state{DELETED}.  As mentioned in
+\fixme{hashtable}, it can't be set to \state{EMPTY} because then
+nodes past this one on the hash table chains couldn't be found.
+If a connection entry in being deleted then the number of
+connections in the appropiate flow must be deleted as well.  This
+is done with a lookup on in the flow table.  This lookup will
+only involve reading the table, and since the packet processing
+code can only add values into the flow table there are no
+synchronization issues with having this lookup occur while the
+packet processing code can potentially be adding values into the
+table as well.  The number of connections can be safely
+decremented because this is for a different flow than that which
+the packet processing code is currently working on.
+
+explain why we don't just lock the data structure throughout
+give priority to packet processing code.
+explain num of entries
+
+word ----- inconsistent data structures....  :) ;) 
+
+mention how we do the updating of stats....
+
+mention that timestamps are 64 bits??????
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                         Core Program
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+explain what the core does in all of this mess.....
+
+
+
+
+
+
+
+
+\vspace{1.0in}
 
 
 
@@ -614,26 +985,6 @@ connection is
 
 happen much like flow classification
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-%%%%%%%5 important....
-
-explain the packet  driven nature of this beast and why the
-ratios still work
-
-explain how the rate limits are used.... actually handling
-packets.... maybe move this before this entire section.....
 
 
 

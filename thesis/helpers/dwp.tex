@@ -1,0 +1,1557 @@
+%\documentclass[onecolumn,11pt,letterpaper]{article}
+\documentclass[twocolumn]{article}
+
+\usepackage{epsfig}
+
+% for IEEE formatting
+\usepackage{latex8}
+
+\usepackage{verbatim}
+
+%\setlength{\voffset}{0in}
+%\setlength{\hoffset}{0in}
+
+%\setlength{\evensidemargin}{0in}
+%\setlength{\oddsidemargin}{0in}
+
+%\setlength{\topmargin}{0in}
+
+%\setlength{\headheight}{0in}
+%\setlength{\headsep}{0in}
+
+%\setlength{\textheight}{9in}
+%\setlength{\textwidth}{6.5in}
+
+%\setlength{\marginparsep}{0in} \setlength{\marginparwidth}{0in}
+%\setlength{\marginparpush}{0in}
+%%\linespread{1.6}
+
+\usepackage{wrapfig}
+
+
+%\renewcommand{\bottomfraction}{1}
+%\renewcommand{\textfraction}{.2}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% User Commands
+%%%%% use these for easy editing
+
+% stuff that we need to think about/fix/change.  Notes to ourselves
+\newcommand{\fixme}[1]{\textbf{#1}}
+
+% stuff that I changed
+\newcommand{\changed}[1]{\textbf{#1}}
+\newcommand{\awk}[1]{\textbf{awk[#1]}}
+
+% For message types, especially ICMP
+\newcommand{\mesg}[1]{$\mathit{#1}$}
+
+% Use this for system and software names.  In general, anything that
+% should be emphasized should be put in this one.
+%\newcommand{\name}[1]{\emph{#1}}
+
+% Use this for telling LaTeX where urls can be broken
+% E.g., http://www.cs.hmc.edu/~matt/\s{}power.html
+% for http://www.cs.hmc.edu/~matt/power.html
+%\newcommand{\s}{\discretionary{}{}{}}
+
+% Use this for corret spacing on the slashes in http://
+%\newcommand{\http}[1]{\texttt{http:/$\!$/#1}}
+
+
+
+
+\title{Attacking DDoS at the Source\thanks{This work is funded by DARPA under contract number N66001-01-1-8937.  The authors can be contacted at \{sunshine, greg, reiher\}@cs.ucla.edu.}}
+
+\author{Jelena Mirkovi\'c\quad Gregory Prier\quad Peter Reiher}
+
+\date{}
+
+%\address{CS Department, UCLA\\Boelter Hall 3564\\Los Angeles, CA
+%90034, USA}
+
+\bibliographystyle{unsrt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+%\elevenpt
+\maketitle
+
+\begin{abstract}
+
+\small{Distributed denial-of-service (DDoS) attacks present an
+Internet-wide threat. Most proposed defense mechanisms can be
+roughly divided into those deployed at the victim side and those
+deployed in core routers. Victim-side defenses face problems
+combating high-volume attacks or attacks that emulate legitimate
+flows. Core network defenses can effectively block attack flows,
+but tend to be unfriendly to legitimate traffic toward the victim
+and may also be costly to deploy. Neither of these can leverage
+the non-aggregated nature of traffic seen near the source.
+
+In this paper we propose D-WARD, a DDoS defense system deployed at
+source-end networks that autonomously detects and stops attacks
+originating from these networks. Attacks are detected by the
+constant monitoring of two-way traffic flows between the network
+and the rest of the Internet and periodic comparison with normal
+flow models. Mismatching flows are rate-limited proportionally to
+their aggressiveness. The system offers good service to legitimate
+traffic even during the attack, while effectively reducing DDoS
+traffic to a negligible level.
+
+A prototype of the system has been built in a Linux router. We
+show its effectiveness in various attack scenarios, discuss
+motivations for deployment, and describe associated costs.}
+\end{abstract}
+
+\section{Introduction}
+Distributed denial-of-service attacks are comprised of packet
+streams from disparate sources. These streams converge on the
+victim, consuming some key resource and rendering it unavailable
+to legitimate clients. The overload can be carried out by
+exploiting vulnerabilities in systems or protocols
+(\emph{vulnerability attacks}) at the victim network, or by merely
+requesting normal services at intense rates (\emph{flooding
+attacks}). The vast number of Internet machines and the poor
+security of many of them make it easy for an attacker to enlist
+very large numbers of sites to participate in an attack.
+
+The cooperation of distributed machines that generate attack
+flows makes trace back and mitigation very challenging. Many
+approaches have been proposed to handle the DDoS problem.
+Because of the complexity and scope of the problem, no single
+approach is likely to offer a complete solution. Some defense
+mechanisms concentrate on detecting the attack close to the
+victim machine, characterizing it and filtering out the attack
+packets. While the detection accuracy of these mechanisms is
+high, the traffic is usually so aggregated that it is difficult
+to distinguish legitimate packets from attack packets. More
+importantly, the attack volume can be larger than the system can
+handle.  Several distributed DDoS defense systems have been
+proposed that deploy cooperation among core routers to suppress
+attack streams. These routers are augmented to monitor traffic
+and grant requests for rate limiting or filtering of the streams
+they deliver to their peers. Requests are usually initiated from
+the vicinity of the victim and propagated upstream toward the
+sources. Even when partially deployed, these mechanisms can
+significantly reduce attack volume and lessen the impact on the
+victim. Unfortunately, core routers can spare only
+limited resources for attack detection and response.  The routers
+use a very simple model of suspicious traffic, and therefore
+legitimate flows are often marked as suspicious and suffer
+collateral damage.  The required cooperation of routers is hard
+to achieve due to distributed Internet management and strictly
+autonomous operation of administrative domains. Securing and
+authenticating the communication channels also incurs a high cost
+if the number of participants is large.
+
+Ideally, DDoS attacks should be stopped as close to the sources
+as possible. This would preserve network resources and reduce
+congestion, while removing the DDoS defense overhead from core
+routers. In this paper we propose a DDoS defense system called
+D-WARD that is deployed at the source-end networks (stub network
+or an ISP network) and prevents their machines from participating
+in DDoS attacks. D-WARD is configured with a set of addresses
+whose outgoing traffic it should police---its
+\emph{police address set}. This set identifies, for example, all
+machines in the stub network or all customers of an ISP. D-WARD
+monitors two-way traffic between the police address set and the
+rest of the Internet. Online traffic statistics are compared to
+predefined models of normal traffic, and non-complying flows are
+rate-limited. The imposed rate limit is dynamically adjusted as
+flow behavior changes, facilitating fast recovery of misclassified
+legitimate flows while severely limiting ill-behaved aggressive
+flows that are likely part of the attack. D-WARD strives to
+guarantee good service to legitimate traffic by profiling
+individual connections and serving those that are classified as
+good, regardless of the imposed rate-limit.
+
+The D-WARD approach requires that many routers at different
+network entry points each independently run the system, since each
+D-WARD router only polices data flows originating from its own
+network.  However, incremental deployment brings incremental
+benefit, since each deployed D-WARD router reduces the number of
+effective attack machines available on the Internet. The major
+challenge in a D-WARD deployment is motivation, since the direct
+benefit of the system is felt by the victim, not by the deploying
+network.
+
+Section \ref{attacks} of this paper provides a general overview of
+DDoS attacks.  Section \ref{dward} describes the proposed D-WARD
+system, specifically its monitoring, detection and response
+strategy. Section
+\ref{results} describes the implementation of the system in a Linux
+router, presents several experiments, and discusses the
+performance results and deployment cost.  Section \ref{security}
+investigates security issues, and Section \ref{impl} discusses
+motivation for deployment.  Section \ref{related} gives an
+overview of related work.  Section \ref{coop} discusses the
+direction of future work, and Section \ref{conclusion} concludes
+the paper.
+
+\section{DDoS Attacks}
+
+\label{attacks} We define a DDoS attack as a set of packet streams
+from disparate sources that consume some critical resource at the
+victim, thus disrupting its normal operation.\footnote{Note that
+this definition encompasses not only malicious attacks but also
+``flash crowds,'' situations where a multitude of legitimate
+requests overwhelms a popular Web site.} While vulnerability
+attacks are frequently low-volume attacks performed through
+malformed packets that can be detected and filtered by the victim,
+there are no common characteristics of streams comprising flooding
+attacks that can facilitate a similar defense. Each separate
+stream can have a low volume of packets and can vary packet fields
+to avoid characterization. Since these packets appear legitimate,
+the victim cannot refuse to service them, nor can it recognize
+them as part of the attack until its resources are exhausted. At
+this point attack detection is possible, but limited victim
+resources hinder an efficient response. The distributed nature of
+attacks prevents localized solutions, while a lack of cooperation
+between administrative domains (source, target and intermediate
+domains that carry DDoS traffic) hinders cooperative and
+distributed responses.
+
+Attackers follow trends in the network security field and adjust
+their attacks to defeat current DDoS defense mechanisms. Spoofed
+source addresses are used to avoid trace back, and decoy packets
+and encryption (e.g. Stacheldraht \cite{stacheldraht} encrypts
+its control packets) confuse signature-based detection. In
+networks that deploy ingress\footnote{We use the term ``ingress''
+here as defined in \cite{ingress}.  ``Ingress'' in this case
+refers to traffic leaving the domain and entering the Internet's
+core.} filtering to prevent spoofing, attackers choose to spoof
+packets with addresses from the local network. Thus they avoid
+the ingress filter and hide the identity of the compromised
+machines. DDoS attack code and automated tools for propagation
+and deployment can be easily downloaded from the Internet. Thus,
+even novice intruders can perform powerful attacks.
+
+\section{D-WARD}
+
+\label{dward} Placing DDoS defenses close to the sources of the
+attack has many advantages over placing them further downstream.
+The attack flows can be stopped before they enter the Internet
+core and blend with other flows, thereby creating possible
+congestion.  Being close to the source can facilitate easier trace
+back and investigation of the attack. Due to the low degree of
+flow aggregation, more complex detection strategies can be
+deployed to achieve higher accuracy. Also, routers closer to the
+sources are likely to relay less traffic than core routers and can
+dedicate more of their resources to DDoS defense.
+
+The D-WARD system is installed at the \emph{source router} that
+serves as a gateway between the deploying network (\emph{source
+network}) and the rest of the Internet. We assume that D-WARD is
+able to identify the police address set, either through some
+protocol or through manual configuration. We further assume that
+all machines from the police address set use the source router as
+the ``exit router'' to reach a particular set of destination
+networks and to receive traffic from these destination
+networks. (This condition will not hold when the asymmetric
+routing is present, and this case is discussed in Section
+\ref{impl}.) The D-WARD system is in a unique position to protect
+these networks from denial-of-service attacks originating at the
+source network, by policing the outgoing traffic flows.
+
+D-WARD detects the attack by observing two-way communications
+between machines in the source network and the outside hosts.
+Through these observations, D-WARD monitors the behavior of each
+peer with whom the source network communicates, looking for signs
+of communication difficulties, such as a reduction in the number
+of response packets or longer inter-arrival times. These
+difficulties can signal a denial-of-service attack or severe
+network congestion on the route to a peer.  D-WARD periodically
+compares the observed values of the two-way traffic statistics
+for each peer against a predefined model of normal traffic. If
+the comparison reveals the possibility of a DDoS attack, D-WARD
+responds by imposing a rate limit on the suspicious outgoing flow
+for this peer. The outcome of subsequent observation intervals
+either confirms or refutes this hypothesis. Upon confirmation,
+D-WARD restricts the allowed rate-limit further.  Refutation
+would lead to a slow increase of the allowable traffic for the
+flow.
+
+The D-WARD system detects the attack and responds to it
+autonomously, without communication with other routers or human
+intervention. More accurate attack detection could be achieved if
+D-WARD relied on a signal from the victim instead of its own
+incomplete observations. Also, a more complete observation and
+more appropriate responses are possible if several D-WARD systems
+are allowed to exchange information. On the other hand, these
+approaches require reliable, secure and authenticated
+communication between the victim and D-WARD, or between several
+D-WARD systems, which is hard to guarantee at all times. Section
+\ref{coop} touches upon these approaches.
+
+\subsection{System Architecture}
+
+D-WARD is a self-regulating reverse-feedback system. It consists
+of observation and throttling components that can be part of the
+source router itself, or can belong to a separate unit that
+interacts with the source router to obtain traffic statistics and
+install rate-limiting rules. Figure \ref{fig1} depicts the
+architecture corresponding to the second approach.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.4\textwidth]{da.eps}
+\end{center} 
+\caption{D-WARD architecture}
+\label{fig1}
+\end{figure}
+
+ The observation component monitors all packets
+passing through the source router and gathers statistics on
+two-way communication between the police address set and the rest
+of the Internet. This monitoring can be performed, for example, by
+sniffing the traffic at the source router interfaces.
+Periodically, statistics are compared to models of normal traffic
+and results are passed to the throttling component, which adjusts
+the rate limit rules and communicates them to the source router.
+The imposed rate limits modify associated traffic flows and thus
+affect future observations, closing the feedback loop.
+
+\subsection{Monitoring and Attack Detection}
+
+The observation component has two purposes:
+\begin{itemize}
+    \item {It detects difficulties in communication that could be
+    a sign of a DDoS attack against a foreign host. To gain
+    necessary information for this task, it monitors two-way
+    traffic at flow granularity, where a flow is defined as the
+    aggregate traffic between the police address set and a
+    foreign host.}
+    \item {It attempts to identify legitimate
+    connections that should receive good service in case the
+    associated flow becomes rate-limited. To achieve this, it
+    monitors two-way traffic at the connection level, where a
+    connection is defined as the aggregate traffic between two IP
+    addresses and port numbers, where one address belongs to the
+    police address set, and the other is a foreign address.}
+\end{itemize}
+
+The D-WARD system polices only the outgoing traffic from its
+network.  Any traffic originating and other domains and being
+relayed by this router does not contribute to the statistics and
+is not affected by the rate limit.
+
+\subsubsection{Flow classification}
+\label{flowclass}
+Flow statistics are stored at the granularity of
+the IP address of the peer host. Keeping a record for each
+existing IP address is infeasible, so the records are kept in a
+limited-size \emph{flow hash table}. The flow record is deleted
+from flow hash table if:
+\begin{itemize}
+\item{No traffic is observed on it during a $FlowInactive$
+interval} 
+\item The flow hash table is full.  In this case the
+least frequently used records are deleted until enough space has
+been reclaimed.  The number of sent packets and the number of
+sent bytes determine a record's use frequency.
+
+%Flow hash has overflown. In this case records are deleted in
+%sweeps until occupancy is sufficiently reduced. In each sweep a
+%threshold is set on a number of sent packets and bytes within each
+%record. Records whose statistics fall below both of these
+%thresholds are deleted. If at the end of the sweep the occupancy
+%criterion is not met, the next sweep is initiated and thresholds
+%are increased.}
+
+\end {itemize}
+
+Each flow record contains statistics on three types of traffic:
+TCP, UDP, and ICMP. These statistics include the number of packets
+and bytes sent to and received from the peer during the
+\emph{observation interval}, and the number of active connections.
+Additionally, for TCP and ICMP traffic, D-WARD keeps the smoothed
+ratio of the number of packets sent to the peer and the number of
+packets received from the peer.
+
+D-WARD compares the statistics with normal flow models after every
+observation interval and classifies flows as \emph{normal},
+\emph{suspicious} or \emph{attack}. Statistics for each traffic
+type are compared to the corresponding normal flow model. If all
+comparisons match their corresponding models, then the flow is
+compliant and will be examined further.  Otherwise, the flow is
+classified as an attack flow. Compliant flows are further
+classified into suspicious and normal flows based on the history
+of their behavior. Suspicious flows are those flows that have
+recently been classified as attack. Even though the
+observations now indicate compliance with the normal
+flow model, the imposed rate-limit must be carefully removed to
+prevent pulsing attacks that could cause periodic disturbance to
+the victim. Section
+\ref{rate-limit} explains this policy in greater detail.
+
+\textbf{TCP normal traffic model.} Most of the communications
+between Internet hosts involve two-way traffic. The TCP protocol
+uses a two-way communication paradigm to achieve reliable
+delivery. During a TCP session, the data flow from the source to
+destination host is controlled by the constant flow of
+acknowledgments in the reverse direction. Thus, normal TCP
+communication can be modelled by the ratio of the number of
+packets sent to and received from a specific
+destination. Ideally, this ratio should be one, but network
+congestion and different TCP implementations using delayed and
+selective acknowledgments push it to slightly higher values.
+D-WARD's TCP flow model defines $TCP_{rto}$ - the maximum allowed
+ratio of the number of packets sent and received in the aggregate
+TCP flow to the peer. The flow is classified as an attack flow if
+its packet ratio is above the threshold; otherwise, it is
+considered a compliant flow. The observed packet ratio is
+smoothed before classification to avoid noise in the
+measurements.
+
+\textbf{ICMP normal traffic model.} ICMP messages are used as
+out-of-band control messages to report some network error or to
+assist network troubleshooting. Unfortunately, they have also
+been successfully used for port scanning\footnote{If the option
+is not disabled at the receiver's machine, each TCP or UDP packet
+sent to a closed port will invoke an
+\mesg{ICMP\_PORT\_UNREACHABLE} message. This feature can be
+misused to detect open ports and through them break into the
+machine.}, \mesg{ICMP\_ECHO} flood and Smurf attacks. The ICMP
+protocol specifies many different message types. During normal
+operation the ``timestamp,'' ``information request,'' and
+``echo'' messages should be paired with the corresponding
+reply. Using this observation, the normal ICMP flow model defines
+$ICMP_{rto}$, the maximum allowed ratio of the number of echo,
+timestamp, and information request and reply packets sent and
+received in the aggregate flow to the peer.  The frequency of
+other ICMP messages, such as destination unreachable, source
+quench, redirect, etc., is expected to be so small that a
+predefined rate limit can be used to control that portion of the
+traffic.
+
+\textbf{UDP normal traffic model.} The UDP protocol is used for
+unreliable message delivery and in general does not require any
+reverse packets for its proper operation. Many applications that
+communicate through UDP packets generate a relatively constant
+packet rate, but the maximum rate depends heavily on the
+underlying application. On the other hand, UDP traffic usually
+occupies a small percentage of all network traffic and is
+conducted via a few connections. We use this observation to
+define the UDP flow model as a set of thresholds: $n_{conn}$ - an
+upper bound on the number of allowed connections per destination,
+$p_{conn}$ - a lower bound on the number of allowed packets per
+connection, and $UDP_{rate}$ - a maximum allowed sending rate per
+connection. The model classifies a flow as an attack when at
+least one of these thresholds has been breached. The first two
+thresholds help identify a UDP attack through spoofed
+connections, while the third identifies a UDP attack through a
+few very aggressive, non-spoofed
+connections. Obviously, an attacker could still get enough
+traffic past the thresholds to perpetrate an attack if he chose
+to spoof a small number of addresses consistently and distributed
+the attack sufficiently so that each source network sees only a
+small portion of the traffic. We plan to address this
+issue in our future work.
+
+\subsubsection{Connection Classification}
+\label{connclass}
+
+Connection statistics are stored in a limited-size
+\emph{connection hash table} and include the number of packets and
+bytes sent and received during the observation interval. Each
+connection is classified as \emph{good} (complying to the model),
+\emph{bad} (parameter values outside the model boundaries) or
+\emph{transient} (not enough data to perform a classification)
+according to the traffic type of its protocol. The models defining
+good connections are similar to those defining normal flows. The
+TCP and ICMP connection models specify the maximum allowed packet
+ratio.  In addition to this, TCP connections must be responsive to
+packet drops.  The UDP connection model specifies the maximum
+allowed sending rate $UDP_{connrate}$. Good connections receive
+guaranteed good service during the rate-limit phase, while
+transient connections have to compete for the rate-limited
+bandwidth with the attack traffic.
+
+The connection record is deleted from the connection hash table
+if:
+\begin{itemize}
+    \item {The connection is classified as transient and has been
+    inactive for $TransientConnInactivePeriod$}.
+    \item {The connection
+    is classified as good and has been inactive for
+    $GoodConnInactivePeriod$}.
+
+    \item {The connection hash table has filled to
+    capacity.  In this case, records are deleted until enough
+    space has been reclaimed.  Bad connection records are deleted
+    first, and next are the frequently used records.  Good
+    connection records are never deleted for reasons of
+    overflow.}
+\end{itemize}
+
+Since the connection hash table has limited size, it might
+overflow if the attack is performed using spoofed packets. This
+suggests the possibility of poor service offered to legitimate
+connections that start during the attack, since they are likely
+to be expelled from the connection hash table before their
+goodness has been established. New legitimate connections may
+suffer packet losses even if they remain in the table.  During the
+time when they are classified as transient, they have to fight
+for the limited outgoing bandwidth with more aggressive attack
+traffic. Both of these problems come from the fact that it is
+difficult to distinguish legitimate from attack packets based on
+the first packet in the connection. We plan to investigate some
+possible improvements to classification method that would offer
+better service to new legitimate connections, in our future work.
+
+\subsection{Attack Response}
+\label{rate-limit} The throttling component defines the allowed
+sending rate for a particular flow based on the current flow
+characterization and its aggressiveness. The problem of
+regulating the sending rate of a one-way flow to the level
+manageable by the receiver (or the route to the receiver) has
+been recognized and addressed by the TCP congestion control
+mechanism. D-WARD strives to solve the similar problem at a more
+aggregated scale. It needs to control the total flow to the peer,
+or the portion of that flow that has been characterized as
+troublesome, and it infers the peer's state from its response
+packets. D-WARD's rate-limiting strategy applies modified TCP
+congestion control ideas to this problem: fast exponential
+decrease of the sending rate when the peer is not sufficiently
+responsive, slow recovery of rate-limited flows for a certain
+time period, and fast recovery once flows have proven that they will
+behave.  In addition to this, the flow can be restrained more if
+it does not comply with the imposed rate-limit, and tries to send
+more than it is allowed.
+
+When the flow is classified as an attack flow for the first time
+after a long period of being normal, its rate is limited 
+to a fraction of the
+offending sending rate. The size of the fraction is specified by
+the configuration parameter $f_{dec}$. Subsequent classification
+of a flow as an attack restricts the rate-limit further, according
+to the formula:
+\begin{equation}\label{expdec}
+    rl=min(rl,rate)*f_{dec}*\frac{B_{sent}}{B_{sent}+B_{dropped}}
+\end{equation}
+where $rate$ is the realized sending rate for the flow during the
+previous observation interval, $rl$ is the current rate-limit,
+$B_{sent}$ represents the number of bytes sent for this flow
+(after the rate-limit is applied) during the interval and
+$B_{drop}$ is the number of dropped bytes because of the imposed
+rate-limit. Thus, the last factor in the equation describes the
+degree of misbehavior of the flow, and defines the restrictiveness
+of the rate-limit. Flows that have worse behavior are quickly
+restricted to very low rates, whereas this restriction is more
+gradual for better-behaving flows. The lowest rate-limit that can
+be imposed is defined by the $MinRate$ configuration parameter so
+that at least some packets can reach the destination and trigger a
+recovery phase. When the flow begins to cut back and match the
+rate-limit, it will be classified as suspicious, at which point
+the recovery mechanism is triggered. The recovery phase is divided
+into slow-recovery and fast-recovery. During the slow-recovery
+phase, a flow is penalized for having been classified as an attack
+flow by a linear increase in the allowed rate according to the
+formula:
+\begin{equation}\label{lininc}
+    rl=rl+rate_{inc}*\frac{B_{sent}}{B_{sent}+B_{dropped}}
+\end{equation}
+The speed of the recovery is defined by the $rate_{inc}$ parameter
+and the duration of the slow-recovery phase is defined by the
+$PenaltyPeriod$. Note that, although the slow-recovery phase
+limits the effectiveness of repeated attacks, they can still be
+performed, but with a pause duration larger than $PenaltyPeriod$.
+
+After the flow has been rate-limited and classified as compliant
+for $PenaltyPeriod$ consecutive observation intervals, the
+fast-recovery phase is triggered. During the fast-recovery phase
+the rate is increased exponentially according to the formula:
+\begin{equation}\label{expinc}
+    rl=rl*(1 + f_{inc}*\frac{B_{sent}}{B_{sent}+B_{dropped}})
+\end{equation}
+The speed of the recovery is defined by the $f_{inc}$ parameter,
+and the rate increase is limited by the $MaxRate$ configuration
+parameter. As soon as the rate-limit becomes greater than
+$MaxRate$, the recovery phase is finished, and the rate-limit is
+removed.
+\section{Test Results and Analysis}
+\label{results}
+
+\begin{figure}
+\includegraphics[width=0.4\textwidth]{di.eps}
+\caption{D-WARD implementation in Linux router.} 
+\label{fig2}
+\end{figure}
+
+We implemented the D-WARD system in a Linux
+software router and tested it against several attack scenarios to
+evaluate its performance. D-WARD is implemented partly at the
+application level and partly as a kernel module. This dual
+implementation is necessary since D-WARD's memory requirements
+cannot be satisfied at the kernel level, and the speed of the
+application-level implementation cannot handle a large traffic
+volume and therefore prohibits testing with real attack scenarios.
+The application part acts as the monitoring and throttling
+component. It uses the libpcap facility to capture information
+about every packet and update the flow and connection statistics.
+A separate thread classifies connections and flows and determines
+the appropriate rate-limit. Information about good connections and
+the desired rate-limit is inserted into the kernel module through
+system calls. The module detects and forwards packets belonging to
+good connections from rate-limited flows and enforces the
+rate-limit on the rest of the flow. At large packet rates the
+libpcap monitoring facility cannot capture all packets. More
+accurate statistics are then obtained from the kernel module for
+rate-limited flows and good connections. Figure \ref{fig2} depicts
+this implementation.
+
+In order to test different attack scenarios we developed a
+customizable DDoS attack tool. It uses a master-slave architecture
+to coordinate attacks among multiple slaves. Attack traffic
+mixture (relative ratio of TCP SYN, ICMP\_ECHO and UDP packets),
+packet size, attack rate, target ports, spoofing techniques and
+attack dynamics can be customized. Table \ref{table2} gives
+the available choices for each of these parameters.
+
+\begin{comment}
+\begin{table*}
+
+%\setlength{\arrayrulewidth}{2pt}
+
+\begin{center}
+
+\footnotesize
+\begin{tabular}{|c|c|p{4in}|}
+
+\hline
+Parameter & Value & Description \\
+\hline \hline
+Packet Type & $pt$ $pu$ $pi$ &
+Mixture of TCP, UDP, and ICMP in relative ratios $pt$, $pu$, and $pi$ \\
+\hline
+Dynamics & ON & Maximum rate \\ \cline{2-3}
+         & ONOFF $po$ $pf$ & Maximum rate intervals last $po$ seconds
+     and are separated by  no attack intervals for $pf$ seconds
+     \\ \cline{2-3}
+     & GON $go$  & Maximum rate is achieved through a
+     gradual increase during $go$ seconds. \\ \cline{2-3}
+     & GOFF $go$ $po$ $gf$ $pf$ & Maximum rate is achieved through a
+      gradual increase
+     during $go$ seconds and it is held for $po$ seconds.  The rate
+     is decreased gradually during $gf$ seconds and remains zero
+     during $pf$ seconds. \\ \cline{2-3} \hline
+Spoofing & NONE & No spoofing \\ \cline{2-3}
+         & RANDOM & Random address is spoofed \\ \cline{2-3}
+     & SUBNET prefix & Only addresses from specified prefix are
+     spoofed \\  \cline{2-3} \hline
+Packet size & $ps$ & All attack packets have $ps$ bytes \\ \cline{2-3}
+           & VAR $pmin$ $pmax$ & Packet size is picked randomly
+       between $pmin$ and $pmax$ \\ \cline{2-3} \hline
+Target ports & RANDOM & Random ports are targeted\\ \cline{2-3}
+         & FIX $portfile$ & Only ports specified in $portfile$ are
+     targeted \\ \cline{2-3} \hline
+Rate & $rate$ & Maximum attack rate in Bps \\ \hline
+\end{tabular}
+\end{center}
+%\includegraphics{at.eps}
+\caption{Attack tool customization options.}
+\label{table2}
+\end{table*}
+
+\end{comment}
+
+We tested D-WARD in the simple topology depicted in Figure
+\ref{tnet}. The test network consists of a source router deploying
+D-WARD, the attacker and the legitimate client who both belong to
+the source network and are part of the police address set, and a
+foreign host playing the role of the victim. Since D-WARD operates
+autonomously and analyzes only its incoming and outgoing traffic,
+multiple attacking domains would only affect the detection of the
+attack by making the victim feel the attack sooner. The effect of
+deploying multiple attack and legitimate client machines in the
+source network is mimicked by using only two machines who generate
+high traffic loads. Since D-WARD analyzes all incoming and
+outgoing traffic regardless of the links it comes on, the number
+of machines generating the traffic is transparent to the system.
+
+We evaluate the performance of the system using the following
+metrics:
+%\vspace{-0.125in}
+\begin{figure}
+\begin{center}
+%\vspace{0.35in}
+\includegraphics[width=0.4\textwidth]{topo.eps}
+\end{center}
+\caption{Test network}
+\label{tnet}
+\end{figure}
+
+\begin{itemize}
+    \item {The attack bandwidth and total attack traffic that is
+    passed to the victim.}
+ 
+   \item {The legitimate bandwidth and total legitimate traffic
+   that is dropped by D-WARD.}
+
+   \item {The number of false positives, which is the number of
+   times that legitimate traffic is misclassified as attack
+   traffic.}
+
+   \item {The storage cost and delay introduced by the D-WARD
+   system.}
+
+\end{itemize}
+
+The parameter values used in the tests are given in Table
+\ref{table3}. These values were estimated from traffic traces
+gathered from our network.
+
+\begin{table}
+
+\footnotesize
+\begin{center}
+\begin{tabular}{|c|c|}
+
+\hline
+Parameter & Value \\
+\hline \hline 
+$TCP_{rto}$ & 3\\
+$ICMP_{rto}$ & 1.1\\
+Observation interval & 1 sec \\
+$PenaltyPeriod$ & 20 sec \\
+$MinRate$ & 2 KB \\
+$MaxRate$ & 1 MB \\
+$f_{dec}$ & 0.5 \\
+$f_{inc}$ & 2 \\
+$rate_{inc}$ & 2 KB \\
+$FlowInactivePeriod$ & 360 sec \\
+$GoodConnInactivePeriod$ & 360 sec \\
+$TransientConnInactivePeriod$ & 120 sec \\
+$n_{conn}$ & 100 \\
+$p_{conn}$ & 1 \\
+$UDP_{rate}$ & 10 MBps \\
+$UDP_{connrate}$ & 100 KBps \\
+ \hline
+\end{tabular}
+\end{center}
+\caption{Attack tool customization options.}
+\label{table3}
+\end{table}
+
+\subsection{Attack and Legitimate Bandwidth}
+
+\label{band} 
+
+
+\begin{table}
+\footnotesize
+\begin{tabular}{|c|c|l|}
+\hline
+\multicolumn{1}{|p{0.625in}}{\centering Absolute Time (Sec)} &
+\multicolumn{1}{|p{0.625in}}{\centering D-WARD Time (sec)} &
+\multicolumn{1}{|p{1.325in}|}{\centering Action} \\ \hline
+
+0 & -15 & Start legitimate connection 1 \\
+5 & -10 & Start legitimate connection 2 \\
+15 & 0 & Start D-WARD \\
+25 & 10 & Start the attack \\
+125 & 110 & Start legitimate connection 3 \\
+625 & 610 & Stop the attack \\
+626 & 611 & Start legitimate connection 4 \\
+627 & 612 & Start legitimate connection 5 \\
+628 & 613 & Start legitimate connection 6 \\
+629 & 614 & Start legitimate connection 7 \\
+729 & 714 & Stop D-WARD \\ \hline
+
+\end{tabular}
+\caption{Test scenario}
+\label{ts}
+
+\end{table}
+
+In these tests we evaluate the ability of D-WARD to detect and
+restrain the attack, while offering good service to legitimate
+traffic.  Each test run lasts for 12 minutes. We generate several
+TCP connections between legitimate clients and the victim and
+then interleave them with the attack traffic. Connections are
+started at fixed times before, during and after the attack, and
+the attack also starts and stops at a fixed time. In the
+measurements we vary the attack parameters and note the system's
+behavior. Table \ref{ts} details the test scenario.
+
+\subsubsection{Attack Dynamics}
+
+The goal of this test is to illustrate the behavior of the system
+under various attacks. We generate TCP SYN flood attacks with a
+maximum rate of 500\,KBps, and test with four attack rate
+dynamics:
+\begin{itemize}
+    \item \textbf{Constant rate attack.} The maximum rate is achieved
+    immediately and maintained until the attack is stopped.
+
+    \item \textbf{Pulsing attack.} The attack rate oscillates
+    between the maximum rate and zero. The duration of the active
+    and inactive period is the same: 100 seconds.
+
+    \item \textbf{Increasing rate attack.} The maximum rate is
+    achieved gradually over 300 seconds and is maintained until
+    the attack is stopped.
+
+    \item \textbf{Gradual pulse attack.} The maximum rate is
+    achieved gradually over 300 seconds, maintained for 20
+    seconds and then gradually decreased to zero over 10
+    seconds. The inactive period lasts for 40 seconds, and then
+    the attack starts again.
+\end{itemize}
+
+
+%\begin{figure}[20]{R}{4in}
+\begin{figure*}
+
+\centering
+
+\includegraphics[width=2.4in]{dyna1.eps}
+\includegraphics[width=2.4in]{dyna2.eps}\\
+\includegraphics[width=2.4in]{dyna3.eps}
+\includegraphics[width=2.4in]{dyna4.eps}\\
+%\hspace{2.4in}
+%\includegraphics[width=2.4in]{dyna-good.eps}
+
+\caption{\footnotesize Attack bandwidth passed to the victim.}
+\label{dyna}
+%\end{wrapfigure}
+\end{figure*}
+
+\begin{comment} %%%%%%%%%%%
+
+\begin{figure}
+%\begin{figure}[t]
+\centering
+\includegraphics[width=2.4in]{dyna-good.eps}
+
+%%\epsfig{file=dyna-good.eps,width=200 pt,}
+
+\caption{\footnotesize Good bandwidth passed to the victim.}
+\label{dyna-good}
+\end{figure}
+%\end{figure}
+
+\end{comment} %%%%%%%%%%%
+
+Figure \ref{dyna} gives the results of these tests.  The solid
+line represents the attack bandwidth passed to the victim and the
+dotted line represents the actual attack bandwidth offered to
+D-WARD. In all four cases, the attack is detected and severely
+rate-limited (less than 1\% of the maximum attack rate is allowed
+to pass) within several seconds.  Note that gradually increasing
+attacks take a longer time to be detected than attacks that start
+off at the maximum rate. That is to be expected since gradual
+attacks create less disturbance in the observed statistics.  Also note
+that since the inactivity period is much larger than the
+$PenaltyPeriod$, periodic attacks appear to the system as new
+attack instances.
+
+
+
+
+Figure \ref{dyna-good} illustrates the effect of D-WARD on good
+traffic to the victim. Since all four attack cases invoke very
+similar reactions to good traffic, only one graph is shown. The
+solid line represents the good bandwidth dropped and the dotted
+line represents the good bandwidth passed. Note that good packets
+are only dropped at times when a new connection attempts to start
+during or immediately after the attack, and only during a few
+seconds until the goodness of the connection can be established.
+
+\subsubsection{Maximum attack rate}
+
+We next test the relationship between the effectiveness of the
+system and the maximum attack rate. We generate TCP SYN,
+ICMP\_ECHO, and UDP attacks with continuous and gradually
+increasing rates, varying the maximum rate from 100\,KBps to
+2\,MBps, and measure the cumulative attack and good traffic that was
+delivered to the victim during the test. Since the system never
+completely filters the attack packets, the total attack traffic
+forwarded to the victim will depend on the duration of the attack.
+However, the system usually manages to limit the attack traffic to
+a very small fraction within the first few seconds, and the amount
+that is added because of a prolonged attack duration does not
+significantly change the total bandwidth measure.
+
+\begin{figure*}
+\centering
+\epsfig{file=aband-on.eps,width=2.4 in,}
+\epsfig{file=aband-gon.eps,width=2.4 in,} \\
+%\epsfig{file=agood-on.eps,width=2.4 in,}
+%\epsfig{file=agood-gon.eps,width=2.4 in,} \\
+\caption{\footnotesize Relationship of total attack and legitimate
+traffic passed to the maximum attack rate.} \label{rate}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\epsfig{file=adec-on.eps,width=2.4 in,}
+\epsfig{file=adec-gon.eps,width=2.4 in,} \\
+\epsfig{file=aresp-on.eps,width=2.4 in,}
+\epsfig{file=aresp-gon.eps,width=2.4 in,}
+\caption{\footnotesize Relationship of the attack detection and
+response times to the maximum attack rate.}
+\label{rate-time}
+\end{figure*}
+
+Figure \ref{rate} gives results of these tests. A solid line
+represents the traffic passed to the victim in the case of a UDP
+attack, a dotted line represents the case of a TCP attack and a
+dash-dotted line represents the case of an ICMP attack. UDP and
+TCP attacks are using the fixed packet size of 1KB whereas ICMP
+attacks are using the packet size of 100B. Since all attacks are
+generated from a single machine, the maximum rate that can be
+generated in the ICMP attack case is lower than the maximum rate
+generated in the TCP and UDP case.  This is reflected in the
+dash-dotted line reaching only up to half of the rate axis.
+
+Constant rate attacks pass similar amounts of the attack traffic
+for both UDP and TCP cases. This is due to the sudden onset of the
+attack, which creates sufficient disturbance in the network to be
+quickly detected and controlled. ICMP attacks can pass
+undiscovered if the maximum attack rate is small (100KBps). At
+higher attack rates, they are detected with the efficiency similar
+to UDP and TCP attacks, and quickly constrained. The total attack
+traffic that the victim receives increases linearly with the
+maximum attack rate. This is due to the fact that most of the
+attack traffic is passed in the first few seconds, while the
+smoothed statistics are not sufficiently changed to affect the
+attack detection. If the attack rate is higher during this
+interval, the total attack traffic that the victim receives will
+also reflect that.
+
+In the case of attacks with gradually increasing rates, UDP
+attacks get detected more quickly than TCP attacks at lower
+attack rates. Since D-WARD detects the occurrence of spoofed UDP
+packets, it can detect the UDP attack as soon as the attacker
+sends enough spoofed packets. In the TCP attack case, however,
+D-WARD detects the disturbance at the victim through a decrease
+in the response packet rate. This occurs with a larger delay for
+small rate attacks and thus slows down the detection. ICMP
+attacks experience an even larger detection delay than TCP
+attacks since the victim can handle larger volume of ICMP packets
+than that of TCP packets.  The smallest rate attack (100KBps) is
+not detected by D-WARD and therefore is not shown on this graph.
+The differences in the detection delay indicate that the
+detection of all attacks could be improved by adding a spoofing
+verification step to the classification. This will be
+investigated in our future work.
+
+Figure \ref{rate-time} gives the time needed for detection of the
+attack and for reduction of the rate limit so that less than 5\%
+of offered attack bandwidth is allowed to pass. Both of these
+times are measured from the start of the attack. As we expected,
+the gradually increasing rate attacks are detected later than the
+continuous rate attacks. The TCP attacks experience a larger
+detection delay than UDP attacks, and the ICMP attacks are
+detected much later than both of these attack types. The detection
+delay is reduced as the maximum attack rate increases.
+
+In all experiments, the percentage of good traffic dropped is
+similar - between 1\% and 1.5\%. This measure does not depend on
+the maximum attack rate, except in the case of a small rate ICMP
+attack where no legitimate drops are caused by lack of attack
+detection.\awk{Jelena will change this because we deleted those
+graphs.}
+
+\subsection{False Positives}
+\label{falsepos}
+In order to test D-WARD's performance with
+realistic traffic, we modified the system to read packet header
+data from a tcpdump-generated trace file instead of sniffing it
+from the network.  We used packet traces gathered from our
+university network during August 2001. The network has
+approximately 800 machines and experiences an average of 5.5\,Mbps
+(peak 20\,Mbps) of outgoing traffic and 5.8\,Mbps (peak 23\,Mbps)
+of incoming traffic. We assume that no attack has occurred during
+the trace-gathering process.
+
+We define the following metrics for measuring the level of false
+positives:
+\begin{enumerate}
+
+    \item{The number of unique flows that were misclassified as
+    attack or suspicious.\footnote{Note that whenever the flow is
+    misclassified the rate-limit will be imposed by D-WARD. We
+    cannot estimate the damage that will consequently be
+    inflicted on the flow, since any packet drops will affect the
+    behavior of TCP connections in the flow and alter the trace.}
+    We report this number relative to the total number of unique
+    flows in the trace.}
+
+    \item{The number of unique connections that were misclassified. We
+    report this number relative to the total number of unique
+    connections in the trace.}
+
+    \item {The number of times any flow is misclassified as
+    attack or suspicious.
+    We report this relative to the total number of flow
+    classifications performed during the trace.}
+
+    \item {The number of times when any connection was
+    misclassified as bad.  We report this measure relative to the
+    total number of connection classifications performed during
+    the trace.}
+
+\end{enumerate}
+
+Metrics 1 and 2 show what portion of the traffic will be affected
+by a bad decision.  Metrics 3 and 4 show how good the detection
+process is.  These are two different things.  For example,
+consider a case in which D-WARD sees 100 unique flows over 10
+seconds, and each second it performs 10 classifications.  Metric
+1 reports the number of flows misclassified at any point in their
+lifetime.  If only one flow was continually misclassified in
+every classification period, this metric would be 1\%.  Metric 3,
+in contrast, would be 10\%, since our classification process
+reached a wrong decision in 10\% of all classification
+attempts. 10\% might seem rather high, but metric 1 shows that
+very few flows are actually affected. Table \ref{fp} presents the
+results for several traces.\awk{We need a better explanation of
+what these mean.  fix this.}
+
+%%%%%%%%%%%%%%%%%%% fix me - table
+
+\begin {table*}
+\footnotesize
+\begin{center}
+
+\begin{tabular}{|c|c|c|c|c|}
+
+\hline
+\multicolumn{1}{|p{0.6in}}{\centering Trace \\Number} &
+\multicolumn{1}{|p{1.0in}}{\centering Unique Misclassified Flows} &
+\multicolumn{1}{|p{1.0in}}{\centering Unique Misclassified Connections} &
+\multicolumn{1}{|p{1.0in}}{\centering Flow Misclassifications} &
+\multicolumn{1}{|p{1.0in}|}{\centering Connection Misclassifications} \\
+
+  \hline
+   1 & 0.28\%& 0.77\%& 0.43\%& 0.085\%\\
+   2 & 0.33\%& 0.41\%& 0.06\%& 0.003\%\\
+   3 & 0.23\%& 0.60\%& 0.11\%& 0.016\%\\
+   4 & 1.00\%& 0.50\%& 0.10\%& 0.011\%\\
+   5 & 0.63\%& 0.61\%& 0.36\%& 0.010\%\\
+   6 & 1.36\%& 0.42\%& 0.14\%& 0.004\%\\
+   7 & 1.29\%& 0.46\%& 0.11\%& 0.003\%\\
+   8 & 1.10\%& 0.64\%& 0.18\%& 0.013\%\\
+   9 & 0.97\%& 0.58\%& 0.13\%& 0.010\%\\
+  \hline
+\end{tabular}
+
+\end{center}
+\caption{Percentage of False positives.}\label{fp}
+\end{table*}
+
+\subsection{Deployment Cost}
+
+The cost of deploying D-WARD consists of the delay introduced by
+passing packets through the rate-limiting module, and the storage
+dedicated to the flow hash table and the connection hash table. The
+kernel module delay stays stable regardless of the imposed load
+and is between 1 and 10 $\mu$s. The application layer delay
+increases as the hash tables fill up, since some time is spent
+for keeping them reasonably empty so that new records can be
+inserted. This delay is 83 $\mu$s during normal operation and
+around 1ms under heavy load.
+
+The maximum size of the connection hash table and flow hash table
+in our tests is set to 1,000,000 records and 10,000 records,
+respectively. When hash tables are full they take 44MB and 1.08MB
+respectively. Under normal load (during trace replay) they take a
+maximum of 132 KB and 324 KB.
+
+The system had no problem coping with high packet loads and did
+not introduce any considerable overhead to packet forwarding
+mechanism or the deploying machine.
+
+\section{Security Considerations}
+\label{security}
+
+Network protocols can no longer be designed without security in
+mind. Security protocols are sought-after targets because their
+compromise often gives a good deal of power and prestige to the
+attacker. Special care must be taken to secure D-WARD against
+intrusion, misuse and attacks that deny service to legitimate
+clients.
+
+Compromising a D-WARD router would allow an attacker to apply rate
+limits on any packets flowing out of the domain. However, the
+attacker can do much more damage with full control of the router,
+so adding D-WARD functionality makes the situation no worse.
+
+D-WARD is unlikely to make it easier for the attacker to break
+into the router, since it exchanges no messages with other
+entities. D-WARD nodes were specifically designed to operate
+autonomously from other D-WARD nodes. In general more complex
+systems are less secure than simple systems, so removing
+communication is a benefit. The autonomous operation removes the
+problems associated with securing communication sessions among a
+large number of participants and relying on potentially subverted
+hosts. Furthermore, in the unlikely event that a D-WARD node is
+compromised, in cannot be used to compromise other nodes.
+
+Clever attackers will try to disguise attack traffic as normal
+traffic so that D-WARD will not filter it.  The attackers do not
+have much room to maneuver because the attack must mimic the
+congestion control mechanisms found in the protocols.  Since the
+attackers want to degrade performance through congestion, obeying
+congestion-avoidance mechanisms is contradictary.  The attacker
+would be forced to employ many more machines to get the same
+effect at the victim.
+
+UDP traffic poses a special problem for D-WARD.  TCP and ICMP
+traffic both elicit responses from the server.  D-WARD cannot
+assume that UDP traffic will do the same thing.  D-WARD
+recognizes UDP attacks that use spoofed connections. An attacker
+could choose to consistently spoof a few addresses and thus avoid
+detection while still getting a sufficiently high volume of
+packets to the victim. We plan to address this in our
+future work.
+
+When classifying TCP and ICMP traffic, D-WARD relies on return
+packets from the destination to determine whether the host is
+under attack.  If an attacker could spoof these reply packets,
+then D-WARD would believe that it was seeing legitimate traffic.
+This type of attack is possible but it would require the attacker
+to gather twice the number of slave machines, half within the
+D-WARD network for the actual attack and half on the outside for
+spoofed reply generation. If such an attack did occur, having
+D-WARD in place would make the situation no worse. One possible
+solution would be to allow communication between the victim and
+dward.  Since the victim would issue explicit notifications of
+the attack false replies could not delay detection.  It might
+also be possible to use information in these fake replies to
+identify them as illegitimate.  We plan to investigate this
+approach in our future work.
+
+The attacker could aim its attack not on a particular target
+machine but on an incoming link to a target network. He would
+divide the attack so that a stream to each individual machine
+seems normal and is not detected by D-WARD, but the aggregate flow
+to the target network overwhelms its input link. D-WARD bases the
+detection of TCP and ICMP attacks on the ratio of number of sent
+and received packets, rather than on the stream size. We expect
+that, in the case of incoming link overload, some target machines
+would not generate sufficient responses and their streams would be
+tagged as attack. The current implementation of D-WARD could not
+correlate these attacks but such a feature could be added.
+The communication with the victim network would also be helpful in
+detection of this type of attack.
+
+D-WARD is a DDoS defense system, and it would be highly
+undesirable if attackers were able to leverage it to deny service
+to legitimate traffic. Since D-WARD examines traffic on a connection
+granularity, an attacker who can spoof a currently active
+connection or soon-to-be-active connection can:
+\begin{itemize}
+\item ``smuggle'' its packets among legitimate packets, if he is not
+sending aggressively, or 
+\item deny service to legitimate
+packets if his aggressive traffic leads to rate-limiting and
+classification of a given connection as bad.
+\end{itemize}
+
+TCP and ICMP connections could not be spoofed before they were
+set up because the victim would not respond correctly. UDP
+connections are more problematic, because a source can decide to
+send large amounts of data without a destination requesting
+it. An attacker could hijack legitimate connections from the
+source network to a given destination port running a UDP
+application, by spoofing traffic to this port with a source
+address of a legitimate client. If the attacker generates an
+excess amount of UDP traffic, the attack would be detected and
+the connection would be classified as bad. Thus the legitimate
+traffic to the victim on this connection would be subject to
+rate-limiting and some legitimate packets would be dropped. The
+hijacking of connections is possible in networks today and D-WARD
+does not offer any feature to make this easier for the attacker.
+Additionally, the hijacked connection is likely to lead to
+interrupted communication between the legitimate client and the
+attacker, since inserted bogus packets confuse the end hosts and
+lead one side to close the connection.  The possible legitimate
+packet drops due to rate-limiting only speed up this process.
+
+D-WARD operation is based on statistics and classifications stored
+in flow and connection tables. Since these tables are of limited
+capacity, they could overflow if the attacker generates a large
+amount of spoofed packets. D-WARD performs emergency clean-up of
+tables in case of overflow as described in sections
+\ref{flowclass} and \ref{connclass}. We expect that flow table
+overflow would not affect the system performance, whereas the
+connection table overflow would lead to degraded service to new
+legitimate connections as described in section \ref{connclass}.
+
+An attacker could perform a denial-of-service attack on the
+source network, preventing the response packets from reaching the
+D-WARD system. Seeing the reduced number of response packets
+D-WARD could reach the conclusion that the source network is
+generating a DDoS attack and place the rate limit on outgoing
+flows. Thus the attacker denies the outgoing bandwidth to
+legitimate clients from the source network. There are two aspects
+to be noted here:
+\begin{itemize}
+\item Well-behaved flows will back-off themselves in absence of
+response packets which will lead to their classification as ``good''
+so they will not be affected by the rate limit, and
+
+\item In the case when most of reverse traffic does not reach the
+source network, legitimate communication from the source network
+is difficult or impossible.  The reverse traffic will also
+confuse most protocols, and they will probably reduce their
+sending rates or shut down the connections entirely.  Fake
+replies cause the same problem in todays networks, so adding
+DWARD preserves the status quo.
+
+\end {itemize}
+
+ D-WARD's deployment should not introduce any
+additional security problems into the network. While D-WARD
+operation could lead to a few legitimate packet drops during some
+attacks (hijacked connections, connection table overflow and DoS
+on D-WARD router), its good detection and fast response should
+make the benefit outweigh the costs.
+
+\section{Motivation for Deployment}
+\label{impl}
+
+Cooperation formed the basis of the original ARPANET, and this is
+still seen in the Internet protocols of today.  Different sessions
+of TCP, for instance, will fairly share bandwidth on a link, and
+new protocols are often judged on whether they are ``TCP
+friendly.'' D-WARD operates in much the same way by protecting
+against DDoS attacks originating from a D-WARD protected network.
+The site deploying D-WARD benefits by not losing bandwidth to
+outgoing attacks (for sites who pay by usage this could represent
+significant benefit) and not having to deal with the social
+implications of hosting DDoS slaves.
+
+Currently, the only results of unknowingly hosting a DDoS attack
+are annoying calls to system administrators.  In the future it is
+possible that contracted or legislative action will hold those
+who do not take reasonable steps to secure their system liable
+for damages inflicted by attacks misusing their machines. In this
+case, a corporation deploying D-WARD could argue that it followed
+current security practice and therefore cannot be held liable
+when attacks originate on its networks.
+
+Many people have concluded that stopping attacks completely is
+impossible, since there is vast amount of machines whose owners
+are unaware of security holes or unwilling to fix them. For
+example, despite the best efforts to eradicate worms like Code Red
+\cite{CodeRed} and Nimda\cite{nimda} these still control a massive
+number of machines on the Internet. D-WARD brings this problem to
+a level of ISP or stub networks. Their administrators are likely
+to be security conscious and a single D-WARD system installed at
+the exit router would prevent DDoS attacks from the whole network.
+
+D-WARD is part of a class of systems that do not completely stop
+attacks, but can reduce attacks to the point where they are
+merely annoying. This is a great improvement over currently
+available systems, and is beneficial as one part of an
+overall solution.
+
+\section{Related Work}
+\label{related}
+
+The seriousness of the DDoS problem and the increased frequency
+of DDoS attacks have led to the advent of numerous DDoS defense
+mechanisms. In this section, we present related approaches and
+compare them to the D-WARD system.
+
+Most of the systems for combating DDoS attacks have been designed
+to work on the victim side. One might argue that it will suffice
+to take a well-developed, victim-based defense system and deploy
+it on the source side, reversing its functions to examine and
+police outgoing traffic, to achieve a functionality similar to
+D-WARD.
+
+Intrusion detection systems such as NetRanger \cite{cisco1}, NID
+\cite{nid}, SecureNet PRO \cite{SecureNet}, RealSecure
+\cite{iss}, and NFR-NID \cite{nfr} could be used to detect
+anomalies and attack signatures in outgoing traffic. Most of
+these systems do not take automated action to stop the
+attack. However, their detection mechanism could be coupled with
+the D-WARD monitoring component to achieve higher accuracy of
+attack detection, and better classification of good and bad
+connections. Signature detection, for instance, would be very
+beneficial at the source side and could prevent subtle low-rate
+vulnerability attacks that do not generate enough traffic volume
+to be suspicious. Anomaly-based detection applied only to
+outgoing traffic is not likely to be so effective because the
+attack load at the source is usually much smaller than that
+experienced by the victim and does not stand out sufficiently
+from legitimate traffic to trigger an alarm.
+
+In \cite{onoff} an on-off control approach is proposed to fight
+DDoS attacks in a target network. In this approach, a router
+detects that it is the target of a DDoS attack by monitoring its
+buffer queue size. Once the queue size grows over a specified
+threshold, the router reacts by switching to a different mode of
+operation and throttling incoming traffic. Only packets belonging
+to certain type of traffic identified as problematic are dropped.
+When the queue size is reduced, throttling is stopped. This
+approach is similar to the RED congestion control mechanism
+\cite{red}. Its application at the source network is not likely to
+be very effective since the attack is usually sufficiently
+distributed that it does not create congestion at the source.
+
+Porras and Neumann \cite{porras} recognized that the analysis of
+TCP/IP packet streams through the network could be beneficial to
+fighting intrusion attacks. This idea is implemented in EMERALD,
+an environment for anomaly and misuse detection (\cite{emerald1},
+\cite{emerald2}, \cite{P-BEST}, \cite{porras}).  It combines a
+signature-based approach to intrusion detection with
+statistical analysis for anomaly detection. The EMERALD approach
+could be used, with some modifications, in D-WARD for modeling of
+normal TCP flows.
+
+Many commercial routers have built-in features such as debug
+logging and IP accounting that can be used for characterizing and
+tracing common attacks \cite{cisco2}. An access list can be
+configured to log many network events, e.g., to count packets
+received and categorize them by type, and to log sources of
+packets that are of special interest. These features usually only
+gather statistical data and offer no automated analysis or
+response. Furthermore, the access lists have to be configured
+manually. However, current routers could be easily extended to
+implement D-WARD components, thus adding an analysis and response
+layer to existing monitoring capability.
+
+In \cite{pushback1} Floyd et al. have proposed to augment routers
+with the ability to detect and control flows that create
+congestion (frequently a sign of DDoS attacks). Flows are
+detected by monitoring the dropped packets in the router queue
+and identifying high-bandwidth aggregates that are responsible
+for the majority of drops. The rate-limit is then imposed on the
+aggregate. If the congested router cannot control the aggregate
+itself, it can ask the adjacent upstream router to impose the
+rate limit on that aggregate. This upstream rate-limiting is
+called pushback and can be recursively propagated until it
+reaches the routers in the source networks. This approach offers
+a powerful tool not only to combat DDoS attacks but also to
+locate and remove network congestion caused by other
+reasons. However, it requires significant augmentation of the
+routers on the path from the victim to the sources. The presence
+of legacy routers on the path complicates the scheme and imposes
+the need for secure communication of non-adjacent routers. The
+approach also requires cooperation of different administrative
+domains, which is currently hard to achieve. The detection of the
+attack is likely to occur close to the victim, when the attack
+flow becomes sufficiently aggregated to create congestion. Since
+the rate-limit is imposed at the aggregate traffic close to the
+victim, legitimate flows suffer collateral damage, as shown in
+\cite{pushback2}. The pushback approach could be combined with
+D-WARD to trace the attack back to the source networks and signal
+the occurrence and characteristics of the attack to
+D-WARD. Action would then be taken by D-WARD to rate-limit the
+offending flows locally.
+
+Secure Overlay Services (SOS) \cite{sos} prevent denial-of-service
+attacks on critical servers by routing requests from previously
+authenticated clients to those servers via an overlay network. All
+other requests are being filtered by the overlay. SOS is a
+distributed system that offers excellent protection to the
+specified target at the cost of modifying the clients to be aware
+of the overlay and use it to access the target. Additionally,
+large number of overlay nodes is required to make the system
+resilient to DoS attacks. While system would be highly effective
+for a chosen set of critical servers, it requires significant
+changes to end clients to be interesting for protection of popular
+servers.
+
+In \cite{multops} Gil and Poletto propose a heuristic and a
+data-structure (MULTOPS) that network devices can use to detect
+DDoS attacks. Each network device maintains a multi-level tree,
+monitoring certain traffic characteristics and storing data in nodes
+corresponding to subnet prefixes at different aggregation levels.
+The tree expands and contracts within a fixed memory budget. The
+attack is detected by abnormal packet ratio values, and offending
+flows are rate-limited. The system is designed so that it can
+operate as either a source-end or victim-end DDoS defense system.
+While the high-level design of this system has a lot in common
+with our approach, the details are different. MULTOPS uses only
+the aggregate packet ratio to model normal flows. Non-TCP flows in
+a system using MULTOPS can thus either be misclassified as the
+attack flows by the detection mechanism, or recognized as special
+and rate-limited to a fixed value. In the first approach, harm is
+done to a legitimate flow, while in the second approach, a
+sufficiently distributed attack can still make use of the allowed
+rate to achieve the effect. The paper \cite{multops} does not
+offer enough details on the rate-limiting mechanism, nor does it
+address the removal of the rate-limit after the attack, so we
+could not perform a full comparison with our system.
+
+Several systems combat DDoS attacks by using traceback mechanism
+to locate attacking nodes (\cite{icmp-traceback},
+\cite{traceback-savage}). These systems provide information about
+the identity of attacking machines, but do not themselves stop
+DDoS attacks. The complexity of a traceback mechanism is large if
+the attack is distributed, and it may be susceptible to attack
+attempts.  Nonetheless, a good traceback system would complement
+our system very effectively. It would increase the accuracy of
+attack detection, enabling D-WARD to act more aggressively in
+rate-limiting of the attack flows.
+
+Several filtering mechanisms have been proposed to prevent
+spoofing of source addresses in IP packets (\cite{ingress},
+\cite{save}, \cite{park}). While IP spoofing is not necessary for
+DDoS attacks, it helps the attackers hide the identity of
+attacking machines so they can reuse them for future attacks.
+Eliminating IP spoofing would nicely complement D-WARD. It would
+facilitate easy distinction of normal streams from attack steams
+within the aggregate flow, and greatly reduce the damage to normal
+streams during the attack and recovery phases.
+
+Protocol and application scrubbing \cite{scrub} has been proposed
+to remove ambiguities from transport and application protocols and
+provide the same view of input streams to an intrusion detection
+system and the destination machine. Scrubbing can thus eliminate
+many vulnerability attacks that misuse protocol ambiguities to
+bypass intrusion detection systems. Although the proposed installation
+point is the entry point to the victim network, a protocol
+scrubber could be installed at the exit point of the source
+network and thus prevent vulnerability based attacks originating
+from this network. Such a system would complement D-WARD's ability
+to prevent bandwidth attacks and strengthen protection offered to
+the victim.
+
+
+
+\section{Future Work}
+\label{coop}
+
+D-WARD can successfully recognize and constrain many attacks, and
+offers continued good service to legitimate connections that
+originate before and after the attack.  It has several shortcomings,
+however, that have not been addressed in the current design. We
+briefly discuss them here and plan to investigate them in our
+future work.
+
+\textbf{Repeated attacks.} D-WARD retains no memory of previous
+attacks. Once the rate-limited flow associated with the attack
+passes the normal flow test for $PenaltyPeriod$ intervals, the
+recovery period starts. If the attacker pauses the packet flood
+while the rate-limit increases and is removed, he can resume
+the attack and manage to pass a full-volume of attack traffic for
+several seconds. We observed this behavior with pulsing attacks in
+Section \ref{band}. Increasing the length of $PenaltyPeriod$ or
+changing the recovery criterion will increase the time between
+successful attacks, but could damage misclassified legitimate
+flows. Repeated attacks are common problem for all DDoS defense
+systems. We plan to investigate the introduction
+of past-attack memory into the classification process. We expect
+that this measure will be effective against repeated attacks that
+are similar to past attack instances.
+
+\textbf{Detection of UDP attacks.} D-WARD infers information about
+the state of a peer from its reverse packets. Since these packets
+are not required for UDP communication, D-WARD has no information
+about the peer's ability to handle the stream. The UDP flow test
+attempts to discover UDP attacks that are performed through
+spoofed packets, but will fail to recognize those attacks that
+consistently spoof a small number of addresses where each sends a
+relatively moderate load. In our future work, we will investigate
+possibilities for communication between D-WARD and the victim, and
+between several D-WARD systems. This communication could lead to
+better attack detection and more accurate classification of
+connections based on attack signature. Proper authentication will
+have to be performed to prevent the attackers from misusing this
+communication to deny service to any host.
+
+\textbf{Asymmetric routes.} If the source router deploying D-WARD
+is not the only border router of the source network, it might not
+then see both directions of the flow for certain peers, and thus
+will not classify these flows properly.  This is a very likely
+situation, for many of today's networks use several border
+routers for resiliency and load-balancing purposes. We will
+investigate techniques to detect asymmetric flows and to obtain
+correct statistics from D-WARD systems installed at other border
+routers of the domain.
+
+\textbf{Legitimate flows that start during the attack.} As
+discussed in Section \ref{connclass}, the limited size of the
+connection hash table offers the possibility of poor service to
+legitimate connections that begin during the attack. New
+connections are inserted into the connection hash table, but if
+the attack is aggressive and uses spoofed packets, these
+connections might be expelled before they manage to establish
+their goodness. We are investigating techniques that will enable
+us to make an early distinction between transient and bad
+connections, and thus address this problem in a timely manner.
+
+
+\textbf{Porting to a hardware router.}
+Our implementation of D-WARD in a Linux router gives us maximum
+flexibility for designing, developing, and testing.  Most routers
+on the Internet are implemented in hardware, not software, and
+this allows them to handle massive amounts of packets each
+second.  A software router will never be able to work at these
+speeds.  We plan to implement D-WARD in the Intel IXP, a
+programmable hardware router (\cite{intelixp}).  We will then
+show that D-WARD can operate at the speed of current routers used
+on networks today.
+
+\section{Conclusion}
+\label{conclusion}
+
+D-WARD offers an effective defense against distributed
+denial of service attacks.  By applying that defense
+at the point where DDoS traffic enters the network,
+D-WARD is able to spread the overhead of the defense
+among many systems, remove the useless load of
+DDoS traffic from the Internet as a whole, and
+avoid problems related to competition between
+the defense mechanism and the attack traffic.
+
+As shown in this paper, even an early version of D-WARD can
+effectively detect individual flows contributing to a DDoS attack
+and apply reasonable rate limits to bring them under control.  In
+a few seconds, D-WARD can detect many common forms of DDoS
+attacks, and can dramatically reduce their effect almost
+immediately.  More sophisticated attacks, such as those that
+slowly increase their sending rates, take longer to detect, but
+D-WARD controls them almost as soon as they have sufficient
+volume to affect the victim.
+
+Unlike many other DDoS defense mechanisms, D-WARD does not shut
+down legitimate data flows toward the victim, even when those data
+flows closely resemble attack flows.  Instead, D-WARD is able to
+provide continuous good service to legitimate data flows
+ even during the attack.
+
+The performance results shown here were obtained using real
+traffic, real attacks, real attack and victim machines, and a real
+software router.  The traffic patterns used for ordinary
+background traffic were derived from real traces of our network,
+and, in some cases, were even replays of that traced data.  Thus,
+we expect that these results are likely to apply to real
+deployments.
+
+Much research remains to convert the promise of the D-WARD
+approach to a working system that could be deployed in the
+Internet, but these early results are surprisingly promising.  An
+important challenge is making D-WARD sufficiently common to catch
+a large percentage of all attack flows.  This can be accomplished
+by convincing system administrators to deploy D-WARD at their
+border routers.  Introducing better models for detecting attacks,
+examining other approaches for relaxing or strengthening rate
+limits, using more sophisticated methods to differentiate
+legitimate flows from bad flows, and making use of information
+provided by the victim node or other D-WARD routers should improve
+the system's performance in the near future.  An upcoming port to
+Intel IXP routers will demonstrate D-WARD's ability to work at
+high speeds and for large traffic volumes.
+
+The great complexity of the DDoS problem suggests
+that its solution will require the use of multiple
+defenses, such as filtering, trace back, and pushback
+systems.  This paper demonstrates that D-WARD's
+approach is likely to be an important component
+in such an integrated defense system.
+
+\begin{flushleft}
+\small{\bibliography{dwp}}
+\end{flushleft}
+\end{document}

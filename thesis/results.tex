@@ -218,6 +218,110 @@ except for packets around 128 bytes.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
+%%			Conn Hash Iterations
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Connection Hash Iterations}
+
+The \ldward{} implementation visited the entries in the hash
+table until either the sought entry was found, a free or deleted
+entry denoted the end of the chain, or a previously visited node
+had been accessed again.  The latter case signaled that the
+search process was in a loop and therefore was unsuccessful.
+Since this possibly has a very large running time the \idward{}
+implemenation limits the number of possible iterations to 50.
+At this point if the entry hasn't been found and cannot be added
+it cannot be placed in the table.
+
+To determine how many collisions 50 iterations allow in the
+table, the following test was used to determine how the table
+behaves at different loads.  The loads were achieved by sending
+different numbers of attack packets.  Each of these packets
+represented a different connection, through spoofing the source
+address, source port, and destination port.  The source address
+was kept the same so that, by some fluke, the flow table didn't
+affect the test.  Each packet rate was run for a second.  The
+test then waited 10 seconds for the connection table to clear,
+and started the next test.
+
+Since \state{UKNOWN} connnections are kept in the table for 5
+seconds before being deleted, the current number of entries in
+the table should be about 5 mulitplied by the packet rate minus
+any collisions that occur.  The number of packets seen by
+\idward{} corresponds roughly with this model.  They don't follow
+it exactly because the statistics gathering methods aren't
+synchronized with the deletion code or the attack generator
+filling the table.  The statistics are collected from a memory
+snapshot of the statics variables (not the whole table) each
+second.  None of these events can be synchonized with each other,
+so finding the maximum number of packets in the table is rather
+difficult.  It is possible, though, to use the packet rates to
+guess at about how many entries should be in the table.  The
+lower bound in steady state, for instance, can be as low as three
+multiplied by the packet rate.  The number of connections seen in
+the snapshots follows these trends, so the code and tests appear
+to be working correctly.
+
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/tableTuning/connHashInterations.all.eps}
+\end{center} 
+\caption{Number of Collisions for a Given Number of Iterations}
+\label{figTableTuningAll}
+\end{figure}
+
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/tableTuning/connHashInterations.eps}
+\end{center} 
+\caption{Number of Collisions for a Given Number of Iterations}
+\label{figTableTuning}
+\end{figure}
+
+\fixme{axes as percents?????}
+
+Figure \ref{figTableTuningAll} shows the number of collisions for
+a given packet rate.  Each line is the data for a given number of
+iterations.  Figure \ref{figTableTuning} doesn't include the 1
+iteration case, so that the other values are drawn on a larger
+scale.  One can see that, with 50 iterations, the number of
+collisions is almost zero.  This works even for very large loads,
+meaning that the lookup function is finding empty spots even if
+the worst circumstances.
+
+These results were taken on a table of size with 64K entries
+because the packet generator can only produce 20,000 packets per
+second.  The table must be filled to a certain level to test
+loading characteristics, and this is achieved either through
+sending more packets, allowing them to stay in the table longer,
+or reducing the table size.  Reducing the table size keeps most
+of the system the same and therefore is the best choice.
+
+These numbers should scale to different table sizes.  This would
+suggest that the largest size table, 512K entries, would need 400
+iterations for good performance.  Anecdotal evidence suggests
+that this isn't the case, because a table of this size is never
+that full.  This evidence doesn't come from this test setup, but
+others in which expired connections not deleted until the table
+reached a given load.  Furthermore, the \ldward{} design specifies
+that the number of entries in the hash table should be reduced
+when it reaches 85\% of the hash table's size to 50\% percent of
+the size.  This is done using the algorithms explained in
+\fixme{section?}.  Since the table doesn't operate near the far
+reaches of its maximum capacity, the number of iterations doesn't
+need to be so high to catch the corner cases. This fact along
+with the anecdotal evidence suggests that 50 iterations is in
+general a good number to use, even for larger table sizes.
+
+There are other forces at work concerning the connection hash
+table, and these ending up making the discussion above a rather
+mute point.  Other bottlenecks in the system make the size and
+performance of the connection hash table inconsequential. These
+are discussed in the next section.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
 %%			New Conn Handling
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
