@@ -127,9 +127,33 @@
 		.endlocal // state
 		.endlocal // entryTime_hi ...
 
-		.endlocal // $$localIP ports.....
+
 
 connRemoveIt#:
+		;; STATISTICS COLLECTION
+		;;  if conn is part of the src dst ip addr pair we 
+		;;  are tracking then bump up the variable
+
+		.local trackSrc trackDst
+		immed32 (trackSrc, CONN_TRACKING_SRC)
+		immed32 (trackDst, CONN_TRACKING_DST)
+
+		.if (trackSrc == $$localIP) && (trackDst == $$peerIP)
+			;; record that we missed deleted the good info
+			;;  this isn't necessarily bad, because it will 
+			;;  time out
+			.local scrAddr
+			immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
+			
+			scratch[incr, --, scrAddr, 13, 1], no_signal
+
+			.endlocal //scrAddr
+		.endif 
+
+		.endlocal // trackSrc trackDst
+
+		.endlocal // $$localIP ports.....
+
 		;; record that we are deleting this entry
 		alu[numOfUsedEntries, numOfUsedEntries, -, 1]
 

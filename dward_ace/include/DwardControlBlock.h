@@ -292,9 +292,10 @@ flowTableEntries_t * flowTableEntries;
 // size of an entry in the connection hash table in bytes
 #define CONN_ENTRY_SIZE 32
 
-// number of entries in the connection hash table.
-//  this is chosen such that we use 25*10^6 B of memory
-#define CONN_TABLE_SIZE 781250
+// number of entries in the connection hash table.  Must be a power of
+//  two
+#define CONN_TABLE_SIZE 524288
+#define CONN_TABLE_SIZE_MASK 0x7ffff
 
 
 
@@ -448,7 +449,10 @@ typedef struct _scratch_memory_patched_vars
   uint32_t goodPassed;		/* offset 9 */
   uint32_t goodDropped;
   uint32_t badPassed;		/* offset 11 */
-  uint32_t badDropped;
+  uint32_t badDropped;		/* offset 12 */
+
+  uint32_t tracked_deleted;
+  uint32_t connection_misses;	/* offset 14 */
 
 } scratchStorageArea_t;
 
@@ -470,6 +474,30 @@ scratchStorageArea_t * scratchStorageArea;
 #define ERROR_OK 0
 #define ERROR_NOT_FOUND 1
 #define ERROR_FULL 2
+
+
+/***************************************************************************/
+/*                                                                         */
+/*                          Connection Tracking Info                       */
+/*                                                                         */
+/***************************************************************************/
+
+// for stats collection we need to track info for a given src dst address
+//  pair.  That pair is defined below.  The tracked_deleted reports the
+//  number of times that this pair was deleted from the table.
+// Give a big endian ip in numerical form
+#define CONN_TRACKING_SRC 0x0a010004
+#define CONN_TRACKING_DST 0x0a010001
+
+/***************************************************************************/
+/*                                                                         */
+/*                          Output Debugging Choices                       */
+/*                                                                         */
+/***************************************************************************/
+
+// if want to see info about the connections define this
+//#define PRINT_CONNECTIONS
+#undef PRINT_CONNECTIONS
 
 //////////////////////////////////////////////////////////////////////////////
 

@@ -572,21 +572,6 @@ getPortsTCPUDP#:
 	.endlocal //headerLength	
 
 
-	;;;;;; debug
-
-	.local t
-	immed32 (t, 0xffff)
-	alu[t, t, and, ports]
-
-	.if (ports < 5) && (ports > 0)
-		nop
-		nop
-		nop
-		nop
-		nop
-		nop
-	.endif
-	.endlocal // t
 
 	br[endGetPorts#]
 
@@ -677,7 +662,15 @@ endGetPorts#:
 		//  table is full.  In this case we assume it
 		//  is bad or transient and go on
 		// FIX ME: branch somewhere!
-		
+
+		;; record that we missed the connection cash
+		.local scrAddr
+		immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
+			
+		scratch[incr, --, scrAddr, 14, 1], no_signal
+
+		.endlocal //scrAddr
+			
 		br[noConnectionFound#]
 	.endif
 

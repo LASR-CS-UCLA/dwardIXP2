@@ -79,30 +79,10 @@ alu[outResult2, --, B, $hashVal3]
 //                                                             //
 /////////////////////////////////////////////////////////////////
 
-// mask must be the next power of two greater than the
-//  max index.  Since it is a mask, though, it is one
-//  less than this value. :)
-#define CONN_NEED_BITS_MASK 0x000fffff
-#define CONN_MAX_INDEX 781250
 
 // how many collisions are allowed before we bail and return
 //  an error
 #define MAX_CONN_HASH_THRESHOLD 10
-
-
-// trim the given value to the hash table size if needed
-//  val is the value to be trimmed and the value after 
-//  it has been trimmed
-#macro trimIfNeeded (val)
-	.local maxVal
-	immed32 (maxVal, CONN_MAX_INDEX)
-	.if (val >= maxVal)
-		alu[val, val, -, maxVal]
-	.endif
-	.endlocal //maxVal
-
-#endm
-
 
 // Look up a peer address, local address, and port combination.
 //  return the quadword address in sdram where this entry is
@@ -169,14 +149,10 @@ Hash96Bits (hash1Value, hash2Value, peerIP, localIP, ports)
 
 ;; first, mask the value to the needed number of bits
 .local mask
-immed32(mask, CONN_NEED_BITS_MASK)
+immed32(mask, CONN_TABLE_SIZE_MASK)
 alu[hash1Value, mask, and, hash1Value]
 alu[hash2Value, mask, and, hash2Value]
 .endlocal // mask
-
-;; trim the values below the table size
-trimIfNeeded (hash1Value)
-trimIfNeeded (hash2Value)
 
 ;; at this point hash1Value and hash2Values have valid
 ;;  indexes into the table
@@ -278,7 +254,12 @@ searchLoop#:
 	// calculate the next bucket by adding currTableIndex and hash2 and 
 	//  then taking the bits that we need
 	alu[currTableIndex, currTableIndex, +, hash2Value]
-	trimIfNeeded (currTableIndex)
+
+	;; mask the value to the needed number of bits
+	.local mask
+	immed32(mask, CONN_TABLE_SIZE_MASK)
+	alu[currTableIndex, mask, and, currTableIndex]
+	.endlocal // mask
 	
 	// start the search at the next bucket
 	br[searchLoop#]

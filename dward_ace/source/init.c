@@ -304,6 +304,9 @@ IMPORTANT NOTE:
    scratchStorageArea->badPassed = 0;
    scratchStorageArea->badDropped = 0;
 
+   scratchStorageArea->tracked_deleted = 0;
+   scratchStorageArea->connection_misses = 0;
+
    return 0;
 }
 
@@ -585,6 +588,8 @@ my_tick(ix_event *bev)
   /*                                                         */
   /***********************************************************/
 
+#ifdef PRINT_CONNECTIONS
+
   printf ("-----CONNECTIONS-------------------------\n");
 
   for (i = 0; i < CONN_TABLE_SIZE; i++)
@@ -612,6 +617,7 @@ my_tick(ix_event *bev)
 	} //if
     } //for
 
+#endif
 
  /* Printing counts of packets for each port and then the sum */
   for (i=0; i< 4; i++)
@@ -639,6 +645,9 @@ my_tick(ix_event *bev)
 	  scratchStorageArea->goodDropped,
 	  scratchStorageArea->badPassed,
 	  scratchStorageArea->badDropped);
+  printf ("tracked deleted: %u   connection lookup misses: %u\n",
+	  scratchStorageArea->tracked_deleted,
+	  scratchStorageArea->connection_misses);
 
   fflush (stdout);
 
