@@ -345,39 +345,6 @@ IMPORTANT NOTE:
 	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
    }
 
-
-   /**************************************************************
-    *
-    *  Patch FLOW_TABLE_NUMBER_OF_BUCKETS_STR
-    *
-    **************************************************************/
-
-   /* Provide an array of imported variables to be patched on the
-      microcode. MicroACEs use this call to specify which imported
-      variables should be patched with what values. The call also
-      specifies the uengine number because the value may be different
-      for different microengines */
-
-   /*
-    * Patch the variable into the resource manager
-    */
-       
-   /* Count how many MEs we are loaded on */
-   for(meNum =0;thisAce-> meMask;(thisAce-> meMask) >>=1){
-	if(thisAce->meMask & 1){
-		++meCount;
-	}
-   }
-   for (meNum=0; meNum <meCount; meNum++){
-	linkerVar.meNumber=meNum;
-	strcpy(linkerVar.name, FLOW_TABLE_NUMBER_OF_BUCKETS_STR);
-	linkerVar.value = FLOW_TABLE_NUMBER_OF_BUCKETS;
-	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x\n", 
-	       linkerVar.meNumber, linkerVar.name, linkerVar.value);
-	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
-   }
-
- 	
   return 0;
 
 }

@@ -1,5 +1,7 @@
 include Makefile
 
+${XOBJD}/action.o: include/DwardControlBlock.h
+${XOBJD}/action.o: include/DwardImportVars.h
 ${XOBJD}/action.o: include/DwardMicroAce.h
 ${XOBJD}/action.o: ${IXROOT}/include/ix/asl/ace.h
 ${XOBJD}/action.o: ${IXROOT}/include/ix/asl/action.h
@@ -42,8 +44,6 @@ ${XOBJD}/action.o: ${IXROOT}/include/ix/asl/xcell.h
 ${XOBJD}/action.o: ${IXROOT}/include/ix/ns.h
 ${XOBJD}/action.o: ${IXROOT}/include/ix/res.h
 ${XOBJD}/action.o: ${IXROOT}/src/microace/common/resource_manager/include/ix/microace/rm.h
-${XOBJD}/action.o: ../project/DwardControlBlock.h
-${XOBJD}/action.o: ../project/DwardImportVars.h
 ${XOBJD}/action.o: source/action.c
 ${XOBJD}/action.o: /usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/../../../../armv4b-unknown-linux/include/bits/endian.h
 ${XOBJD}/action.o: /usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/../../../../armv4b-unknown-linux/include/bits/pthreadtypes.h
@@ -70,6 +70,8 @@ ${XOBJD}/action.o: /usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/incl
 ${XOBJD}/action.o: /usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/include/stdarg.h
 ${XOBJD}/action.o: /usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/include/stddef.h
 
+${XOBJD}/init.o: include/DwardControlBlock.h
+${XOBJD}/init.o: include/DwardImportVars.h
 ${XOBJD}/init.o: include/DwardMicroAce.h
 ${XOBJD}/init.o: ${IXROOT}/include/ix/asl/ace.h
 ${XOBJD}/init.o: ${IXROOT}/include/ix/asl/action.h
@@ -112,8 +114,6 @@ ${XOBJD}/init.o: ${IXROOT}/include/ix/asl/xcell.h
 ${XOBJD}/init.o: ${IXROOT}/include/ix/ns.h
 ${XOBJD}/init.o: ${IXROOT}/include/ix/res.h
 ${XOBJD}/init.o: ${IXROOT}/src/microace/common/resource_manager/include/ix/microace/rm.h
-${XOBJD}/init.o: ../project/DwardControlBlock.h
-${XOBJD}/init.o: ../project/DwardImportVars.h
 ${XOBJD}/init.o: source/init.c
 ${XOBJD}/init.o: /usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/../../../../armv4b-unknown-linux/include/alloca.h
 ${XOBJD}/init.o: /usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/../../../../armv4b-unknown-linux/include/bits/endian.h

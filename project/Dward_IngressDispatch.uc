@@ -85,6 +85,22 @@ DL_SASink#:
 	.continue
 
 DL_MESink#:
+
+	; we are going to send packets inbound on port 1 to 
+	;  outbound on port 2 and vice versa
+	.local outputPort incomingPort
+	DL_GetInputPort[incomingPort]
+	.if (incomingPort == 0)
+		immed32[outputPort, 1]
+	.elif (incomingPort == 1)
+		immed32[outputPort, 0]
+	.endif
+	
+
+	DL_SetOutputPort[outputPort]
+	.endlocal
+
+
 	DL_MESink[ ]	;this macro is called at the end of the dispatch loop to pass the packet onto the next microblock group
 	ingress_eop#:			; for simulation perf measurements
 	nop

@@ -21,8 +21,8 @@
 // modified by Greg Prier
 // I added the variables for the flow table
 
-#ifndef _COUNTIMPORTVARS_H_
-#define _COUNTIMPORTVARS_H_
+#ifndef _DWARDIMPORTVARS_H_
+#define _DWARDIMPORTVARS_H_
 
 // First, the core symbols
 #ifndef MICROCODE
@@ -37,19 +37,36 @@
 // The starting location of the table in memory. This is a memory address
 #define FLOW_TABLE_STARTING_LOCATION_STR "_FLOW_TABLE_STARTING_LOCATION"
 
-// The size of the table in buckets.  This is how much memory has been 
-//  allocated
-#define FLOW_TABLE_NUMBER_OF_BUCKETS_STR "_FLOW_TABLE_NUMBER_OF_BUCKETS_STR"
-
-
 #else
 // **********************************************************************
 
 // Now the microcode
+
+// this ifndef is here because the workbench doesn't go through the
+//  main program when loading code.  When doing this from the core,
+//  the variables are patched before this is dynamically loaded.
+//  The workbench doesn't use this.  Instead, you must patch these
+//  manually.  The workbench then loads this code right onto the
+//  engines and the engines know where the values are.
+//
+// put another way, the workbench has no idea what these variables
+//  should be because it only deals with microcode.  It allows you
+//  to patch them because, if it didn't, the microengines would never
+//  be able to talk to the core.
+//
+// so, if you are using the workbench you don't want the assembler
+//  to put these symbols into the file.  If you aren't then you are
+//  using the windows specific bash compiler, which means that the 
+//  symbols have to be patched at run time, and then you need these
+//  symbols.
+#ifndef USING_WORKBENCH
 .import_var _COUNT_STATS_BLOCK
+.import_var COUNT_TAG
 
 .import_var _FLOW_TABLE_STARTING_LOCATION
-.import_var _FLOW_TABLE_NUMBER_OF_BUCKETS
+
+#endif
+
 #endif
 
 

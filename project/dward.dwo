@@ -290,7 +290,7 @@ SHOW_CUSTOM_STATS_LIST = FALSE
 # End Statistics Options
 
 # Begin Hardware Polling Options
-POLL_ENABLED = TRUE
+POLL_ENABLED = FALSE
 POLL_INTERVAL = 1000
 # End Hardware Polling Options
 

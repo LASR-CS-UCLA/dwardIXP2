@@ -44,7 +44,16 @@
 #include "DwardImportVars.h"
 
 #macro Counter_Init()
+	// use this so that the var importer has something to do for
+	//  the symbol.  just for testing
+
+
 #endm
+
+	.local test_reg
+	immed32[test_reg, _FLOW_TABLE_STARTING_LOCATION]
+	immed32[test_reg, 1]
+	.endlocal
 
 #macro Counter()
 .local input_port exception_code stats_addr
