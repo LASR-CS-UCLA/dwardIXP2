@@ -100,70 +100,98 @@ thesis.
 
 \subsection{\strongarm{}}
 
-The six \microengines{} and the \strongarm{} are all separate
-processors that run in parallel.  The \strongarm{} runs a version
-of Linux specifically designed for embedded systems.
-\strongarm{} code consists of standard C code.  This is compiled
-through a version of gcc that emits code for the \strongarm{}.
-The \microengines{} all run the same type of code, called
-\microcode{}.  This is either assembly or a version of C with
-specific \ixptw{} centric additions.  I used assembly for all
-of the \microcode{} I wrote for this project.  
-
-standard os
-processes
-
-embedded
-
-
-
-
-\fixme {write this!!!!}
+The \strongarm{}, or core processor, is a general purpose RISC
+processor the runs an embedded version of the Linux operating
+system.  This OS contains all of the fundamental characteristics
+of an standard operating system, such as processes, virtual
+memory, etc.  The \strongarm{} part of an application consists of
+consists of standard C code.  Intel provides libraries that a
+special versin of gcc links together to form the application.
+The application often consists of many processes, each
+controlling a different part of the application.
 
 \subsection{\microengines{}}
 
-The six \microengines{} and the \strongarm{} are all separate
-processors that run in parallel.  The \strongarm{} runs a version
-of Linux specifically designed for embedded systems.
-\strongarm{} code consists of standard C code.  This is compiled
-through a version of gcc that emits code for the \strongarm{}.
+The six \microengines{} are separate processors that run in
+parallel.  These are bare processors and run no operating system.
+Each processor does have four hardware threads.  These are
+scheduled using a non premptive paradigm, meaning that the
+threads have to explicitely give up control when they are done
+computing.  This allows one to easily implement critical sections
+and get mutual exclusion, because the thread has a guarantee that
+it won't be switched from the processor.  This design also forces
+the designer to think about mutual exclusion is a completely
+different way.
+
+Each \microengine{} has access to three different types of
+registers.  General purpose registers, or GPRs, are used for most
+calculations.  Transfers registers enable the memory subsystem to
+read and write to memory while the processor is working on other
+data.  There are two types of transfer registers, SRAM and SDRAM,
+corresponding to two the memory types with the same name.  Each
+of these registers is split into a read and write side.  In other
+words, each single register is really two.  A memory read puts
+values into the read side.  The alu can then operate on these and
+put values into the write side, which can then be written back
+out to memory.  Since the read and write sides are separate the
+only way to move a value from the write side to the read side is
+through memory.
+
+There are \fixme{how many} GPRs, SRAM, and SDRAM registers.  The
+programmer has to be careful to structure the program in such a
+way that it always has enough of these registers for all of the
+current live values.  The assembler should do this better but for
+whatever reason it does not.
+
 The \microengines{} all run the same type of code, called
-\microcode{}.  This is either assembly or a version of C with
-specific \ixptw{} centric additions.  I used assembly for all
-of the \microcode{} I wrote for this project.  
-
-standalone
-
-six of them
-
-hardware threads
-
-parallel oper
-
-nonpreemtive scheduling
-
-registers and different types.....
-
-mem accesses
+\microcode{}.  The program starts as either assembly or a version
+of C with specific \ixptw{} centric additions, which is compiled
+to assembly.  The assembler then converts this into \microcode{},
+whichi is loaded onto the \microengines{} by the \strongarm{}
+when the application is started.
 
 \subsection{shared mem}
 
-afterwards, explain shared memory here
+There are three types of user accessible memory on the \ixp{},
+\scratch{}, \sram{}, and \sdram{}.  The sizes, addressable units,
+and latencies are listed in table \fixme{table}.  The addressable
+units are important, for none of this memory is byte addressable.
+Memory is either double word or quad word addressable, as stated
+in the table.  A word is 2 bytes on the \ixp{}.  The memory
+access boundaries play a big part in data structure design, for
+it is very convenient to have certain parts of the data
+structures fall on memory boundaries.
 
-
-
-
+There is also a 2 K instruction store where the program itself is
+loaded.  This is separate from the other types of memory.  It is
+divided into two segment, each of size 1 K.  Large programs can
+span both segments, but there are restrictions on jump operations
+between the segments.  The restrictions come from problems
+clearing the processor pipeline.  A few judiciously placed nops
+generally solve these problems.
 
 \section{Application Development}
 
+Routers generally have the concept of a slow path versus a fast
+path.  The idea is simple but has far reaching effects.  Since
+what can be put in hardware is reduced by size, complexity, and
+cost, only the most commonly used operations are placed there.
+These operations should form the common case and be operations
+that practically every packet needs to use.  There are other
+operations that don't need to be completed in timely manner,
+happen so seldom, or are complicated enough that they don't
+belong in hardware.  These are delegated to the slow path, which
+often is in software or at least removed from the general packet
+processing pipeline.
 
-slow path vs. fast path......
-
-how we did it.....
-
-generally....
-strong = slow
-en = fast
+The \ixp{} allows one to split an application in the same way.
+In general, the fast path components are put onto the
+\microengines{} and the slow path components are placed on the
+\strongarm{}.  Since \microcode{} can then be optimized for the
+common case the \strongarm{} handles the exceptions.  This also
+reduces the amount of code on the \microengines{}, which is
+convenient because large applications won't fit into the 2K
+instruction store.
 
 \subsection{\aces{}}
 
@@ -197,206 +225,65 @@ The \ace{} framework is a good idea, but unfortunately it isn't
 very well documented.  Luckily, there were some examples that we
 could work from and extend.  Specifically, Intel provided a
 simple application that counted packets.  This became the base
-for \proj{}.  The project still generally fits into the \ace{} framework,
-but there are a few oddities.  The first is that the \proj{}
-\ace{} spans two \microengines{}.  Normal \aces{} can only span
-one.  The second is that the dispatch loops no longer have the
-code needed for direct communication with the \strongarm{}
-because this coded wasn't needed for our application.
+for \proj{}.  The project still generally fits into the \ace{}
+framework, but there are a few oddities.  The first is that the
+\proj{} \ace{} spans two \microengines{}.  Normal \aces{} can
+only span one.  The second is that the dispatch loops no longer
+have the code needed for direct communication with the
+\strongarm{} because this coded wasn't needed for our
+application.
 
 \subsection{\ace{} Layout}
 
 \proj{} uses three \aces{}.  Two, Ingress and Egress, are
 provided by Intel and handle receiving and sending packets,
 respectively.  These didn't need any major modification.  The
-third ace implements that entire \dward{} functionality.  It is
+third ace implements the entire \dward{} functionality.  It is
 divided into two parts.  The main part handles the packets.  The
 second part cleans the data structures when they get too full.
+These parts run on separate \microengines{}, because for
+performance reasons cleaning the data structures should occur
+while the other \microengine{} is still forwarding packets.
 
-
-described in imp section
-
-why we did it this way
-
+As for the slow path and fast path division discussed earlier,
+all of the main project code ended up in the fast path.  \dward{}
+has to do a lot of work on each packet.  Very few operations can
+be thought of as exceptions, and even these don't take too long
+relatively speaking.  Cleaning the data structures could have
+been done in the slow path, but for synchonization issues it was
+easier to put this on a spare \microengine{}.  Keep in mind that
+we have half of the \microengines{} doing nothing at all in this
+design, so this isn't too much of a tradeoff.  These tradeoffs
+will be further discussed in the implementation sections
+\fixme{number}.
 
 \section{File Layout}
 
-inlined macros
-
-no functions
-
-\subsection{file lengths}
-
-
-\section{notation}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\vspace{1.0in}
-
-
-
-
-
-The part of the \ace{} running on the \strongarm{} appears as a
-separate process.  It competes with the other processes on the
-system for resources and CPU time.  The 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-An \ace{} appears on teh s
-
-
-
-
-
-The \strongarm{} 
-
-
-
-
-
-The application develop
-
-
- The important
-question is now how does one program one of these things.
-
-
- to work
-with packets.
-
-
-
-
-At this point this thesis will move away from teh
-
-
-At this point this thesis will move away from a low level
-hardware description
-
-
-
-One would have to find a way to get the programs onto the
-firmware that is part of the card.  Then, on boot, the board
-would check
-
-
-the program was loaded correctly
-
-
-wouldn't be too hard to remove the bridalveil
-
-Luckily, a lot of this is abstracted from the designer and
-programmer.  
-
-
-
-
-
-Most of the 
-
-
-Developing software for somethingMost research institutions, however, don't have the funds to work
-
-
-Computers come in all 
-
-  These must all exist on a
-motherboard of sorts, which is called the Bridalviel.  The
-Bridalviel board consists of six \microengines{}, one
-\strongarm{}, 4 10/100 baseT \fixme{correct notation?} ethernet
-interfaces, memory, and a bunch of other supporting chips.
-
-
-
-
-
-doesn't concern this dicussi
-
-
-
-
-If the bug is found anytime after the
-after the product
-hbefore the
-product is shipped
-
-reafter the masks have been
-manuafactured and the chips have been made correcting bugs is
-very costly and time consuming.  A complete software solution,
-such as the linux
-
-
-
-Intel's approach to work
-
-
-The following section covers only the general design of the IXP 1200 and
-details that are important to the iSAVE implementation.  For more
-specific information, please refer to [Johnson02] and [Intel].
-
-The Intel IXP programmable routers, like most routers on the market
-today, offer two different paths for packets.  Six microengines allow
-fast path packet handling and a StrongARM core processor supports slow
-path operations.  The microengines are designed specifically for packet
-processing and run special code written solely for them.  Developing
-this code is like programming an embedded system.  The microengines have
-a limited program store, but access to larger amounts of memory shared
-with the StrongARM processor.  The StrongARM processor forms the slow
-path as well as the control plane of the router.  It should handle
-infrequent exception events and responses that are too complex for
-processing in the streamlined, packet-driven, fast path.
-
-Microengines have access to several forms of memory.  There is 4K of
-very fast scratch memory, 8 Mbytes of SRAM, and 256 Mbytes of SDRAM. 
-This memory is shared among the microengines.  Each memory type has
-different memory access restrictions.  SRAM and scratch memory accesses
-must be word aligned and SDRAM must be double word (8 byte) aligned
-[Johnson02]. The microengine hardware also provides some commonly used
-functions and data structures in memory, such as hash functions and
-stacks.  These allow hardware parallelism and are faster then the
-corresponding software implementations.
-
-The microengines start as bare processors with no functionality.
-Everything must be built from the ground up.  The application must be
-broken into distinct chunks, and then the fast-path parts of these
-chunks must be written and assigned to microengines.  The slow-path
-parts must be written as well and run on the StrongARM.  Luckily, Intel
-provides some sample applications such as IPv4 packet forwarding and
-layer 2 bridging so that developers can start with code implementing
-basic router functionality.
-
-The slow path is implemented in the on-board StrongARM core processor. 
-This processor runs a version of the Linux operating system.  It shares
-both SRAM and SDRAM memory with the microengines.  The application runs
-just like any other program, but has special hooks to access the shared
-memory area.  Synchronization primitives are provided to give mutual
-exclusion to either the StrongARM or a given microengine.
+To give the reader an idea of how the project was organized,
+Table \fixme{blah} gives a quick description of each file and the
+approximate number of opcodes and lines of code in each file.
+Notice that the number of opcodes is over the size of one segment
+for the main \proj{} functionality.  Our workaround will be
+discussed later on. \fixme{where?}
+
+The \ixp{} doesn't natively support functions, because this would
+require a stack, which it doesn't have.  The code is all
+preprocessed, luckily, so one can still use macros to keep it
+modularized.  These macros are inlined by the preprocessor, and
+the resulting code is assembled.  This inlining produces some
+interesting affects.  The first is that overlapping register
+names can trigger warnings from the assembler.  Since the
+preprocessor does a simple search and replace, it has no concept
+of scope of registers.  The second is that dividing commonly
+used code into macros doesn't make the code any smaller.  The
+user has to be careful not to include extraneous code in these
+macros to keep the application from getting to large.  Register
+allocation also gets a little odd with these macros.  The
+allocator doesn't have a good sense of what is alive where, and
+the programmer has to be very careful to avoid allocating to many
+registers.  For \proj{}, a good deal of time was spent reordering
+the code so that all of the needed values could be included in
+the given registers.
+
+\fixme{explain segment stuff here?}
 
