@@ -28,7 +28,7 @@ collisions compared to chaining and like methods.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
-%%                        Data Structures
+%%                        Double Hashing
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -89,6 +89,12 @@ polynomial algorithm, much like a CRC, which should be random
 enough to allow us to use a power of 2 as the table size
 (\fixme{ref to ixp manual}).  I haven't seen any problems yet
 with this approach.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%                        Data Structures
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 
@@ -256,6 +262,15 @@ process was in a loop and therefore was unsuccessful.  Since this
 possibly has a very large running time the \idward{}, limiting
 the number of possible iterations to 50 is a good tradeoff.
 
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%
+    %%                    General Scratch Storage Area
+    %%
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{General Scratch Storage Area}
+
+explain this.....
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -709,17 +724,41 @@ through another pass, deleting all of the connections of
 spaces, all \state{BAD} connections are deleted.  \state{GOOD}
 unexpired connections are never deleted from the table.
 
+When a connection entry is deleted, the number of connections for
+this protocol type in the corresponding flow must be deleted as
+well.  The flow is found with a flow table lookup, and the
+protocol type of this connection determines which protocol's
+connection statistics must be reduced by one.  Flows can only be
+removed when all of the connections have been removed, because,
+if this wasn't the case, connections without associated flows
+could be left in the table.  To prevent this the connection
+expiration time should always be less than the flow expiration
+time.  This will guarantee that all expired connections will be
+removed before the corresponding flows expire and are removed.
+
 The flow table is scanned next.  Flows have expired when they
-haven't been used for 360 seconds.  These are removed.  If the
-flows haven't been used for this long then the connection
-associated with this flow will have been removed as well,
-because the flow expiration time of 360 seconds is greater
-than the connection expiration time of 5 seconds.  So, orphaned
-connections won't be left in the table when flows are deleted.
+haven't been used for 360 seconds, and are therefore removed.
+This table cannot be cleaned of unexpired flows when it gets too
+full, because this would cause inconsistencies with the
+connection table.
 
 All of the above numbers were used in the Linux \dward{}
 implementation with success, and no problems have been seen using
 them in \idward{}.
+
+The reader might wonder how long it takes to scan these tables.
+\sdram{} memory accesses take 33 - 40 clock cycles on an unloaded
+processor \ref{ixpBook}.  If we assume that memory accesses
+account for most of the processing time, scanning the 512K
+connection table should take approximately $40 * 512*10^3 \approx
+20*10^6$, or 20 millions clock cycles.  The processors run at 233
+\unitsmegahertz{}, so it will take approximately 100 \msec{}.
+This is a really rough approximation, but it is clear that this
+is a relatively long time.  The synchronization mechanisms must
+therefore allow the packet processing code to operate while the
+tables are being cleaned.  The next section describes in detail
+how this occurs.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -765,7 +804,7 @@ This removes synchronization issues betweens the threads on the
 \microengine{}.  Left are synchronization issues between the
 cleaning code on \microengine{} one and the packet processing
 code on \microengine{} zero.  These processors run in parallel,
-so that issues are the same as though encountered on a
+so that issues are the same as those encountered on a
 multithreaded general purpose system.
 
 The cleaning code only reads timestamps and the current entry
@@ -775,7 +814,7 @@ accessed.  The packet processing code initializes a new entry in
 the flow and connection tables by writing out the timestamp and
 the flow classification or connection state in one memory call.
 Furthermore, at no time does the packet processing code set a
-table entry to \state{UNUSED} or \state{DELETED}, and the
+table entry to \state{EMPTY} or \state{DELETED}, and the
 timestamp will always be relatively current.  So, these will
 always by synchronized with each other.  When the cleaning code
 is only reading and not writing these values no critical sections
@@ -787,11 +826,11 @@ entry is too old.  This will only happen if there have been no
 packets for this flow or connection for most of the interval when
 it is still considered valid.  It would be very odd in this case
 for a packet to suddenly arrive right as the cleanup code was
-examining the connection or flow.  Since this should happen very 
-seldomly in normal operation, it is permissible to delete this
-flow or connection.  Since the expiration times are a little soft
-anyhow because of the packet based nature of the system, this
-isn't a problem.
+examining the connection or flow.  Since this should happen very
+seldomly in normal operation, it is permissible to try to delete
+this flow or connection.  Since the expiration times are a little
+soft anyhow because of the packet based nature of the system,
+this isn't a problem.
 
 As long as the cleanup code is only reading connection and flow
 table information in the above manner no synchronization is
@@ -807,15 +846,15 @@ that it is working on.  This information is available to
 to \microengine{} zero from the packet it is processing.  These
 two values are stored in a memory area in \scratch{}.  These
 values must be read, tested, and set, all in one atomic
-operation.  This operation is made atomic through mutex
-implementated in a \scratch{} memory location.  The
-\microengines{} can use bit-test-and-set provided by the \ixp{}
-on this mutex.  During the read, test, and write cycle, the
-\microengine{} makes sure that neither value is the same as the
-one that it is trying to lock.  If either is it tries again.  If
-not then it saves its value into the unused space and returns.
-The address is now locked.  Empty entries are marked as zero,
-which should never be a valid IP address.
+operation.  This operation is made atomic through a mutex
+implementated in another \scratch{} memory location.  The
+\microengines{} can use bit-test-and-set operations provided by
+the \ixp{} on this mutex.  During the read, test, and write
+cycle, the \microengine{} makes sure that neither value is the
+same as the one that it is trying to lock.  If either is it tries
+again.  If not then it saves its value into the unused space and
+returns.  The address is now locked.  Empty entries are marked as
+zero, which should never be a valid IP address.
 
 The unlock operation removes the given IP address from the shared
 area.  This read, check, and write cycle again requires the mutex
@@ -831,7 +870,7 @@ lock.  The core address would have to be already in the table and
 the cleaning code would have to be deleting this entry at the
 exact same time.  In all but the most pathalogical cases the
 packet processing code will get the lock and continue
-unhindered.  If the lock is currently help by the cleaning code,
+unhindered.  If the lock is currently held by the cleaning code,
 the packet processing code will wait until it has been given up
 before continuing.
 
@@ -864,11 +903,71 @@ table as well.  The number of connections can be safely
 decremented because this is for a different flow than that which
 the packet processing code is currently working on.
 
-explain why we don't just lock the data structure throughout
-give priority to packet processing code.
-explain num of entries
+The common refrain underlying this entire synchronization design
+involves avoiding locking whenever possible and keeping the packet
+processing code from blocking whenever possible.  The cleaning
+code can be delayed a little bit for packets to be processed, but
+since the packet processing code forms the fast path of the
+router and operates on every packet it should be held up only in
+dire circumstances.  The only time it will have to wait for a
+lock is if the packet processing code is currently deleting a
+flow or connection with the same core address as that which the
+packet processing code is working on.  Since the deletion
+operation is much shorter than the packet processing code if
+\microengine{} zero is forced to wait it will very quickly gain
+the lock and move on with packet processing.  The cleaning code
+will be forced to wait if it needs to delete another entry
+associated with this core address, but that is better than
+holding up packet processing.
 
-word ----- inconsistent data structures....  :) ;) 
+\fixme{mention attacks and behavior?}
+
+One more data structure must be accessed through
+mutexes.  The general storage area contains the values associated
+with the flow and hash tables, along with other things.
+Specifically, the number of entries in the flow and hash tables
+must be protected because both the deletion code and the packet
+processing code will be changeing these.  Protecting these is
+potentially very problematic, since at first glance the deletion
+code should maintain a critical section throughout the entire
+time that it scans the table.  Since this operation takes about a
+a quarter of a second \fixme{check this} it is unexceptable to
+force the packet processing code to wait for the cleaning
+operation to complete.
+
+The solution is based on the observation that the packet
+processing code can only add entries into the tables, so
+therefore will only increase the number of entries in the table.
+The deletion code, on the other hand, only deletes entries, and
+therefore it will only reduce the number of entries in the table.
+These restrictions allow the deletion code to maintain a local
+view of the size of the table while looking for and deleting
+expired entries.  This local view will always be a lower bound on
+the real current size of the table, since the packet processing
+code can only increase the size of the table.  After the cleaning
+run has been completed, it reconciles its local view of the table
+size with the values stored in the general purpose storage area.
+The cleaning code recorded the size of the table before it
+started cleaning entries, so the current reported size of the
+table minus this starting value is the number of entries that the
+packet processing code has added while the deletion code has been
+scanning the table.  The cleaning code knows how many entries it
+deleted, so this is used to calculate the new size of the table.
+This must all be done in a critical section, but one short
+critical section after the entire table has been scanned is much
+better then locking the table for the entire processing cycle.
+
+
+
+
+
+
+
+
+
+\fixme{word ----- inconsistent data structures.... }
+
+
 
 mention how we do the updating of stats....
 
