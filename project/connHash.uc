@@ -5,6 +5,8 @@
 // has functions for handling accesses to the conn hash
 //  table
 
+#ifndef CONN_HASH_UC
+#define CONN_HASH_UC
 
 #include "DwardControlBlock.h"
 #include "DwardImportVars.h"
@@ -308,8 +310,6 @@ addEntry#:
 	.endlocal // freeBucketIndex
 	.endlocal // currTableIndex
 
-
-
 	.local $$entryState $$entryPeerIP $$entryLocalIP $$entryPorts $$packetsSent $$packetsRecv $$timeStamp_hi $$timeStamp_lo
 	.xfer_order $$entryState $$entryPeerIP $$entryLocalIP $$entryPorts $$packetsSent $$packetsRecv $$timeStamp_hi $$timeStamp_lo
 
@@ -355,6 +355,13 @@ addEntry#:
 	;; record that we had to added this entry
 	alu[localIP, --, B, 1]
 
+	;; update the count of the number of used entries
+	.local startingLocation
+	immed32 (startingLocation, _SCRATCH_STORAGE_AREA_LOCATION)
+
+	scratch[incr, --, startingLocation, 2, 1]
+	.endlocal //startingLocation
+	
 foundValidEntry#:
 
 	;; relative bucket address has the address that we 
@@ -376,3 +383,4 @@ endmacroTableLookup#:
 
 
 
+#endif // CONN_HASH_UC

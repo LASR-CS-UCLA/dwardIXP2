@@ -261,6 +261,10 @@ IMPORTANT NOTE:
     *
     **************************************************************/
 
+   allocAndPatch (thisAce, RM_SCRATCH, (char **)&scratchStorageArea,
+		  sizeof (scratchStorageArea_t),
+		  _SCRATCH_STORAGE_AREA_LOCATION_STR);
+
    allocAndPatch(thisAce, RM_SRAM, (char**)&flowTableMemoryArea,
 		 FLOW_TABLE_NUMBER_OF_BUCKETS * FLOW_TABLE_SIZE_OF_BUCKET,
 		 FLOW_TABLE_STARTING_LOCATION_STR);
@@ -284,9 +288,6 @@ IMPORTANT NOTE:
 
    initConnTable ();
 
-   allocAndPatch (thisAce, RM_SCRATCH, (char **)&scratchStorageArea,
-		  sizeof (scratchStorageArea_t),
-		  _SCRATCH_STORAGE_AREA_LOCATION_STR);
 
    return 0;
 }
@@ -403,6 +404,9 @@ initFlowTableEntries ()
   // we need to set the null value
   flowTableEntries[curr].received_from = FLOW_ENTRIES_LIST_END;
 
+  scratchStorageArea->flowEntriesFreeListHead = 0;
+  scratchStorageArea->flowEntriesNumberOfEntriesUsed = 0;
+  scratchStorageArea->flowCleanEntries = 0;
 }
 
 void
@@ -416,6 +420,7 @@ initFlowTable (void)
       flowTableMemoryArea[curr].address = 0;
       flowTableMemoryArea[curr].info = 0;
     }
+  
 }
 
 void
@@ -429,6 +434,10 @@ initConnTable (void)
       //  empty
       connectionEntries[curr].peerIP = 0;
     }
+
+  scratchStorageArea->connNumberOfEntriesUsed = 0;
+  scratchStorageArea->connCleanEntries = 0;
+
 }
 
 char *
@@ -634,7 +643,8 @@ my_tick(ix_event *bev)
 	  scratchStorageArea->flowEntriesFreeListHead);
   printf ("flowEntriesNumberOfEntriesUsed is %d\n",
 	  scratchStorageArea->flowEntriesNumberOfEntriesUsed);
-
+  printf ("connNumberOfEntriesUsed is %d\n",
+ 	  scratchStorageArea->connNumberOfEntriesUsed);
 
   fflush (stdout);
 

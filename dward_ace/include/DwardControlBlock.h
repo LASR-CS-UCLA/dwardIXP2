@@ -1,12 +1,4 @@
 //////////////////////////////////////////////////////////////////////////////
-//          INTEL CORPORATION PROPRIETARY INFORMATION   
-//  This software is supplied under the terms of a license agreement or 
-//  nondisclosure agreement with Intel Corporation and may not be copied
-//  or disclosed except in accordance with the terms of that agreement.
-//      Copyright (c) 2000 Intel Corporation. All Rights Reserved.
-//////////////////////////////////////////////////////////////////////////////
-
-//////////////////////////////////////////////////////////////////////////////
 // CountControlBlock.h
 //
 // Description:
@@ -71,8 +63,6 @@
 //  are Bps
 #define LOWEST_POSSIBLE_RATE_LIMIT 2000
 
-
-
 // When a connection entry is hopelessly out of date 
 // (6, 2190196224) = 120 s
 #define CONN_INACTIVITY_RESET_TIME_HI 6
@@ -117,6 +107,8 @@
 //  each bucket is 8 bytes.  
 #define FLOW_TABLE_NUMBER_OF_BUCKETS 1024
 
+
+
 // The size of each bucket in bytes
 //  We will hardcode this for now.  Later, we might create the actual
 //  structure so that the strongARM can access it and then we can
@@ -144,6 +136,7 @@
 //  version after a certain number of trials we declare the data
 //  not found.  This constant specifies the number of trials
 #define MAX_HASH_THRESHOLD 6
+
 
 #ifndef MICROCODE
 
@@ -301,6 +294,9 @@ flowTableEntries_t * flowTableEntries;
 //  this is chosen such that we use 25*10^6 B of memory
 #define CONN_TABLE_SIZE 781250
 
+
+
+
 #ifndef MICROCODE
 
 // Each entry is laid out at follows.  If peerIP is zero, this entry is
@@ -351,6 +347,47 @@ connectionEntry_t * connectionEntries;
 
 /***************************************************************************/
 /*                                                                         */
+/*                         Data Structure Cleaning                         */
+/*                                                                         */
+/***************************************************************************/
+
+// how often we check to see if the data structures need to be cleaned.  
+//  Give this in cycles.  This is the absolute time from the start of
+//  one cleaning cycle to the next.  It is independent of the length of
+//  time that the cleaning takes.  Don't make it more than 17 secs.
+// 4 s = 932000000 cycles
+#define DATA_STRUCTURE_CLEAN_PERIOD 932000000
+
+// How many entries we collect before we start cleaning the
+//  table.  Guess 95% for now
+#define FLOW_TABLE_CLEANING_THRESH 950
+
+// At what level to stop cleaning.
+//  Currently 70% of max
+#define FLOW_TABLE_STOP_CLEANING_THRESH 700
+
+// How many entries we collect before we start cleaning the
+//  table.  Guess 95% for now
+#define CONN_TABLE_CLEANING_THRESH 742187
+
+// At what level to stop cleaning.
+//  Currently 70% of max
+#define CONN_TABLE_STOP_CLEANING_THRESH 546875
+
+// Transient connections are deleted after this long
+// (6, 2190196224) = 120 s
+#define DELETE_TRANS_CONNS_TIME_HI 6
+#define DELETE_TRANS_CONNS_TIME_LO 2190196224
+
+// Good connections are deleted after this long
+// (6, 2190196224) = 120 s
+// (19, 2275621376) = 360 s
+#define DELETE_TRANS_CONNS_TIME_HI 19
+#define DELETE_TRANS_CONNS_TIME_LO 2275621376
+
+
+/***************************************************************************/
+/*                                                                         */
 /*                       General Scratch Storage Area                      */
 /*                                                                         */
 /***************************************************************************/
@@ -369,9 +406,17 @@ connectionEntry_t * connectionEntries;
 //  defines for offsets or just not removing unused things.
 typedef struct _scratch_memory_patched_vars
 {
-  uint32_t flowEntriesFreeListHead;
+  uint32_t flowEntriesFreeListHead; /* offset 0 */
   uint32_t flowEntriesNumberOfEntriesUsed;
-  
+
+  // 0 if we don't need to clean the entries, 1 if we do
+  uint32_t flowCleanEntries;
+
+  uint32_t connNumberOfEntriesUsed; /* offset 3 */
+
+  // 0 if we don't need to clean the entries, 1 if we do
+  uint32_t connCleanEntries;
+
   //  uint32_t debugErrors;
 } scratchStorageArea_t;
 
