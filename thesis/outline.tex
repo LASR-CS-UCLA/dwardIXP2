@@ -1,0 +1,240 @@
+%\documentclass[onecolumn,11pt,letterpaper]{article}
+%\documentclass[twocolumn]{article}
+
+\documentclass[12pt,onecolumn]{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%% User Commands
+%%%%% use these for easy editing
+
+% stuff that we need to think about/fix/change.  Notes to ourselves
+%\newcommand{\fixme}[1]{\textbf{#1}}
+
+% stuff that I changed
+%\newcommand{\changed}[1]{\textbf{#1}}
+%\newcommand{\awk}[1]{\textbf{awk[#1]}}
+
+% For message types, especially ICMP
+%\newcommand{\mesg}[1]{$\mathit{#1}$}
+
+% figure spacing horizontal
+% horizontal spacing between the pictures in the figures
+%\newcommand{\figSpacingHor}{0.1in}
+
+% figure separation
+% spacing between each figure on the page.  Change this to
+%  get more on the page but don't make it look funny :)
+%\newcommand{\figSep}{-0.07in}
+
+
+% Use this for system and software names.  In general, anything that
+% should be emphasized should be put in this one.
+%\newcommand{\name}[1]{\emph{#1}}
+
+% Use this for telling LaTeX where urls can be broken
+% E.g., http://www.cs.hmc.edu/~matt/\s{}power.html
+% for http://www.cs.hmc.edu/~matt/power.html
+%\newcommand{\s}{\discretionary{}{}{}}
+
+% How to format ddos word
+\newcommand{\ddos}{ddos}
+
+% Use this for corret spacing on the slashes in http://
+%\newcommand{\http}[1]{\texttt{http:/$\!$/#1}}
+
+\newcommand{\be}{\begin{enumerate}}
+\newcommand{\ee}{\end{enumerate}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\begin{enumerate}
+
+\item{headers}
+
+
+\item{Introduction}
+
+\begin{enumerate}
+
+\item{Internet design}
+
+\item{Why \ddos{} attacks work}
+
+\item{notation - Bps}
+
+\end{enumerate}
+
+\item{DWARD - icnp paper description}
+
+\begin{enumerate}
+
+\item{general goal}
+
+\item{only protects others from us...not other way around}
+
+\item{works from source}
+
+\end{enumerate}
+
+\item{IXP}
+
+\begin{enumerate}
+
+\item {define double word, word, etc.}
+
+\item {memory trans ref problems}
+
+\item{use isave ixp discussion}
+
+\item{describe hashing}
+
+\item{mention what values I use to load the hash fucntions}
+
+\item{memory}
+
+\item{the development env}
+
+\item{aces and not using them, oh my!}
+
+\item{ingress loop}
+
+\item{using two microengines}
+
+\item{how we laid it out}
+
+\end{enumerate}
+
+
+\item{implementation}
+
+\be
+
+\item{timers}
+
+\item{packet vs. timer}
+
+\item{Data Structures}
+
+\be
+
+\item{Double Hashing}
+\item{Flow Table}
+\item{Connection Table}
+
+\ee
+
+\item{Packet handling}
+
+\be
+
+\item{first check validity}
+
+\item{do connection lookup - check if good}
+
+\item{do flow lookup}
+
+\item{check state and rate limit}
+
+\item{update stats}
+
+\ee
+
+\item{Flow Classification}
+
+\be
+
+\item{Current Behavior}
+
+\be
+
+\item{TCP Behavior}
+\item{UDP Behavior}
+\item{ICMP Behavior}
+
+\ee
+
+\item{Classification}
+
+\ee
+
+\item{Connection Classification}
+\item{Calculate the Rate Limits}
+
+\ee
+
+\item{deleting stuff}
+
+\be
+
+\item{delete from conns first, then flows}
+
+\ee
+
+\item{results}
+
+
+
+\vspace{1.0in}
+
+\item{explain how this is a learning process and how stuff that seems good now might not be that way later}
+
+
+\item {implementation}
+
+\begin{enumerate}
+
+\item {explain that there was already an implementation and that I worked from this, so decisions could be made from the original results of this.}
+
+\item{packet vs. timer approach}
+
+\item{data structures}
+
+\item{flow classification}
+
+\begin{enumerate}
+
+\item{over a given time interval...no history}
+
+\item{why we don't smooth the statics..division on ixp and problems with this}
+
+\end{enumerate}
+
+\item{it is possible to have bad connections in good flows.....}
+
+\item{connection classification}
+
+
+\end{enumerate}
+
+\item{deleting stuff}
+
+\begin{enumerate}
+
+\item{must reduce count in flow for when remove connection}
+
+\end{enumerate}
+
+\item{Results}
+
+
+\item{Future Work}
+
+\item{Conclusion}
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
