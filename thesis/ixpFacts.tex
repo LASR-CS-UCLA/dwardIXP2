@@ -4,6 +4,359 @@
 
 % description of the ixp, and how it applies to what we are doing
 
+chapter ixp
+
+The IXP 1200 is a general purpose network processor.  It is part
+of the IXA, or Internet Exchange Architecture, which is a
+hardware and software based approach to designing special use
+network hardware for today's Internet.  This product walks a
+middle road between the two extremes seen today in network
+hardware.  One extreme consists of \cisco{} \fixme{and others?},
+which uses custom hardware and chips in most of its routers.  On
+the other side, general purpose processors are getting fast
+enough to drive routers themselves.  A general purpose linux box,
+for instance, will route packets at speeds, for a few ethernet
+cards, comparable to special purpose hardware.
+
+Special purpose hardware is generally faster than software
+performing the same operations on general purpose processors.
+This is do to hardware optimizations that can be applied
+specificallly to the problem at hand.  General purpose processors
+don't use these optimizations because they would only work in a
+few of the common cases, and the designers want to support a
+whole range of operating functionality.  The problem with special
+purpose hardware has always been time to market and
+maintainability.  Bugs are very hard to fix because changing
+hardware is much more difficult then changing software.  While
+software fixes generally require a recompile and can be
+distributed on electronically, hardware fixes involve completely
+remanufacturing the chips.  This is a time consuming and very
+expensive process.
+
+The IXA architecture strives to bridge this divide with general
+purpose network processors that are optimized for typical network
+operations.  These combine both a hardware component for speed
+and a software component for configurability and
+programmibility.  The users get the benefit of fast, optimized
+operations in hardware as well as programmability, much like a
+modern general purpose processor.
+
+\section{\ixptw{}}
+
+The \ixptw{} is a specific model in the series of processors
+that Intel produces.  These processors contain \microengines{},
+which are packet processing modules.  The are little micro
+processors designed to specifically handle packets.  There is
+also a general purpose processor, called the \strongarm{}, that
+works with the \microengines{}.
+
+A lot of today's routers are blade routers.  They have a standard
+chassis that one then buys components for and plugs them into
+what is called a backplane.  The backplane provides power and bus
+for moving data between the blades.  A blade might consist of
+processing power or network interfaces.  These interfaces might
+be GigEthernet, 10/100 ethernet, ATM, etc.  Using a blade allows
+the router companies to make their units modular and costomizable
+buy the customers.  The \ixptw{} would fit into this
+architecture as a part of one of the blades.
+
+Intel chose to go a different route for the research version of
+the ixp that we used for this project.  Instead of putting the
+\ixptw{} on a blade, they put it and all of the associated
+chips (\strongarm{}, interfaces, and everything else) onto a PCI
+card called a Bridalveil.  This can then be plugged into a
+general purpose PC.  The PC runs Linux and can communicate with
+the \bv{} board across the PCI bus or through a serial
+port.
+
+In general, the link between the general purpose PC and the
+\bv{} board is for debugging.  It would be possible to do
+application related work on the PC's processor, but the Brideveil
+board should really be thought of a stand alone module.  Since
+all that the \bv{} really needs from the PC bus is power, it
+could be plugged into a standalone box that provided this and
+would work fine. The programs would have to be loaded into the
+boards firmware and then, on boot, they would be automatically
+started.  Since this project involved developing on the board, we
+never had to worry about this, but the possibility is there is
+anyone ever wanted to continue along that path in the future.
+
+The above suggests a rather complicated hardware architecture.
+Luckily, the application developer can avoid most of the above
+once the boards and corresponding software is correctly
+installed.  All of the above hardware can be reduced, for this
+dicussion, down to six \microengines{}, one \strongarm{}
+processor, and a shared memory area between them.  These are the
+entities that a programmer has to work.  All of the other
+hardware can, for this project, be ignored.  It is still there
+doing its job, but is not relevant for the rest of this
+discussion.
+
+At this point I will also make a slight change in notation.  Up
+until this point \ixptw{} has referred to the entire hardware
+architecture as a whole.  This will now just be called \ixp{},
+since the series number is inapplicable to the rest of the
+thesis.
+
+\subsection{\strongarm{}}
+
+The six \microengines{} and the \strongarm{} are all separate
+processors that run in parallel.  The \strongarm{} runs a version
+of Linux specifically designed for embedded systems.
+\strongarm{} code consists of standard C code.  This is compiled
+through a version of gcc that emits code for the \strongarm{}.
+The \microengines{} all run the same type of code, called
+\microcode{}.  This is either assembly or a version of C with
+specific \ixptw{} centric additions.  I used assembly for all
+of the \microcode{} I wrote for this project.  
+
+standard os
+processes
+
+embedded
+
+
+
+
+\fixme {write this!!!!}
+
+\subsection{\microengines{}}
+
+The six \microengines{} and the \strongarm{} are all separate
+processors that run in parallel.  The \strongarm{} runs a version
+of Linux specifically designed for embedded systems.
+\strongarm{} code consists of standard C code.  This is compiled
+through a version of gcc that emits code for the \strongarm{}.
+The \microengines{} all run the same type of code, called
+\microcode{}.  This is either assembly or a version of C with
+specific \ixptw{} centric additions.  I used assembly for all
+of the \microcode{} I wrote for this project.  
+
+standalone
+
+six of them
+
+hardware threads
+
+parallel oper
+
+nonpreemtive scheduling
+
+registers and different types.....
+
+mem accesses
+
+\subsection{shared mem}
+
+afterwards, explain shared memory here
+
+
+
+
+
+\section{Application Development}
+
+
+slow path vs. fast path......
+
+how we did it.....
+
+generally....
+strong = slow
+en = fast
+
+\subsection{\aces{}}
+
+\ace{} stands for Active Computing Element.  They represent an
+attempt to make code written for the \ixp{} somewhat modular.
+As stated above, an \ixp{} application has two different types
+of code, \microcode{} and \strongarm{}.  Furthermore, an
+application can probably be divided into different logical
+parts.  The part that reads packets from an interface, for
+example, probably doesn't need to know much about the part
+running the packets through \dward{}.  Each block of
+functionality can be encapsulated into an \ace{}.  \aces{}
+include both code for the \microengines{} and \strongarm{}.  
+
+Since the \strongarm{} code runs as separate process, keeping
+these logically separate is rather easy.  Separate files will do
+the trick.  The \microengine{} is more complicated, because it
+is written in assembly for the \microengines{}.  Furthermore,
+more than one \ace{} can run on a \microengine{}.  Something must
+also handle communication between the \microengines{} and the
+\strongarm{}.
+
+The \ace{} framework accomplishes the above through a dispatch
+loop.  The dispatch loop coordinates between the different
+\aces{} running on a \microengine{}.  It allows these \aces{} to
+communicate with other \aces{} both on and off this
+\microengine{}, other \aces{} on other \microengines{}, and any
+\aces{} on the \strongarm{}.
+
+The \ace{} framework is a good idea, but unfortunately it isn't
+very well documented.  Luckily, there were some examples that we
+could work from and extend.  Specifically, Intel provided a
+simple application that counted packets.  This became the base
+for \proj{}.  The project still generally fits into the \ace{} framework,
+but there are a few oddities.  The first is that the \proj{}
+\ace{} spans two \microengines{}.  Normal \aces{} can only span
+one.  The second is that the dispatch loops no longer have the
+code needed for direct communication with the \strongarm{}
+because this coded wasn't needed for our application.
+
+\subsection{\ace{} Layout}
+
+\proj{} uses three \aces{}.  Two, Ingress and Egress, are
+provided by Intel and handle receiving and sending packets,
+respectively.  These didn't need any major modification.  The
+third ace implements that entire \dward{} functionality.  It is
+divided into two parts.  The main part handles the packets.  The
+second part cleans the data structures when they get too full.
+
+
+described in imp section
+
+why we did it this way
+
+
+\section{File Layout}
+
+inlined macros
+
+no functions
+
+\subsection{file lengths}
+
+
+\section{notation}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{1.0in}
+
+
+
+
+
+The part of the \ace{} running on the \strongarm{} appears as a
+separate process.  It competes with the other processes on the
+system for resources and CPU time.  The 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+An \ace{} appears on teh s
+
+
+
+
+
+The \strongarm{} 
+
+
+
+
+
+The application develop
+
+
+ The important
+question is now how does one program one of these things.
+
+
+ to work
+with packets.
+
+
+
+
+At this point this thesis will move away from teh
+
+
+At this point this thesis will move away from a low level
+hardware description
+
+
+
+One would have to find a way to get the programs onto the
+firmware that is part of the card.  Then, on boot, the board
+would check
+
+
+the program was loaded correctly
+
+
+wouldn't be too hard to remove the bridalveil
+
+Luckily, a lot of this is abstracted from the designer and
+programmer.  
+
+
+
+
+
+Most of the 
+
+
+Developing software for somethingMost research institutions, however, don't have the funds to work
+
+
+Computers come in all 
+
+  These must all exist on a
+motherboard of sorts, which is called the Bridalviel.  The
+Bridalviel board consists of six \microengines{}, one
+\strongarm{}, 4 10/100 baseT \fixme{correct notation?} ethernet
+interfaces, memory, and a bunch of other supporting chips.
+
+
+
+
+
+doesn't concern this dicussi
+
+
+
+
+If the bug is found anytime after the
+after the product
+hbefore the
+product is shipped
+
+reafter the masks have been
+manuafactured and the chips have been made correcting bugs is
+very costly and time consuming.  A complete software solution,
+such as the linux
+
+
+
+Intel's approach to work
+
 
 The following section covers only the general design of the IXP 1200 and
 details that are important to the iSAVE implementation.  For more
