@@ -88,6 +88,94 @@
 
 
 
+//////////////////////////////////////////////////////////////////////////////
+// Function: _IPv4UnicastFwd_IPHeaderValidate
+//
+// Description:
+//     This macro will verify an IP header to make sure that it's version,
+//     length and checksum are valid.
+//
+// Returns:
+//     PASS_PACKET if the header if valid
+//     DROP_PACKET if the header is invalid
+#macro IPHeaderValidate(out_result, in_buf_handle, in_ip_header)
+; #macro IPHeaderValidate(
+;                out_result, 
+;                in_buf_handle, 
+;                in_ip_header)
+	.local headerLen
+
+    .local ip_vers_len
+        ;  Check IP version and header length
+        xbuf_extract(ip_vers_len, in_ip_header, 6, IP_VERSION_LENGTH)
+
+		alu[headerLen, ip_vers_len, and, 0xf]
+		alu[headerLen, --, B, headerLen, <<2]
+
+		.local mask
+		immed32 (mask, 0xf0)
+		alu[ip_vers_len, ip_vers_len, and, mask]
+		.endlocal // mask
+
+		.if (ip_vers_len != 0x40)
+			br[fail#]
+		.endif
+	.endlocal //ip_vers_len
+	
+    .local ip_total_len total_len buf_len
+        ;  Check total packet length
+        xbuf_extract(ip_total_len, in_ip_header, 6, IP_TOTAL_LENGTH)
+        DL_GetBufferLength(buf_len)
+        alu[--, ip_total_len, -, 20]
+        br<0[fail#]
+
+		;; even if a packet spans two buffers, we can 
+		;;  still work with it because we are only 
+		;;  dealing with the first few bytes.  So, for
+		;;  now, don't do this stuff
+
+		;; we assume later on that the payload of the 
+		;;  packet has at least four bytes.  We can 
+		;;  check this now.
+//		alu[headerLen, headerLen, +, 4]
+
+		;; eth header is 6 bytes, so make this the amount free
+		;;  for the ip header and payload
+		alu[buf_len, buf_len, -, 6]
+
+		.if (headerLen > ip_total_len) || (headerLen > buf_len)
+			;; if the header length + four bytes of payload is
+			;;  larger than the packet length or the values
+			;;  we need are out of this buffer we have problems.
+			;; the second check is done because we don't handle
+			;;  memory accesses in this case below.  this would 
+			;;  occur if we had huge headers (more than 2Kb) 
+			;;  which shouldn't happen in normal operation.  I
+			;;  don't think that ip can even handle packets this
+			;;  large. 
+			br[fail#]
+		.endif
+
+    .endlocal // ip_total_len total_len buf_len
+
+	.endlocal //headerLen
+
+    ;  Check IP checksum
+    ip_cksum_verify(in_ip_header, 6)
+    br=0[good#]		;; 0 condition code means valid checksum
+	
+fail#:
+	immed32 (out_result, DROP_PACKET)
+	
+	br[endChksum#]
+
+good#:
+	immed32 (out_result, PASS_PACKET)
+
+endChksum#:
+
+#endm //IPHeaderValidate
+
 
 ///////////////////////////////////////////////////////////
 
@@ -238,6 +326,18 @@
 
 ip_packet#:
     ; Validate the packet
+	.local validPacket
+	IPHeaderValidate(validPacket, dl_buffer_handle, $$ip_header)
+
+	.if (validPacket == PACKET_DROP)
+		br[drop#]
+	.endif
+
+	.endlocal // validPacket
+
+	
+//	PASS_PACKET if the header if valid
+//     DROP_PACKET if the header is invalid
 //    _IPv4UnicastFwd_IPHeaderValidate(dl_next_block, dl_buffer_handle, $$ip_header)
   //  br!=0[end#]
 
