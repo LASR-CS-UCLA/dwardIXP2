@@ -1,0 +1,118 @@
+#!/bin/sh
+
+export FILE=trace.0108021640
+
+echo $FILE
+
+cat $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+cat $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+cat $FILE | tcpdump -r - -ntt | tail -n 5
+
+export FILE=trace.0108021700.gz
+
+echo $FILE
+
+gunzip -c $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt | tail -n 5
+
+export FILE=trace.0108021755.gz
+
+echo $FILE
+
+gunzip -c $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt | tail -n 5
+
+export FILE=trace.0108031510.gz
+
+echo $FILE
+
+gunzip -c $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt | tail -n 5
+
+export FILE=trace.0108031513.gz
+
+echo $FILE
+
+gunzip -c $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt | tail -n 5
+
+export FILE=trace.0108211120.gz
+
+echo $FILE
+
+gunzip -c $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt | tail -n 5
+
+exit (0)
+
+# these below didn't work... are corrupted
+
+export FILE=trace.010823aa.gz
+
+echo $FILE
+
+gunzip -c $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt | tail -n 5
+
+export FILE=trace.010823ab.gz
+
+echo $FILE
+
+gunzip -c $FILE | tcpdump -r - -ntt 'tcp[13] & 18 == 2' | wc
+
+echo "   lower bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt -c 5
+
+echo "   upper bound:"
+
+gunzip -c $FILE | tcpdump -r - -ntt | tail -n 5
+
