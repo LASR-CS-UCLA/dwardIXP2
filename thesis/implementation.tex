@@ -10,12 +10,12 @@
 This chapter, as the title suggests, discusses the implementation
 of \proj{} on the \ixp{}.  It starts with a discussion of the
 data structures needed to store the information used to track
-different flows and connections.  Then, it explains what happens
-to packets as they travel through the system.  The specifics of
-the system are discussed in light of the implementation
-decisions.  Discussing them together allows the reader to see how
-the tradeoffs associated with the \ixp{} affected the design and
-implementation of the system.
+different flows and connections.  Then, it explains how packets
+travel through the system.  The specifics of the system are
+discussed in light of the implementation decisions.  Discussing
+them together allows the reader to see how the tradeoffs
+associated with the \ixp{} affected the design and implementation
+of the system.
 
 As mentioned in the previous chapter, \proj{} users information
 about flows and connections to classify and control \ddos{}
@@ -34,51 +34,51 @@ collisions compared to chaining and like methods.
 
 \section{Double Hashing}
 
-
-\fixme{mention that we use 50 interations}
-
 To double hash, the lookup routine calculates two separate hash
 values for a given data item.  These can come from two completely
 different hash functions or from different seeds to the same
-standard function type.  WLOG, call the first hash value is
-$\var{hash1}$ and the second value is $\var{hash2}$.  The hash
-table locations are calculated as $\var{location} = \var{hash1} *
-i + \var{hash2}$ for $i = 1, 2, 3, \ldots$.  On lookup, each
-successive hash value gives a location to look.  The lookup can
-either continue until the item is found or can be limited by a
-certain number of successive tries.  If item isn't found, it can
+standard function type.  WLOG, call the first hash value
+$\var{hash1}$ and the second value $\var{hash2}$.  The hash
+table locations are calculated as $\var{location} = \left(\var{hash1} *
+i + \var{hash2}\right) \bmod \var{tableSize}$ for 
+$i = 1, 2, 3, \ldots$.  Each
+successive hash value gives a location to check.  The lookup can
+either continue until the item is found or can be limited to a
+certain number of successive tries.  \idward{} employs the latter
+method.  If the item isn't found, it can
 be added after an empty bucket is found.  Notice that in this
 case an empty bucket denotes the end of the chain, since any
 previous empty buckets would have been filled before this one was
 reached.
 
 Deletion is little harder in this system, because it is possible
-that buckets exist farther down the chain.  Setting a bucket to
-empty would cut off access to these buckets, removing other
+that this bucket is part of another chain.  Setting a bucket to
+empty would cut off the other chain, removing other
 values from the table.  Instead, the bucket is marked deleted.
 This tells the lookup function to go past it to look for other
 buckets.  If an entry isn't found, we can then add into the first
 deleted entry, if any, found on the chain so that lookups of this item
 won't take so long in the future.
 
-Since this is a hash table, remember that these chains are
-different for each lookup value.  It would be very unlikely for
-two lookups of different values to collide at more than one place
-during this lookup.  This scheme allows us to reduce the number
-of collisions to the bare minimum and populate the table in a
-random fashion \fixme {uneeded bs?}.
+Over time, the table will converge to having either occupied or
+deleted entries.  The empty entries will gradually dissappear.
+This offers a potential optimization for space reasons, for all
+of the entries could be initialized as deleted, and the empty
+state wouldn't be needed.  In the beginning lookups might take
+longer but in the steady state the system would exhibit the same
+behavior.  \idward{} keeps the emtpy and deleted states separate,
+but for testing purposes initializes all of the states to deleted
+so that the tests reflect the steady state operation of the
+system.
 
 The hash functions must produce values within the size of the
 table.  In most implementations this is achieved by taking the
 value from a hash function modulo the table size.  The table size
-if generally a prime number to further prevent non randomness in
-the hash function from making the distribution of values non
-random.  Most general purpose processors have divide and modulo
-functions that can perform this function.  The ixp does not, so I
-had to develop a workaround.
-
-\fixme{what exactly is the hash function?  i have two working
-defs here}
+is generally a prime number to further prevent non randomness in
+the hash function from propagating to the resulting table values.
+Most general purpose processors have divide and modulo functions
+that can perform this function.  The ixp does not, and the
+workaround is below.
 
 Certain dividends allow very easy division in hardware;
 specifically, dividends that are powers of two.  These certainly
@@ -87,8 +87,8 @@ the hash function is random enough then the modulus doesn't
 matter.  The \ixp{} hardware hashing units use a binary
 polynomial algorithm, much like a CRC, which should be random
 enough to allow us to use a power of 2 as the table size
-(\fixme{ref to ixp manual}).  I haven't seen any problems yet
-with this approach.
+(\fixme{ref to ixp manual}).  This approach hasn't caused any
+problems in the implementation.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -116,25 +116,33 @@ lookup.  The information for the flow, or bucket, resides in
 SDRAM.  These buckets were too large to put in SRAM so ended up
 in SDRAM.
 
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/flowTable/flowHash.eps}
+\end{center} 
+\caption{Flow Hash Format}
+\label{figFlowEntry}
+\end{figure}
+
 The \flowhash{} is formed by an array of flow buckets, which
-contain whether this bucket is currently used, free, or deleted,
-and the index of where to find the flow information.  The buckets
-are arranged as in figure \fixme{add figure}.  The address is the
-address of this flow.  Recall that a flow consists of a machine
-outside of the local subnet in which machines on the local subnet
-communicate with.  The machines ip address is the flow
-identifier, so it is stored in the first four bytes.  Next, we
-have another four bytes.  The high 2 bits represent the state of
-the flow, which can be \state{EMPTY}, \state{OCCUPIED}, or
-\state{DELETED}.  The other bits carry an index refering to an
-SDRAM entry.  These could be stored as memory addresses
-(pointers), but this would make sharing information between the
-\microengines{} and \strongarm{} difficult since they don't share
-the same memory spaces or access schemes.  What is a valid
-pointer in the \microengines{} isn't a valid pointer on the
-\strongarm{}.  Instead, we stored indexes, which are independent
-of the memory architecture.  Each side then translates these into
-memory addresses for access.
+contain fields denoting whether this bucket is currently used,
+free, or deleted, and the index of where to find the flow
+information.  The buckets are arranged as in figure \fixme{add
+figure}.  The address is the address of this flow.  Recall that a
+flow consists of a hosts outside of the local subnet in which
+machines on the local subnet communicate with.  The hosts ip
+address is the flow identifier, and it is stored in the first four
+bytes.  Next, we have another four bytes.  The high 2 bits
+represent the state of the flow, which can be \state{EMPTY},
+\state{OCCUPIED}, or \state{DELETED}.  The other bits carry an
+index refering to an SDRAM entry.  These could be stored as
+memory addresses (pointers), but this would make sharing
+information between the \microengines{} and \strongarm{}
+difficult since they don't share the same memory spaces or access
+schemes.  What is a valid pointer in the \microengines{} isn't a
+valid pointer on the \strongarm{}.  Instead, we stored indexes,
+which are independent of the memory architecture.  Each side then
+translates these into memory addresses for access.
 
 Currently, there is a one-to-one mapping between the \flowhash{}
 indexes and the SDRAM bucket indexes.  This is for simplicity.
@@ -147,21 +155,46 @@ larger than the the number of available buckets in SDRAM.  This
 would reduce the number of collisions in the hash table while
 using all of the available memory allocated in SDRAM.
 
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/flowTable/flowEntry.eps}
+\end{center} 
+\caption{Flow Entry Format}
+\label{figFlowEntry}
+\end{figure}
+
 The information for each entry is stored in SDRAM.  A block of
 memory is broken into buckets, each 128 bytes in length.  Each of
 these buckets carries the information for one flow.  The
-information is laid out as in figure \fixme {fig}. Each flow
+information is laid out as in figure \ref{figFlowEntry}. Each flow
 stores its flow address, information concerning the total number
 of IP packets and bytes seen for this flow, a timestamp, the
 current rate limit, it current flow classification, and per
 protocol statistics.  The flow address is used for debugging,
-since this information can't be gathered from the SRAM table
+since this information can't be gathered from the \flowhash{} in SRAM
 without a good deal of work.  The timestamp refers to the closest
 time in the future in which this flow classification can be
 rechecked.  Using a future time instead of the last time checked
 allows the code to be slightly more efficient in checking
-timestamps.  All of the others are used as described in
-\fixme{where do we do this?}.
+timestamps.  The rate limit allows \idward{} to cap how much data
+per second is allowed to pass towards a destination outside of
+the local network.  The flow classification field allows the
+classification to adjust the rate limit from past behavior (see
+section blah).
+
+The packet and byte counts are divided into five blocks of four
+double words each.  The first block contains general statistics
+about this flow.  These are the number of packets and bytes
+destined to this address and the number of packets and bytes
+received from this address.  These correspond respectively to the
+amount of traffic outbound from the local network and the number
+of traffic inbound.  The per protocol stastitics covers the TCP,
+UCP, and ICMP protocols.  All other IP protocols are lumped in
+the other category.  Each of these categories maintains
+information concerning the number of packets sent to and received
+from the destination as well as the number of connections
+currently stored in the connection table of this protocol type
+and belonging to this flow.
 
 Since SDRAM memory reads occur only on 8 byte boundaries, it is
 wise to waste the last double word in the protocol specific
@@ -176,35 +209,11 @@ can easily convert array indexes into memory addresses.  It is
 possible to make these buckets smaller at the expense of making
 the conversion function more complicated.  If this was done, one
 would definitely want to make sure that the buckets were
-quad-word aligned.  The extra space also allows for collecting
-more statistics in the future, if they are needed for different
-forms of flow classification.
+quad-word aligned.  The extra space also allows for easily collecting
+more statistics in the future, which might be needed for
+different methods of flow classification.
 
-One of the interesting parts of using completely new hardware for
-projects is a lack of experience about the tradeoffs and the best
-way of doing things.  Most general purpose processors give the
-application programmer one interface to access memory.  The
-\ixp{} is completely different in that the user does all of this
-his or herself.  Putting the onus on the user is powerful but
-introduces tradeoffs that must be considered.  The \flowhash{}
-was put in SRAM to make it fast to lookup values on multiple
-collisions.  It does provide more overhead because once, the
-correct entry is found in the \flowhash{}, the information must
-be accessed in SDRAM.  The code would have been simple to do the
-lookup in SDRAM, but multiple collisions would have resulted in
-slower access times.  I still question whether this was a good
-design decision.  As it stands, the connection table is entirely
-in SDRAM and it works with no problems.  Would the same have been
-true with the flow table?  It is an interesting question, but
-debugged and working code is valuable and I chose not break
-something that probably didn't need need fixing.
-
-\fixme{what am I saying?  Do I need to say this}
-
-\fixme{we want to argue that since it worked fine with the
-original dward it will work fine with this dward.  Since we have
-a much larger table we get lucky.  might have to do two hash
-table accesses in this region instead of one.}
+\fixme{mention which of these are actively used?}
 
 The flow table size is 1024 entries, and previous tests in
 \ldward{} shows that this provides ample space.  The hash algorithm
@@ -243,13 +252,14 @@ the state field, which also records if this bucket is empty or
 deleted.
 
 
-The available memory on the
-\ixp{} allows a table of about 780,000 entries.  The nearest powers of
-2, however, are $2^{19} = 524288$ and $2^{20} = 1048576$.  This
-gives a maximum table size of $524288$.
+The available memory on the \ixp{} allows a table of about
+780,000 entries.  The nearest powers of 2, however, are $2^{19} =
+524288$ and $2^{20} = 1048576$.  This gives a maximum table size
+of $524288$.  In practice, this size doesn't matter as much as
+one would think.  See section \fixme{blah} for details.
 
 The hash algorithm will tolerate 50 collisions before giving up.
-As shown in \fixme{section}, this number offer a good chance of
+As shown in \fixme{section}, this number offers a good chance of
 new connections finding spots in the table, even as it gets full.
 Keep in mind that in standard operation with good traffic this
 limit won't be reached, since the entries should be found within
@@ -270,7 +280,28 @@ the number of possible iterations to 50 is a good tradeoff.
 
 \subsection{General Scratch Storage Area}
 
-explain this.....
+The addresses of variables shared between the \strongarm{} and
+the \microengines{} must be patched from the \strongarm{} code to
+the \microengine{} code.  Depending on how the \microengine{}
+code is loaded at run time, this process is either done
+dynamically by the \strongarm{} or statically by the Workbench.
+Since it is a rather involved operation to create a patch a new
+variable, the general scratch storage area allows the developer
+to easily add variables with very little effort.  Once the
+location of this structure is patched, variables can be added to
+it without patching each one individually.
+
+A lot of different types of data is stored in this data
+structure.  The first few entries store information concerning
+the number of entries used in the flow and connection tables.
+There is also information pertaining to mutexes for the data
+structures.  Towards the end are some debugging variables and some
+variables used to collect data for tests.  Since deleting old
+values from the data structure necessitates changing all of the
+offsets throughout the \microengine{} code, is much easier to
+just leave old values in and not access them.  There is also,
+therefore, some fields that were used at one time but are now
+unused.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -279,6 +310,8 @@ explain this.....
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Packet Based Processing}
+
+mention observation interval
 
 Statistics for flows are collected over the course of a second.
 At this point, the flows and connections need to be classified to
@@ -292,31 +325,35 @@ data.
 
 There are two options for calculating these statistics.  The
 first uses a timer based approach of updating each flow and
-connection every second.  All flows are visited, whether they
-have seen any traffic or not.  Another approach updates the
-information as it is needed.  \idward{} uses the latter option,
-because it is more in the spirit of pure packet processing.  It
-also only calculates the information when it is needed.
+connection classification every second.  All flows are visited,
+whether they have seen any traffic or not.  Another approach
+updates the information as it is needed.  \idward{} uses the
+latter option, which it is more in the spirit of the packet
+processing methods used on the ixp.  It lazily calculates the
+information when it is needed.
 
 The timestamps in the connection and flow table entries allow the
 system to determine when the packet was last updated.  If this
 time is older than a second, the classification code is called
-and the new flow or connection state is computed.  In the case
+and the new flow or connection state is computed.  The interval
+between updates is called the observation interval.  In the case
 when large amounts of packets are seen for a given flow and
 connection, the connection processing times will be on the order
 of a second.  If packets for a flow or connection arrive with a
 period of more than a second, then they are still treated fairly.
-If a flow shows this behavior, then it won't be classified as an
-attack and all packets will be passed.  In either case, the
-models aren't time dependent, and therefore waiting a long time
-before calculating the ratio won't influence the result.  Since
-in this case the traffic won't be a \ddos{} attack (or, if it is,
-the attack will be extremely ineffective), there are no problems
-associated with this lazy, per packet evaluation scheme.
+The models are not time based, but instead work from incoming and
+outbound packet ratios.  In most of these incidences the
+classification code would decide that this connection or flow was
+good, so no harm would be done to legitimate traffic.  If this
+was an attack flow, very little harm would be done as well, since
+effective \ddos{} attack flows by definition will be sending more
+than a few packets per second.  So, the mechanism is precise for
+flows with normal and high packet rates and imprecise with
+others, which fits the requirements just fine.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
-%%                      Flow Classification
+%%                      Flow Handling
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -324,58 +361,75 @@ associated with this lazy, per packet evaluation scheme.
 
 \label{flowClassification}
 
-After a given time interval, every flow's behavior must be
-checked.  This process is called flow classification, and it uses
-the statistics gathered for the flow and for each protocol that
-composes this flow.  Each protocol is checked individually
-against models associated with that protocol.  The time interval
-is called the observation interval, and in the current
-implementation is one second.  These statistics are reset after
-the flow has been checked, so they represent a snapshot of what
-the flow is currently doing.  The flow's previous history is
-represented in the state field of the flow.  The statistics have
-nothing to do with this history.  The current state combined with
-the most recent behavior allows the \proj{} to classify and rate
-limit bad flows while letting good flows pass.
+Flow classification involves using the flow's current behavior
+over a given observation interval combined with the flow's past
+history to determine a classification, and if needed, a rate
+limit for this flow.  The first part of the process involves
+determining the flow current behavior over the last observation
+interval.  This process compares the statistics gathered for the
+flow and for each protocol that composes this flow against models
+converning how non attack traffic would behave.  These statistics
+are reset after each observation interval, which gives \idward{}
+a fresh look at what the current flow behavior.  The flow's
+previous behavior is combined with the current classification to
+determine a new classification and decide whether this flow needs
+to rate limited and, if so, the rate limit.  The new
+classification is saved for the next classification, and
+\idward{} gathers statistics for the next observation interval,
+thereby repeating the process.
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%
+    %%                    Current Behavior
+    %%
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Current Behavior}
 
 The first step in classifying a flow involves finding its current
 behavior.  The current behavior is defined as the behavior over
 the last observation interval.  The current implementation
-classifies IP packets only.  Each protocol using IP has a certain
-behavior that represents normal operation.  \dward{} uses models
+classifies IP packets only.  \dward{} uses models
 of three very common protocols, TCP, UDP, and ICMP, to determine
 if the flow is misbehaving.  A misbehaving flow is one in which
 the data collected over the previous observation interval doesn't
 match what the behavior of a correctly behaving flow, as defined
-by the protocol models.  \dward{} also collects data concerning
+by the protocol, models.  \dward{} also collects data concerning
 packets that don't fall into the above catagories, and this
 currently isn't used for any flow classification.
+
+\fixme{what happens to other field?  not used...?}
+
+\fixme{tell output of this function?  Is it clear?}
 
 \subsubsection{TCP Behavior}
 
 During a TCP session, the data flow is controlled by the constant
 flow of acknowledgments from the receiver.  In normal operation,
 the ratio of the number of packets sent to the host and
-acknowledgements recieved from the host should be constant.  We
-define the maximum allowed ratio as ${\mathit{TCP}}_{rto}$.  Any
-flows that have a packets sent to packets recieved ratio larger
-than this for a given observation period are classified as
-attack.  We have found that ${\mathit{TCP}}_{rto} = 3$ reduces
-the false positives while quickly identifying flows that are
-misbehaving.
+acknowledgements recieved from the host should be constant.
+Dward compares the ratio of the number of outbound packets to the
+number of inbound packets against a maximum allowed ration,
+${\mathit{TCP}}_{rto}$.  Any flows that have a ratio larger that
+${\mathit{TCP}}_{rto}$ are declared attack.
+${\mathit{TCP}}_{rto} = 3$ reduces the false positives while
+quickly identifying flows that are misbehaving.
 
-The astute reader will notice that TCP acknowledgements will not
-always be flowing into our network.  If someone is sending data
-from the core into a machine in the local subnet, the
-acknowledgements will flow the other way.  This is a weakness in
-this classification approach, and is discussed here\fixme{icnp
-ref}.  In general, this is a problem only in very limited cases,
-and \dward{} raises the bar enough that it hopefully won't be an
-issue.  This will be addressed in future work on \dward{}.
+The above should be examined from an aggregate sense, not a
+strict TCP connection sense.  The goal is to protect the victim
+from a excessive amount of traffic.  In non attack operation the
+ratio should be approximately one.  Each packet is generally
+acknowledged with a packet sent back.  As the attacker sends more
+unacknowledged packets, that ratio will increase.  When it gets
+above three, the flow is declared attack.
 
-\fixme{do I need to say the above?}
+The attack traffic might not always be flowing out of the local
+network.  If the overall flow is inbound, this ratio would drop
+below one.  It becomes apparent then, that two attacks, one into
+the local network and one out of the local network, could cancel
+each other out.  This scenario is indeed possible and is
+discussed in \ref{dwardICNP}.  This will be addressed in
+future work on the \dward{} system.
 
 \subsubsection{UDP Behavior}
 
@@ -402,35 +456,59 @@ normal operation the ``timestamp,'' ``information request,'' and
 ``echo'' messages should be paired with the corresponding
 reply. Using this observation, the normal ICMP flow model defines
 ${\mathit{ICMP}}_{rto}$---the maximum allowed ratio of the number
-of ICMP packets sent and received in the aggregate flow to the
+of ICMP packets leaving the local network and those entering the
+local network in the aggregate flow to the
 peer.  The frequency of other ICMP messages, such as
 ``destination unreachable,'' ``source quench,'' ``redirect,''
-etc., is expected to be so small that a predefined rate limit can
-be used to control that portion of the traffic.
+etc., is expected to be so small that it is included in the
+rate above.
 
 The original \dward{} implementation set ${\mathit{ICMP}}_{rto} =
 1.1$ It is much easier to calculate these ratios on the \ixp{} if
-we use powers of 2, so ${\mathit{ICMP}}_{rto}$ becomes $1
-\frac{1}{8} = 1.125$.  This allows us to use shifts instead of
-floating point to calculate the ratio.
+the values are composed from numbers related to power of 2, so
+${\mathit{ICMP}}_{rto}$ becomes $1 \frac{1}{8} = 1.125$.  This
+allows us to use shifts instead of floating point to calculate
+the ratio.
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%
+    %%                    Classification
+    %%
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Classification}
+
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/flowStateTransitionDiagram/flowState.eps}
+\end{center} 
+\caption{Flow State Transition Diagram}
+\label{figFlowStateDiagram}
+\end{figure}
 
 After the current behavior of the flow has been determined,
 \proj{} uses the previous state of the flow to determine if this
 flow must be rate limited and what this rate limit should be.
 The rules used are best explained by the state transition diagram
-\fixme{diagram here}.  A prose explanation follows.
+in Figure \ref{figFlowStateDiagram}.  The values inside the
+states show the classification of the flow and how the rate limit
+is determined.  The flow is classified as either normal, attack,
+suspicious slow, or suspicious fast.  Rate limits are stored as
+integers, which represent the number of bytes per second that
+\dward{} will pass for this flow.  Often, the new rate limit is
+calculated from the previous rate limit.  The transitions show
+the current behavior of the flow.  This will be calculated from
+the models in the previous section.
 
 Normal flows have no rate limit, since they are behaving
 correctly.  Once a flow is flagged as attack, a rate limit is
 chosen that is one half of the previous sending rate.  The flow
-is now marked as attack so that the rate limit is actually
-observed and so that future classification sweeps know to treat
-it differently from normal flows.
+is classified as attack and the rate limit and new classification
+are saved into the flow table.  The packet handling code now
+holds the outgoing traffic for this flow to this rate limit.
 
 When a flow has been marked as attack, it must show good behavior
-for a given period of time before we allow it to return to
+for a given period of time before it is allowed to return to
 normal.  While the flow is still behaving like an attack,
 \dward{} reduces the rate limit during each subsequent
 observation interval as follows:
@@ -439,19 +517,19 @@ observation interval as follows:
     rl=min(rl,rate)*f_{dec}*\frac{B_{sent}}{B_{sent}+B_{dropped}}
 \end{equation}
 
-We never want the rate limit to reach zero, though, because then
-we will never allow the flow to prove itself good because all
-packets will be dropped.  For this reason we put a lower limit on
+The rate limit should never reach zero, though, because dropping
+all packets will never allow the flow to prove itself good.  For
+this reason we put a lower bound on
 the rate limit.  \proj{} sets that limit at 2000 Bps.
 
-This reduction happens until the flow is normal for an
-observation interval.  Since this flow has been attacking up
+The flow is classified as attack until it is normal for an
+observation interval.  Since this flow has been non compliant
 until this point, \dward{} doesn't have enough information to
 know if it will be good in the future.  Instead of declaring it
-normal, \dward{} put it into the suspicious category.  We will
-slowly release the rate limit, allowing the machines to send more
-packets for this flow.  If the flow behaves, we can conclude that
-it is now good and remove the rate limit entirely.
+normal, \dward{} puts it into the suspicious category.  \dward{}
+allows the flow to send more traffic and will observe its
+behavior.  If the flow behaves, \dward{} concludes that it is now
+good and removes the rate limit entirely.
 
 Suspicious flows recover in two phases.  The first involves
 slowly removing the rate limit, and is called
@@ -463,36 +541,30 @@ follows:
     rl=rl+rate_{inc}*\frac{B_{sent}}{B_{sent}+B_{dropped}}
 \end{equation}
 
-This continues until the flow has been normal for \fixme{how
-many} observation intervals.  At this point the flow moves into
-the \state{SUSPICIOUS\_FAST} phase.  The rate limit is then
-released according to the function:
+This continues until the flow has been normal for 20 seconds.  At
+this point the flow moves into the \state{SUSPICIOUS\_FAST}
+phase.  The rate limit is then calculated according to the
+function:
 
 \begin{equation}\label{expinc}
     rl=rl*(1 + f_{inc}*\frac{B_{sent}}{B_{sent}+B_{dropped}})
 \end{equation}
 
-When the allowed rate increases above \fixme{what level}, we then
-declare that the flow has proved itself good and set the history
-back to \state{NORMAL}.
+When the allowed rate increases above 1 MB, we then declare that
+the flow has proved itself good and classify it as normal.
 
 If, at any point during the recovery period, the flow is
-classified as attack, the history is moved back to attack and the
-rate limit is determined accordingly.  Flow must be good for the
-entire suspicious process before they are returned back to
+classified as attack, the classification shifts back to attack
+and the rate limit is determined accordingly.  The flow must be
+good for the entire suspicious process before it is classified as
 normal.
 
 To conclude, this process generates a new rate limit and,
-possibly, a new state for the flow.  These are stored in the flow
-data structure and used to control the flow of each packet seen
-by \dward{}.  This classification process doesn't take place for
-every packet, but after a given time interval.
-
-\fixme{gets confusing about interval vs. histoyr.  fix this}
-
-\fixme{move constants into place...}
-
-\fixme{put in FSM here}
+possibly, a different classification for the flow.  \dward{} uses
+the rate limits to decide whether packets are passed or dropped.
+This classification is stored until the flow is reclassified.
+This classification process doesn't take place for every packet,
+but after every observation interval.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -679,7 +751,7 @@ that this flow hasn't expired.  Expired flows have not been used
 for more than 360s.  If the flow is expired it is reset and
 reused, just as if it has been deleted and then added.  Next,
 \idward{} determines if the flow state needs to be recalculated.
-This process is explained in Section \ref{flowClassification}.
+This process is explained in Section \ref{bob}.
 If either a new rate limit or flow state is calculated these are
 written out to memory.
 
