@@ -37,6 +37,7 @@
 #include "DwardImportVars.h"
 #include "Dward-internal_h.uc"
 #include "Debug_h.uc"
+#include "IPv4Functions.uc"
 
 //////////////////////////////////////////////////////////////////////////////
 // IMPORTED VARIABLES (static control block)
@@ -47,6 +48,102 @@
 	// use this so that the var importer has something to do for
 	//  the symbol.  just for testing
 #endm
+
+
+/////////////////////////////////////////////////////////////////
+//
+//                        Constants
+//
+/////////////////////////////////////////////////////////////////
+
+// set dl_next_block to this value to tell the calling function
+//  what to do with this packet after it has been run through
+//  dward
+#define PASS_PACKET 1
+#define DROP_PACKET 2
+
+// byte offsets in the ip header of important stuff
+#define IP_SOURCE_ADDRESS_OFFSET 12
+#define IP_DEST_ADDRESS_OFFSET 16
+#define IP_LENGTH 2
+#define IP_HEADER_LENGTH 1
+#define IP_TYPE_OFFSET 9
+
+// values for the type field in ethernet packets
+#define ETH_TYPE_IP 0x0800
+
+// values for the type (protocol) field in ip packets
+#define IP_TYPE_TCP 6
+#define IP_TYPE_UDP 17
+#define IP_TYPE_ICMP 1
+
+
+/////////////////////////////////////////////////////////////////
+//                                                             //
+//                        Signal Control                       //
+//                                                             //
+/////////////////////////////////////////////////////////////////
+
+
+// wait for a signal from an sdram reference.  This allows
+//  the uengine to spin until the memory access has completed
+//  The nops are needed because the signal is sent 2 cycles 
+//  before the registers are valid.  See the br_!signal for
+//  more info
+// give the optional token sig_done to the memory reference
+//  that you are waiting for
+#macro waitForSdram ()
+	wait#:
+	br_!signal[sdram, wait#], guess_branch
+	nop
+	nop
+#endm
+
+// wait for a signal from an sram reference.  This allows
+//  the uengine to spin until the memory access has completed
+//  The nops are needed because the signal is sent 2 cycles 
+//  before the registers are valid.  See the br_!signal for
+//  more info
+// give the optional token sig_done to the memory reference
+//  that you are waiting for
+#macro waitForSram ()
+	wait#:
+	br_!signal[sram, wait#], guess_branch
+	nop
+	nop
+#endm
+
+// wait for a signal from an scratch reference.  This allows
+//  the uengine to spin until the memory access has completed
+//  The nops are needed because the signal is sent 2 cycles 
+//  before the registers are valid.  See the br_!signal for
+//  more info
+// give the optional token sig_done to the memory reference
+//  that you are waiting for
+#macro waitForScratch ()
+	wait#:
+	br_!signal[fbi, wait#], guess_branch
+	nop
+	nop
+#endm
+
+// wait for a signal from an fbi reference.  This allows
+//  the uengine to spin until the memory access has completed
+//  The nops are needed because the signal is sent 2 cycles 
+//  before the registers are valid.  See the br_!signal for
+//  more info
+// give the optional token sig_done to the memory reference
+//  that you are waiting for
+// use this for setting csrs and hash calls
+#macro waitForFBI ()
+	wait#:
+	br_!signal[fbi, wait#], guess_branch
+	nop
+	nop
+#endm
+
+
+
 
 /////////////////////////////////////////////////////////////////
 //                                                             //
@@ -75,7 +172,8 @@
 //  have to load it each time.  Should do this once in 
 //  the init stuff
 immed [$hashValue0, 0xaaaa]
-csr[write, $hashValue0, hash_multiplier_48_lo], ctx_swap
+csr[write, $hashValue0, hash_multiplier_48_lo], sig_done
+waitForFBI()
 
 // Load the values that we want to hash.
 // We are going to be hashing on reg0, so only 16 bits of
@@ -87,7 +185,8 @@ alu[$hashValue1, --, B, inAddressToHash]
 immed32[$hashValue0, 0x33331111]
 
 // hash them, swapping out while we do it
-hash1_48[$hashValue0], ctx_swap
+hash1_48[$hashValue0], sig_done
+waitForFBI ()
 
 // now, bring this value back into a general reg
 alu[outHashValue1, --, B, $hashValue1]
@@ -122,7 +221,8 @@ alu[outHashValue1, --, B, $hashValue1]
 	//  two 32 bit ints in the data structure, which give us the
 	//  table data.  We might as well read the second one because
 	//  we should be changeing it.
-	scratch[read, $freeListHead, scratchInfoMemoryArea, 0, 2], ctx_swap
+	scratch[read, $freeListHead, scratchInfoMemoryArea, 0, 2], sig_done
+	waitForScratch()
 
 	// if there is no more room
 	.if ($freeListHead == FLOW_ENTRIES_LIST_END)
@@ -147,8 +247,16 @@ alu[outHashValue1, --, B, $hashValue1]
 		.local $$nextValue1 $$nextValue2 baseLocation
 		.xfer_order $$nextValue1 $$nextValue2
 		immed32 [baseLocation, _FLOW_TABLE_ENTRIES_LOCATION]
-		sdram[read, $$nextValue1, baseLocation, $freeListHead, 1], ctx_swap
+
+		// the offset from baseLocation in 8 byte chunks where
+		//  the entry is too be found.  Compute this by multiplying
+		//  the index (which is $freeListHead) by 16 (2^7/2^3).
+		.local memOffset		
+		alu_shf [memOffset, --, B, $freeListHead, <<4]
+		sdram[read, $$nextValue1, baseLocation, memOffset, 1], sig_done
+		waitForSdram()
 		// FIX ME: do we want to do a swap here???????
+		.endlocal //memOffset
 
 		// update the freeListHead
 		alu	[$freeListHead, --, B, $$nextValue1]
@@ -161,7 +269,8 @@ alu[outHashValue1, --, B, $hashValue1]
 		.endlocal //temp
 
 		// write the data structure info out to memory
-	 	scratch[write, $freeListHead, sratchInfoMemoryArea, 0, 2], ctx_swap
+	 	scratch[write, $freeListHead, scratchInfoMemoryArea, 0, 2], sig_done
+		waitForScratch()
 
 		// no errors 		
 		alu[outError, --, B, ERROR_OK]
@@ -174,17 +283,18 @@ alu[outHashValue1, --, B, $hashValue1]
 #endm  //sdramAlloc
 
 
-
 /////////////////////////////////////////////////////////////////
 //                                                             //
 //                        Table Lookup                         //
 //                                                             //
 /////////////////////////////////////////////////////////////////
 
+// FIX ME: change ptrToFlowTableEntry to a better name
+
 // Look up an address in the table.  If it isn't there then make
 //  an entry for it.
-//  ptrToFlowTableEntry: a pointer to the SDRAM memory location 
-//  where the data for this address is stored 
+//  ptrToFlowTableEntry: the index of the entry in the data
+//         structure
 //  Error: ERROR_OK if everything went fine and 
 //         ERROR_NOT_FOUND if we didn't find the entry
 //  addressToFind is the address that we are looking for
@@ -242,23 +352,26 @@ immed32 [numberOfTrials, MAX_HASH_THRESHOLD]
 searchLoop#:
 
 	// get the data associated with the current bucket
-
 	
-	// multiply the flowTableIndex by 8 (the bucket size)
-	//  to get the offset in the table
-	alu_shf[relativeBucketAddress, --, B, flowTableIndex, <<3]
+	// The flowTableIndex refers to 8 byte entries in the 
+	//  flow table.  Memory access and, therefore, addressing,
+	//  is on 4 byte boundaries.  We need to multiply by 2 and
+	//  add to the overall offset to find the spot in memory
+	//  for this bucket
+	alu_shf[relativeBucketAddress, --, B, flowTableIndex, <<1]
 
-	// read the bucket into the registers
+	// read the bucket (8 bytes) into the registers
 	.local startingLocation
 	immed32 [startingLocation, _FLOW_TABLE_STARTING_LOCATION]
-	sram[read, $hashTableAddress, relativeBucketAddress, startingLocation, 2], ctx_swap
+	sram[read, $hashTableAddress, startingLocation, relativeBucketAddress, 2], sig_done
+	waitForSram()
 	// FIX ME: should we only read on first?????
 	.endlocal //startingLocation
 
 	// check status of entry
 	.local bucketStatusBits
 	immed32 [bucketStatusBits, BUCKET_STATUS_BITS]
-	alu[status, $$hashTableInfo, AND, bucketStatusBits]
+	alu[status, $hashTableInfo, AND, bucketStatusBits]
 	.endlocal
 
 	.if (status != BUCKET_STATUS_VALID)
@@ -324,12 +437,13 @@ addEntry#:
 	// load this location into the hash bucket
 	.local temp
 	immed32 [temp, BUCKET_STATUS_VALID]
-	alu[$hashTableInfo, temp, OR, ptrToTableEntry]
+	alu[$hashTableInfo, temp, OR, ptrToFlowTableEntry]
 	.endlocal //temp
 
 	.local baseLocation
 	immed32 [baseLocation, _FLOW_TABLE_STARTING_LOCATION]
-	sram[write, $hashTableAddress, relativeBucketAddress, baseLocation, 2], ctx_swap
+	sram[write, $hashTableAddress, relativeBucketAddress, baseLocation, 2], sig_done
+	waitForSram ()
 	.endlocal //baseLocation
 
 	// at this point the pointer has been loaded
@@ -352,21 +466,60 @@ foundValidEntry#:
 
 endmacroTableLookup#:
 
-#endm //tableLookup
+#endm //tableLookup  
 
 
 
 
 
+///////////////////////////////////////////////////////////
+
+//////////////////////////////////////////////////////////
 
 
+//////////////////////////////////////////////////////////
+//
+//                         API Notes
+//
+//////////////////////////////////////////////////////////
+
+// xbuf_extract (out_val, reg_to_read, start, offset, length)
+// start, offset, and length are all in bytes
 
 
-#macro IPv4UnicastFwd()
-; #macro IPv4UnicastFwd()
-.local data_ptr interface_mask dbcast_table stats_addr
+// We need to keep track of whether this packet came from the 
+//  core or from the local subnet.  This will be controlled
+//  via incoming interface.  Interface 0 is from the core and
+//  interface 1 is from the local subnet.
+#define PACKET_INBOUND 0	// from the core
+#define PACKET_OUTBOUND 1	// from the subnet
+#define PACKET_UNHANDLED 3	// packet not handled in this
+				//  version
+
+#macro dwardIt()
+.local packetDirection   ;data_ptr
+
+	// packetDirection is where this packet came from.  Either
+	//  inbound from core or outbound from local subnet
+	.local incomingPort
+	DL_GetInputPort[incomingPort]
+        .if (incomingPort == 0)
+                immed32[packetDirection, PACKET_INBOUND]
+        .elif (incomingPort == 1)
+                immed32[packetDirection, PACKET_OUTBOUND]
+	.else
+		// not working with other ports currently
+		//  so drop these packets if they come into
+		//  the ixp
+		immed32[packetDirection, PACKET_UNHANDLED]
+		br[drop#]
+        .endif
+
     ; Get a pointer to the packet data.  We don't handle the offset 
     ; correctly so the packet MUST be word aligned within the buffer.
+	// the beginning of the buffer isn't the beginning of the
+	//  data, so we must also get the offset and then add this
+	//  into the buffer pointer.
     .local data_offset
         Buf_GetData(data_ptr, dl_buffer_handle)
         DL_GetBufferOffset(data_offset)
@@ -374,82 +527,264 @@ endmacroTableLookup#:
         Debug_Assert(data_offset & 0x7 == 0)
     .endlocal
 
+	.local sourceIP destIP totalLength
+
+	// for the flow classification, we only work from core
+	//  side addresses.  Since the packet could have arrived
+	//  on either interface, we need to pull out the correct
+	//  core side address.
+	.local flowAddress
+
+
+	// the ip packet type field
+	.local IPtype
+
+
     ; Read the last 6 bytes of the ethernet header
     ; and the first 26 bytes of the IP header.  This is because SDRAM reads
     ; are of an 8 byte granularity.
     xbuf_alloc($$ip_header, 8)
     sdram[read, $$ip_header[0], data_ptr, 1, 4], sig_done
+	waitForSdram ()
+ 
+        //sig_done
     // BEGIN A CRITICAL SECTION ON SDRAM SIGNALS
 
-    ; Read in our control block values
-    _IPv4UnicastFwd_SetupControlBlockVals(interface_mask, dbcast_table, stats_addr)
-    _IPv4UnicastFwd_IncrementPacketCounter(stats_addr, IPV4_UCODESTATS_INCOMING_DGRAMS)
+//    ; Read in our control block values
+//    _IPv4UnicastFwd_SetupControlBlockVals(interface_mask, dbcast_table, stats_addr)
+//    _IPv4UnicastFwd_IncrementPacketCounter(stats_addr, IPV4_UCODESTATS_INCOMING_DGRAMS)
 
-    ctx_arb[sdram] ; wait for the read of the IP header
+//    ctx_arb[sdram] ; wait for the read of the IP header
     // END A CRITICAL SECTION ON SDRAM SIGNALS
 
-    ; Check the type of packet, if ARP, send to the core, if not IP, drop
+	// the ethernet header has the payload in the last 
+	//  two eth header bytes.  Get this type and figure
+	//  out if this packet is ip.  If it isn't ip then
+	//  pass it on.
     .local type expected_type
+	// type is the output value
+	// 4 and 0 are added to get the location inside the packet
+	// we want to read 2 bytes for the field
         xbuf_extract(type, $$ip_header, 4, 0, 2)
+
         immed[expected_type, ETH_TYPE_IP]
         alu[--, type, -, expected_type]
         br=0[ip_packet#], guess_branch
 
-        ; .if (type == ETH_TYPE_ARP)
-        ;     br[exception#]
-        immed32(expected_type, ETH_TYPE_ARP)
-        alu[--, type, -, expected_type]
-        br=0[exception_arp#]
+	// at this point it isn't IP, so pass it
+	br[pass#]
 
-        br[drop#]
-        ; .endif
-    .endlocal
+	// FIX ME: we never validated the eth header.
+	//  odd!  We don't even know if the eth checksum is 
+	//  was fine
+    .endlocal //type expected_type
 
 ip_packet#:
     ; Validate the packet
-    _IPv4UnicastFwd_IPHeaderValidate(dl_next_block, dl_buffer_handle, $$ip_header, stats_addr)
-    br!=0[end#]
+//    _IPv4UnicastFwd_IPHeaderValidate(dl_next_block, dl_buffer_handle, $$ip_header)
+  //  br!=0[end#]
 
     .local sip
-        xbuf_extract(sip, $$ip_header, 6, IP_SOURCE_ADDRESS)
+	// 6 is the start of the ip header, and IP_SOURCE_ADDRESS_OFFSET
+	//  gives the offset in the header.  One can supply
+	//  these two args to xbuf_extract to keep the code
+	//  clearer
+    //    xbuf_extract(sip, $$ip_header, 6, IP_SOURCE_ADDRESS_OFFSET)
 
-        _IPv4UnicastFwd_IPAddressValidate(dl_next_block, dl_buffer_handle, sip, stats_addr)
-        br!=0[end#]
+	// FIX ME: do ingress and egress filtering, along with
+	//  checking for standard validity
+//        _IPv4UnicastFwd_IPAddressValidate(dl_next_block, dl_buffer_handle, sip, stats_addr)
+//        br!=0[end#]
 
-        _IPv4UnicastFwd_IPAddressPrefixValidate(dl_next_block, dl_buffer_handle, sip, dbcast_table, interface_mask, stats_addr)
-        br=0[end#]
+//        _IPv4UnicastFwd_IPAddressPrefixValidate(dl_next_block, dl_buffer_handle, sip, dbcast_table, interface_mask, stats_addr)
+//        br=0[end#]
     .endlocal
 
+	// at this point, as far as we can determine, this
+	//  packet is a valid packet for the given interface
+
+	////////////////////////////////////////////////////
+	// 
+	//            Get needed info from packet
+	//
+	////////////////////////////////////////////////////
+
+
+	xbuf_extract(sourceIP, $$ip_header, 6, IP_SOURCE_ADDRESS_OFFSET, 4)
+	xbuf_extract(destIP, $$ip_header, 6, IP_DEST_ADDRESS_OFFSET, 4)
+	
+	// the total length of the packet is the header
+	//  length plus the payload length.  These are stored
+	//  as two different values in the ip header, so we 
+	//  must add the two values
+	xbuf_extract(totalLength, $$ip_header, 6, IP_LENGTH, 2)
+
+//	.local headerLength	
+//    THIS IS NOT CORRECT!  PULING THE WRONG BITS FROM THE HEADER!
+//	xbuf_extract(headerLength, $$ip_header, 6, IP_HEADER_LENGTH, 1)
+	// ip header length is not in bytes, but octets.  Multiply by
+	//  4 (left shift 2) to get bytes
+// 	alu_shf[totalLength, totalLength, +, headerLength, <<2]
+//	.endlocal //headerLength
+
+	// get the correct flow address to do the table lookup
+    .if (packetDirection == PACKET_INBOUND)
+		alu[flowAddress, --, B, sourceIP]
+	.else
+		alu[flowAddress, --, B, destIP]
+	.endif
+
+
+	
+	xbuf_extract(IPtype, $$ip_header, 6, IP_TYPE_OFFSET, 1)
+
+	xbuf_free [$$ip_header]
+
+	// a pointer (memory address) to the sdram memory area
+	//  for this flow
+	.local IndexToFlowInfo
+
+	// whether we had an error on the lookup
+	.local errorCode
+
+	// Lookup this flow address
+	tableLookup(IndexToFlowInfo, errorCode, flowAddress)
+
+	.if (errorCode != ERROR_OK)
+		// if we have an error on the lookup we want to
+		//  pass the packet.  We give the packet the 
+		//  benefit of the doubt in this case.
+		br[pass#]
+	.endif
+	
+	.endlocal //errorCode
+
+	// now, we have the index of the entry in the flow 
+	//  entries data structure.  We need to read
+	//  these values into registers
+
+	// calculate the offset to the start of the entry 
+	//  that we want
+	.local chunkAddress
+	immed32[chunkAddress, _FLOW_TABLE_ENTRIES_LOCATION]
+	alu_shf[chunkAddress, chunkAddress, +, IndexToFlowInfo, <<4]
+
+	//  the offset (in 8 byte chunks) from the start of 
+	//   the structure to the flow specific info	
+	.local offsetToProtocolInfo
+
+	.if (IPtype == IP_TYPE_TCP)
+		immed32[offsetToProtocolInfo, 2]
+	.elif (IPtype == IP_TYPE_UDP)
+		immed32[offsetToProtocolInfo, 4]
+	.elif (IPtype == IP_TYPE_ICMP)
+		immed32[offsetToProtocolInfo, 6]
+	.else
+		immed32[offsetToProtocolInfo, 8]
+	.endif
+
+	// registers to store the high level flow information in
+	.local $$received_from $$received_bytes $$sent_to $$sent_bytes
+	.xfer_order $$received_from $$received_bytes $$sent_to $$sent_bytes
+	
+	.local $$p_received_from $$p_received_bytes $$p_sent_to $$p_sent_bytes
+	.xfer_order $$p_received_from $$p_received_bytes $$p_sent_to $$p_sent_bytes
+
+	// read the high level flow information in the
+	//  first four 32 bits records for a total of 16 bytes
+	sdram[read, $$received_from, chunkAddress, 0, 2], sig_done
+	waitForSdram ()
+
+	// FIX ME : We can optimize these memory accesses, even in our niave 
+	//  implementation!!!!!!!!!!!
+
+	// read the protocol specific info.  the read is started at 
+	//  the correct offset for this protocol.  The code at this
+	//  this point can treat all protocols the same
+ 	sdram[read, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
+	waitForSdram ()
+
+	// FIX ME: if we don't need both the going to coming info
+	//  for rate limiting then only read the parts of the packets
+	//  that we need.  Now we read more data then we need.
+
+	// at this point the flow data is loaded into the $$received_from
+	//  and $$p_received_from
+
+	// Depending on the packets direction we need to update
+	//  different sets of stats
+    .if (packetDirection == PACKET_INBOUND)
+		alu[$$received_from, $$received_from, +, 1]
+		alu[$$received_bytes, $$received_bytes, +, totalLength]
+		alu[$$p_received_from, $$p_received_from, +, 1]
+		alu[$$p_received_bytes, $$p_received_from, +, totalLength]
+	.else
+		alu[$$sent_to, $$sent_to, +, 1]
+		alu[$$sent_bytes, $$sent_bytes, +, totalLength]
+		alu[$$p_sent_to, $$p_sent_to, +, 1]
+		alu[$$p_sent_bytes, $$p_sent_to, +, totalLength]
+	.endif
+
+
+this is wrong.  we need to initialize all of the outbound transfer
+regs.  with this code we trash the values that we don't want to change.
+trickyyyy!!!!!
+
+really two regs,n ot one
+
+
+	// FIX ME: We really need to decide if the packet is 
+	//  over the limits at this point... do this later
+
+	// write this data out to memory
+	sdram[write, $$received_from, chunkAddress, 0, 2], sig_done
+	waitForSdram ()
+ 	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
+	waitForSdram ()
+
+
+
+	.endlocal //$$p_received_from $$p_received_bytes ...
+
+	.endlocal // $$received_from $$received_bytes ...
+
+	.endlocal // offsetToProtocolInfo
+
+	.endlocal // chunkAddress
+
+	.endlocal // IPtype
+
+	.endlocal // IndexToFlowInfo
+
+	.endlocal // flowAddress
+
+	.endlocal // sourceIP destIP totalLength
+
+//	xbuf_free ($$ip_header)
+
+	.endlocal // incomingPort
+
+//	xbuf_free[$$ip_header]
+
+	.endlocal // data_ptr packetDirection
+
+	// for now pass all packets
+	br[pass#]
 
 
 
 pass#:
         ; We passed
-        immed32[dl_next_block, IPV4UNICASTFWD_PASS]
+        immed32[dl_next_block, PASS_PACKET]
         br[end#]
 
 drop#:
-    immed32[dl_next_block, IPV4UNICASTFWD_DROP]
+    immed32[dl_next_block, DROP_PACKET]
     br[end#]
 
-.local exception_code
-exception_arp#:
-    immed32[exception_code, IPV4UNICASTFWD_EXCEPTION_ARP]
-    br[set_exception_code#]
-
-exception#:
-    immed32[exception_code, IPV4UNICASTFWD_EXCEPTION_SLOW_PATH]
-    br[set_exception_code#]
-
-set_exception_code#:
-    immed32[dl_next_block, IX_EXCEPTION]
-    DL_SetExceptionCode(exception_code)
-.endlocal // exception_code
-
 end#:
-    xbuf_free[$$ip_header]
+//    xbuf_free[$$ip_header]
 
-.endlocal
 #endm
 
 
@@ -470,9 +805,7 @@ end#:
 	Count_IncrementPacketCounter[stats_addr]
 
 
-	.local debug1 debug2 debug3
-	tableLookup (debug1, debug2, debug3)
-	.endlocal
+	dwardIt()
 
 .endlocal
 #endm

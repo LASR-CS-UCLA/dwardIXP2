@@ -132,38 +132,58 @@ flowTableMemoryArea_t * flowTableMemoryArea;
 
 typedef struct _flow_table_entries
 {
-  uint32_t recieved_from;
-  uint32_t doubleWord1;
-  uint32_t doubleWord2;
-  uint32_t doubleWord3;
-  uint32_t doubleWord4;
-  uint32_t doubleWord5;
-  uint32_t doubleWord6;
-  uint32_t doubleWord7;
-  uint32_t doubleWord8;
-  uint32_t doubleWord9;
-  uint32_t doubleWord10;
-  uint32_t doubleWord11;
-  uint32_t doubleWord12;
-  uint32_t doubleWord13;
-  uint32_t doubleWord14;
-  uint32_t doubleWord15;
-  uint32_t doubleWord16;
-  uint32_t doubleWord17;
-  uint32_t doubleWord18;
-  uint32_t doubleWord19;
-  uint32_t doubleWord20;
-  uint32_t doubleWord21;
-  uint32_t doubleWord22;
-  uint32_t doubleWord23;
-  uint32_t doubleWord24;
-  uint32_t doubleWord25;
-  uint32_t doubleWord26;
+  /* Number of packets received from this address */
+  uint32_t received_from;            
+  /* Number of bytes received from this address */
+  uint32_t received_bytes;           
+
+  /* Number of packets sent to this address */
+  uint32_t sent_to;                  
+  /* Number of bytes sent to this address */
+  uint32_t sent_bytes;               
+
+  /* Per protocol statistcs */
+  uint32_t TCP_received_from;
+  uint32_t TCP_received_bytes;
+  uint32_t TCP_sent_to;
+  uint32_t TCP_sent_bytes;
+
+  uint32_t UDP_received_from;
+  uint32_t UDP_received_bytes;
+  uint32_t UDP_sent_to;
+  uint32_t UDP_sent_bytes;
+
+  uint32_t ICMP_received_from;
+  uint32_t ICMP_received_bytes;
+  uint32_t ICMP_sent_to;
+  uint32_t ICMP_sent_bytes;
+
+  uint32_t OTHER_received_from;
+  uint32_t OTHER_received_bytes;
+  uint32_t OTHER_sent_to;
+  uint32_t OTHER_sent_bytes;
+
+  /* number of connections per protocol */
+  uint32_t TCP_conns;
+  uint32_t UDP_conns;
+  uint32_t ICMP_conns;
+  uint32_t OTHER_conns;
+
+  /* The current classification of this flow.  This determines how
+   * good behavior is treated.
+   */
+  uint32_t classification;   // 3 bits
+
+  /* How long the flow has been compliant, in seconds */
+  uint32_t compliant;                    // 8 bits
+
+  uint32_t doubleWord26;	/* numbered from zero */
   uint32_t doubleWord27;
   uint32_t doubleWord28;
   uint32_t doubleWord29;
   uint32_t doubleWord30;
   uint32_t doubleWord31;
+
 } flowTableEntries_t __attribute__((packed));
 
 // a pointer to the entries in memory

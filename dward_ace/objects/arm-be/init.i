@@ -19582,6 +19582,11 @@ typedef unsigned long long int	uintmax_t;
 
 
 
+ 
+ 
+ 
+
+
 
 
 typedef struct _flow_table_memory_area
@@ -19627,38 +19632,58 @@ flowTableMemoryArea_t * flowTableMemoryArea;
 
 typedef struct _flow_table_entries
 {
-  uint32_t recieved_from;
-  uint32_t doubleWord1;
-  uint32_t doubleWord2;
-  uint32_t doubleWord3;
-  uint32_t doubleWord4;
-  uint32_t doubleWord5;
-  uint32_t doubleWord6;
-  uint32_t doubleWord7;
-  uint32_t doubleWord8;
-  uint32_t doubleWord9;
-  uint32_t doubleWord10;
-  uint32_t doubleWord11;
-  uint32_t doubleWord12;
-  uint32_t doubleWord13;
-  uint32_t doubleWord14;
-  uint32_t doubleWord15;
-  uint32_t doubleWord16;
-  uint32_t doubleWord17;
-  uint32_t doubleWord18;
-  uint32_t doubleWord19;
-  uint32_t doubleWord20;
-  uint32_t doubleWord21;
-  uint32_t doubleWord22;
-  uint32_t doubleWord23;
-  uint32_t doubleWord24;
-  uint32_t doubleWord25;
-  uint32_t doubleWord26;
+   
+  uint32_t received_from;            
+   
+  uint32_t received_bytes;           
+
+   
+  uint32_t sent_to;                  
+   
+  uint32_t sent_bytes;               
+
+   
+  uint32_t TCP_received_from;
+  uint32_t TCP_received_bytes;
+  uint32_t TCP_sent_to;
+  uint32_t TCP_sent_bytes;
+
+  uint32_t UDP_received_from;
+  uint32_t UDP_received_bytes;
+  uint32_t UDP_sent_to;
+  uint32_t UDP_sent_bytes;
+
+  uint32_t ICMP_received_from;
+  uint32_t ICMP_received_bytes;
+  uint32_t ICMP_sent_to;
+  uint32_t ICMP_sent_bytes;
+
+  uint32_t OTHER_received_from;
+  uint32_t OTHER_received_bytes;
+  uint32_t OTHER_sent_to;
+  uint32_t OTHER_sent_bytes;
+
+   
+  uint32_t TCP_conns;
+  uint32_t UDP_conns;
+  uint32_t ICMP_conns;
+  uint32_t OTHER_conns;
+
+   
+
+
+  uint32_t classification;    
+
+   
+  uint32_t compliant;                     
+
+  uint32_t doubleWord26;	 
   uint32_t doubleWord27;
   uint32_t doubleWord28;
   uint32_t doubleWord29;
   uint32_t doubleWord30;
   uint32_t doubleWord31;
+
 } flowTableEntries_t __attribute__((packed));
 
  
@@ -19921,31 +19946,32 @@ ix_init(int argc, char **argv, ix_ace **acep)
 
    
 
- do {	ix_error	__e;	__e = ( ix_time_set(thisAce->tick->period, 0 , 666666666) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 41	, "ix_time_set(thisAce->tick->period, 0 , 666666666)"	);	}	} while (0) ;
+   
+ do {	ix_error	__e;	__e = ( ix_time_set(thisAce->tick->period, 4, 0) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 42	, "ix_time_set(thisAce->tick->period, 4, 0)"	);	}	} while (0) ;
 
 
   
    
 
-  do {	ix_error	__e;	__e = ( MicroAceInit(thisAce) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 47	, "MicroAceInit(thisAce)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( MicroAceInit(thisAce) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 48	, "MicroAceInit(thisAce)"	);	}	} while (0) ;
    
    
 
   thisAce->tick->acep = thisAce;
-  do {	ix_error	__e;	__e = ( ix_event_call(thisAce->tick->base, my_tick) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 52	, "ix_event_call(thisAce->tick->base, my_tick)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_event_call(thisAce->tick->base, my_tick) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 53	, "ix_event_call(thisAce->tick->base, my_tick)"	);	}	} while (0) ;
 
    
 
-  do {	ix_error	__e;	__e = ( ix_time_real(then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 56	, "ix_time_real(then)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_real(then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 57	, "ix_time_real(then)"	);	}	} while (0) ;
 
    
    
 
  
-  do {	ix_error	__e;	__e = ( ix_time_add_secs(then, then, 30) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 62	, "ix_time_add_secs(then, then, 30)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_add_secs(then, then, 10) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 63	, "ix_time_add_secs(then, then, 10)"	);	}	} while (0) ;
   
    
-  do {	ix_error	__e;	__e = ( ix_event_schedule(thisAce->base->cap, thisAce->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 65	, "ix_event_schedule(thisAce->base->cap, thisAce->tick->base, then)"	);	}	} while (0) ; 
+  do {	ix_error	__e;	__e = ( ix_event_schedule(thisAce->base->cap, thisAce->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 66	, "ix_event_schedule(thisAce->base->cap, thisAce->tick->base, then)"	);	}	} while (0) ; 
 
 
    
@@ -19962,13 +19988,13 @@ ix_error ix_fini(int argc, char **argv, ix_ace *acep)
   thisAce = (myAce *)acep;
  
    
-  do {	ix_error	__e;	__e = ( RmUnRegister(thisAce->tag) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 82	, "RmUnRegister(thisAce->tag)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( RmUnRegister(thisAce->tag) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 83	, "RmUnRegister(thisAce->tag)"	);	}	} while (0) ;
 
  
    
-  do {	ix_error	__e;	__e = ( RmTerm()  );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 86	, "RmTerm()"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( RmTerm()  );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 87	, "RmTerm()"	);	}	} while (0) ;
    
-  do {	ix_error	__e;	__e = ( ix_ace_fini(thisAce->base) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 88	, "ix_ace_fini(thisAce->base)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_ace_fini(thisAce->base) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 89	, "ix_ace_fini(thisAce->base)"	);	}	} while (0) ;
   return 0;
 }
  
@@ -19984,7 +20010,7 @@ ix_error AllocateAce(int argc, char** argv, myAce** thisAce)
   size = sizeof *thisAce;
 
   if ((*thisAce = (myAce *) calloc(1, sizeof (myAce))) == ((void *)0) )
-    return ix_error_new	( IX_ERROR_LEVEL_LOCAL ,  IX_ERROR_OOM ,  0 ,	"%s, line %d: "  "operation failed"  " in %s()"    "\n" 	"\t%s"	, "source/init.c", 104 , __FUNCTION__    	,   "Unable to allocate ace structure" 	) ;
+    return ix_error_new	( IX_ERROR_LEVEL_LOCAL ,  IX_ERROR_OOM ,  0 ,	"%s, line %d: "  "operation failed"  " in %s()"    "\n" 	"\t%s"	, "source/init.c", 105 , __FUNCTION__    	,   "Unable to allocate ace structure" 	) ;
 
   strcpy((*thisAce)->name,argv[1]);
   return 0;
@@ -20001,7 +20027,7 @@ ix_error ParseOptions(int argc, char **argv, myAce* thisAce)
   if (argc < 3)
     {
       fprintf(stderr ,"too few arguments - need meMask\n");
-      return ix_error_new	( IX_ERROR_LEVEL_LOCAL , IX_ERROR_OOM ,  0 ,	"%s, line %d: "  "operation failed"  " in %s()"    "\n" 	"\t%s"	, "source/init.c", 122 , __FUNCTION__    	,   
+      return ix_error_new	( IX_ERROR_LEVEL_LOCAL , IX_ERROR_OOM ,  0 ,	"%s, line %d: "  "operation failed"  " in %s()"    "\n" 	"\t%s"	, "source/init.c", 123 , __FUNCTION__    	,   
 			  "Too few arguments on command line" 	) ;
     }
 
@@ -20087,7 +20113,7 @@ ix_error MicroAceInit(myAce *thisAce)
 
    
 
-  do {	ix_error	__e;	__e = ( RmInit() );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 207	, "RmInit()"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( RmInit() );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 208	, "RmInit()"	);	}	} while (0) ;
 
    
 
@@ -20096,7 +20122,7 @@ ix_error MicroAceInit(myAce *thisAce)
    
 
 
-  do {	ix_error	__e;	__e = ( RmRegister(&thisAce->tag, thisAce->blockName, thisAce->base,                  ExceptionHandler, thisAce, thisAce->meMask) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 217	, "RmRegister(&thisAce->tag, thisAce->blockName, thisAce->base, ExceptionHandler, thisAce, thisAce->meMask)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( RmRegister(&thisAce->tag, thisAce->blockName, thisAce->base,                  ExceptionHandler, thisAce, thisAce->meMask) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 218	, "RmRegister(&thisAce->tag, thisAce->blockName, thisAce->base, ExceptionHandler, thisAce, thisAce->meMask)"	);	}	} while (0) ;
 
 
   { if (thisAce->verbose) fprintf(stderr ,"TestMicroAce: "  "tag allocated is %d, microblock name is %s, meMask is %x\n" ,thisAce->tag, thisAce->blockName, thisAce->meMask ); } ;
@@ -20112,6 +20138,17 @@ ix_error MicroAceInit(myAce *thisAce)
 
 
 
+
+
+   
+
+
+  
+  if (sizeof (flowTableEntries_t) != 128 )
+    {
+      fprintf (stderr , "Iieeee!  flow entry defs are not the same"
+	       " size!\n");
+    }
 
    
 
@@ -20174,6 +20211,8 @@ allocAndPatch (myAce * thisAce,
 
    
 
+   
+
 
 
 
@@ -20181,7 +20220,7 @@ allocAndPatch (myAce * thisAce,
    
 
  
-  do {	ix_error	__e;	__e = ( RmMalloc(memoryType, (unsigned char **)placeToPutIt, size) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 301	, "RmMalloc(memoryType, (unsigned char **)placeToPutIt, size)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( RmMalloc(memoryType, (unsigned char **)placeToPutIt, size) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 315	, "RmMalloc(memoryType, (unsigned char **)placeToPutIt, size)"	);	}	} while (0) ;
   
    
 
@@ -20201,8 +20240,8 @@ allocAndPatch (myAce * thisAce,
 
 
   do {	ix_error	__e;	__e = ( RmGetPhysOffset(memoryType, 
-		      (unsigned char *)placeToPutIt,
-		      &offset) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 322	, "RmGetPhysOffset(memoryType, (unsigned char *)placeToPutIt, &offset)"	);	}	} while (0) ;
+		      (unsigned char *)*placeToPutIt,
+		      &offset) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 336	, "RmGetPhysOffset(memoryType, (unsigned char *)*placeToPutIt, &offset)"	);	}	} while (0) ;
    
     
 
@@ -20238,7 +20277,7 @@ allocAndPatch (myAce * thisAce,
 	linkerVar.value=offset;
 	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x\n", 
 	       linkerVar.meNumber, linkerVar.name, linkerVar.value);
-	do {	ix_error	__e;	__e = ( RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 358	, "RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1)"	);	}	} while (0) ;
+	do {	ix_error	__e;	__e = ( RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 372	, "RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1)"	);	}	} while (0) ;
    }
 
   return 0;
@@ -20247,18 +20286,18 @@ allocAndPatch (myAce * thisAce,
 }
 
 void 
-initFlowTableEntries (void)
+initFlowTableEntries ()
 {
-  int curr, offset;
+  int curr;
 
   for (curr = 0; curr < (1024  - 1); curr++)
     {
        
-      flowTableEntries[curr].recieved_from = (unsigned) curr + 1;
+      flowTableEntries[curr].received_from = (unsigned) curr + (unsigned) 1;
     }
 
    
-  flowTableEntries[curr].recieved_from = 0xffffffff ;
+  flowTableEntries[curr].received_from = 0xffffffff ;
 
 }
 
@@ -20284,9 +20323,112 @@ my_tick(ix_event *bev)
   ix_time curr[1];
   ix_time then[1];
   int less, i, sum=0;
+
+				 
+
+
+
+
+  int freeList[1024 ];
+
+  unsigned int currEntry;	 
+
   ev = (my_event *)bev;
   acep = ev->acep;
+
+   
+
+
+
+
   
+   
+
+
+
+  for (i = 0; i < 1024 ; i++)
+    {
+      freeList[i] = 1;		 
+
+
+
+    }
+
+   
+
+
+
+  currEntry = scratchStorageArea->flowEntriesFreeListHead;
+
+  printf ("Free List: ");
+
+  while (currEntry != 0xffffffff )
+    {
+      freeList[currEntry] = 0;
+
+      printf ("%d, ", currEntry);
+
+				 
+      currEntry = flowTableEntries[currEntry].received_from;
+    }
+  
+  printf ("END\n");
+
+   
+
+
+
+  for (i = 0; i < 1024 ; i++)
+    {
+      if (freeList[i] == 1)
+	{	  
+	   
+
+	  printf ( 
+		   "%2d            Recv pkts   Recv byts   Snt pkts "
+		   "    Snt byts\n", i);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "General:",
+		   flowTableEntries[i].received_from,
+		   flowTableEntries[i].received_bytes,
+		   flowTableEntries[i].sent_to,
+		   flowTableEntries[i].sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "TCP:    ",
+		   flowTableEntries[i].TCP_received_from,
+		   flowTableEntries[i].TCP_received_bytes,
+		   flowTableEntries[i].TCP_sent_to,
+		   flowTableEntries[i].TCP_sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "UDP:    ",
+		   flowTableEntries[i].UDP_received_from,
+		   flowTableEntries[i].UDP_received_bytes,
+		   flowTableEntries[i].UDP_sent_to,
+		   flowTableEntries[i].UDP_sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "ICMP:   ",
+		   flowTableEntries[i].ICMP_received_from,
+		   flowTableEntries[i].ICMP_received_bytes,
+		   flowTableEntries[i].ICMP_sent_to,
+		   flowTableEntries[i].ICMP_sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "OTHER:  ",
+		   flowTableEntries[i].OTHER_received_from,
+		   flowTableEntries[i].OTHER_received_bytes,
+		   flowTableEntries[i].OTHER_sent_to,
+		   flowTableEntries[i].OTHER_sent_bytes);
+	  printf ( "%s\n",
+		   "              TCP_conns   UDP_conns   ICMP_conns "
+		   "  OTH_conns");
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "        ",
+		   flowTableEntries[i].TCP_conns,
+		   flowTableEntries[i].UDP_conns,
+		   flowTableEntries[i].ICMP_conns,
+		   flowTableEntries[i].OTHER_conns);
+	}
+    }
+
   
   for (i=0; i< 16 ; i++)
   {
@@ -20297,18 +20439,27 @@ my_tick(ix_event *bev)
   printf("Total count of packets=%d\n",sum);
 
    
-  do {	ix_error	__e;	__e = ( ix_time_add(then, &bev->when, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 417	, "ix_time_add(then, &bev->when, ev->period)"	);	}	} while (0) ;
+  printf ("free list head is %d\n", 
+	  scratchStorageArea->flowEntriesFreeListHead);
+  printf ("flowEntriesNumberOfEntriesUsed is %d\n",
+	  scratchStorageArea->flowEntriesNumberOfEntriesUsed);
+
+
+  fflush (stdout );
+
+   
+  do {	ix_error	__e;	__e = ( ix_time_add(then, &bev->when, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 543	, "ix_time_add(then, &bev->when, ev->period)"	);	}	} while (0) ;
   then->nsec -= then->nsec % ev->period->nsec;
 
    
 
-  do {	ix_error	__e;	__e = ( ix_time_curr(curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 422	, "ix_time_curr(curr)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_curr(curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 548	, "ix_time_curr(curr)"	);	}	} while (0) ;
   less = 0;
-  do {	ix_error	__e;	__e = ( ix_time_compare(then, &less, curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 424	, "ix_time_compare(then, &less, curr)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_compare(then, &less, curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 550	, "ix_time_compare(then, &less, curr)"	);	}	} while (0) ;
   if(less)
-    do {	ix_error	__e;	__e = ( ix_time_add(then, then, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 426	, "ix_time_add(then, then, ev->period)"	);	}	} while (0) ;
+    do {	ix_error	__e;	__e = ( ix_time_add(then, then, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 552	, "ix_time_add(then, then, ev->period)"	);	}	} while (0) ;
   
-  do {	ix_error	__e;	__e = ( ix_event_schedule(acep->base->cap, acep->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 428	, "ix_event_schedule(acep->base->cap, acep->tick->base, then)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_event_schedule(acep->base->cap, acep->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 554	, "ix_event_schedule(acep->base->cap, acep->tick->base, then)"	);	}	} while (0) ;
   return 0;
 
 } 

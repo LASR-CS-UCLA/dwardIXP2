@@ -249,15 +249,85 @@ DISPLAYED = TRUE
 # Begin Breakpoint
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
-LINE_NUMBER = 114
+LINE_NUMBER = 1498
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 1719
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 1937
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2606
 ENABLED = TRUE
 # End Breakpoint
 
 # Begin Breakpoint
 CHIP_NAME = IXAEDU
 MICROENGINE_NUMBER = 0
-LINE_NUMBER = 142
+LINE_NUMBER = 2660
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2725
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2838
 ENABLED = TRUE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2758
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2742
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2771
+ENABLED = FALSE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 3082
+ENABLED = TRUE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 2034
+ENABLED = FALSE
 # End Breakpoint
 # End Location Breakpoint List
 
@@ -265,12 +335,76 @@ ENABLED = TRUE
 # End Data Watches
 
 # Start Sdram Watches
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = sdram[88115665]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = sdram[4457832]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = sdram[4457832:+100]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
 # End Sdram Watches
 
 # Start Sram Watches
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = sram[73925539]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = sram[73925539]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
 # End Sram Watches
 
 # Start Scratchpad Watches
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = scratchpad[73925539]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = scratchpad[73925327]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
+
+# Start Memory Watch
+MEMORY_WATCH_NAME = scratchpad[295701308]
+
+# Begin Chip 
+CHIP_NAME = IXAEDU
+# End Chip
+# End Memory Watch
 # End Scratchpad Watches
 
 # Start Command Scripts

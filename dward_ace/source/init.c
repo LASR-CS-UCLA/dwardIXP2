@@ -38,7 +38,8 @@ ix_init(int argc, char **argv, ix_ace **acep)
 
   /* Set a timestamp value to represent an elapsed time of a specified
      number of seconds and nanoseconds */
- ECK(ix_time_set(thisAce->tick->period, 0 , 666666666));
+  // ECK(ix_time_set(thisAce->tick->period, 0 , 666666666));
+ ECK(ix_time_set(thisAce->tick->period, 4, 0));
 
 
   
@@ -59,7 +60,7 @@ ix_init(int argc, char **argv, ix_ace **acep)
   /* The time structures need not be distinct. You can add seconds to
      a time and store the results in the same structure */
  
-  ECK(ix_time_add_secs(then, then, 30));
+  ECK(ix_time_add_secs(then, then, 10));
   
   /* Schedule an event to be triggered at a specified time */
   ECK(ix_event_schedule(thisAce->base->cap, thisAce->tick->base, then)); 
@@ -230,6 +231,17 @@ IMPORTANT NOTE:
 
   */
 
+
+  /*****************************************************************
+   *    Sanity Checks
+   *****************************************************************/
+  
+  if (sizeof (flowTableEntries_t) != FLOW_ENTRY_SIZE)
+    {
+      fprintf (stderr, "Iieeee!  flow entry defs are not the same"
+	       " size!\n");
+    }
+
   /*****************************************************************
    *    patch count symbols
    *****************************************************************/
@@ -289,6 +301,8 @@ allocAndPatch (myAce * thisAce,
 
   fprintf (stderr, "Debug: name to patch is %s.\n", variableName);
 
+  //  fprintf (stderr, "Debug***: memoryType is %d.\n", memoryType);
+
   /**************************************************************
    *
    *  Get memory
@@ -318,7 +332,7 @@ allocAndPatch (myAce * thisAce,
    * offset is where this data ends up.
    */
   ECK(RmGetPhysOffset(memoryType, 
-		      (unsigned char *)placeToPutIt,
+		      (unsigned char *)*placeToPutIt,
 		      &offset));
    
    /* Provide an array of imported variables to be patched on the
@@ -364,18 +378,18 @@ allocAndPatch (myAce * thisAce,
 }
 
 void 
-initFlowTableEntries (void)
+initFlowTableEntries ()
 {
-  int curr, offset;
+  int curr;
 
   for (curr = 0; curr < (FLOW_ENTRIES_NUMBER_OF_ENTRIES - 1); curr++)
     {
       // set the next pointer to the next entry in the table
-      flowTableEntries[curr].recieved_from = (unsigned) curr + 1;
+      flowTableEntries[curr].received_from = (unsigned) curr + (unsigned) 1;
     }
 
   // we need to set the null value
-  flowTableEntries[curr].recieved_from = FLOW_ENTRIES_LIST_END;
+  flowTableEntries[curr].received_from = FLOW_ENTRIES_LIST_END;
 
 }
 
@@ -401,9 +415,112 @@ my_tick(ix_event *bev)
   ix_time curr[1];
   ix_time then[1];
   int less, i, sum=0;
+
+				/* a bit string to track which flow
+				   entries are used and which are
+				   currently free.  1 means used,
+				   0 means free.
+				 */
+  int freeList[FLOW_ENTRIES_NUMBER_OF_ENTRIES];
+
+  unsigned int currEntry;	/* entry we are currently working on */
+
   ev = (my_event *)bev;
   acep = ev->acep;
+
+  /*
+   * print out the flow entries data structure
+   * we will only print the data that is valid
+   * not the free list
+   */
   
+  /* 
+   * zero the internal data structure for tracking which free
+   * list entries are used.
+   */
+  for (i = 0; i < FLOW_ENTRIES_NUMBER_OF_ENTRIES; i++)
+    {
+      freeList[i] = 1;		/* assume used because we will
+				   be walking through the free
+				   elements 
+				 */
+    }
+
+  /* 
+   * walk the free list, marking the entries that are currently
+   * free.
+   */
+  currEntry = scratchStorageArea->flowEntriesFreeListHead;
+
+  printf ("Free List: ");
+
+  while (currEntry != FLOW_ENTRIES_LIST_END)
+    {
+      freeList[currEntry] = 0;
+
+      printf ("%d, ", currEntry);
+
+				/* get the next free cell */
+      currEntry = flowTableEntries[currEntry].received_from;
+    }
+  
+  printf ("END\n");
+
+  /*
+   * now, freeList has a 1 for cells that are used and a 0 for
+   * cells that are free.
+   */
+  for (i = 0; i < FLOW_ENTRIES_NUMBER_OF_ENTRIES; i++)
+    {
+      if (freeList[i] == 1)
+	{	  
+	  /* it is used */
+
+	  printf ( 
+		   "%2d            Recv pkts   Recv byts   Snt pkts "
+		   "    Snt byts\n", i);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "General:",
+		   flowTableEntries[i].received_from,
+		   flowTableEntries[i].received_bytes,
+		   flowTableEntries[i].sent_to,
+		   flowTableEntries[i].sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "TCP:    ",
+		   flowTableEntries[i].TCP_received_from,
+		   flowTableEntries[i].TCP_received_bytes,
+		   flowTableEntries[i].TCP_sent_to,
+		   flowTableEntries[i].TCP_sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "UDP:    ",
+		   flowTableEntries[i].UDP_received_from,
+		   flowTableEntries[i].UDP_received_bytes,
+		   flowTableEntries[i].UDP_sent_to,
+		   flowTableEntries[i].UDP_sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "ICMP:   ",
+		   flowTableEntries[i].ICMP_received_from,
+		   flowTableEntries[i].ICMP_received_bytes,
+		   flowTableEntries[i].ICMP_sent_to,
+		   flowTableEntries[i].ICMP_sent_bytes);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "OTHER:  ",
+		   flowTableEntries[i].OTHER_received_from,
+		   flowTableEntries[i].OTHER_received_bytes,
+		   flowTableEntries[i].OTHER_sent_to,
+		   flowTableEntries[i].OTHER_sent_bytes);
+	  printf ( "%s\n",
+		   "              TCP_conns   UDP_conns   ICMP_conns "
+		   "  OTH_conns");
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "        ",
+		   flowTableEntries[i].TCP_conns,
+		   flowTableEntries[i].UDP_conns,
+		   flowTableEntries[i].ICMP_conns,
+		   flowTableEntries[i].OTHER_conns);
+	}
+    }
+
  /* Printing counts of packets for each port and then the sum */
   for (i=0; i< COUNT_MAX_NUM_INTERFACES; i++)
   {
@@ -412,6 +529,15 @@ my_tick(ix_event *bev)
         sum+=stats[i].count;
   }
   printf("Total count of packets=%d\n",sum);
+
+  // testing for scratch memory area
+  printf ("free list head is %d\n", 
+	  scratchStorageArea->flowEntriesFreeListHead);
+  printf ("flowEntriesNumberOfEntriesUsed is %d\n",
+	  scratchStorageArea->flowEntriesNumberOfEntriesUsed);
+
+
+  fflush (stdout);
 
   /* normally we want to be precisely periodic */
   ECK(ix_time_add(then, &bev->when, ev->period));

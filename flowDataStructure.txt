@@ -5,9 +5,8 @@
  */
 
 /*
- * The data structure for storing data about flows.  A flow is defined as
- * a source IP address and a destination IP address.  No ports are taken
- * into account at this point.
+ * The flow data structure entries.  All ints are 32 bit
+ * big endian.
  */
 
 #ifndef __FLOW_STATS_H
@@ -20,37 +19,33 @@ struct flow_stats
 {
   /* Number of packets received from this address */
   int received_from;		
-  /* Number of packets sent to this address */
-  int sent_to;			
   /* Number of bytes received from this address */
   int received_bytes;		
+
+  /* Number of packets sent to this address */
+  int sent_to;			
   /* Number of bytes sent to this address */
   int sent_bytes;		
 
-  /* The current classification of this flow.  This determines how
-   * good behavior is treated.
-   */
-  enum flow_class classification;
-
-  /* How long the flow has been compliant, in seconds */
-  int compliant;
-
   /* Per protocol statistcs */
   int TCP_received_from;
-  int TCP_sent_to;
   int TCP_received_bytes;
+  int TCP_sent_to;
   int TCP_sent_bytes;
+
   int UDP_received_from;
-  int UDP_sent_to;
   int UDP_received_bytes;
+  int UDP_sent_to;
   int UDP_sent_bytes;
+
   int ICMP_received_from;
-  int ICMP_sent_to;
   int ICMP_received_bytes;
+  int ICMP_sent_to;
   int ICMP_sent_bytes;
+
   int OTHER_received_from;
-  int OTHER_sent_to;
   int OTHER_received_bytes;
+  int OTHER_sent_to;
   int OTHER_sent_bytes;
 
   /* number of connections per protocol */
@@ -58,6 +53,14 @@ struct flow_stats
   int UDP_conns;
   int ICMP_conns;
   int OTHER_conns;
+
+  /* The current classification of this flow.  This determines how
+   * good behavior is treated.
+   */
+  enum flow_class classification;   // 3 bits
+
+  /* How long the flow has been compliant, in seconds */
+  int compliant;                    // 8 bits
 };
 
 #endif
