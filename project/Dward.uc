@@ -362,6 +362,104 @@ endmacroTableLookup#:
 
 
 
+#macro IPv4UnicastFwd()
+; #macro IPv4UnicastFwd()
+.local data_ptr interface_mask dbcast_table stats_addr
+    ; Get a pointer to the packet data.  We don't handle the offset 
+    ; correctly so the packet MUST be word aligned within the buffer.
+    .local data_offset
+        Buf_GetData(data_ptr, dl_buffer_handle)
+        DL_GetBufferOffset(data_offset)
+        alu[data_ptr, data_ptr, +, data_offset, >>3]
+        Debug_Assert(data_offset & 0x7 == 0)
+    .endlocal
+
+    ; Read the last 6 bytes of the ethernet header
+    ; and the first 26 bytes of the IP header.  This is because SDRAM reads
+    ; are of an 8 byte granularity.
+    xbuf_alloc($$ip_header, 8)
+    sdram[read, $$ip_header[0], data_ptr, 1, 4], sig_done
+    // BEGIN A CRITICAL SECTION ON SDRAM SIGNALS
+
+    ; Read in our control block values
+    _IPv4UnicastFwd_SetupControlBlockVals(interface_mask, dbcast_table, stats_addr)
+    _IPv4UnicastFwd_IncrementPacketCounter(stats_addr, IPV4_UCODESTATS_INCOMING_DGRAMS)
+
+    ctx_arb[sdram] ; wait for the read of the IP header
+    // END A CRITICAL SECTION ON SDRAM SIGNALS
+
+    ; Check the type of packet, if ARP, send to the core, if not IP, drop
+    .local type expected_type
+        xbuf_extract(type, $$ip_header, 4, 0, 2)
+        immed[expected_type, ETH_TYPE_IP]
+        alu[--, type, -, expected_type]
+        br=0[ip_packet#], guess_branch
+
+        ; .if (type == ETH_TYPE_ARP)
+        ;     br[exception#]
+        immed32(expected_type, ETH_TYPE_ARP)
+        alu[--, type, -, expected_type]
+        br=0[exception_arp#]
+
+        br[drop#]
+        ; .endif
+    .endlocal
+
+ip_packet#:
+    ; Validate the packet
+    _IPv4UnicastFwd_IPHeaderValidate(dl_next_block, dl_buffer_handle, $$ip_header, stats_addr)
+    br!=0[end#]
+
+    .local sip
+        xbuf_extract(sip, $$ip_header, 6, IP_SOURCE_ADDRESS)
+
+        _IPv4UnicastFwd_IPAddressValidate(dl_next_block, dl_buffer_handle, sip, stats_addr)
+        br!=0[end#]
+
+        _IPv4UnicastFwd_IPAddressPrefixValidate(dl_next_block, dl_buffer_handle, sip, dbcast_table, interface_mask, stats_addr)
+        br=0[end#]
+    .endlocal
+
+
+
+
+pass#:
+        ; We passed
+        immed32[dl_next_block, IPV4UNICASTFWD_PASS]
+        br[end#]
+
+drop#:
+    immed32[dl_next_block, IPV4UNICASTFWD_DROP]
+    br[end#]
+
+.local exception_code
+exception_arp#:
+    immed32[exception_code, IPV4UNICASTFWD_EXCEPTION_ARP]
+    br[set_exception_code#]
+
+exception#:
+    immed32[exception_code, IPV4UNICASTFWD_EXCEPTION_SLOW_PATH]
+    br[set_exception_code#]
+
+set_exception_code#:
+    immed32[dl_next_block, IX_EXCEPTION]
+    DL_SetExceptionCode(exception_code)
+.endlocal // exception_code
+
+end#:
+    xbuf_free[$$ip_header]
+
+.endlocal
+#endm
+
+
+
+
+
+
+
+
+
 
 #macro Counter()
 .local input_port exception_code stats_addr
@@ -380,3 +478,20 @@ endmacroTableLookup#:
 #endm
 
 #endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
