@@ -1,0 +1,23 @@
+10 March 2003	gkp
+
+These measurements represent the throughput of the ssystem in
+different instances.
+
+Collected these stats with 
+
+../../programs/iperf -s -u -i 2 -f b > outfilename
+
+on the server and something like
+
+../../programs/iperf -c 131.179.189.107 -u -l 64 -t 120 -i 3 \
+-b 20000000 -f m > outfile
+
+on the client.  The client changed according to the test, etc.
+
+the network looked like those in the notebooks.
+
+ixpDwardFwd is not used anymore because the linux fwd code is a
+bottleneck for small packet sizes, messing the results.
+
+
+
