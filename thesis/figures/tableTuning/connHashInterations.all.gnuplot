@@ -14,7 +14,7 @@ set key left top
 
 #set pointsize 2
 
-set terminal postscript eps "Times-Roman" 20
+set terminal postscript eps "Times-Roman" 24
 set output "connHashInterations.all.eps"
 #set pointsize 0.5
 

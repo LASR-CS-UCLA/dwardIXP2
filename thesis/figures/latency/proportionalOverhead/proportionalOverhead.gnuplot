@@ -5,7 +5,7 @@ set ylabel "Percent Overhead"
 #set xtics 1
 #set ytics 0.1
 
-set terminal postscript eps "Times-Roman" 20
+set terminal postscript eps "Times-Roman" 24
 set output "proportionalOverhead.eps"
 
 #set pointsize 0.5

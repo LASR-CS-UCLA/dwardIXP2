@@ -50,6 +50,18 @@
 
 \newcommand{\linux}{Linux}
 
+% figure formatting
+% all graphs and figs in the results section are 4.0 in 
+%  wide.  If using a program that allows one to specify the
+%  box dimensions (ie. xfig), make the fig 4 in wide and use
+%  10 pt fonts for the descriptions.  For gnuplot, which 
+%  doesn't let one specify this, tell the eps converter to
+%  use a 24 pt font.  Then tell latex to make these graphs
+%  4 in wide.  The font will be about 10 pt in the end.
+% Use the below to easily change the font widths.
+% be careful putting \textwidth into here....don't know when
+%  this will be evaluated.
+\newcommand{\graphWidth}{4.0in}
 
 \newcommand{\nchoosek}[2]{\left( \begin{array}{c}
 #1 \\

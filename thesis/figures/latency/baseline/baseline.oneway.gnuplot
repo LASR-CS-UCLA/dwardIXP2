@@ -7,7 +7,7 @@ set ylabel "Absolute Latency (usec)"
 
 set key bottom right
 
-set terminal postscript eps "Times-Roman" 20
+set terminal postscript eps "Times-Roman" 24
 set output "baseline.oneway.eps"
 
 #set pointsize 0.5

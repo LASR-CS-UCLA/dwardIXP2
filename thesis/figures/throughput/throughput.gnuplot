@@ -6,12 +6,14 @@
 
 #set title "Throughput"
 set key right bottom
+set ylabel "Throughput (10^6 bits / second)"
+set xlabel "Packet Size (Bytes)"
 #set xrange [-5:5]
 #set yrange [0:40] 
 
 #set pointsize 2
 
-set terminal postscript eps "Times-Roman" 20
+set terminal postscript eps "Times-Roman" 24
 set output "throughput.eps"
 
 #set pointsize 0.5

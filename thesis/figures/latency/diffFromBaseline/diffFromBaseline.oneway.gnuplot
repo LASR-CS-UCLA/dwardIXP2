@@ -5,7 +5,7 @@ set ylabel "Difference (usec)"
 #set xtics 1
 #set ytics 0.1
 
-set terminal postscript eps "Times-Roman" 20
+set terminal postscript eps "Times-Roman" 24
 set output "diffFromBaseline.oneway.eps"
 
 set key bottom right 
