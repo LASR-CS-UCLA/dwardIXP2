@@ -109,8 +109,10 @@
 
 // The size of the table in buckets.  This is not in bytes.  For reference, 
 //  each bucket is 8 bytes.  
+// NOTE:
+// if you change this, you must make sure that the patched variables are
+//  the same....
 #define FLOW_TABLE_NUMBER_OF_BUCKETS 1024
-
 
 
 // The size of each bucket in bytes
@@ -300,15 +302,19 @@ flowTableEntries_t * flowTableEntries;
 //  two
 // if change these by not using the preprocessor option, change the 
 // cleaning constants as well.
+// NOTE: if you change these, you normally don't have to change the
+//  patched variables.  these are at the end of the memory area.  If you 
+//  get really weird values (or a new version of the memory allocation
+//  stuff) you might have to change these.
 
-//#define CONN_TABLE_512K
+#define CONN_TABLE_512K
 //#define CONN_TABLE_256K
 //#define CONN_TABLE_128K
 //#define CONN_TABLE_64K
 //#define CONN_TABLE_32K
 //#define CONN_TABLE_16K
 //#define CONN_TABLE_8K
-#define CONN_TABLE_DISABLED
+//#define CONN_TABLE_DISABLED
 
 #ifdef CONN_TABLE_512K
 #define CONN_TABLE_SIZE 524288
@@ -424,8 +430,8 @@ connectionEntry_t * connectionEntries;
 #define DATA_STRUCTURE_CLEAN_PERIOD 233000000
 
 // How many entries we collect before we start cleaning the
-//  table.  Guess 95% for now
-#define FLOW_TABLE_CLEANING_THRESH 950
+//  table.  Guess 90% for now
+#define FLOW_TABLE_CLEANING_THRESH 920
 
 // At what level to stop cleaning.
 //  Currently 70% of max

@@ -5,7 +5,7 @@
 
 
 
-
+ 
  
 
 # 1 "/usr/local/armbe/lib/gcc-lib/armv4b-unknown-linux/2.95.2/../../../../armv4b-unknown-linux/include/stdlib.h" 1 3
@@ -19799,6 +19799,61 @@ flowTableEntries_t * flowTableEntries;
  
  
  
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+
+
+
+
+
 
 
 
@@ -19890,12 +19945,55 @@ connectionEntry_t * connectionEntries;
 
 
 
+
  
  
 
 
  
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
 
 
  
@@ -20014,9 +20112,16 @@ scratchStorageArea_t * scratchStorageArea;
  
  
 
- 
+
+
 
  
+ 
+
+
+
+
+
 
  
 
@@ -20776,37 +20881,7 @@ my_tick(ix_event *bev)
    
    
 
-
-
-  printf ("-----CONNECTIONS-------------------------\n");
-
-  for (i = 0; i < 524288 ; i++)
-    {
-
-      if ((connectionEntries[i].state != 0x0 ) &&
-	  (connectionEntries[i].state != 0x1 ))
-	{
-	  intIPtoDotIP (connectionEntries[i].peerIP, ipAddress);
-	  intIPtoDotIP (connectionEntries[i].localIP, ipAddress1);
-
-	   
-	  printf ("peerIP: %s  localIP: %s  peerPt: %hu  localPt: %hu"
-		  " state: 0x%x\n",
-		  ipAddress,
-		  ipAddress1,
-		  connectionEntries[i].peerPort,
-		  connectionEntries[i].localPort,
-		  connectionEntries[i].state);
-	  printf ("  sent: %u   recv: %u  time_hi: %u,  time_lo: %u     "
-		  "entryNum: %u\n",
-		  connectionEntries[i].packetsSent,
-		  connectionEntries[i].packetsRecv,
-		  connectionEntries[i].timeStamp_hi,
-		  connectionEntries[i].timeStamp_lo, i);
-
-	}  
-    }  
-
+# 631 "source/init.c"
 
 
   

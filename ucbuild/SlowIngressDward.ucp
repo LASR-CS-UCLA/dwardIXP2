@@ -43254,46 +43254,12 @@ l001_start#:
 
 
 
-		.local added
-.macro_ref 		immed32 (added, 0x2)
-.line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
-		.local immed32_temp
 
 
 
 
 
 
-
-
-
-
-		    immed[added, 0x2]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		.endlocal
-.end_macro_ref 		immed32
-.line 655 "F:\SRC\DWARD\PROJECT\Dward.uc"
-		alu[packetInfo, packetInfo, or, added]
-		.endlocal
-
-		br[FarEntry_noConnectionFound#]
 
 
 
@@ -43398,8 +43364,8 @@ l001_start#:
 		hash2_64[$hashVal0], sig_done
 .macro_ref 		waitForFBI ()
 .line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M357_wait#:
-			br_!signal[fbi, M357_wait#], guess_branch
+			M356_wait#:
+			br_!signal[fbi, M356_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforfbi
@@ -43419,7 +43385,7 @@ l001_start#:
 
 		;; first, mask the value to the needed number of bits
 		.local mask
-.macro_ref 		immed32(mask, 0x1fff)
+.macro_ref 		immed32(mask, 0x7ffff)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
@@ -43432,7 +43398,6 @@ l001_start#:
 
 
 
-		    immed[mask, 0x1fff]
 
 
 
@@ -43441,6 +43406,7 @@ l001_start#:
 
 
 
+		    immed[mask, (0xFFFF0000 | ( 0x7ffff >> 16)), <<16]
 
 
 
@@ -43522,7 +43488,7 @@ l001_start#:
 .end_macro_ref 		immed32
 .line 181 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
-		M354_searchLoop#:
+		M353_searchLoop#:
 
 
 
@@ -43576,8 +43542,8 @@ l001_start#:
 			sdram[read, $$entryState, startingLocation, relativeBucketAddress, 2], sig_done
 .macro_ref 			waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M361_wait#:
-				br_!signal[sdram, M361_wait#], guess_branch
+				M360_wait#:
+				br_!signal[sdram, M360_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
@@ -43644,7 +43610,7 @@ l001_start#:
 .line 215 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l042_end#: 
 
-				br[M354_addEntry#]
+				br[M353_addEntry#]
 			.endif
 .line 218 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l041_01#: 
@@ -43699,7 +43665,7 @@ l001_start#:
 					;; record that we found this entry
 					;;  Yes, this is overloaded like heck
 					alu[ localIPAddress, --, B, 0]
-					br[M354_foundValidEntry#]
+					br[M353_foundValidEntry#]
 				.endif
 .line 241 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l045_01#: 
@@ -43730,7 +43696,7 @@ l001_start#:
 				alu[--,freeBucketIndex,+,1]
 .line 256 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				br=0[l047_01#]
-					br[M354_addEntry#]
+					br[M353_addEntry#]
 				.endif
 .line 258 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l047_01#: 
@@ -43743,7 +43709,7 @@ l001_start#:
 				;; a bit of a stretch
 				alu[ localIPAddress, --, B, 0]
 
-				br[M354_endmacroTableLookup#]
+				br[M353_endmacroTableLookup#]
 			.endif
 .line 267 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l046_01#: 
@@ -43765,7 +43731,7 @@ l001_start#:
 
 			;; mask the value to the needed number of bits
 			.local mask
-.macro_ref 			immed32(mask, 0x1fff)
+.macro_ref 			immed32(mask, 0x7ffff)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
 
@@ -43778,7 +43744,6 @@ l001_start#:
 
 
 
-			    immed[mask, 0x1fff]
 
 
 
@@ -43787,6 +43752,7 @@ l001_start#:
 
 
 
+			    immed[mask, (0xFFFF0000 | ( 0x7ffff >> 16)), <<16]
 
 
 
@@ -43804,7 +43770,7 @@ l001_start#:
 			.endlocal
 
 
-			br[M354_searchLoop#]
+			br[M353_searchLoop#]
 
 
 
@@ -43820,7 +43786,7 @@ l001_start#:
 
 
 
-		M354_addEntry#:
+		M353_addEntry#:
 			;; at this point, freeBucketIndex has the index
 			;;  that we are going to use.  Since this could
 			;;  be different from the currTableIndex (and 
@@ -43896,8 +43862,8 @@ l001_start#:
 			csr[read, $currentTime_lo, cycle_cnt], sig_done
 .macro_ref 			waitForFBI ()
 .line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M365_wait#:
-				br_!signal[fbi, M365_wait#], guess_branch
+				M364_wait#:
+				br_!signal[fbi, M364_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforfbi
@@ -43947,8 +43913,8 @@ l001_start#:
 			sdram[write, $$entryState, startingLocation, relativeBucketAddress, 4], sig_done
 .macro_ref 			waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M367_wait#:
-				br_!signal[sdram, M367_wait#], guess_branch
+				M366_wait#:
+				br_!signal[sdram, M366_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
@@ -44042,13 +44008,13 @@ l001_start#:
 
 				alu[$lockVal, --, B, 0x1]
 
-			M369_tryAgain#:
+			M368_tryAgain#:
 
 				scratch[bit_wr, $lockVal, scrAddr, 8, test_and_set_bits], sig_done
 .macro_ref 				waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-					M371_wait#:
-					br_!signal[fbi, M371_wait#], guess_branch
+					M370_wait#:
+					br_!signal[fbi, M370_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -44059,7 +44025,7 @@ l001_start#:
 				alu[--,$lockVal,-,1]
 .line 272 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
 				br!=0[l048_01#]
-					br[M369_tryAgain#]
+					br[M368_tryAgain#]
 				.endif
 .line 274 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
 				l048_01#: 
@@ -44125,8 +44091,8 @@ l001_start#:
 				scratch[bit_wr, $lockVal, scrAddr, 8, clear_bits], sig_done
 .macro_ref 				waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-					M374_wait#:
-					br_!signal[fbi, M374_wait#], guess_branch
+					M373_wait#:
+					br_!signal[fbi, M373_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -44143,7 +44109,7 @@ l001_start#:
 
 			.endlocal
 
-		M354_foundValidEntry#:
+		M353_foundValidEntry#:
 
 			;; relative bucket address has the address that we 
 			;; need, which is added to the start of the flow
@@ -44192,7 +44158,7 @@ l001_start#:
 
 
 
-		M354_endmacroTableLookup#:
+		M353_endmacroTableLookup#:
 
 .end_macro_ref 		connlookup
 .line 669 "F:\SRC\DWARD\PROJECT\Dward.uc"
@@ -44436,8 +44402,8 @@ l001_start#:
 		sdram[read, $$packetsSent, connEntryAddress, 2, 2], sig_done
 .macro_ref 		waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M380_wait#:
-			br_!signal[sdram, M380_wait#], guess_branch
+			M379_wait#:
+			br_!signal[sdram, M379_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -44450,8 +44416,8 @@ l001_start#:
 		csr[read, $currentTime_lo, cycle_cnt], sig_done
 .macro_ref 		waitForFBI ()
 .line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M381_wait#:
-			br_!signal[fbi, M381_wait#], guess_branch
+			M380_wait#:
+			br_!signal[fbi, M380_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforfbi
@@ -44829,8 +44795,8 @@ l001_start#:
 		sdram[write, $$packetsSent, connEntryAddress, 2, 1], sig_done
 .macro_ref 		waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M388_wait#:
-			br_!signal[sdram, M388_wait#], guess_branch
+			M387_wait#:
+			br_!signal[sdram, M387_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -45460,8 +45426,8 @@ l001_start#:
 			sdram[read, $$stateField, connEntryAddress, 0, 1], sig_done
 .macro_ref 			waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M401_wait#:
-				br_!signal[sdram, M401_wait#], guess_branch
+				M400_wait#:
+				br_!signal[sdram, M400_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
@@ -45473,8 +45439,8 @@ l001_start#:
 			sdram[write, $$stateField, connEntryAddress, 0, 1], sig_done
 .macro_ref 			waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M402_wait#:
-				br_!signal[sdram, M402_wait#], guess_branch
+				M401_wait#:
+				br_!signal[sdram, M401_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
@@ -45555,8 +45521,8 @@ l001_start#:
 		sdram[write, $$packetsSent, connEntryAddress, 2, 2], sig_done
 .macro_ref 		waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M404_wait#:
-			br_!signal[sdram, M404_wait#], guess_branch
+			M403_wait#:
+			br_!signal[sdram, M403_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -45619,8 +45585,8 @@ l001_start#:
 		sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M405_wait#:
-			br_!signal[sdram, M405_wait#], guess_branch
+			M404_wait#:
+			br_!signal[sdram, M404_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -45637,8 +45603,8 @@ l001_start#:
 		csr[read, $currentTime_lo, cycle_cnt], sig_done
 .macro_ref 		waitForFBI ()
 .line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M406_wait#:
-			br_!signal[fbi, M406_wait#], guess_branch
+			M405_wait#:
+			br_!signal[fbi, M405_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforfbi
@@ -45779,8 +45745,8 @@ l001_start#:
 		sdram[write, $$timeToBeat_lo, chunkAddress, 12, 1], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M409_wait#:
-			br_!signal[sdram, M409_wait#], guess_branch
+			M408_wait#:
+			br_!signal[sdram, M408_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -45862,8 +45828,8 @@ l001_start#:
 		sdram[read, $$tgenRecPackets, chunkAddress, 0, 2], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M411_wait#:
-			br_!signal[sdram, M411_wait#], guess_branch
+			M410_wait#:
+			br_!signal[sdram, M410_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -45888,8 +45854,8 @@ l001_start#:
 		sdram[read, $$tcpRecPackets, chunkAddress, 2, 1], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M412_wait#:
-			br_!signal[sdram, M412_wait#], guess_branch
+			M411_wait#:
+			br_!signal[sdram, M411_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -45931,8 +45897,8 @@ l001_start#:
 		sdram[read, $$udpRecPackets, chunkAddress, 4, 2], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M413_wait#:
-			br_!signal[sdram, M413_wait#], guess_branch
+			M412_wait#:
+			br_!signal[sdram, M412_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -46006,8 +45972,8 @@ l001_start#:
 		sdram[read, $$icmpRecPackets, chunkAddress, 6, 1], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M415_wait#:
-			br_!signal[sdram, M415_wait#], guess_branch
+			M414_wait#:
+			br_!signal[sdram, M414_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -46634,7 +46600,7 @@ l001_start#:
 .line 32 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			br!=0[l080_01#]
 				alu[result, --, B, 0]
-				br[M426_endC#]
+				br[M425_endC#]
 			.endif
 .line 35 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l080_01#: 
@@ -46647,7 +46613,7 @@ l001_start#:
 .line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			br!=0[l081_01#]
 				alu[result, --, B,  rateLimit]
-				br[M426_endC#]
+				br[M425_endC#]
 			.endif
 .line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l081_01#: 
@@ -46710,7 +46676,7 @@ l001_start#:
 .line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l082_end#: 
 
-		M426_endC#:
+		M425_endC#:
 
 			alu[rateLimit, --, B, result]
 
@@ -46779,7 +46745,7 @@ l001_start#:
 .line 32 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			br!=0[l084_01#]
 				alu[result, --, B, 0]
-				br[M428_endC#]
+				br[M427_endC#]
 			.endif
 .line 35 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l084_01#: 
@@ -46792,7 +46758,7 @@ l001_start#:
 .line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			br!=0[l085_01#]
 				alu[result, --, B,  addens]
-				br[M428_endC#]
+				br[M427_endC#]
 			.endif
 .line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l085_01#: 
@@ -46855,7 +46821,7 @@ l001_start#:
 .line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l086_end#: 
 
-		M428_endC#:
+		M427_endC#:
 
 			alu[addens, --, B, result]
 
@@ -46895,7 +46861,7 @@ l001_start#:
 .line 32 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			br!=0[l088_01#]
 				alu[result, --, B, 0]
-				br[M429_endC#]
+				br[M428_endC#]
 			.endif
 .line 35 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l088_01#: 
@@ -46908,7 +46874,7 @@ l001_start#:
 .line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			br!=0[l089_01#]
 				alu[result, --, B,  addens]
-				br[M429_endC#]
+				br[M428_endC#]
 			.endif
 .line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l089_01#: 
@@ -46971,7 +46937,7 @@ l001_start#:
 .line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc"
 			l090_end#: 
 
-		M429_endC#:
+		M428_endC#:
 
 			alu[addens, --, B, result]
 
@@ -47064,8 +47030,8 @@ l001_start#:
 		sdram[write, $$tRateLimit, chunkAddress, 13, 1], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M431_wait#:
-			br_!signal[sdram, M431_wait#], guess_branch
+			M430_wait#:
+			br_!signal[sdram, M430_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -47384,8 +47350,8 @@ l001_start#:
 
 .macro_ref 				waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-					M440_wait#:
-					br_!signal[sdram, M440_wait#], guess_branch
+					M439_wait#:
+					br_!signal[sdram, M439_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforsdram
@@ -47421,8 +47387,8 @@ l001_start#:
 			sdram[read, $$received_from, chunkAddress, 0, 2], sig_done
 .macro_ref 			waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M441_wait#:
-				br_!signal[sdram, M441_wait#], guess_branch
+				M440_wait#:
+				br_!signal[sdram, M440_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
@@ -47437,8 +47403,8 @@ l001_start#:
 		 	sdram[read, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
 .macro_ref 			waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M442_wait#:
-				br_!signal[sdram, M442_wait#], guess_branch
+				M441_wait#:
+				br_!signal[sdram, M441_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
@@ -47459,8 +47425,8 @@ l001_start#:
 			sdram[read, $$p_conns, chunkAddress, connOffset, 1], sig_done
 .macro_ref 			waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M443_wait#:
-				br_!signal[sdram, M443_wait#], guess_branch
+				M442_wait#:
+				br_!signal[sdram, M442_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforsdram
@@ -47800,8 +47766,8 @@ l001_start#:
 		sdram[write, $$received_from, chunkAddress, 0, 2], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M449_wait#:
-			br_!signal[sdram, M449_wait#], guess_branch
+			M448_wait#:
+			br_!signal[sdram, M448_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -47809,8 +47775,8 @@ l001_start#:
 	 	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
 .macro_ref 		waitForSdram ()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-			M450_wait#:
-			br_!signal[sdram, M450_wait#], guess_branch
+			M449_wait#:
+			br_!signal[sdram, M449_wait#], guess_branch
 			nop
 			nop
 .end_macro_ref 		waitforsdram
@@ -47910,13 +47876,13 @@ l001_start#:
 
 				alu[$lockVal, --, B, 0x1]
 
-			M453_tryAgain#:
+			M452_tryAgain#:
 
 				scratch[bit_wr, $lockVal, scrAddr, 7, test_and_set_bits], sig_done
 .macro_ref 				waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-					M455_wait#:
-					br_!signal[fbi, M455_wait#], guess_branch
+					M454_wait#:
+					br_!signal[fbi, M454_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -47927,7 +47893,7 @@ l001_start#:
 				alu[--,$lockVal,-,1]
 .line 96 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
 				br!=0[l101_01#]
-					br[M453_tryAgain#]
+					br[M452_tryAgain#]
 				.endif
 .line 98 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
 				l101_01#: 
@@ -47946,8 +47912,8 @@ l001_start#:
 			scratch[read, $otherIP1, scrAddress, 5, 2], sig_done
 .macro_ref 			waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M456_wait#:
-				br_!signal[fbi, M456_wait#], guess_branch
+				M455_wait#:
+				br_!signal[fbi, M455_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforscratch
@@ -47975,8 +47941,8 @@ l001_start#:
 			scratch[write, $otherIP1, scrAddress, 5, 2], sig_done
 .macro_ref 			waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M457_wait#:
-				br_!signal[fbi, M457_wait#], guess_branch
+				M456_wait#:
+				br_!signal[fbi, M456_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforscratch
@@ -48029,8 +47995,8 @@ l001_start#:
 				scratch[bit_wr, $lockVal, scrAddr, 7, clear_bits], sig_done
 .macro_ref 				waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-					M460_wait#:
-					br_!signal[fbi, M460_wait#], guess_branch
+					M459_wait#:
+					br_!signal[fbi, M459_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -48196,13 +48162,13 @@ l001_start#:
 
 				alu[$lockVal, --, B, 0x1]
 
-			M463_tryAgain#:
+			M462_tryAgain#:
 
 				scratch[bit_wr, $lockVal, scrAddr, 7, test_and_set_bits], sig_done
 .macro_ref 				waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-					M465_wait#:
-					br_!signal[fbi, M465_wait#], guess_branch
+					M464_wait#:
+					br_!signal[fbi, M464_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -48213,7 +48179,7 @@ l001_start#:
 				alu[--,$lockVal,-,1]
 .line 96 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
 				br!=0[l104_01#]
-					br[M463_tryAgain#]
+					br[M462_tryAgain#]
 				.endif
 .line 98 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
 				l104_01#: 
@@ -48232,8 +48198,8 @@ l001_start#:
 			scratch[read, $otherIP1, scrAddress, 5, 2], sig_done
 .macro_ref 			waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M466_wait#:
-				br_!signal[fbi, M466_wait#], guess_branch
+				M465_wait#:
+				br_!signal[fbi, M465_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforscratch
@@ -48261,8 +48227,8 @@ l001_start#:
 			scratch[write, $otherIP1, scrAddress, 5, 2], sig_done
 .macro_ref 			waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-				M467_wait#:
-				br_!signal[fbi, M467_wait#], guess_branch
+				M466_wait#:
+				br_!signal[fbi, M466_wait#], guess_branch
 				nop
 				nop
 .end_macro_ref 			waitforscratch
@@ -48315,8 +48281,8 @@ l001_start#:
 				scratch[bit_wr, $lockVal, scrAddr, 7, clear_bits], sig_done
 .macro_ref 				waitForScratch()
 .line 53 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-					M470_wait#:
-					br_!signal[fbi, M470_wait#], guess_branch
+					M469_wait#:
+					br_!signal[fbi, M469_wait#], guess_branch
 					nop
 					nop
 .end_macro_ref 				waitforscratch
@@ -48885,7 +48851,7 @@ DL_MESink#:
 				br!=0[l110_01#]
 					immed[full, 1]
 					sram[unlock, --, meta, 2, 1], priority
-					br[M483_end#]
+					br[M482_end#]
 				.endif
 .line 606 "F:\SRC\microace\include\Buf_h.uc"
 				l110_01#: 
@@ -49039,13 +49005,13 @@ DL_MESink#:
 
 
 
-		    M483_end#:
+		    M482_end#:
 		    .endlocal
 .end_macro_ref 		buf_enqueue_slow
 .line 706 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		nop
 		nop
-		br[M479_done_enq#]
+		br[M478_done_enq#]
 	0x0201#:
 .macro_ref 		Buf_Enqueue_Fast[full, queue_grp, queue_num, dl_buffer_handle, dl_reg1]
 .line 495 "F:\SRC\microace\include\Buf_h.uc"
@@ -49079,7 +49045,7 @@ DL_MESink#:
 		        alu[addr, addr, -, $conscnt]
 
 		        alu[--, addr, -, tempa]
-		        br<0[M500_end#], defer [1], guess_branch
+		        br<0[M499_end#], defer [1], guess_branch
 		        immed[full, 0]
 		        immed[full, 1]
 
@@ -49089,11 +49055,11 @@ DL_MESink#:
 
 
 
-		    M500_end#:
+		    M499_end#:
 		    .endlocal
 .end_macro_ref 		    buf_queuefull
 .line 508 "F:\SRC\microace\include\Buf_h.uc"
-		    br!=byte[full, 0, 0, M498_full_end#], defer[2]
+		    br!=byte[full, 0, 0, M497_full_end#], defer[2]
 
 		    ; Calculate the address of ring meta data
 .macro_ref 		    immed32[meta, 0]
@@ -49324,9 +49290,9 @@ DL_MESink#:
 
 
 
-			br[M498_end#]
+			br[M497_end#]
 
-			M498_full_end#:
+			M497_full_end#:
 .macro_ref 			DL_WaitAndIncrSeqNum[ ]
 .line 878 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .macro_ref 			    DL_WaitForSeqNum[ ]
@@ -49368,13 +49334,13 @@ DL_MESink#:
 .end_macro_ref 			dl_waitandincrseqnum
 .line 544 "F:\SRC\microace\include\Buf_h.uc"
 
-			M498_end#:
+			M497_end#:
 			.endlocal
 .end_macro_ref 		buf_enqueue_fast
 .line 711 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
-	M479_done_enq#:
+	M478_done_enq#:
 		alu[--, full, -, 0]
-		br=0[M479_end#], guess_branch
+		br=0[M478_end#], guess_branch
 .macro_ref 		Buf_Dispose[dl_buffer_handle]
 .line 414 "F:\SRC\microace\include\Buf_h.uc"
 		; macro Buf_Dispose(_buf_handle)
@@ -49418,7 +49384,7 @@ DL_MESink#:
 		;.if (full != 0)
 		;	Buf_Dispose[dl_buffer_handle]
 		;.endif
-	M479_end#:
+	M478_end#:
 	.endlocal
 .end_macro_ref 	dl_mesink
 .line 130 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
@@ -49704,8 +49670,8 @@ alu[$hashVal3, --, B,  peerIP]
 hash2_64[$hashVal0], sig_done
 .macro_ref waitForFBI ()
 .line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-	M526_wait#:
-	br_!signal[fbi, M526_wait#], guess_branch
+	M525_wait#:
+	br_!signal[fbi, M525_wait#], guess_branch
 	nop
 	nop
 .end_macro_ref waitforfbi
@@ -49855,8 +49821,8 @@ alu[$hashVal3, --, B,  peerIP]
 hash2_64[$hashVal0], sig_done
 .macro_ref waitForFBI ()
 .line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
-	M531_wait#:
-	br_!signal[fbi, M531_wait#], guess_branch
+	M530_wait#:
+	br_!signal[fbi, M530_wait#], guess_branch
 	nop
 	nop
 .end_macro_ref waitforfbi

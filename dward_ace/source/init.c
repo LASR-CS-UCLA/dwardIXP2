@@ -4,7 +4,7 @@
 **      or disclosed except in accordance with the terms of that agreement.
 **              Copyright (C) 2000 Intel Corporation. All rights Reserved.
 */
-
+ 
 /*********************************************************************/
 
 #include <stdlib.h>

@@ -67,6 +67,11 @@
 // testing
 //br[testing#]
 
+
+#ifdef NO_DWARD
+	br[noDward#]
+#endif
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;;        General Control Loop
@@ -157,7 +162,7 @@
 
 	.local limit
 	immed32 (limit, FLOW_TABLE_CLEANING_THRESH)
-	.if ($numFlowEntries >= limit) || ($cleanEntries == 1)
+//	.if ($numFlowEntries >= limit) || ($cleanEntries == 1)
 
 		alu[limit, --, B, $numFlowEntries]
 
@@ -202,7 +207,7 @@
 
 		.endlocal // original
 
-	.endif
+//	.endif
 
 	.endlocal // limit
 	.endlocal // $numFlowEntries $cleanEntries
@@ -379,6 +384,8 @@ waitForScratch()
 
 
 #endif
+
+noDward#:
 
 	.while (1)
 		nop

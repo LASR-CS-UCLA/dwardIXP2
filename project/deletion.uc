@@ -70,9 +70,9 @@
 				immed32 (entryTime_lo, DELETE_TRANS_CONNS_TIME_LO)
 				immed32 (entryTime_hi, DELETE_TRANS_CONNS_TIME_HI)
 			.elif (state == CONN_ENTRY_BAD)
-				;; delete if older than DELETE_GOOD_CONNS_TIME
-				immed32 (entryTime_lo, DELETE_GOOD_CONNS_TIME_LO)
-				immed32 (entryTime_hi, DELETE_GOOD_CONNS_TIME_HI)
+				;; delete if older than DELETE_TRANS_CONNS_TIME
+				immed32 (entryTime_lo, DELETE_TRANS_CONNS_TIME_LO)
+				immed32 (entryTime_hi, DELETE_TRANS_CONNS_TIME_HI)
 			.elif (state == CONN_ENTRY_GOOD)
 				;; delete if older than DELETE_GOOD_CONNS_TIME
 				immed32 (entryTime_lo, DELETE_GOOD_CONNS_TIME_LO)
@@ -313,7 +313,10 @@ connLeaveIt#:
 	.local deletingThresh
 	immed32 (deletingThresh, FLOW_TABLE_STOP_CLEANING_THRESH)
 
-	.while (numOfEntries > deletingThresh)
+	.local pass
+	alu[pass, --, B, 0]
+
+	.while (numOfEntries > deletingThresh) || (pass == 0)
 
 	.local currentEntry
 	immed32 (currentEntry, 0)
@@ -326,7 +329,7 @@ connLeaveIt#:
 	.local upperLimit
 	immed32 (upperLimit, FLOW_ENTRIES_NUMBER_OF_ENTRIES)
 
-	.while (currentEntry < upperLimit) && (numOfEntries > deletingThresh)
+	.while (currentEntry < upperLimit) && ((numOfEntries > deletingThresh) || (pass == 0))
 
 		.local workingAddress
 
@@ -468,6 +471,10 @@ flowLeaveIt#:
 		
 	.endw // go through each entry
 
+	.if (pass == 0)
+		alu[pass, --, B, 1]
+	.endif
+
 	.endlocal // upperLimit
 //	.endlocal // entriesThresh
 	.endlocal // bucketAddress
@@ -494,6 +501,7 @@ flowLeaveIt#:
 	
 	.endw // numOfEntries < deletingThresh
 
+	.endlocal //pass
 	.endlocal // deletingThresh
 
 	.endlocal // age_hi ..
