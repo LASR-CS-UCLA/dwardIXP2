@@ -1,0 +1,5 @@
+#!/bin/tcsh
+
+foreach i ( `ls *.num` )
+stddev < $i > $i:r.stddev
+end

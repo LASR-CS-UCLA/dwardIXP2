@@ -1,0 +1,30 @@
+------------------------------------------------------------
+Client connecting to 131.179.187.106, UDP port 5001
+Sending 1288 byte datagrams
+UDP buffer size: 0.06 MByte (default)
+------------------------------------------------------------
+[  3] local 131.179.189.110 port 32958 connected with 131.179.187.106 port 5001
+[ ID] Interval       Transfer     Bandwidth
+[  3] -0.0- 3.0 sec  34.0 MBytes  95.2 Mbits/sec
+[  3]  3.0- 6.0 sec  34.0 MBytes  95.2 Mbits/sec
+[  3]  6.0- 9.0 sec  33.9 MBytes  94.7 Mbits/sec
+[  3]  9.0-12.0 sec  34.0 MBytes  95.0 Mbits/sec
+[  3] 12.0-15.0 sec  34.0 MBytes  95.2 Mbits/sec
+[  3] 15.0-18.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 18.0-21.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 21.0-24.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 24.0-27.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 27.0-30.0 sec  34.0 MBytes  95.2 Mbits/sec
+[  3] 30.0-33.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 33.0-36.0 sec  34.0 MBytes  95.2 Mbits/sec
+[  3] 36.0-39.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 39.0-42.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 42.0-45.0 sec  34.0 MBytes  95.2 Mbits/sec
+[  3] 45.0-48.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 48.0-51.0 sec  34.0 MBytes  95.2 Mbits/sec
+[  3] 51.0-54.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 54.0-57.0 sec  34.0 MBytes  95.1 Mbits/sec
+[  3] 57.0-60.0 sec  34.0 MBytes  95.1 Mbits/sec
+[ ID] Interval       Transfer     Bandwidth
+[  3]  0.0-60.0 sec   680 MBytes  95.1 Mbits/sec
+[  3] Sent 553823 datagrams

@@ -1,0 +1,10 @@
+number of numbers: 30
+sum of the squares: 240229.43501883
+sum of the numbers: 2673.8549
+average is: 89.1284966666667
+standard deviation is: 7.98491802719274
+standard error is: 1.45783990777437
+90% confidence interval: delta = 2.39814664828884  
+90%  actual = (86.7303500183778, 91.5266433149555)
+95% confidence interval: delta = 2.85736621923777  
+95%  actual = (86.2711304474289, 91.9858628859044)

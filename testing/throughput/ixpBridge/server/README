@@ -1,0 +1,2 @@
+took care of 64 byte problem with a manual tuning procedure.
+found that we topped out around 30 so took this number.

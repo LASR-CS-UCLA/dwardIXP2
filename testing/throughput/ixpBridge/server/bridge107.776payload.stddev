@@ -1,0 +1,10 @@
+number of numbers: 60
+sum of the squares: 455778.3438054
+sum of the numbers: 5223.9394
+average is: 87.0656566666666
+standard deviation is: 3.98461532548972
+standard error is: 0.514411626555484
+90% confidence interval: delta = 0.846207125683772  
+90%  actual = (86.2194495409829, 87.9118637923504)
+95% confidence interval: delta = 1.00824678804875  
+95%  actual = (86.0574098786179, 88.0739034547154)
