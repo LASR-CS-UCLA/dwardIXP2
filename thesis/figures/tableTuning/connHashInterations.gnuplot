@@ -8,7 +8,7 @@
 set xlabel "Packet Rate (Packets / second)"
 set ylabel "Collisions"
 
-set key top left
+set key top left Left reverse
 #set xrange [-5:5]
 #set yrange [0:40] 
 
@@ -29,10 +29,10 @@ set linestyle 37 lt 7 pt 12
 
 # use this for lines
 plot \
-"iterations.10.graphInput" using 1:3 title "10 Interation" with linespoints ls 34, \
-"iterations.20.graphInput" using 1:3 title "20 Interation" with linespoints ls 35, \
-"iterations.30.graphInput" using 1:3 title "30 Interation" with linespoints ls 36, \
-"iterations.50.graphInput" using 1:3 title "50 Interation" with linespoints ls 37
+"iterations.10.graphInput" using 1:3 title "10 Iterations" with linespoints ls 34, \
+"iterations.20.graphInput" using 1:3 title "20 Iterations" with linespoints ls 35, \
+"iterations.30.graphInput" using 1:3 title "30 Iterations" with linespoints ls 36, \
+"iterations.50.graphInput" using 1:3 title "50 Iterations" with linespoints ls 37
 
 #plot \
 #"iterations.1.graphInput" using 1:3:4 title "1 Interation" with yerrorbars pt 1, \

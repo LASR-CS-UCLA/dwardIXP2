@@ -5,23 +5,23 @@
 \chapter{Future Work}
 \label{chapterFutureWork}
 
-Future work on \idward{] follows two tracks.  The first involves
+Future work on \idward{} follows two tracks.  The first involves
 improvements to the protocol itself.  As seen in
-\ref{connectionStuff}, establishing new connections during an
+\ref{resultsNewConn}, establishing new connections during an
 attack is problematic and must be addressed.  Some other flow and
 connection classification methods have been proposed in
 \ref{otherdwardpaper} and these could also be implemented in
 \idward{}.
 
-From the implementation and performance standpoint, a system such
-as \idward{} can often be tested an optimized for a very long
-time.  The performance right now is quite good, though, so this
-probably would yield little overall improvement.  \idward{]
-does not cause a bottleneck for large numbers of packets and adds
-only a nominal amount of latency.  Furthermore, most of the
-latency is seen in the non \idward{} parts of the \ixp{} code.
-Even though optimizing \idward{} might not help much in the
-overall sense, doing so would teach vast amounts about how the
+From the implementation and performance standpoint, it is
+questionable whether any optimization will be beneficial and
+worth while.  Since the performance is currently quite good, this
+probably would yield little overall improvement.  \idward{} does
+not cause a bottleneck for large numbers of packets and adds only
+a nominal amount of latency.  Furthermore, most of the latency is
+seen in the non \idward{} parts of the \ixp{} code.  Even though
+optimizing \idward{} might not help much in the overall sense,
+doing so would teach vast amounts about how the
 \ixp{} behaves and the bottlenecks in the system.  This
 information would be very valuable to designers using the \ixp{}
 for other projects in the future.
@@ -33,13 +33,11 @@ possible but the literature does not give a good idea of what the
 tradeoffs are.  For instance, \idward{} does do a relatively
 large number memory accesses, and furthermore it does not swap out
 for any of these (see section \ref{synchronization}).  At first
-glance this would suggest that \idward{} should have terrible
+glance this would suggest that \idward{} should have poor
 performance, but the results suggest that it is quite good.  This
 suggests that the performance tradeoffs on the \ixp{} allow much
 more memory accesses then suggested.  Quantitatively determining
-this would allow designers to avoid unecessary optimizations and
-very hard to find synchronization flaws introduced from highly
-optimized code.
+this would allow designers to avoid unecessary optimizations.
 
 The next version of the \ixp1200{}, called the \ixpnew{},
 supports faster network interfaces along with more memory and
@@ -48,5 +46,7 @@ as much of a challenge as porting it from the linux version.
 It will still require understanding how Intel has changed the
 \ixp{} and how to eak the best performance out of the new
 hardware.  Using the results from this thesis, the designer
-should have a good idea of what much be optimized and what can be
+should have a good idea of what must be optimized and what can be
 ignored for good performance.
+
+

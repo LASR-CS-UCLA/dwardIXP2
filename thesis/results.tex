@@ -7,8 +7,6 @@
 \chapter{Testing and Results}
 \label{chapterResults}
 
-\fixme{do we pull all figure captions up?}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
 %%                        Introduction
@@ -58,8 +56,8 @@ make the number stastically meaningful.
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/latency/machineSetup.eps}
+\caption{Test Setup}
 \end{center} 
-\caption{Absolute \dward{} Latency}
 \label{figLatencyTestSetup}
 \end{figure}
 
@@ -85,8 +83,8 @@ everything included in the test except for the respective
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/latency/diffFromBaseline/diffFromBaseline.oneway.eps}
-\end{center} 
 \caption{Absolute \dward{} Latency}
+\end{center} 
 \label{figAbsoluteDwardLatency}
 \end{figure}
 
@@ -107,8 +105,8 @@ behavior.
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/latency/baseline/baseline.oneway.eps}
+\caption{\dward{} Latency Baselines}
 \end{center} 
-\caption{\dward{} Latency Testing Baselines}
 \label{figBaselineLatency}
 \end{figure}
 
@@ -129,8 +127,8 @@ times.
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/latency/proportionalOverhead/proportionalOverhead.eps}
-\end{center} 
 \caption{Proportional \dward{} Overhead}
+\end{center} 
 \label{figProportionalLatency}
 \end{figure}
 
@@ -173,8 +171,8 @@ headers.
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/throughput/throughput.eps}
-\end{center} 
 \caption{Data Throughput}
+\end{center} 
 \label{figThroughput}
 \end{figure}
 
@@ -280,16 +278,16 @@ so the code and tests appear to be working correctly.
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/tableTuning/connHashInterations.all.eps}
-\end{center} 
 \caption{Number of Collisions for a Given Number of Iterations}
+\end{center} 
 \label{figTableTuningAll}
 \end{figure}
 
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/tableTuning/connHashInterations.eps}
-\end{center} 
 \caption{Number of Collisions for a Given Number of Iterations}
+\end{center} 
 \label{figTableTuning}
 \end{figure}
 
@@ -382,8 +380,8 @@ table size does not matter for new connection establishment rates.
 \begin{figure}
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/connsResults/machineSetup.eps}
-\end{center} 
 \caption{Connection Establishment Test Setup}
+\end{center} 
 \label{figConnMachSetup}
 \end{figure}
 
@@ -427,8 +425,8 @@ packet sizes equal eliminates this bias.
 \begin{figure}[tb]
 \begin{center}
 \includegraphics[width=\graphWidth]{figures/connsResults/connEstRates.eps}
-\end{center} 
 \caption{Average Number of Successfully Established Connections per Second}
+\end{center} 
 \label{figConnEstRates}
 \end{figure}
 
