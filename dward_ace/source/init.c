@@ -538,49 +538,37 @@ my_tick(ix_event *bev)
 	{	  
 	  /* it is used */
 
-	  printf ( 
-		   "%2d            Recv pkts   Recv byts   Snt pkts "
-		   "    Snt byts   (IPhdr + proto)\n", i);
-	  printf ( "%s %12d %12d %12d %12d\n", 
+          printf ( 
+                   "%2d            Recv pkts   Recv byts   Snt pkts "
+                   "    Snt byts   (IPhdr + proto)\n", i);
+	  printf ( "%s %12d %12d %12d\n", 
 		   "General:",
 		   flowTableEntries[i].received_from,
 		   flowTableEntries[i].received_bytes,
 		   flowTableEntries[i].sent_to,
 		   flowTableEntries[i].sent_bytes);
-	  printf ( "%s %12d %12d %12d %12d\n", 
+          printf ( 
+		  "              Recv pkts   Recv byts   Conns ");
+	  printf ( "%s %12d %12d %12d\n", 
 		   "TCP:    ",
 		   flowTableEntries[i].TCP_received_from,
-		   flowTableEntries[i].TCP_received_bytes,
 		   flowTableEntries[i].TCP_sent_to,
-		   flowTableEntries[i].TCP_sent_bytes);
-	  printf ( "%s %12d %12d %12d %12d\n", 
+		   flowTableEntries[i].TCP_conns);
+	  printf ( "%s %12d %12d %12d\n", 
 		   "UDP:    ",
 		   flowTableEntries[i].UDP_received_from,
-		   flowTableEntries[i].UDP_received_bytes,
 		   flowTableEntries[i].UDP_sent_to,
-		   flowTableEntries[i].UDP_sent_bytes);
-	  printf ( "%s %12d %12d %12d %12d\n", 
+		   flowTableEntries[i].UDP_conns);
+	  printf ( "%s %12d %12d %12d\n", 
 		   "ICMP:   ",
 		   flowTableEntries[i].ICMP_received_from,
-		   flowTableEntries[i].ICMP_received_bytes,
 		   flowTableEntries[i].ICMP_sent_to,
-		   flowTableEntries[i].ICMP_sent_bytes);
-	  printf ( "%s %12d %12d %12d %12d\n", 
+		   flowTableEntries[i].ICMP_conns);
+	  printf ( "%s %12d %12d %12d\n", 
 		   "OTHER:  ",
 		   flowTableEntries[i].OTHER_received_from,
-		   flowTableEntries[i].OTHER_received_bytes,
 		   flowTableEntries[i].OTHER_sent_to,
-		   flowTableEntries[i].OTHER_sent_bytes);
-	  printf ( "%s\n",
-		   "        TCP_conns   UDP_conns   ICMP_conns "
-		   "  OTH_conns");
-	  printf ( "%s %12d %12d %12d %12d\n", 
-		   "        ",
-		   flowTableEntries[i].TCP_conns,
-		   flowTableEntries[i].UDP_conns,
-		   flowTableEntries[i].ICMP_conns,
 		   flowTableEntries[i].OTHER_conns);
-
 
 	  printf ( "time lo: %u time hi: %u  rateLimit: %u  class: 0x%x\n",
 		   flowTableEntries[i].timeToBeat_lo,

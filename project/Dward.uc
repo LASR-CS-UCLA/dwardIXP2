@@ -288,6 +288,8 @@ alu[outHashValue1, --, B, $hashValue1]
 //  anything starting with and continuing below the connections
 //  stuff
 // address is the quad word address at which to write the values
+//
+// don't zero the connection areas
 #macro zeroStats (address)
 
 	// allocate 8 bytes of registers to load zeros in memory.  I would 
@@ -307,10 +309,10 @@ alu[outHashValue1, --, B, $hashValue1]
 	//  we write 2 quad-words at a time
 	//  that translates into 8 calls
 	sdram[write, $$zero0, address, 0, 2], ordered
-	sdram[write, $$zero0, address, 2, 2], ordered
-	sdram[write, $$zero0, address, 4, 2], ordered
-	sdram[write, $$zero0, address, 6, 2], ordered
-	sdram[write, $$zero0, address, 8, 2], sig_done
+	sdram[write, $$zero0, address, 2, 1], ordered
+	sdram[write, $$zero0, address, 4, 1], ordered
+	sdram[write, $$zero0, address, 6, 1], ordered
+	sdram[write, $$zero0, address, 8, 1], sig_done
 
 	// since ordered, wait for the last to complete
 	waitForSdram ()
@@ -500,14 +502,15 @@ addEntry#:
 	.local $$zero0 $$zero1 $$zero2 $$zero3
 	.xfer_order $$zero0 $$zero1 $$zero2 $$zero3
 
-	immed32[$$zero0, 0]
-	immed32[$$zero1, 0]
-	immed32[$$zero2, 0]
-	immed32[$$zero3, 0]
-	// FIX ME: there has to be a cleaner way to do this
-
-	// initialize the connection counts to zero
-	sdram[write, $$zero0, chunkAddress1, 10, 2], sig_done
+	alu[$$zero0, --, B, 0]
+	alu[$$zero1, --, B, 0]
+	
+	;; initialize the connection counts for each protocol
+	;;  to zero
+	sdram[write, $$zero0, chunkAddress1, 3, 1], ordered		
+	sdram[write, $$zero0, chunkAddress1, 5, 1], ordered
+	sdram[write, $$zero0, chunkAddress1, 7, 1], ordered
+	sdram[write, $$zero0, chunkAddress1, 9, 1], sig_done
 	waitForSdram ()
 
 	// initialize the rate limiting stuff
@@ -518,8 +521,18 @@ addEntry#:
 	; Read current time
 	csr[read, $currentTime_lo, cycle_cnt], sig_done
 	waitForFBI ()
-	alu[$$zero0, --, B, $currentTime_lo]
-	alu[$$zero1, --, B, $currentTime_hi]
+
+	;; load the next time in the future to check this 
+	;;  this entry
+	.local period
+	immed32(period, RATE_LIMIT_RESOLUTION)
+	alu[$$zero0, $currentTime_lo, +, period]
+	alu[$$zero1, $currentTime_hi, +carry, 0]
+
+;;	alu[$$zero0, --, B, $currentTime_lo]
+;;	alu[$$zero1, --, B, $currentTime_hi]
+
+	.endlocal // period
 
 	.endlocal //$currentTime_lo ....
 
@@ -1439,8 +1452,8 @@ noConnectionFound#:
 
 	// we need to read the rate limiting information from
 	//  the entry
-	.local $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$flowClass
-	.xfer_order $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$flowClass
+	.local $$timeToBeat_lo $$timeToBeat_hi $$transRateLimit $$flowClass
+	.xfer_order $$timeToBeat_lo $$timeToBeat_hi $$transRateLimit $$flowClass
 
 	sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
 	waitForSdram ()
@@ -1449,8 +1462,8 @@ noConnectionFound#:
 	alu[flowClassification, --, B, $$flowClass]
 
 	// get the current time 
-	.local $currentTime_lo, $currentTime_hi
-	.xfer_order $currentTime_lo, $currentTime_hi
+	.local $currentTime_lo $currentTime_hi
+	.xfer_order $currentTime_lo $currentTime_hi
 
 	; Read current time
 	csr[read, $currentTime_lo, cycle_cnt], sig_done
@@ -1548,14 +1561,15 @@ reset#:
 
 	.endlocal //$$tgenRecPackets ....
 
-	;; TCP trans regs
-	.local $$tcpRecPackets $$tcpSentPackets
-	.xfer_order $$tcpRecPackets $$tcpSentPackets	
-	
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;;        check tcp
 	;;  calculate the ratio of sent / rec and figure
 	;; out if > 3
+
+	;; TCP trans regs
+	.local $$tcpRecPackets $$tcpSentPackets
+	.xfer_order $$tcpRecPackets $$tcpSentPackets	
+	
 	sdram[read, $$tcpRecPackets, chunkAddress, 2, 1], sig_done
 	waitForSdram ()
 	
@@ -1576,10 +1590,27 @@ reset#:
 
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;;     check udp
-	;;  FIX ME: do this at some point!
+	;;  See if we have too many connections and if
+	;;   the current connections are sending a good
+	;;   amount of packets
 
-;;	.elif (IPtype == IP_TYPE_UDP)
-;;		immed32[offsetToProtocolInfo, 4]
+	;; UPD trans regs
+	.local $$udpRecPackets $$udpSentPackets $$udpConns $$udpUnused
+	.xfer_order $$udpRecPackets $$udpSentPackets $$udpConns $$udpUnused
+	
+	sdram[read, $$udpRecPackets, chunkAddress, 4, 2], sig_done
+	waitForSdram ()
+	
+	.local t
+	alu[t, --, B, $$udpConns]
+
+	.if ($$udpConns > MAX_NUM_UDP_CONNS) && ($$udpSentPackets < t)
+		immed32 (currentBehavior, BEHAVING_ATTACK)
+	.endif
+
+	.endlocal // t
+
+	.endlocal // $$tcpRecPackets $$tcpSentPackets
 
 
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -1613,8 +1644,6 @@ reset#:
 
 
 	alu[droppedBytes, genSentBytes, -, rateLimit]
-
-//#ifdef UNDEF
 
 	.if (droppedBytes < 0)
 		alu[droppedBytes, --, B, 0]
@@ -1715,7 +1744,6 @@ reset#:
 
 	.endlocal // actualClass classMask
 
-//#endif
 
 .endlocal //currentBehavior
 
@@ -1794,8 +1822,6 @@ endOfStateHandling#:
 	;;
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-
-	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;;  Write new state and rate limit out to memory
 
 	.local $$tRateLimit $$tClass
@@ -1810,15 +1836,6 @@ endOfStateHandling#:
 	.endlocal //$tRateLimit $$tClass
 
 noreset#:
-
-
-
-
-;; put connection stuff here
-
-
-
-
 
 
 	;; figure out flow classification
@@ -1854,11 +1871,12 @@ noreset#:
 	.local $$received_from $$sent_to $$received_bytes $$sent_bytes
 	.xfer_order $$received_from $$sent_to $$received_bytes $$sent_bytes
 	
-	.local $$p_received_from $$p_sent_to 
-	.xfer_order $$p_received_from $$p_sent_to 
+	.local $$p_received_from $$p_sent_to $$p_conns $$p_unused
+	.xfer_order $$p_received_from $$p_sent_to $$p_conns $$p_unused
 
-	;; only have to read the value when we are not reseting them
-	;;  because a reset overwrites all of the old values anyhow
+	;; only have to read certain values, depending on whether
+	;;  we reset or not.  A reset will overwrite all of the stats,
+	;;  but not the connection stuff	
 	.if (resetStats == 0)
 		// read the high level flow information in the
 		//  first four 32 bits records for a total of 16 bytes
@@ -1871,17 +1889,21 @@ noreset#:
 		// read the protocol specific info.  the read is started at 
 		//  the correct offset for this protocol.  The code at this
 		//  this point can treat all protocols the same
-	 	sdram[read, $$p_received_from, chunkAddress, offsetToProtocolInfo, 1], sig_done
+	 	sdram[read, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
 		waitForSdram ()
 
 		// FIX ME: if we don't need both the going to coming info
 		//  for rate limiting then only read the parts of the packets
 		//  that we need.  Now we read more data then we need.
-	.endif	
+	.else
+		// read the connection info only.
+		.local connOffset
+		alu[connOffset, offsetToProtocolInfo, +, 1]
 
-	// at this point the flow data is loaded into the $$received_from
-	//  and $$p_received_from
-
+		sdram[read, $$p_conns, chunkAddress, connOffset, 1], sig_done
+		waitForSdram ()
+		.endlocal //connOffset
+	.endif
 
 
 	/////////////////////////////////////////////////////////
@@ -1889,6 +1911,18 @@ noreset#:
 	//           Update stats
 	//
 	/////////////////////////////////////////////////////////
+
+	;; if we added a new connection then update the appropiate
+	;;  protocol connection field
+	.local added
+	immed32 (added, PACKET_CONN_ADDED_MASK)
+	alu[added, added, and, packetInfo]
+
+	.if (added == PACKET_YES_ADDED_CONN)
+		alu[$$p_conns, $$p_conns, +, 1]
+	.endif
+	.endlocal //added
+
 
 	.local direction
 	immed32 (direction, PACKET_DIRECTION_MASK)
@@ -1972,7 +2006,7 @@ noreset#:
 	// write this data out to memory
 	sdram[write, $$received_from, chunkAddress, 0, 2], sig_done
 	waitForSdram ()
- 	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 1], sig_done
+ 	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
 	waitForSdram ()
 
 	.endlocal //$$p_received_from $$p_received_bytes ...

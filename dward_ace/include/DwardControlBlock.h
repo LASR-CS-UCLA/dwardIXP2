@@ -74,6 +74,10 @@
 #define CONN_INACTIVITY_RESET_TIME_HI 6
 #define CONN_INACTIVITY_RESET_TIME_LO 2190196224
 
+// For UDP flow classification
+//  The maximum number of udp connections allowed for a given
+//  flow.
+#define MAX_NUM_UDP_CONNS 100
 
 /***************************************************************************/
 /*                                                                         */
@@ -198,42 +202,41 @@ typedef struct _flow_table_entries
   /* byte info is currently not used!!!!!!!!!!! */
 
   /* Per protocol statistcs */
-  uint32_t TCP_received_from;
+  uint32_t TCP_received_from;	/* offset 2 */
   uint32_t TCP_sent_to;
-  uint32_t TCP_received_bytes;	/* not updated on ixp */
-  uint32_t TCP_sent_bytes;
-
-  uint32_t UDP_received_from;
-  uint32_t UDP_sent_to;
-  uint32_t UDP_received_bytes;	/* not updated on ixp */
-  uint32_t UDP_sent_bytes;
-
-  uint32_t ICMP_received_from;
-  uint32_t ICMP_sent_to;
-  uint32_t ICMP_received_bytes;	/* not updated on ixp */
-  uint32_t ICMP_sent_bytes;
-
-  uint32_t OTHER_received_from;
-  uint32_t OTHER_sent_to;
-  uint32_t OTHER_received_bytes; /* not updated on ixp */
-  uint32_t OTHER_sent_bytes;
-
-  /* number of connections per protocol */
   uint32_t TCP_conns;
+  uint32_t doubleWord7;
+
+  uint32_t UDP_received_from;	/* offset 4 */
+  uint32_t UDP_sent_to;
   uint32_t UDP_conns;
+  uint32_t doubleWord11;
+
+  uint32_t ICMP_received_from;	/* offset 6 */
+  uint32_t ICMP_sent_to;
   uint32_t ICMP_conns;
-  uint32_t OTHER_conns;
+  uint32_t doubleWord15;
+
+  uint32_t OTHER_received_from;	/* offset 8 */
+  uint32_t OTHER_sent_to;
+  uint32_t OTHER_conns; 
+  uint32_t doubleWord19;
+
+  uint32_t doubleWord20;	/* offset 10 */
+  uint32_t doubleWord21;
+  uint32_t doubleWord22;
+  uint32_t doubleWord23;
 
   /*
    * these will be for rate limiting
    */
-  uint32_t timeToBeat_lo;
+  uint32_t timeToBeat_lo;	/* offset 12 */
   uint32_t timeToBeat_hi;
   uint32_t rateLimit;
   uint32_t flowClassification;   // hi two bits for status,
                                  //  rest for timer
 
-  uint32_t doubleWord28;    
+  uint32_t doubleWord28;	/* offset 14 */
   uint32_t doubleWord29;
   uint32_t doubleWord30;
   uint32_t flowAddress;
