@@ -42,6 +42,24 @@ DL_Init[]
 EthernetIngress_Init[]
 Counter_Init[]
 
+#ifdef UNDEF
+
+.local threadID
+DL_GetThreadID [threadID]
+
+.if (threadID > 1)
+	nop
+	nop
+	.while (1)
+		ctx_arb[voluntary]
+	.endw
+//	ctx_arb[kill]
+	nop
+	nop
+.endif
+.endlocal
+
+#endif
 
 // for testing stuff only
 //br[testing#]
@@ -51,19 +69,8 @@ Counter_Init[]
 
 ; Run the dispatch loop
 .while(1)
-	;this macro is called at the beginning of the dispatch loop to poll the SA-to-ME ring
-	DL_SASource[ ]
-	.if (dl_buffer_handle == IX_BUFFER_NULL)
-		br[Main#]
-	; insert buffer at Count
-	.elif (dl_next_block == COUNT_TAG)
-		br[Count#]
-	.else
-		br[DL_Drop#]
-	.endif
+	ctx_arb[voluntary]
 
-Main#:
-	; ME (main) dispatch loop
 	EthernetIngress[ ]
 	.if (dl_buffer_handle == IX_BUFFER_NULL)
 		.continue
@@ -71,29 +78,15 @@ Main#:
 
 	.if (dl_next_block != 1)
 		br[DL_Drop#]
-	.else
-Count#:
-		Counter()
-
-		// don't know if this is needed but it can't
-		//  hurt :)
-		ctx_arb[voluntary]
-		.if (dl_next_block == IX_EXCEPTION)
-			.local ace_tag
-			immed32[ace_tag, COUNT_TAG]
-			DL_SetAceTag[ace_tag]
-			.endlocal
-			br[DL_SASink#]
-		.elif (dl_next_block == 1)
-			br[DL_MESink#]
-		.else
-			br[DL_Drop#]
-		.endif				
 	.endif
 
-DL_SASink#:
-	DL_SASink[ ]	;this macro is called whenever a microblock returns the value IX_EXCEPTION
-	.continue
+	Counter()
+
+	.if (dl_next_block == PASS_PACKET)
+		br[DL_MESink#]
+	.else
+		br[DL_Drop#]
+	.endif
 
 DL_MESink#:
 
@@ -106,14 +99,16 @@ DL_MESink#:
 	.elif (incomingPort == 1)
 		immed32[outputPort, 0]
 	.endif
-	
 
 	DL_SetOutputPort[outputPort]
+
+	// beats me, but the comments in the function say to
+	//  do this so I do it. :)
+	DL_SetQueueNum[outputPort]
+
 	.endlocal
 
-
 	DL_MESink[ ]	;this macro is called at the end of the dispatch loop to pass the packet onto the next microblock group
-	ingress_eop#:			; for simulation perf measurements
 	nop
 	.continue
 
@@ -146,20 +141,20 @@ DL_GetThreadID [threadID]
 .endif
 .endlocal
 
-.local indexOut errorCode val temp
+.local indexOut errorCode val temp3
 
 immed32[val, 0x0a010007]
 
 .while (1)
 
-	immed32 [temp, 3]
+	immed32 [temp3, 3]
 	tableLookup (indexOut, errorCode, val)
 
 	alu[val, val, - , 1]
 	
 .endw
 
-	tableLookup (indexOut, errorCode, val)
+		tableLookup (indexOut, errorCode, val)
 
 .endlocal //indexOut ...
 

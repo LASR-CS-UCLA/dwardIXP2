@@ -764,22 +764,22 @@ ip_packet#:
 		alu[$$received_from, $$received_from, +, 1]
 		alu[$$received_bytes, $$received_bytes, +, totalLength]
 		alu[$$p_received_from, $$p_received_from, +, 1]
-		alu[$$p_received_bytes, $$p_received_from, +, totalLength]
+		alu[$$p_received_bytes, $$p_received_bytes, +, totalLength]
 
 		alu[$$sent_to, $$sent_to, or, 0]
 		alu[$$sent_bytes, $$sent_bytes, or, 0]
 		alu[$$p_sent_to, $$p_sent_to, or, 0]
-		alu[$$p_sent_bytes, $$p_sent_to, or, 0]
+		alu[$$p_sent_bytes, $$p_sent_bytes, or, 0]
 	.else
 		alu[$$received_from, $$received_from, or, 0]
 		alu[$$received_bytes, $$received_bytes, or, 0]
 		alu[$$p_received_from, $$p_received_from, or, 0]
-		alu[$$p_received_bytes, $$p_received_from, or, 0]
+		alu[$$p_received_bytes, $$p_received_bytes, or, 0]
 
 		alu[$$sent_to, $$sent_to, +, 1]
 		alu[$$sent_bytes, $$sent_bytes, +, totalLength]
 		alu[$$p_sent_to, $$p_sent_to, +, 1]
-		alu[$$p_sent_bytes, $$p_sent_to, +, totalLength]
+		alu[$$p_sent_bytes, $$p_sent_bytes, +, totalLength]
 	.endif
 
 	// FIX ME: We really need to decide if the packet is 
@@ -849,10 +849,9 @@ end#:
 .local input_port exception_code stats_addr
 	DL_GetInputPort[input_port]
 	immed[dl_next_block, 1]
-	DL_SetQueueNum[input_port]
+//	DL_SetQueueNum[input_port]
 	immed32[stats_addr, _COUNT_STATS_BLOCK]
 	Count_IncrementPacketCounter[stats_addr]
-
 
 	dwardIt()
 
