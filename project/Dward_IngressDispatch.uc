@@ -23,7 +23,7 @@
 #define IX_EXCEPTION  		0
 
 ; Define variables that are global for the dispatch loop
-.local 	dl_reg1 dl_reg2 dl_reg3 dl_buffer_handle dl_next_block
+.local dl_reg1 dl_reg2 dl_reg3 dl_buffer_handle dl_next_block
 
 #include "DispatchLoop_h.uc"
 #include "DispatchLoopImportVars.h"
@@ -37,6 +37,8 @@
 ;#include "Simulator_Init_h.uc"
 ;SimulatorIngress_Init[]
 ;#endif SIMULATION
+
+
 
 ; Do initialization
 ;initialize the variables for the dispatch loop
@@ -76,7 +78,11 @@ nop
     br[FarEntry#]
 .segment 1
     FarEntry#:
+
     Counter()
+
+ 
+
     nop
     br[NearReturn#]
 
@@ -149,6 +155,14 @@ DL_GetThreadID [threadID]
 ///   testing stuff
 ////////////////////////////////////////////////////
 
+
+.local m1 m2 m3 m4 m5 m6 m7 m8
+
+//connLookup(m1, m2, m3, m4, m5, m6, m7, m8)
+
+.endlocal
+
+#ifdef UNDEF
 //testMath ()
 
 .local ad er pIP lIP pPt lPt keeper
@@ -202,7 +216,7 @@ connLookup(ad, er, pIP, lIP, pPt, lPt)
 
 .endlocal
 
-#ifdef UNDEF
+
 
 .local loc
 immed32(loc, _CONN_TABLE_LOCATION)

@@ -663,21 +663,18 @@ endmacroTableLookup#:
 	//   the structure to the flow specific info	
 	.local offsetToProtocolInfo
 
+	// address to the connection data entry
+	//  this is an absolute address in memory
+	.local connEntryAddress
 
-	.local sourceIP destIP
+	.local coreIPAddress localIPAddress
+
+	// the ip packet type field
+	.local IPtype
 
 	// a pointer (memory address) to the sdram memory area
 	//  for this flow
 	.local IndexToFlowInfo
-
-	// for the flow classification, we only work from core
-	//  side addresses.  Since the packet could have arrived
-	//  on either interface, we need to pull out the correct
-	//  core side address.
-	.local flowAddress
-
-	// the ip packet type field
-	.local IPtype
 
     ; Read the last 6 bytes of the ethernet header
     ; and the first 26 bytes of the IP header.  This is because SDRAM reads
@@ -748,10 +745,16 @@ ip_packet#:
 	//
 	////////////////////////////////////////////////////
 
+	// we care about core vs local, not source vs. destination
+	//  so we use these values as temps and load the correct 
+	//  ones below
+	.local sourceIP destIP
 
 	xbuf_extract(sourceIP, $$ip_header, 6, IP_SOURCE_ADDRESS_OFFSET, 4)
 	xbuf_extract(destIP, $$ip_header, 6, IP_DEST_ADDRESS_OFFSET, 4)
-	
+//	xbuf_extract(sourcePort, $$ip_header, 6, IP_SOURCE_PORT_OFFSET, 2)
+//	xbuf_extract(destPort, $$ip_header, 6, IP_DEST_PORT_OFFSET, 2)
+
 	// the total length of the packet is the header
 	//  length plus the payload length.  These are stored
 	//  as two different values in the ip header, so we 
@@ -766,25 +769,41 @@ ip_packet#:
 // 	alu_shf[totalLength, totalLength, +, headerLength, <<2]
 //	.endlocal //headerLength
 
-
-
 	// get the correct flow address to do the table lookup
     .if (packetDirection == PACKET_INBOUND)
-		alu[flowAddress, --, B, sourceIP]
+		alu[coreIPAddress, --, B, sourceIP]
+		alu[localIPAddress, --, B, destIP]
 	.else
-		alu[flowAddress, --, B, destIP]
+		alu[coreIPAddress, --, B, destIP]
+		alu[localIPAddress, --, B, sourceIP]
 	.endif
+
+	.endlocal //sourceIP destIP
 
 	xbuf_extract(IPtype, $$ip_header, 6, IP_TYPE_OFFSET, 1)
 
 	xbuf_free [$$ip_header]
 
 
+
+	// for ports, do something like this: 
+//	alu[ports, --, B, localPort]
+//	alu_shf[ports, ports, or, peerPort, <<16]
+	
+	// FIX ME : for now..........
+	alu[ports, --, B, 1]	
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;                      Flow Table Lookup
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
 	// whether we had an error on the lookup
 	.local errorCode
 
 	// Lookup this flow address
-	tableLookup(IndexToFlowInfo, errorCode, flowAddress)
+	tableLookup(IndexToFlowInfo, errorCode, coreIPAddress)
 
 	.if (errorCode != ERROR_OK)
 		// if we have an error on the lookup we want to
@@ -792,7 +811,7 @@ ip_packet#:
 		//  benefit of the doubt in this case.
 		br[pass#]
 	.endif
-	
+
 	.endlocal //errorCode
 
 	// now, we have the index of the entry in the flow 
@@ -802,22 +821,52 @@ ip_packet#:
 	immed32[chunkAddress, _FLOW_TABLE_ENTRIES_LOCATION]
 	alu_shf[chunkAddress, chunkAddress, +, IndexToFlowInfo, <<4]
 
+	.endlocal // IndexToFlowInfo
+
+	// we need to translate the ip type into the values
+	//  stored in the connection fields, so we can do
+	//  this right here.  At this point, we are going to
+	//  permanently mess up IPtype.  DON'T RELY ON IPTYPE
+	//  AFTER THIS POINT!!!!!!!!
 
 	.if (IPtype == IP_TYPE_TCP)
 		immed32[offsetToProtocolInfo, 2]
+		immed32 (IPtype, CONN_TYPE_TCP)		
 	.elif (IPtype == IP_TYPE_UDP)
 		immed32[offsetToProtocolInfo, 4]
+		immed32 (IPtype, CONN_TYPE_UDP)
 	.elif (IPtype == IP_TYPE_ICMP)
 		immed32[offsetToProtocolInfo, 6]
+		immed32 (IPtype, CONN_TYPE_ICMP)
 	.else
 		immed32[offsetToProtocolInfo, 8]
+		immed32 (IPtype, CONN_TYPE_OTHER)
 	.endif
 
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;                  Connection Table Lookup
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	.local errorCode
+
+	;; this is tricky!  Because of a lack of registers we are
+	;;  overloading like heck.  ports has the value of the state
+	;;  field from the packet
+	connLookup(connEntryAddress, errorCode, coreIPAddress, localIPAddress, ports, IPtype)
+
+;; compare ports to ip type to make sure that we have the correct protocol
+;;  yeah, it is messed :)
+
+finish this up......!!!!!!!!
+
+figure out the port numbers.....
+
+
+	.endlocal // errorCode
+	
 	.endlocal // IPtype
-
-	.endlocal // flowAddress
-
-	.endlocal // IndexToFlowInfo
 
 	.endlocal //sourceIP destIP
 
@@ -1221,6 +1270,16 @@ noreset#:
 	//  don't, 2 if we don't know yet
 	.local dropPacket
 
+
+
+
+;; put connection stuff here
+
+
+
+
+
+
 	;; figure out flow classification
 	.local actualClass classMask
 	immed32(classMask, 0xc0000000)
@@ -1372,6 +1431,8 @@ noreset#:
 
 	.endlocal // rateLimit flowClassification
 
+	.endlocal // connEntryAddress
+
 	.endlocal // offsetToProtocolInfo
 
 	.endlocal // chunkAddress
@@ -1411,9 +1472,9 @@ end#:
 	immed32[stats_addr, _COUNT_STATS_BLOCK]
 	Count_IncrementPacketCounter[stats_addr]
 
-	dwardIt()
-
 .endlocal
+
+	dwardIt()
 #endm
 
 #endif

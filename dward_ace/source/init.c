@@ -609,7 +609,7 @@ my_tick(ix_event *bev)
 	{
 	  /* it is a valid entry */
 	  printf ("peerIP: %u  localIP: %u  peerPt: %hu  localPt: %hu"
-		  " state: %u\n",
+		  " state: %x\n",
 		  connectionEntries[i].peerIP,
 		  connectionEntries[i].localIP,
 		  connectionEntries[i].peerPort,

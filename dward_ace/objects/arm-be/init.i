@@ -19794,13 +19794,14 @@ flowTableEntries_t * flowTableEntries;
 typedef struct _connectionEntry_t
 {
    
-  uint32_t peerIP;		 
-  uint32_t localIP;
-  uint16_t peerPort;		 
-  uint16_t localPort;
+
+  uint32_t state;		 
 
    
-  uint32_t state;
+  uint32_t peerIP;		
+  uint32_t localIP;		 
+  uint16_t peerPort;		
+  uint16_t localPort;
 
    
   uint32_t packetsSent;		 
@@ -19814,6 +19815,13 @@ typedef struct _connectionEntry_t
 
  
 connectionEntry_t * connectionEntries;
+
+
+
+ 
+
+
+
 
 
 
@@ -20627,7 +20635,7 @@ my_tick(ix_event *bev)
 	{
 	   
 	  printf ("peerIP: %u  localIP: %u  peerPt: %hu  localPt: %hu"
-		  " state: %u\n",
+		  " state: %x\n",
 		  connectionEntries[i].peerIP,
 		  connectionEntries[i].localIP,
 		  connectionEntries[i].peerPort,

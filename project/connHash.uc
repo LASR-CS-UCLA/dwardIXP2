@@ -112,12 +112,21 @@ alu[outResult2, --, B, $hashVal3]
 //            ERROR_NOT_FOUND if we didn't find the entry
 //  peerIP:   core ip address
 //  localIP:  subnet ip address
-//  peerPort: core host port
-//  localPort: subnet host port
-#macro connLookup(memAddress, outError, peerIP, localIP, peerPort, localPort)
+//  ports:    INPUT:
+//            the ports as follows (localPort | (peerPort << 16))
+//            in other words, localPort is the low 16 bits,
+//            peerPort is the high 16 bits.  big endian arch, 
+//            so localPort should be least significant
+//            because if comes afterward in the data structure
+//            OUPTPUT:
+//            The value of the state field
+//  ipType:   used only for adding entries  One of the 
+//            CONN_TYPE_* defines
+#macro connLookup(memAddress, outError, peerIP, localIP, ports, ipType)
 
 // assume this will succeed until proven otherwise
 alu[outError, --, B, ERROR_OK]
+
 
 // we need to calculate the relative address from
 //  the start of the table.  Each bucket is 8 bytes
@@ -143,22 +152,13 @@ alu[outError, --, B, ERROR_OK]
 .local freeBucketIndex
 immed32(freeBucketIndex, 0xffffffff)
 
+
 // hash1Value is the first hashed value of the address
 // hash2Value is the second hashed value of the address
 //   and is different from the hash1Value
 .local hash1Value hash2Value
 
-// the ports combined together
-// place the peerPort in the lower 16 bits and the 
-//  localPort in the upper 16 bits
-// big endian arch, so localPort should be least significant
-//  because if comes afterward in the data structure
-.local ports
-alu[ports, --, B, localPort]
-alu_shf[ports, ports, or, peerPort, <<16]
-
 Hash96Bits (hash1Value, hash2Value, peerIP, localIP, ports)
-.endlocal //ports
 
 ;; reduce the hash to fit the table size
 
@@ -178,6 +178,7 @@ trimIfNeeded (hash2Value)
 
 // load the first hash value as the first place to look
 alu[currTableIndex, --, B, hash1Value]
+
 
 // keep track of the number of collisions that we have 
 //  encountered.  If this number increases about a certain
@@ -206,7 +207,12 @@ searchLoop#:
 	waitForSdram()
 	.endlocal //startingLocation
 
-	.if ($$entryState == CONN_ENTRY_EMPTY)
+	.local cstate 	//state of the connection (not entire field)
+	// grab only the bits that we want
+	immed32 (cstate, CONN_ENTRY_MASK)
+	alu[cstate, cstate, and, $$entryState]
+
+	.if (cstate == CONN_ENTRY_EMPTY)
 		// we didn't find the entry so we can add it
 
 		// if we don't already have a free bucket picked out
@@ -217,22 +223,25 @@ searchLoop#:
 
 		br[addEntry#]
 	.endif
-	
-	.if ($$entryState == CONN_ENTRY_DELETED)
+
+	.if (cstate == CONN_ENTRY_DELETED)
 		;; save this bucket as free
 		alu[freeBucketIndex, --, B, currTableIndex]
 	.else
 		;; figure out if this is the entry to we are looking for
-		.local ports
-		alu[ports, --, B, localPort]
-		alu_shf[ports, ports, or, peerPort, <<16]
 
 		.if ($$entryPeerIP == peerIP) && ($$entryLocalIP == localIP) && ($$entryPorts == ports)
 			;; we have found it
+
+			;; record this for sending out
+			alu[ports, --, B, $$entryState]
+
 			br[foundValidEntry#]
 		.endif
-		.endlocal //ports
+
 	.endif
+
+	.endlocal //state
 
 	;; haven't found it, so keep looking
 	
@@ -265,11 +274,14 @@ searchLoop#:
 // FIX ME: add debugging code to record if we have hit the max
 // number of trials.  put this in scratch.
 
+
+
 .endlocal //$$entryState
 
 .endlocal // numberOfTrials
 
 .endlocal //hash1Value hash2Value
+
 
 // add an entry into the table
 addEntry#:
@@ -282,19 +294,28 @@ addEntry#:
 	;; convert the index into an address
 	alu_shf[relativeBucketAddress, --, B, freeBucketIndex, <<2]
 
+	.endlocal // freeBucketIndex
+	.endlocal // currTableIndex
+
+
+
 	.local $$entryState $$entryPeerIP $$entryLocalIP $$entryPorts $$packetsSent $$packetsRecv $$timeStamp_hi $$timeStamp_lo
 	.xfer_order $$entryState $$entryPeerIP $$entryLocalIP $$entryPorts $$packetsSent $$packetsRecv $$timeStamp_hi $$timeStamp_lo
 
-	;; start the connection out as an unknown at this point
-	immed32 ($$entryState, CONN_ENTRY_UNKNOWN)
 	alu[$$entryPeerIP, --, B, peerIP]
 	alu[$$entryLocalIP, --, B, localIP]
-
-	.local ports
-	alu[ports, --, B, localPort]
-	alu_shf[ports, ports, or, peerPort, <<16]
 	alu[$$entryPorts, --, B, ports]
-	.endlocal //ports
+
+	;; start the connection out as an unknown at this point
+	;;  load the correct CONN_TYPE_*
+	;; full field is CONN_ENTRY_UNKNOWN | ipType
+	.local st
+	immed32 (st, CONN_ENTRY_UNKNOWN)
+	alu[$$entryState, st, or, ipType]
+	
+	// save this value for output as well
+	alu[ports, st, or, ipType]		
+	.endlocal // st
 
 	alu[$$packetsSent, --, B, 0]
 	alu[$$packetsRecv, --, B, 0]
@@ -319,7 +340,8 @@ addEntry#:
 	.endlocal //startingLocation
 
 	.endlocal //$$entryState ....
-		
+
+
 foundValidEntry#:
 
 	;; relative bucket address has the address that we 
@@ -331,9 +353,9 @@ foundValidEntry#:
 	alu[memAddress, startingLocation, +, relativeBucketAddress]
 	.endlocal //startingLocation
 
-.endlocal // freeBucketIndex
-.endlocal // currTableIndex
 .endlocal // relativeBucketAddress
+
+
 
 endmacroTableLookup#:
 

@@ -318,12 +318,22 @@ connectionEntry_t * connectionEntries;
 
 #endif
 
-// the state value in the conn entries can have the following values
-#define CONN_ENTRY_EMPTY 0
-#define CONN_ENTRY_DELETED 1
-#define CONN_ENTRY_GOOD 2
-#define CONN_ENTRY_BAD 3
-#define CONN_ENTRY_UNKNOWN 4
+// the state part of the state field in the conn entries 
+//  can have the following values
+#define CONN_ENTRY_MASK 0xf
+#define CONN_ENTRY_EMPTY 0x0
+#define CONN_ENTRY_DELETED 0x1
+#define CONN_ENTRY_GOOD 0x2
+#define CONN_ENTRY_BAD 0x3
+#define CONN_ENTRY_UNKNOWN 0x4
+
+// the ip type part of the state field in the conn entries
+//  can have the following values
+#define CONN_TYPE_MASK 0xf0000
+#define CONN_TYPE_TCP 0x10000
+#define CONN_TYPE_UDP 0x20000
+#define CONN_TYPE_ICMP 0x30000
+#define CONN_TYPE_OTHER 0x40000
 
 /***************************************************************************/
 /*                                                                         */
@@ -369,6 +379,7 @@ scratchStorageArea_t * scratchStorageArea;
 #define ERROR_OK 0
 #define ERROR_NOT_FOUND 1
 #define ERROR_FULL 2
+#define ERROR_WRONG_TYPE 3
 
 //////////////////////////////////////////////////////////////////////////////
 
