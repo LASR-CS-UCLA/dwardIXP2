@@ -1,0 +1,12 @@
+# latency measurements for the no dward case
+# col 5 and 6 are normalized against the common case
+# these are the percentage increase
+
+# size, nodw    dwIxp   dwLinux dwIXPN  dwLinN	diffIXP	diffL         
+56      224     256     243     14.2	8.4	32	19
+248     372     404     390     8.6	4.8	32	18
+504     566     601     589     6.1	4.0	35	23
+768     767     803     794     4.7	3.5	36	27
+1016    959     991     979     3.3	2.1	32	20
+1280    1161    1196    1192	3.0	2.6	35	31
+1458    1299    1334    1320	2.7	1.6	35	21
