@@ -131,7 +131,7 @@ nop
 
 
 
-#ifdef UNDEF
+
 
 testing#:
 
@@ -154,6 +154,32 @@ DL_GetThreadID [threadID]
 ////////////////////////////////////////////////////
 ///   testing stuff
 ////////////////////////////////////////////////////
+
+
+.local outResult1 outResult2 peerIP localIP ports
+
+immed32 (peerIP, 0x83b3bb6e)
+immed32 (localIP, 0x83b3bb6b)
+immed32 (ports, 0x001682b5)
+
+Hash96Bits(outResult1, outResult2, peerIP, localIP, ports)
+
+nop
+nop
+nop
+
+immed32 (peerIP, 0x83b3bb6e)
+immed32 (localIP, 0x83b3bb6b)
+immed32 (ports, 0x0)
+
+Hash96Bits(outResult1, outResult2, peerIP, localIP, ports)
+
+nop
+nop
+
+.endlocal
+
+#ifdef UNDEF
 
 
 // test locking stuff

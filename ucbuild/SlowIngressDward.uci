@@ -235,8 +235,16 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	$l0404!prod =           12
 	$l0405!conscnt =        11
 	$l0405!prodcnt =        10
+	$l0419!hashval0 =       10
+	$l0419!hashval1 =       11
+	$l0419!hashval2 =       12
+	$l0419!hashval3 =       13
+	$l0423!hashval0 =       10
+	$l0423!hashval1 =       11
+	$l0423!hashval2 =       12
+	$l0423!hashval3 =       13
 	data_ptr =              05
-	dl_reg4 =               09
+	dl_reg4 =               08
 	l0000!dl_buffer_handle = 0A
 	l0000!dl_reg1 =         06
 	l0000!dl_reg2 =         0B
@@ -250,7 +258,7 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	l0052!jump_val =        00
 	l0053!meta_ptr =        00
 	l0061!rfifo_qwd_addr =  00
-	l0063!eth_type =        08
+	l0063!eth_type =        09
 	l0063!rfifo_qwd_addr =  0D
 	l0070!__immed_big_const = 00
 	l0074!cur_port =        00
@@ -272,12 +280,12 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	l0119!localipaddress =  0E
 	l0120!iptype =          01
 	l0123!expected_type =   03
-	l0124!validpacket =     08
+	l0124!validpacket =     09
 	l0125!headerlen =       03
 	l0126!ip_vers_len =     04
 	l0130!accum =           03
 	l0134!destip =          04
-	l0134!sourceip =        08
+	l0134!sourceip =        09
 	l0135!tosfield =        03
 	l0139!headerlength =    03
 	l0143!remainder =       04
@@ -286,7 +294,7 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	l0153!scraddr =         04
 	l0156!scraddr =         04
 	l0160!relativebucketaddress = 04
-	l0161!flowtableindex =  08
+	l0161!flowtableindex =  09
 	l0166!hash =            03
 	l0174!bucketstatusbits = 03
 	l0176!temp =            03
@@ -298,16 +306,16 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	l0208!mask =            03
 	l0220!relativebucketaddress = 03
 	l0221!currtableindex =  04
-	l0226!mask =            08
-	l0228!numberoftrials =  08
+	l0226!mask =            09
+	l0228!numberoftrials =  09
 	l0244!startinglocation = 04
-	l0246!scraddr =         08
-	l0249!scraddr =         08
+	l0246!scraddr =         09
+	l0249!scraddr =         09
 	l0257!scraddr =         03
 	l0263!expiredhi =       01
 	l0263!expiredlo =       03
 	l0264!addenshi =        04
-	l0264!addenslo =        08
+	l0264!addenslo =        09
 	l0267!addenslo =        04
 	l0280!rightside =       01
 	l0286!rightside =       01
@@ -315,28 +323,28 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	l0292!type =            01
 	l0298!flowclassification = 04
 	l0298!ratelimit =       01
-	l0303!time_hi =         08
+	l0303!time_hi =         09
 	l0304!mask =            03
 	l0306!period =          03
 	l0309!droppedbytes =    03
 	l0310!currentbehavior = 0E
-	l0314!rightside =       08
-	l0316!t =               08
-	l0319!rightside =       08
-	l0325!timetobeat =      08
-	l0334!a =               08
+	l0314!rightside =       09
+	l0316!t =               09
+	l0319!rightside =       09
+	l0325!timetobeat =      09
+	l0334!a =               09
 	l0334!reducingvalue =   0E
-	l0337!a =               08
+	l0337!a =               09
 	l0337!reducingvalue =   0E
-	l0339!a =               08
+	l0339!a =               09
 	l0339!reducingvalue =   0E
 	l0343!actualclass =     03
 	l0365!scraddress =      03
-	l0368!scraddr =         08
-	l0371!scraddr =         08
+	l0368!scraddr =         09
+	l0371!scraddr =         09
 	l0376!scraddress =      03
-	l0379!scraddr =         08
-	l0382!scraddr =         08
+	l0379!scraddr =         09
+	l0382!scraddr =         09
 	l0386!scraddr =         00
 	l0389!scraddr =         00
 	l0391!incomingport =    00
@@ -344,7 +352,7 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	l0395!prod =            03
 	l0395!ring_handle =     01
 	l0397!census =          04
-	l0398!prod_idx =        08
+	l0398!prod_idx =        09
 	l0401!temp =            04
 	l0404!prod =            03
 	l0404!ring_handle =     01
@@ -352,6 +360,11 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	l0409!temp =            04
 	l0412!meta_ptr =        01
 	l0413!meta_ptr =        00
+	l0415!localip =         00
+	l0415!outresult1 =      01
+	l0415!outresult2 =      03
+	l0415!peerip =          04
+	l0415!ports =           06
 	ports =                 02
 	state =                 07
 	status =                0F
@@ -485,8 +498,16 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0404!prod =           92
 	$l0405!conscnt =        91
 	$l0405!prodcnt =        90
+	$l0419!hashval0 =       90
+	$l0419!hashval1 =       91
+	$l0419!hashval2 =       92
+	$l0419!hashval3 =       93
+	$l0423!hashval0 =       90
+	$l0423!hashval1 =       91
+	$l0423!hashval2 =       92
+	$l0423!hashval3 =       93
 	data_ptr =              85
-	dl_reg4 =               89
+	dl_reg4 =               88
 	l0000!dl_buffer_handle = 8A
 	l0000!dl_reg1 =         86
 	l0000!dl_reg2 =         8B
@@ -500,7 +521,7 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0052!jump_val =        80
 	l0053!meta_ptr =        80
 	l0061!rfifo_qwd_addr =  80
-	l0063!eth_type =        88
+	l0063!eth_type =        89
 	l0063!rfifo_qwd_addr =  8D
 	l0070!__immed_big_const = 80
 	l0074!cur_port =        80
@@ -522,12 +543,12 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0119!localipaddress =  8E
 	l0120!iptype =          81
 	l0123!expected_type =   83
-	l0124!validpacket =     88
+	l0124!validpacket =     89
 	l0125!headerlen =       83
 	l0126!ip_vers_len =     84
 	l0130!accum =           83
 	l0134!destip =          84
-	l0134!sourceip =        88
+	l0134!sourceip =        89
 	l0135!tosfield =        83
 	l0139!headerlength =    83
 	l0143!remainder =       84
@@ -536,7 +557,7 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0153!scraddr =         84
 	l0156!scraddr =         84
 	l0160!relativebucketaddress = 84
-	l0161!flowtableindex =  88
+	l0161!flowtableindex =  89
 	l0166!hash =            83
 	l0174!bucketstatusbits = 83
 	l0176!temp =            83
@@ -548,16 +569,16 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0208!mask =            83
 	l0220!relativebucketaddress = 83
 	l0221!currtableindex =  84
-	l0226!mask =            88
-	l0228!numberoftrials =  88
+	l0226!mask =            89
+	l0228!numberoftrials =  89
 	l0244!startinglocation = 84
-	l0246!scraddr =         88
-	l0249!scraddr =         88
+	l0246!scraddr =         89
+	l0249!scraddr =         89
 	l0257!scraddr =         83
 	l0263!expiredhi =       81
 	l0263!expiredlo =       83
 	l0264!addenshi =        84
-	l0264!addenslo =        88
+	l0264!addenslo =        89
 	l0267!addenslo =        84
 	l0280!rightside =       81
 	l0286!rightside =       81
@@ -565,28 +586,28 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0292!type =            81
 	l0298!flowclassification = 84
 	l0298!ratelimit =       81
-	l0303!time_hi =         88
+	l0303!time_hi =         89
 	l0304!mask =            83
 	l0306!period =          83
 	l0309!droppedbytes =    83
 	l0310!currentbehavior = 8E
-	l0314!rightside =       88
-	l0316!t =               88
-	l0319!rightside =       88
-	l0325!timetobeat =      88
-	l0334!a =               88
+	l0314!rightside =       89
+	l0316!t =               89
+	l0319!rightside =       89
+	l0325!timetobeat =      89
+	l0334!a =               89
 	l0334!reducingvalue =   8E
-	l0337!a =               88
+	l0337!a =               89
 	l0337!reducingvalue =   8E
-	l0339!a =               88
+	l0339!a =               89
 	l0339!reducingvalue =   8E
 	l0343!actualclass =     83
 	l0365!scraddress =      83
-	l0368!scraddr =         88
-	l0371!scraddr =         88
+	l0368!scraddr =         89
+	l0371!scraddr =         89
 	l0376!scraddress =      83
-	l0379!scraddr =         88
-	l0382!scraddr =         88
+	l0379!scraddr =         89
+	l0382!scraddr =         89
 	l0386!scraddr =         80
 	l0389!scraddr =         80
 	l0391!incomingport =    80
@@ -594,7 +615,7 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0395!prod =            83
 	l0395!ring_handle =     81
 	l0397!census =          84
-	l0398!prod_idx =        88
+	l0398!prod_idx =        89
 	l0401!temp =            84
 	l0404!prod =            83
 	l0404!ring_handle =     81
@@ -602,6 +623,11 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0409!temp =            84
 	l0412!meta_ptr =        81
 	l0413!meta_ptr =        80
+	l0415!localip =         80
+	l0415!outresult1 =      81
+	l0415!outresult2 =      83
+	l0415!peerip =          84
+	l0415!ports =           86
 	ports =                 82
 	state =                 87
 	status =                8F
@@ -820,6 +846,14 @@ REL_B_OP/=<11:7>,.default=<REL_B_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]>
 	$l0404!prod =           12
 	$l0405!conscnt =        11
 	$l0405!prodcnt =        10
+	$l0419!hashval0 =       10
+	$l0419!hashval1 =       11
+	$l0419!hashval2 =       12
+	$l0419!hashval3 =       13
+	$l0423!hashval0 =       10
+	$l0423!hashval1 =       11
+	$l0423!hashval2 =       12
+	$l0423!hashval3 =       13
 	_slow_ingress_buf_handle = 0A
 	l0000!dl_next_block =   0B
 	l0001!queue_grp =       01
@@ -960,6 +994,7 @@ REL_B_OP/=<11:7>,.default=<REL_B_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]>
 	l0404!meta =            03
 	l0405!addr =            01
 	l0411!temp =            01
+	l0414!threadid =        00
     _DEFAULT_VALUE_ =   0
     -- =   0
     @UINT
@@ -1090,9 +1125,17 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	$l0404!prod =           22
 	$l0405!conscnt =        21
 	$l0405!prodcnt =        20
+	$l0419!hashval0 =       20
+	$l0419!hashval1 =       21
+	$l0419!hashval2 =       22
+	$l0419!hashval3 =       23
+	$l0423!hashval0 =       20
+	$l0423!hashval1 =       21
+	$l0423!hashval2 =       22
+	$l0423!hashval3 =       23
 	_slow_ingress_buf_handle = 1A
 	data_ptr =              05
-	dl_reg4 =               09
+	dl_reg4 =               08
 	l0000!dl_buffer_handle = 0A
 	l0000!dl_next_block =   1B
 	l0000!dl_reg1 =         06
@@ -1139,7 +1182,7 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0061!rfifo_qwd_addr =  00
 	l0063!dmac_hi =         17
 	l0063!dmac_lo =         18
-	l0063!eth_type =        08
+	l0063!eth_type =        09
 	l0063!rfifo_qwd_addr =  0D
 	l0065!tmp_type =        11
 	l0070!__immed_big_const = 00
@@ -1185,7 +1228,7 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0121!indextoflowinfo = 12
 	l0123!expected_type =   03
 	l0123!type =            10
-	l0124!validpacket =     08
+	l0124!validpacket =     09
 	l0125!headerlen =       03
 	l0126!ip_vers_len =     04
 	l0127!mask =            10
@@ -1194,7 +1237,7 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0130!accum =           03
 	l0130!temp =            10
 	l0134!destip =          04
-	l0134!sourceip =        08
+	l0134!sourceip =        09
 	l0135!tosfield =        03
 	l0136!__immed_big_const = 10
 	l0137!info =            10
@@ -1210,7 +1253,7 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0156!scraddr =         04
 	l0159!errorcode =       13
 	l0160!relativebucketaddress = 04
-	l0161!flowtableindex =  08
+	l0161!flowtableindex =  09
 	l0163!freebucketindex = 14
 	l0165!hash1value =      1C
 	l0165!hash2value =      11
@@ -1237,8 +1280,8 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0222!freebucketindex = 14
 	l0224!hash1value =      12
 	l0224!hash2value =      11
-	l0226!mask =            08
-	l0228!numberoftrials =  08
+	l0226!mask =            09
+	l0228!numberoftrials =  09
 	l0231!startinglocation = 10
 	l0233!cstate =          10
 	l0235!temp =            10
@@ -1246,8 +1289,8 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0239!st =              10
 	l0242!startinglocation = 10
 	l0244!startinglocation = 04
-	l0246!scraddr =         08
-	l0249!scraddr =         08
+	l0246!scraddr =         09
+	l0249!scraddr =         09
 	l0252!startinglocation = 10
 	l0254!added =           10
 	l0257!scraddr =         03
@@ -1255,7 +1298,7 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0263!expiredhi =       01
 	l0263!expiredlo =       03
 	l0264!addenshi =        04
-	l0264!addenslo =        08
+	l0264!addenslo =        09
 	l0267!addenslo =        04
 	l0269!cstate =          11
 	l0271!pass =            10
@@ -1274,35 +1317,35 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0298!ratelimit =       01
 	l0299!shiftedtime =     12
 	l0300!resetstats =      1C
-	l0303!time_hi =         08
+	l0303!time_hi =         09
 	l0303!time_lo =         10
 	l0304!mask =            03
 	l0306!period =          03
 	l0308!gensentbytes =    11
 	l0309!droppedbytes =    03
 	l0310!currentbehavior = 0E
-	l0314!rightside =       08
-	l0316!t =               08
-	l0319!rightside =       08
+	l0314!rightside =       09
+	l0316!t =               09
+	l0319!rightside =       09
 	l0320!actualclass =     1D
 	l0320!classmask =       14
 	l0325!mask =            10
-	l0325!timetobeat =      08
+	l0325!timetobeat =      09
 	l0327!interval =        13
 	l0331!thresh =          10
-	l0334!a =               08
+	l0334!a =               09
 	l0334!c =               10
 	l0334!outputmask =      14
 	l0334!reducingvalue =   0E
 	l0334!result =          13
 	l0335!addens =          10
-	l0337!a =               08
+	l0337!a =               09
 	l0337!c =               13
 	l0337!outputmask =      1D
 	l0337!reducingvalue =   0E
 	l0337!result =          14
 	l0338!addens =          10
-	l0339!a =               08
+	l0339!a =               09
 	l0339!c =               13
 	l0339!outputmask =      1D
 	l0339!reducingvalue =   0E
@@ -1317,12 +1360,12 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0360!temp_sent_bytes = 11
 	l0361!past =            10
 	l0365!scraddress =      03
-	l0368!scraddr =         08
-	l0371!scraddr =         08
+	l0368!scraddr =         09
+	l0371!scraddr =         09
 	l0374!act =             10
 	l0376!scraddress =      03
-	l0379!scraddr =         08
-	l0382!scraddr =         08
+	l0379!scraddr =         09
+	l0382!scraddr =         09
 	l0386!scraddr =         00
 	l0389!scraddr =         00
 	l0391!incomingport =    00
@@ -1335,7 +1378,7 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0395!prod =            03
 	l0395!ring_handle =     01
 	l0397!census =          04
-	l0398!prod_idx =        08
+	l0398!prod_idx =        09
 	l0401!temp =            04
 	l0404!data =            12
 	l0404!meta =            13
@@ -1347,6 +1390,12 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0411!temp =            11
 	l0412!meta_ptr =        01
 	l0413!meta_ptr =        00
+	l0414!threadid =        10
+	l0415!localip =         00
+	l0415!outresult1 =      01
+	l0415!outresult2 =      03
+	l0415!peerip =          04
+	l0415!ports =           06
 	ports =                 02
 	state =                 07
 	status =                0F
@@ -1479,6 +1528,14 @@ ABS_B_OP/=<6:4,11:7>,.default=<ABS_B_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0404!prod =           92
 	$l0405!conscnt =        91
 	$l0405!prodcnt =        90
+	$l0419!hashval0 =       90
+	$l0419!hashval1 =       91
+	$l0419!hashval2 =       92
+	$l0419!hashval3 =       93
+	$l0423!hashval0 =       90
+	$l0423!hashval1 =       91
+	$l0423!hashval2 =       92
+	$l0423!hashval3 =       93
 	@_slow_ingress_rcv_state_ctx0 = 6F
 	@_slow_ingress_rcv_state_ctx1 = 4F
 	@_slow_ingress_rcv_state_ctx2 = 2F
@@ -1623,6 +1680,7 @@ ABS_B_OP/=<6:4,11:7>,.default=<ABS_B_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0404!meta =            83
 	l0405!addr =            81
 	l0411!temp =            81
+	l0414!threadid =        80
     -- =   0
     @UINT
 
@@ -1752,9 +1810,17 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0404!prod =           22
 	$l0405!conscnt =        21
 	$l0405!prodcnt =        20
+	$l0419!hashval0 =       20
+	$l0419!hashval1 =       21
+	$l0419!hashval2 =       22
+	$l0419!hashval3 =       23
+	$l0423!hashval0 =       20
+	$l0423!hashval1 =       21
+	$l0423!hashval2 =       22
+	$l0423!hashval3 =       23
 	_slow_ingress_buf_handle = 1A
 	data_ptr =              05
-	dl_reg4 =               09
+	dl_reg4 =               08
 	l0000!dl_buffer_handle = 0A
 	l0000!dl_next_block =   1B
 	l0000!dl_reg1 =         06
@@ -1801,7 +1867,7 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0061!rfifo_qwd_addr =  00
 	l0063!dmac_hi =         17
 	l0063!dmac_lo =         18
-	l0063!eth_type =        08
+	l0063!eth_type =        09
 	l0063!rfifo_qwd_addr =  0D
 	l0065!tmp_type =        11
 	l0070!__immed_big_const = 00
@@ -1847,7 +1913,7 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0121!indextoflowinfo = 12
 	l0123!expected_type =   03
 	l0123!type =            10
-	l0124!validpacket =     08
+	l0124!validpacket =     09
 	l0125!headerlen =       03
 	l0126!ip_vers_len =     04
 	l0127!mask =            10
@@ -1856,7 +1922,7 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0130!accum =           03
 	l0130!temp =            10
 	l0134!destip =          04
-	l0134!sourceip =        08
+	l0134!sourceip =        09
 	l0135!tosfield =        03
 	l0136!__immed_big_const = 10
 	l0137!info =            10
@@ -1872,7 +1938,7 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0156!scraddr =         04
 	l0159!errorcode =       13
 	l0160!relativebucketaddress = 04
-	l0161!flowtableindex =  08
+	l0161!flowtableindex =  09
 	l0163!freebucketindex = 14
 	l0165!hash1value =      1C
 	l0165!hash2value =      11
@@ -1899,8 +1965,8 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0222!freebucketindex = 14
 	l0224!hash1value =      12
 	l0224!hash2value =      11
-	l0226!mask =            08
-	l0228!numberoftrials =  08
+	l0226!mask =            09
+	l0228!numberoftrials =  09
 	l0231!startinglocation = 10
 	l0233!cstate =          10
 	l0235!temp =            10
@@ -1908,8 +1974,8 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0239!st =              10
 	l0242!startinglocation = 10
 	l0244!startinglocation = 04
-	l0246!scraddr =         08
-	l0249!scraddr =         08
+	l0246!scraddr =         09
+	l0249!scraddr =         09
 	l0252!startinglocation = 10
 	l0254!added =           10
 	l0257!scraddr =         03
@@ -1917,7 +1983,7 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0263!expiredhi =       01
 	l0263!expiredlo =       03
 	l0264!addenshi =        04
-	l0264!addenslo =        08
+	l0264!addenslo =        09
 	l0267!addenslo =        04
 	l0269!cstate =          11
 	l0271!pass =            10
@@ -1936,35 +2002,35 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0298!ratelimit =       01
 	l0299!shiftedtime =     12
 	l0300!resetstats =      1C
-	l0303!time_hi =         08
+	l0303!time_hi =         09
 	l0303!time_lo =         10
 	l0304!mask =            03
 	l0306!period =          03
 	l0308!gensentbytes =    11
 	l0309!droppedbytes =    03
 	l0310!currentbehavior = 0E
-	l0314!rightside =       08
-	l0316!t =               08
-	l0319!rightside =       08
+	l0314!rightside =       09
+	l0316!t =               09
+	l0319!rightside =       09
 	l0320!actualclass =     1D
 	l0320!classmask =       14
 	l0325!mask =            10
-	l0325!timetobeat =      08
+	l0325!timetobeat =      09
 	l0327!interval =        13
 	l0331!thresh =          10
-	l0334!a =               08
+	l0334!a =               09
 	l0334!c =               10
 	l0334!outputmask =      14
 	l0334!reducingvalue =   0E
 	l0334!result =          13
 	l0335!addens =          10
-	l0337!a =               08
+	l0337!a =               09
 	l0337!c =               13
 	l0337!outputmask =      1D
 	l0337!reducingvalue =   0E
 	l0337!result =          14
 	l0338!addens =          10
-	l0339!a =               08
+	l0339!a =               09
 	l0339!c =               13
 	l0339!outputmask =      1D
 	l0339!reducingvalue =   0E
@@ -1979,12 +2045,12 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0360!temp_sent_bytes = 11
 	l0361!past =            10
 	l0365!scraddress =      03
-	l0368!scraddr =         08
-	l0371!scraddr =         08
+	l0368!scraddr =         09
+	l0371!scraddr =         09
 	l0374!act =             10
 	l0376!scraddress =      03
-	l0379!scraddr =         08
-	l0382!scraddr =         08
+	l0379!scraddr =         09
+	l0382!scraddr =         09
 	l0386!scraddr =         00
 	l0389!scraddr =         00
 	l0391!incomingport =    00
@@ -1997,7 +2063,7 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0395!prod =            03
 	l0395!ring_handle =     01
 	l0397!census =          04
-	l0398!prod_idx =        08
+	l0398!prod_idx =        09
 	l0401!temp =            04
 	l0404!data =            12
 	l0404!meta =            13
@@ -2009,6 +2075,12 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0411!temp =            11
 	l0412!meta_ptr =        01
 	l0413!meta_ptr =        00
+	l0414!threadid =        10
+	l0415!localip =         00
+	l0415!outresult1 =      01
+	l0415!outresult2 =      03
+	l0415!peerip =          04
+	l0415!ports =           06
 	ports =                 02
 	state =                 07
 	status =                0F
@@ -2140,8 +2212,16 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0404!prod =           E2
 	$l0405!conscnt =        E1
 	$l0405!prodcnt =        E0
+	$l0419!hashval0 =       E0
+	$l0419!hashval1 =       E1
+	$l0419!hashval2 =       E2
+	$l0419!hashval3 =       E3
+	$l0423!hashval0 =       E0
+	$l0423!hashval1 =       E1
+	$l0423!hashval2 =       E2
+	$l0423!hashval3 =       E3
 	data_ptr =              C5
-	dl_reg4 =               C9
+	dl_reg4 =               C8
 	l0000!dl_buffer_handle = CA
 	l0000!dl_reg1 =         C6
 	l0000!dl_reg2 =         CB
@@ -2155,7 +2235,7 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0052!jump_val =        C0
 	l0053!meta_ptr =        C0
 	l0061!rfifo_qwd_addr =  C0
-	l0063!eth_type =        C8
+	l0063!eth_type =        C9
 	l0063!rfifo_qwd_addr =  CD
 	l0070!__immed_big_const = C0
 	l0074!cur_port =        C0
@@ -2177,12 +2257,12 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0119!localipaddress =  CE
 	l0120!iptype =          C1
 	l0123!expected_type =   C3
-	l0124!validpacket =     C8
+	l0124!validpacket =     C9
 	l0125!headerlen =       C3
 	l0126!ip_vers_len =     C4
 	l0130!accum =           C3
 	l0134!destip =          C4
-	l0134!sourceip =        C8
+	l0134!sourceip =        C9
 	l0135!tosfield =        C3
 	l0139!headerlength =    C3
 	l0143!remainder =       C4
@@ -2191,7 +2271,7 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0153!scraddr =         C4
 	l0156!scraddr =         C4
 	l0160!relativebucketaddress = C4
-	l0161!flowtableindex =  C8
+	l0161!flowtableindex =  C9
 	l0166!hash =            C3
 	l0174!bucketstatusbits = C3
 	l0176!temp =            C3
@@ -2203,16 +2283,16 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0208!mask =            C3
 	l0220!relativebucketaddress = C3
 	l0221!currtableindex =  C4
-	l0226!mask =            C8
-	l0228!numberoftrials =  C8
+	l0226!mask =            C9
+	l0228!numberoftrials =  C9
 	l0244!startinglocation = C4
-	l0246!scraddr =         C8
-	l0249!scraddr =         C8
+	l0246!scraddr =         C9
+	l0249!scraddr =         C9
 	l0257!scraddr =         C3
 	l0263!expiredhi =       C1
 	l0263!expiredlo =       C3
 	l0264!addenshi =        C4
-	l0264!addenslo =        C8
+	l0264!addenslo =        C9
 	l0267!addenslo =        C4
 	l0280!rightside =       C1
 	l0286!rightside =       C1
@@ -2220,28 +2300,28 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0292!type =            C1
 	l0298!flowclassification = C4
 	l0298!ratelimit =       C1
-	l0303!time_hi =         C8
+	l0303!time_hi =         C9
 	l0304!mask =            C3
 	l0306!period =          C3
 	l0309!droppedbytes =    C3
 	l0310!currentbehavior = CE
-	l0314!rightside =       C8
-	l0316!t =               C8
-	l0319!rightside =       C8
-	l0325!timetobeat =      C8
-	l0334!a =               C8
+	l0314!rightside =       C9
+	l0316!t =               C9
+	l0319!rightside =       C9
+	l0325!timetobeat =      C9
+	l0334!a =               C9
 	l0334!reducingvalue =   CE
-	l0337!a =               C8
+	l0337!a =               C9
 	l0337!reducingvalue =   CE
-	l0339!a =               C8
+	l0339!a =               C9
 	l0339!reducingvalue =   CE
 	l0343!actualclass =     C3
 	l0365!scraddress =      C3
-	l0368!scraddr =         C8
-	l0371!scraddr =         C8
+	l0368!scraddr =         C9
+	l0371!scraddr =         C9
 	l0376!scraddress =      C3
-	l0379!scraddr =         C8
-	l0382!scraddr =         C8
+	l0379!scraddr =         C9
+	l0382!scraddr =         C9
 	l0386!scraddr =         C0
 	l0389!scraddr =         C0
 	l0391!incomingport =    C0
@@ -2249,7 +2329,7 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0395!prod =            C3
 	l0395!ring_handle =     C1
 	l0397!census =          C4
-	l0398!prod_idx =        C8
+	l0398!prod_idx =        C9
 	l0401!temp =            C4
 	l0404!prod =            C3
 	l0404!ring_handle =     C1
@@ -2257,6 +2337,11 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0409!temp =            C4
 	l0412!meta_ptr =        C1
 	l0413!meta_ptr =        C0
+	l0415!localip =         C0
+	l0415!outresult1 =      C1
+	l0415!outresult2 =      C3
+	l0415!peerip =          C4
+	l0415!ports =           C6
 	ports =                 C2
 	state =                 C7
 	status =                CF
@@ -2384,6 +2469,14 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0404!prod =           E2
 	$l0405!conscnt =        E1
 	$l0405!prodcnt =        E0
+	$l0419!hashval0 =       E0
+	$l0419!hashval1 =       E1
+	$l0419!hashval2 =       E2
+	$l0419!hashval3 =       E3
+	$l0423!hashval0 =       E0
+	$l0423!hashval1 =       E1
+	$l0423!hashval2 =       E2
+	$l0423!hashval3 =       E3
 	@_slow_ingress_rcv_state_ctx0 = 7F
 	@_slow_ingress_rcv_state_ctx1 = 6F
 	@_slow_ingress_rcv_state_ctx2 = 5F
@@ -2528,6 +2621,7 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0404!meta =            D3
 	l0405!addr =            D1
 	l0411!temp =            D1
+	l0414!threadid =        D0
     -- =     F0
 
 .toc "   IMMED_OP:  specifies whether to interpret absolute or relative A operand as immediate data"
@@ -2894,6 +2988,14 @@ XFER_REG/=<22:20>,.default=<XFER_REG/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0404!prod =           02
 	$l0405!conscnt =        01
 	$l0405!prodcnt =        00
+	$l0419!hashval0 =       00
+	$l0419!hashval1 =       01
+	$l0419!hashval2 =       02
+	$l0419!hashval3 =       03
+	$l0423!hashval0 =       00
+	$l0423!hashval1 =       01
+	$l0423!hashval2 =       02
+	$l0423!hashval3 =       03
     -- =             0
 
 .toc "   PRIORITY_QUEUE:  specifies that ref is destined for the high priority queue"
@@ -3691,8 +3793,9 @@ TARGETS             "DUMMY/DUMMY"
 
 ;
 ; Register Allocation:
-; A-Bank, relative GPRs (120)
-;   00 l0413!meta_ptr
+; A-Bank, relative GPRs (125)
+;   00 l0415!localip
+;      l0413!meta_ptr
 ;      l0394!full
 ;      l0391!incomingport
 ;      l0389!scraddr
@@ -3715,7 +3818,8 @@ TARGETS             "DUMMY/DUMMY"
 ;      l0038!temp
 ;      l0023!cntl_blk
 ;      l0011!indirect_val
-;   01 l0412!meta_ptr
+;   01 l0415!outresult1
+;      l0412!meta_ptr
 ;      l0404!ring_handle
 ;      l0395!ring_handle
 ;      l0298!ratelimit
@@ -3728,7 +3832,8 @@ TARGETS             "DUMMY/DUMMY"
 ;      l0101!input_port
 ;      l0051!buf_data_ptr
 ;   02 ports
-;   03 l0404!prod
+;   03 l0415!outresult2
+;      l0404!prod
 ;      l0395!prod
 ;      l0376!scraddress
 ;      l0365!scraddress
@@ -3756,7 +3861,8 @@ TARGETS             "DUMMY/DUMMY"
 ;      l0125!headerlen
 ;      l0123!expected_type
 ;      l0012!mac_filters_addr
-;   04 l0409!temp
+;   04 l0415!peerip
+;      l0409!temp
 ;      l0405!tempa
 ;      l0401!temp
 ;      l0397!census
@@ -3775,9 +3881,11 @@ TARGETS             "DUMMY/DUMMY"
 ;      l0091!empty_state
 ;      l0074!next_index
 ;   05 data_ptr
-;   06 l0000!dl_reg1
+;   06 l0415!ports
+;      l0000!dl_reg1
 ;   07 state
-;   08 l0398!prod_idx
+;   08 dl_reg4
+;   09 l0398!prod_idx
 ;      l0382!scraddr
 ;      l0379!scraddr
 ;      l0371!scraddr
@@ -3799,7 +3907,6 @@ TARGETS             "DUMMY/DUMMY"
 ;      l0134!sourceip
 ;      l0124!validpacket
 ;      l0063!eth_type
-;   09 dl_reg4
 ;   0A l0000!dl_buffer_handle
 ;   0B l0000!dl_reg2
 ;   0C l0000!dl_reg3
@@ -3813,8 +3920,9 @@ TARGETS             "DUMMY/DUMMY"
 ;      l0074!port_mask
 ;   0F status
 ; A-Bank, absolute GPRs (00)
-; B-Bank, relative GPRs (140)
-;   00 l0394!queue_num
+; B-Bank, relative GPRs (141)
+;   00 l0414!threadid
+;      l0394!queue_num
 ;      l0391!outputport
 ;      l0374!act
 ;      l0361!past
@@ -3959,8 +4067,10 @@ TARGETS             "DUMMY/DUMMY"
 ;   1F @_slow_ingress_rcv_state_ctx2
 ;   2F @_slow_ingress_rcv_state_ctx1
 ;   3F @_slow_ingress_rcv_state_ctx0
-; Relative SRAMs (52)
-;   00 $l0405!prodcnt
+; Relative SRAMs (60)
+;   00 $l0423!hashval0
+;      $l0419!hashval0
+;      $l0405!prodcnt
 ;      $l0395!prod
 ;      $l0378!otherip1
 ;      $l0367!otherip1
@@ -3983,7 +4093,9 @@ TARGETS             "DUMMY/DUMMY"
 ;      $l0038!rcv
 ;      $l0033!ignored
 ;      $l0026!rcv_rdy
-;   01 $l0405!conscnt
+;   01 $l0423!hashval1
+;      $l0419!hashval1
+;      $l0405!conscnt
 ;      $l0395!cons
 ;      $l0378!otherip2
 ;      $l0367!otherip2
@@ -3997,7 +4109,9 @@ TARGETS             "DUMMY/DUMMY"
 ;      $l0075!cur_entry1
 ;      $l0064!eth_hdr1
 ;      $l0014!flags
-;   02 $l0404!prod
+;   02 $l0423!hashval2
+;      $l0419!hashval2
+;      $l0404!prod
 ;      $l0384!lockval
 ;      $l0381!lockval
 ;      $l0373!lockval
@@ -4008,7 +4122,9 @@ TARGETS             "DUMMY/DUMMY"
 ;      $l0155!lockval
 ;      $l0152!lockval
 ;      $l0064!eth_hdr2
-;   03 $l0404!cons
+;   03 $l0423!hashval3
+;      $l0419!hashval3
+;      $l0404!cons
 ;      $l0225!hashval3
 ;      $l0162!hashtableinfo
 ;      $l0064!eth_hdr3
@@ -4089,40 +4205,40 @@ TARGETS             "DUMMY/DUMMY"
 ;
 ;   Static Uword Distribution:
 ;
-;   alu:        266  (17.90%)
-;   alu_shf:    327  (22.01%)
-;   dbl_shf:      1  ( 0.07%)
-;   ld_field:    32  ( 2.15%)
-;   sram:        15  ( 1.01%)
-;   scratch:     27  ( 1.82%)
-;   sdram:       41  ( 2.76%)
+;   alu:        279  (17.90%)
+;   alu_shf:    333  (21.36%)
+;   dbl_shf:      1  ( 0.06%)
+;   ld_field:    33  ( 2.12%)
+;   sram:        15  ( 0.96%)
+;   scratch:     27  ( 1.73%)
+;   sdram:       41  ( 2.63%)
 ;   pci_dma:      0  ( 0.00%)
 ;   t_fifo_wr:    0  ( 0.00%)
-;   r_fifo_rd:    1  ( 0.07%)
-;   hash:         2  ( 0.13%)
-;   csr:         12  ( 0.81%)
-;   fast_wr:      1  ( 0.07%)
-;   branch:     393  (26.45%)
-;   br_bit:       6  ( 0.40%)
-;   br?=byte:     1  ( 0.07%)
+;   r_fifo_rd:    1  ( 0.06%)
+;   hash:         4  ( 0.26%)
+;   csr:         16  ( 1.03%)
+;   fast_wr:      1  ( 0.06%)
+;   branch:     407  (26.11%)
+;   br_bit:       6  ( 0.38%)
+;   br?=byte:     1  ( 0.06%)
 ;   jump:         2  ( 0.13%)
 ;   rtn:          0  ( 0.00%)
-;   ctx_arb:     12  ( 0.81%)
+;   ctx_arb:     13  ( 0.83%)
 ;   load_addr:    0  ( 0.00%)
 ;   find_bset:    0  ( 0.00%)
 ;   load_bset_resultx:    0  ( 0.00%)
-;   immed:      212  (14.27%)
+;   immed:      225  (14.43%)
 ;   local_csr_rd:  2  ( 0.13%)
 ;   local_csr_wr:  0  ( 0.00%)
-;   nop:        133  ( 8.95%)
+;   nop:        152  ( 9.75%)
 ;   alu:          0  (100.00%)
 ;
-;   total:      1486
+;   total:      1559
 ;
-; Number of exposed branch latency bubbles:  525 (75.87%)
+; Number of exposed branch latency bubbles:  551 (76.10%)
 ;
 ;
-; Number of branch latency slots filled by optimizer:  156
+; Number of branch latency slots filled by optimizer:  162
 ;
 .PAGE "Microcode Listing"
 
@@ -8823,15 +8939,15 @@ l001_start#:
 .%line 93 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
 	alu_shf_ri_[--,l0000!dl_next_block,-,4,0]
 .%line 93 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-	br!=0_[l104_01#]
+	br!=0_[l108_01#]
 .%line 94 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 		br[dl_mesink#]
 .%line 95 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 	.else
 .%line 95 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
-	br[l104_end#]
+	br[l108_end#]
 .%line 95 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
-	l104_01#: 
+	l108_01#: 
 .%line 96 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 		br[dl_drop#]
 .%line 97 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
@@ -8844,7 +8960,7 @@ l001_start#:
 .%line 104 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 .macro_ref 	dl_getinputport[l0391!incomingport]
 .%line 97 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
-	l104_end#: 
+	l108_end#: 
 .%line 99 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 
 dl_mesink#:
@@ -8857,7 +8973,7 @@ dl_mesink#:
 .%line 105 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
 	alu_shf_ri[--,l0391!incomingport,-,0,0]
 .%line 105 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-	br!=0_[l105_01#]
+	br!=0_[l109_01#]
 .%line 106 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 .macro_ref 		immed32[l0391!outputport, 1]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -8897,17 +9013,17 @@ dl_mesink#:
 
 
 
-	br[l105_end#], defer[1]
+	br[l109_end#], defer[1]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		    immed[l0391!outputport, 1]
 .%line 107 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-	l105_01#: 
+	l109_01#: 
 	alu_shf_ri[--,l0391!incomingport,-,1,0]
 .%line 107 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-	br!=0_[l105_02#]
+	br!=0_[l109_02#]
 .%line 108 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 .macro_ref 		immed32[l0391!outputport, 0]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -8954,8 +9070,8 @@ dl_mesink#:
 .%line 477 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc" 0
 .macro_ref 		dl_setqueuenum[l0391!outputport]
 .%line 109 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
-	l105_02#: 
-	l105_end#: 
+	l109_02#: 
+	l109_end#: 
 .%line 435 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc" 0
 			ld_field_b[l0000!dl_reg3, 0011, l0391!outputport,0]
 .%line 436 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc" 1
@@ -9186,7 +9302,7 @@ dl_mesink#:
 .%line 602 "F:\SRC\microace\include\Buf_h.uc" 1
 				alu_shf_ri[--,l0397!census,-,1, <<7]
 .%line 602 "F:\SRC\microace\include\Buf_h.uc" 1
-				br!=0_[l106_01#]
+				br!=0_[l110_01#]
 .%line 604 "F:\SRC\microace\include\Buf_h.uc" 0
 					sram_ai[unlock, --, 2, l0395!meta, word_cnt_1], priority
 .%line 605 "F:\SRC\microace\include\Buf_h.uc" 0
@@ -9207,8 +9323,8 @@ dl_mesink#:
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0400!immed32_temp
 .%line 606 "F:\SRC\microace\include\Buf_h.uc" 1
-				l106_01#: 
-				l106_end#: 
+				l110_01#: 
+				l110_end#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -9925,13 +10041,82 @@ br[l001_start#]
 .%line 127 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 
 nop
-.%line 128 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-nop
-.%line 129 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-nop
 .%line 130 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
 .endlocal
-.%line 350 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.%line 142 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+
+
+
+
+.local l0414!threadid
+.%line 143 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.macro_ref dl_getthreadid [l0414!threadid]
+.%line 136 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+
+
+
+
+testing#:
+.%line 583 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc" 1
+	ld_field_w_clr_a[l0414!threadid, 0001, dl_reg4, >>16]
+.%line 584 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc" 1
+.end_macro_ref dl_getthreadid
+.%line 145 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+.if (threadid != 0)
+.%line 145 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+alu_shf_ri_[--,l0414!threadid,-,0,0]
+.%line 145 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+br=0_[l111_01#], defer[2]
+.%line 128 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
+nop
+.%line 129 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
+nop
+.%line 146 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+	.while (1)
+.%line 146 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+	l112_start#: 
+.%line 147 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+		ctx_arb[voluntary]
+.%line 148 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+		nop		; segment br prob fix
+.%line 149 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+		nop		; segment br prob fix
+.%line 150 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+	.endw
+.%line 146 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+	l112_cont#: 
+	br[l112_start#]
+.%line 151 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+	
+.endif
+.%line 152 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+.endlocal
+.%line 159 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+
+
+
+
+
+
+.local l0415!outresult1 l0415!outresult2 l0415!peerip l0415!localip l0415!ports
+.%line 161 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+
+.macro_ref immed32 (l0415!peerip, 0x83b3bb6e)
+.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
+.local l0416!immed32_temp
+.%line 151 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+l111_01#: 
+l111_end#: 
+.%line 112 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
 
@@ -9956,6 +10141,413 @@ nop
 
 
 
+
+		immed_w0[l0415!peerip, 47982]
+.%line 113 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+		immed_w1[l0415!peerip, 33715]
+.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+.endlocal
+.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref immed32
+.%line 162 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.macro_ref immed32 (l0415!localip, 0x83b3bb6b)
+.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.local l0417!immed32_temp
+.%line 112 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		immed_w0[l0415!localip, 47979]
+.%line 113 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+		immed_w1[l0415!localip, 33715]
+.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+.endlocal
+.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref immed32
+.%line 163 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.macro_ref immed32 (l0415!ports, 0x001682b5)
+.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.local l0418!immed32_temp
+.%line 112 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		immed_w0[l0415!ports, 33461]
+.%line 113 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+		immed_w1[l0415!ports, 22]
+.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+.endlocal
+.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref immed32
+.%line 165 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+.macro_ref hash96bits(l0415!outresult1, l0415!outresult2, l0415!peerip, l0415!localip, l0415!ports)
+.%line 36 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+.local $l0419!hashval0 $l0419!hashval1 $l0419!hashval2 $l0419!hashval3
+.%line 37 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.xfer_order $l0419!hashval0 $l0419!hashval1 $l0419!hashval2 $l0419!hashval3
+.%line 46 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+
+
+
+
+
+
+immed[$l0419!hashval0, 0xaaaa]
+.%line 47 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+csr[write, $l0419!hashval0, hash_multiplier_64_lo], sig_done
+.%line 48 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.macro_ref waitforfbi()
+.%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	m523_wait#:
+.%line 69 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	br_!signal[fbi, m523_wait#], guess_branch
+.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+	nop
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	nop
+.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+.end_macro_ref waitforfbi
+.%line 49 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+csr[write, $l0419!hashval0, hash_multiplier_64_hi], sig_done
+.%line 50 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.macro_ref waitforfbi()
+.%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	m524_wait#:
+.%line 69 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	br_!signal[fbi, m524_wait#], guess_branch
+.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+	nop
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	nop
+.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+.end_macro_ref waitforfbi
+.%line 60 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+
+
+
+
+
+
+
+alu_[$l0419!hashval0, --, b,  l0415!peerip]
+.%line 61 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu_[$l0419!hashval1, --, b,  l0415!localip]
+.%line 62 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu_[$l0419!hashval2, --, b,  l0415!ports]
+.%line 63 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu_[$l0419!hashval3, --, b,  l0415!peerip]
+.%line 66 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+hash2_64[$l0419!hashval0], sig_done
+.%line 67 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.macro_ref waitforfbi ()
+.%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	m525_wait#:
+.%line 69 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	br_!signal[fbi, m525_wait#], guess_branch
+.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+	nop
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	nop
+.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+.end_macro_ref waitforfbi
+.%line 71 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+
+alu[l0415!outresult1, --, b, $l0419!hashval1]
+.%line 72 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu[ l0415!outresult2, --, b, $l0419!hashval3]
+.%line 74 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+.endlocal
+.%line 76 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+.end_macro_ref hash96bits
+.%line 167 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+nop
+.%line 168 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+nop
+.%line 169 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+nop
+.%line 171 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+.macro_ref immed32 (l0415!peerip, 0x83b3bb6e)
+.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.local l0420!immed32_temp
+.%line 112 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		immed_w0[l0415!peerip, 47982]
+.%line 113 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+		immed_w1[l0415!peerip, 33715]
+.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+.endlocal
+.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref immed32
+.%line 172 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.macro_ref immed32 (l0415!localip, 0x83b3bb6b)
+.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.local l0421!immed32_temp
+.%line 112 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		immed_w0[l0415!localip, 47979]
+.%line 113 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+		immed_w1[l0415!localip, 33715]
+.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+.endlocal
+.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref immed32
+.%line 173 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.macro_ref immed32 (l0415!ports, 0x0)
+.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.local l0422!immed32_temp
+.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+    immed[l0415!ports, 0x0]
+.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.endlocal
+.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref immed32
+.%line 175 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+.macro_ref hash96bits(l0415!outresult1, l0415!outresult2, l0415!peerip, l0415!localip, l0415!ports)
+.%line 36 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+.local $l0423!hashval0 $l0423!hashval1 $l0423!hashval2 $l0423!hashval3
+.%line 37 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.xfer_order $l0423!hashval0 $l0423!hashval1 $l0423!hashval2 $l0423!hashval3
+.%line 46 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+
+
+
+
+
+
+immed[$l0423!hashval0, 0xaaaa]
+.%line 47 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+csr[write, $l0423!hashval0, hash_multiplier_64_lo], sig_done
+.%line 48 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.macro_ref waitforfbi()
+.%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	m530_wait#:
+.%line 69 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	br_!signal[fbi, m530_wait#], guess_branch
+.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+	nop
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	nop
+.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+.end_macro_ref waitforfbi
+.%line 49 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+csr[write, $l0423!hashval0, hash_multiplier_64_hi], sig_done
+.%line 50 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.macro_ref waitforfbi()
+.%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	m531_wait#:
+.%line 69 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	br_!signal[fbi, m531_wait#], guess_branch
+.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+	nop
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	nop
+.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+.end_macro_ref waitforfbi
+.%line 60 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+
+
+
+
+
+
+
+alu_[$l0423!hashval0, --, b,  l0415!peerip]
+.%line 61 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu_[$l0423!hashval1, --, b,  l0415!localip]
+.%line 62 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu_[$l0423!hashval2, --, b,  l0415!ports]
+.%line 63 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu_[$l0423!hashval3, --, b,  l0415!peerip]
+.%line 66 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+hash2_64[$l0423!hashval0], sig_done
+.%line 67 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.macro_ref waitforfbi ()
+.%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	m532_wait#:
+.%line 69 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	br_!signal[fbi, m532_wait#], guess_branch
+.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+	nop
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+	nop
+.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+.end_macro_ref waitforfbi
+.%line 71 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+
+alu[l0415!outresult1, --, b, $l0423!hashval1]
+.%line 72 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+alu[ l0415!outresult2, --, b, $l0423!hashval3]
+.%line 74 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+.endlocal
+.%line 76 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+.end_macro_ref hash96bits
+.%line 177 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+nop
+.%line 178 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+nop
+.%line 180 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+
+.endlocal
+.%line 376 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
 
 
 
@@ -10152,19 +10744,19 @@ nop
 
 
 .while (1)
-.%line 350 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-l107_start#: 
-.%line 351 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.%line 376 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+l113_start#: 
+.%line 377 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
 ctx_arb[voluntary]
-.%line 352 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+.%line 378 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 nop		; segment br prob fix
-.%line 353 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
+.%line 379 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 nop		; segment br prob fix
-.%line 354 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+.%line 380 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
 .endw
-.%line 350 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
-l107_cont#: 
-br[l107_start#]
+.%line 376 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 1
+l113_cont#: 
+br[l113_start#]
 .%line 81 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
 .segment 1
 .%line 84 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc" 0
@@ -17379,8 +17971,6 @@ br[l107_start#]
 			br_!signal[fbi, m306_wait#], guess_branch
 .%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 			nop
-.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
-			nop
 .%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 		waitforfbi
 .%line 61 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
@@ -17433,24 +18023,47 @@ br[l107_start#]
 		.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		immed32
-.%line 258 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-
-
-		alu[l0165!hash1value, l0166!hash, and, l0166!mask]
 .%line 260 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
+
+
 		alu_shf_[l0165!hash2value, l0166!mask, and, l0166!hash, >>10]
+.%line 263 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+
+		;; make sure that we move somewhere for each iteration
+		.if (hash2value == 0)
+.%line 263 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+		alu_shf_ri_[--,l0165!hash2value,-,0,0]
+.%line 263 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+		br!=0_[l029_01#], defer[2]
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 5 positions
+			nop
+.%line 258 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
+		alu[l0165!hash1value, l0166!hash, and, l0166!mask]
+.%line 264 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+			alu_shf_ri[l0165!hash2value, --, b, 1,0]
 .%line 265 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+		.endif
+.%line 270 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 
 		.endlocal
-.%line 268 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 265 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+		l029_01#: 
+		l029_end#: 
+.%line 273 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 		alu[l0161!flowtableindex, --, b, l0165!hash1value]
-.%line 275 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 280 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
@@ -17458,7 +18071,7 @@ br[l107_start#]
 
 
 		.local l0170!numberoftrials
-.%line 276 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 281 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 		immed32 [l0170!numberoftrials, 6]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0171!immed32_temp
@@ -17496,10 +18109,10 @@ br[l107_start#]
 		.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		immed32
-.%line 278 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 283 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 		m301_searchloop#:
-.%line 287 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 292 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
@@ -17509,11 +18122,11 @@ br[l107_start#]
 
 
 			alu_shf_[l0160!relativebucketaddress, --, b, l0161!flowtableindex, <<1]
-.%line 290 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 295 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 			.local l0172!startinglocation
-.%line 291 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 296 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32 [l0172!startinglocation, 2240]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0173!immed32_temp
@@ -17551,9 +18164,9 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 292 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 297 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			sram[read, $l0162!hashtableaddress, l0160!relativebucketaddress, l0172!startinglocation, word_cnt_2], sig_done
-.%line 293 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 298 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			waitforsram()
 .%line 39 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				m310_wait#:
@@ -17563,14 +18176,14 @@ br[l107_start#]
 				nop
 .%line 43 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforsram
-.%line 295 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 300 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.endlocal
-.%line 298 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 303 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 			.local l0174!bucketstatusbits
-.%line 299 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 304 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32 [l0174!bucketstatusbits, 0xc0000000]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0175!immed32_temp
@@ -17608,139 +18221,157 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 300 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 305 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu_[status, $l0162!hashtableinfo, and, l0174!bucketstatusbits]
-.%line 301 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 306 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endlocal
-.%line 303 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 308 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.if (status != bucket_status_valid)
-.%line 303 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 308 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu_shf_ri[--,status,-,1, <<31]
-.%line 303 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-			br=0_[l029_01#], defer[1]
+.%line 308 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+			br=0_[l030_01#], defer[1]
 .%line 42 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 4 positions
 				nop
-.%line 308 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 313 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 
 
 
 				.if (freebucketindex == 0xffffffff)
-.%line 308 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 313 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 				alu_shf_ri_[--,l0163!freebucketindex,+,1,0]
-.%line 308 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-				br!=0_[l030_01#]
-.%line 309 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 313 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+				br!=0_[l031_01#]
+.%line 314 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 					alu_[l0163!freebucketindex, --, b, l0161!flowtableindex]
-.%line 310 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 315 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 				.endif
-.%line 310 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-				l030_01#: 
-				l030_end#: 
-.%line 312 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 315 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				l031_01#: 
+				l031_end#: 
+.%line 317 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 				br[m301_addentry#]
-.%line 313 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 318 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 			.endif
-.%line 315 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 320 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 			.if (status == bucket_status_deleted)
-.%line 313 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-			l029_01#: 
-			l029_end#: 
-.%line 315 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 318 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+			l030_01#: 
+			l030_end#: 
+.%line 320 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 			alu_shf_ri[--,status,-,3, <<30]
-.%line 315 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-			br!=0_[l031_01#]
-.%line 317 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 320 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+			br!=0_[l032_01#]
+.%line 322 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 				;; grab the free index closest to the beginning
 				.if (freebucketindex == 0xffffffff)
-.%line 317 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 322 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 				alu_shf_ri_[--,l0163!freebucketindex,+,1,0]
-.%line 317 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-				br!=0_[l032_01#]
-.%line 319 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 322 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				br!=0_[l033_01#]
+.%line 324 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 					;; save this bucket as free
 					alu_[l0163!freebucketindex, --, b, l0161!flowtableindex]
-.%line 320 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 325 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 				.endif
-.%line 321 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 326 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 			.else
-.%line 320 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-				l032_01#: 
-				l032_end#: 
-.%line 321 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-			br[l031_end#]
-.%line 324 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 325 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				l033_01#: 
+				l033_end#: 
+.%line 326 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+			br[l032_end#]
+.%line 329 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 				;; figure out if this is the entry to we are looking for
 
 				.if ($hashtableaddress == addresstofind)
-.%line 321 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-			l031_01#: 
-.%line 324 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 326 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+			l032_01#: 
+.%line 329 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 				alu[--,$l0162!hashtableaddress,-,l0118!coreipaddress]
-.%line 324 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-				br!=0_[l033_01#]
-.%line 327 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 329 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+				br!=0_[l034_01#]
+.%line 332 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 
 				br[m301_foundvalidentry#]
-.%line 328 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-				.endif
-.%line 329 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-			.endif
 .%line 333 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				.endif
+.%line 334 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+			.endif
+.%line 338 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 
 
 			.if (numberoftrials == 1)
-.%line 328 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-				l033_01#: 
-				l033_end#: 
-.%line 329 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-			l031_end#: 
 .%line 333 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				l034_01#: 
+				l034_end#: 
+.%line 334 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+			l032_end#: 
+.%line 338 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 			alu_shf_ri_[--,l0170!numberoftrials,-,1,0]
-.%line 333 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-			br!=0_[l034_01#]
-.%line 336 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 338 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+			br!=0_[l035_01#]
+.%line 342 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				;; check freeBucketIndex to see if we found a 
+				;;  free entry to put it into.  if so, use
+				;;  it
+				.if (freebucketindex != 0xffffffff)
+.%line 342 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				alu_shf_ri_[--,l0163!freebucketindex,+,1,0]
+.%line 342 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				br=0_[l036_01#]
+.%line 343 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+					br[m301_addentry#]
+.%line 344 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				.endif
+.%line 344 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				l036_01#: 
+				l036_end#: 
+.%line 349 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+
+
 
 				br[m301_endmacrotablelookup#], defer[1]
-.%line 335 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 347 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 				alu_shf_ri[ l0159!errorcode, --, b, 1,0]
-.%line 337 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 350 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endif
-.%line 343 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 356 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 
 
 			.local l0176!temp
-.%line 337 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-			l034_01#: 
-			l034_end#: 
-.%line 344 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-			alu_shf_ri_[l0176!temp, l0170!numberoftrials, -, 1,0]
-.%line 345 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-			alu_[l0170!numberoftrials, --, b, l0176!temp]
-.%line 346 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-			.endlocal
 .%line 350 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+			l035_01#: 
+			l035_end#: 
+.%line 357 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+			alu_shf_ri_[l0176!temp, l0170!numberoftrials, -, 1,0]
+.%line 358 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+			alu_[l0170!numberoftrials, --, b, l0176!temp]
+.%line 359 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+			.endlocal
+.%line 363 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 			.local l0177!addedhash l0177!mask
-.%line 351 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 364 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu[l0177!addedhash, l0161!flowtableindex, +, l0165!hash2value]
-.%line 352 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 365 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32[l0177!mask, 0x3ff]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0178!immed32_temp
@@ -17778,45 +18409,45 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 353 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 366 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu[l0161!flowtableindex, l0177!addedhash, and, l0177!mask]
-.%line 354 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 367 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endlocal
-.%line 357 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 370 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 			br[m301_searchloop#]
-.%line 363 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 376 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 
 
 
 
 		.endlocal
-.%line 365 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 378 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 		.endlocal
-.%line 368 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 381 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 
 		m301_addentry#:
-.%line 372 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 385 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 			;; use the freeBucketIndex.  We might have skipped a 
 			;;  deleted bucket during our search.  We should fill
 			;;  this now.
 			alu_shf[l0160!relativebucketaddress, --, b, l0163!freebucketindex, <<1]
-.%line 375 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 388 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 			alu[$l0162!hashtableaddress, --, b,  l0118!coreipaddress]
-.%line 378 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 391 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 			alu[l0121!indextoflowinfo, --, b, l0163!freebucketindex]
-.%line 380 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 393 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.endlocal
-.%line 399 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 412 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
@@ -17836,7 +18467,7 @@ br[l107_start#]
 
 
 			.local l0179!chunkaddress1
-.%line 400 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 413 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32[l0179!chunkaddress1, 4096]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0180!immed32_temp
@@ -17874,9 +18505,9 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 401 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 414 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu_shf[l0179!chunkaddress1, l0179!chunkaddress1, +, l0121!indextoflowinfo, <<4]
-.%line 404 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 417 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 .macro_ref 			zerostats (l0179!chunkaddress1)
@@ -18077,32 +18708,32 @@ br[l107_start#]
 .%line 191 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 .end_macro_ref 			zerostats
-.%line 410 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 423 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 
 
 			.local $$l0186!zero0 $$l0186!zero1 $$l0186!zero2 $$l0186!zero3
-.%line 411 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 424 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.xfer_order $$l0186!zero0 $$l0186!zero1 $$l0186!zero2 $$l0186!zero3
-.%line 413 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 426 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			alu_shf_ri[$$l0186!zero0, --, b, 0,0]
-.%line 414 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 427 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu_shf_ri[$$l0186!zero1, --, b, 0,0]
-.%line 418 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 431 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			;; initialize the connection counts for each protocol
 			;;  to zero
 			sdram_bi[write, $$l0186!zero0, l0179!chunkaddress1, 3, word_cnt_1], ordered
-.%line 419 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 432 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			sdram_bi[write, $$l0186!zero0, l0179!chunkaddress1, 5, word_cnt_1], ordered
-.%line 420 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 433 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			sdram_bi[write, $$l0186!zero0, l0179!chunkaddress1, 7, word_cnt_1], ordered
-.%line 421 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 434 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			sdram_bi[write, $$l0186!zero0, l0179!chunkaddress1, 9, word_cnt_1], sig_done
-.%line 422 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 435 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			waitforsdram ()
 .%line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				m320_wait#:
@@ -18114,18 +18745,18 @@ br[l107_start#]
 				nop
 .%line 29 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforsdram
-.%line 426 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 439 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 			.local $l0187!currenttime_lo $l0187!currenttime_hi
-.%line 427 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 440 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.xfer_order $l0187!currenttime_lo $l0187!currenttime_hi
-.%line 430 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 443 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			; Read current time
 			csr[read, $l0187!currenttime_lo, cycle_cnt], sig_done
-.%line 431 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 444 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			waitforfbi ()
 .%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				m321_wait#:
@@ -18137,12 +18768,12 @@ br[l107_start#]
 				nop
 .%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforfbi
-.%line 435 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 448 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			;; load the next time in the future to check this 
 			;;  this entry
 			.local l0188!period
-.%line 436 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 449 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32(l0188!period, 233000000)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0189!immed32_temp
@@ -18181,20 +18812,20 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 437 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 450 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu[$$l0186!zero0, $l0187!currenttime_lo, +, l0188!period]
-.%line 438 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 451 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu_shf_ri[$$l0186!zero1, $l0187!currenttime_hi, +carry, 0,0]
-.%line 443 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 456 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 		;;	alu[$$zero0, --, B, $currentTime_lo]
 		;;	alu[$$zero1, --, B, $currentTime_hi]
 
 			.endlocal
-.%line 445 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 458 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.endlocal
-.%line 450 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 463 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
@@ -18236,7 +18867,7 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 451 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 464 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32 ($$l0186!zero3, 0x00000000)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0191!immed32_temp
@@ -18274,10 +18905,10 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 453 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 466 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 		 	sdram_bi[write, $$l0186!zero0, l0179!chunkaddress1, 12, word_cnt_2], ordered
-.%line 461 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 474 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
@@ -18286,9 +18917,9 @@ br[l107_start#]
 
 
 			.local $$l0192!tzero0 $$l0192!tzero1 $$l0192!tzero2 $$l0192!tzero3
-.%line 462 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 475 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.xfer_order $$l0192!tzero0 $$l0192!tzero1 $$l0192!tzero2 $$l0192!tzero3
-.%line 464 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 477 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 .macro_ref 			immed32[$$l0192!tzero0, 0]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
@@ -18327,7 +18958,7 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 465 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 478 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32[$$l0192!tzero1, 0]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0194!immed32_temp
@@ -18365,7 +18996,7 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 466 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 479 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32[$$l0192!tzero2, 0]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0195!immed32_temp
@@ -18403,15 +19034,15 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 467 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 480 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu[$$l0192!tzero3, --, b,  l0118!coreipaddress]
-.%line 469 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 482 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			sdram_bi[write, $$l0192!tzero0, l0179!chunkaddress1, 14, word_cnt_2], sig_done
-.%line 471 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 484 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.endlocal
-.%line 476 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 489 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
@@ -18427,17 +19058,17 @@ br[l107_start#]
 				nop
 .%line 29 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforsdram
-.%line 478 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 491 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.endlocal
-.%line 479 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 492 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endlocal
-.%line 483 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 496 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 			.local l0196!temp
-.%line 484 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 497 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32 [l0196!temp, 0x80000000]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0197!immed32_temp
@@ -18475,14 +19106,14 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 485 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 498 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu[$l0162!hashtableinfo, l0196!temp, or, l0121!indextoflowinfo]
-.%line 486 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 499 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endlocal
-.%line 488 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 501 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.local l0198!baselocation
-.%line 489 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 502 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32 [l0198!baselocation, 2240]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0199!immed32_temp
@@ -18520,9 +19151,9 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 490 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 503 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			sram[write, $l0162!hashtableaddress, l0160!relativebucketaddress, l0198!baselocation, word_cnt_2], sig_done
-.%line 491 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 504 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			waitforsram ()
 .%line 39 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				m331_wait#:
@@ -18534,16 +19165,16 @@ br[l107_start#]
 				nop
 .%line 43 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforsram
-.%line 492 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 505 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endlocal
-.%line 498 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 511 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 
 			;; update the count of the number of used entries
 			.local l0200!baselocation
-.%line 499 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 512 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32 (l0200!baselocation, 176)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0201!immed32_temp
@@ -18581,7 +19212,7 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 502 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 515 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			;; lock before changing
 .macro_ref 			downnumofentries ()
@@ -18652,7 +19283,7 @@ br[l107_start#]
 .%line 272 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 				alu_shf_ri[--,$l0204!lockval,-,1,0]
 .%line 272 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				br!=0_[l035_01#], defer[2]
+				br!=0_[l037_01#], defer[2]
 .%line 55 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -18680,14 +19311,14 @@ br[l107_start#]
 
 .end_macro_ref 			downnumofentries
 .%line 274 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				l035_01#: 
-				l035_end#: 
-.%line 504 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+				l037_01#: 
+				l037_end#: 
+.%line 517 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 			scratch_bi[incr, --, l0200!baselocation, 1, word_cnt_1]
-.%line 505 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 518 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endlocal
-.%line 508 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 521 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			;; unlock afterwards
 .macro_ref 			upnumofentries ()
@@ -18762,7 +19393,7 @@ br[l107_start#]
 .%line 304 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 
 .end_macro_ref 			upnumofentries
-.%line 510 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+.%line 523 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 
 			br[m301_endmacrotablelookup#], defer[1]
 .%line 56 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
@@ -18770,14 +19401,14 @@ br[l107_start#]
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 					nop
-.%line 514 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 527 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 			.local l0208!mask
-.%line 515 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 528 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 .macro_ref 			immed32 [l0208!mask, 0x3ff]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0209!immed32_temp
-.%line 512 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 525 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 		m301_foundvalidentry#:
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
@@ -18814,32 +19445,32 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 516 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 529 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			alu_[l0121!indextoflowinfo, $l0162!hashtableinfo, and, l0208!mask]
-.%line 517 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 530 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 			.endlocal
-.%line 521 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 534 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 
 
 		.endlocal
-.%line 522 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 535 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 		.endlocal
-.%line 523 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 536 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 		.endlocal
-.%line 527 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 540 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 .end_macro_ref 		tablelookup
 .%line 606 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 		.if (errorcode != error_ok)
-.%line 525 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+.%line 538 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 
 		m301_endmacrotablelookup#:
 .%line 606 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0159!errorcode,-,0,0]
 .%line 606 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br=0_[l036_01#]
+		br=0_[l038_01#]
 .%line 610 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -18860,8 +19491,8 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 		.local l0210!immed32_temp
 .%line 611 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l036_01#: 
-		l036_end#: 
+		l038_01#: 
+		l038_end#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -18913,7 +19544,7 @@ br[l107_start#]
 .%line 630 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri[--,l0120!iptype,-,6,0]
 .%line 630 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l037_01#]
+		br!=0_[l039_01#]
 .%line 631 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			immed32[l0116!offsettoprotocolinfo, 2]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -18991,17 +19622,17 @@ br[l107_start#]
 
 
 
-		br[l037_end#], defer[1]
+		br[l039_end#], defer[1]
 .%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 			    immed[l0120!iptype, 256, <<8]
 .%line 633 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l037_01#: 
+		l039_01#: 
 		alu_shf_ri[--,l0120!iptype,-,17,0]
 .%line 633 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l037_02#]
+		br!=0_[l039_02#]
 .%line 634 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			immed32[l0116!offsettoprotocolinfo, 4]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -19079,17 +19710,17 @@ br[l107_start#]
 
 
 
-		br[l037_end#], defer[1]
+		br[l039_end#], defer[1]
 .%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 			    immed[l0120!iptype, 512, <<8]
 .%line 636 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l037_02#: 
+		l039_02#: 
 		alu_shf_ri[--,l0120!iptype,-,1,0]
 .%line 636 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l037_03#]
+		br!=0_[l039_03#]
 .%line 637 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			immed32[l0116!offsettoprotocolinfo, 6]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -19167,7 +19798,7 @@ br[l107_start#]
 
 
 
-		br[l037_end#], defer[1]
+		br[l039_end#], defer[1]
 .%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -19178,7 +19809,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0217!immed32_temp
 .%line 639 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l037_03#: 
+		l039_03#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -19270,12 +19901,12 @@ br[l107_start#]
 		;;  added or found this entry
 .macro_ref 		connlookup(l0117!connentryaddress, l0219!errorcode, l0118!coreipaddress, l0119!localipaddress, ports, l0120!iptype)
 .%line 642 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l037_end#: 
-.%line 114 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+		l039_end#: 
+.%line 117 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 		alu_shf_ri[ l0219!errorcode, --, b, 0,0]
-.%line 122 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 125 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
@@ -19284,7 +19915,7 @@ br[l107_start#]
 
 
 		.local l0220!relativebucketaddress
-.%line 129 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 132 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
@@ -19292,7 +19923,7 @@ br[l107_start#]
 
 
 		.local l0221!currtableindex
-.%line 138 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 141 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
@@ -19302,7 +19933,7 @@ br[l107_start#]
 
 
 		.local l0222!freebucketindex
-.%line 139 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 142 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 		immed32(l0222!freebucketindex, 0xffffffff)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0223!immed32_temp
@@ -19340,14 +19971,14 @@ br[l107_start#]
 		.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		immed32
-.%line 145 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 148 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
 
 
 		.local l0224!hash1value l0224!hash2value
-.%line 147 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 150 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 .macro_ref 		hash96bits (l0224!hash1value, l0224!hash2value,  l0118!coreipaddress,  l0119!localipaddress,  ports)
 .%line 36 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
@@ -19394,7 +20025,10 @@ br[l107_start#]
 			nop
 .%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 		waitforfbi
-.%line 57 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 60 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+
+
 
 
 
@@ -19402,48 +20036,44 @@ br[l107_start#]
 
 
 		alu[$l0225!hashval0, --, b,   l0118!coreipaddress]
-.%line 58 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 61 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 		alu_[$l0225!hashval1, --, b,   l0119!localipaddress]
-.%line 59 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 62 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 		alu_[$l0225!hashval2, --, b,   ports]
-.%line 60 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-		alu_shf_ri[$l0225!hashval3, --, b, 0,0]
 .%line 63 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+		alu[$l0225!hashval3, --, b,   l0118!coreipaddress]
+.%line 66 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 		hash2_64[$l0225!hashval0], sig_done
-.%line 64 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 67 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 		waitforfbi ()
 .%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 			m354_wait#:
 .%line 69 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 			br_!signal[fbi, m354_wait#], guess_branch
-.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-			nop
-.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
-			nop
-.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
+.%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 .end_macro_ref 		waitforfbi
-.%line 68 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 71 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 
 
 		alu[l0224!hash1value, --, b, $l0225!hashval1]
-.%line 69 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 72 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 		alu[ l0224!hash2value, --, b, $l0225!hashval3]
-.%line 71 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 74 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 		.endlocal
-.%line 73 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 76 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 .end_macro_ref 		hash96bits
-.%line 152 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 155 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 		;; reduce the hash to fit the table size
 
 		;; first, mask the value to the needed number of bits
 		.local l0226!mask
-.%line 153 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 156 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 		immed32(l0226!mask, 0x7ffff)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0227!immed32_temp
@@ -19481,27 +20111,56 @@ br[l107_start#]
 		.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		immed32
-.%line 154 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 157 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 		alu[l0224!hash1value, l0226!mask, and, l0224!hash1value]
-.%line 155 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 158 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 		alu[l0224!hash2value, l0226!mask, and, l0224!hash2value]
-.%line 156 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 159 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 		.endlocal
-.%line 162 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 166 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+
+		;; during testing I ran into a really odd problem.  At one
+		;;  point this ended up being zero.  I don't know if this
+		;;  was a random fluke or the result of sending 0 0 into
+		;;  the hashing algorithm.  Either way, this will fix it
+
+		.if (hash2value == 0)
+.%line 166 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+		alu_shf_ri_[--,l0224!hash2value,-,0,0]
+.%line 166 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+		br!=0_[l040_01#], defer[2]
+.%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 7 positions
+			nop
+.%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 7 positions
+			nop
+.%line 167 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+			alu_shf_ri[l0224!hash2value, --, b, 1,0]
+.%line 168 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+		.endif
+.%line 168 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+		l040_01#: 
+		l040_end#: 
+.%line 174 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 		;; at this point hash1Value and hash2Values have valid
 		;;  indexes into the table
 
 
 		alu[l0221!currtableindex, --, b, l0224!hash1value]
-.%line 168 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 180 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
 
 
 		.local l0228!numberoftrials
-.%line 169 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 181 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 		immed32 (l0228!numberoftrials, 10)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0229!immed32_temp
@@ -19539,10 +20198,10 @@ br[l107_start#]
 		.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		immed32
-.%line 171 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 183 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 		m349_searchloop#:
-.%line 180 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 192 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
@@ -19552,16 +20211,16 @@ br[l107_start#]
 
 
 			alu_shf_[l0220!relativebucketaddress, --, b, l0221!currtableindex, <<2]
-.%line 182 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 194 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.local $$l0230!entrystate $$l0230!entrypeerip $$l0230!entrylocalip $$l0230!entryports
-.%line 183 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 195 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.xfer_order $$l0230!entrystate $$l0230!entrypeerip $$l0230!entrylocalip $$l0230!entryports
-.%line 186 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 198 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 			.local l0231!startinglocation
-.%line 187 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 199 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			immed32 [l0231!startinglocation, 20480]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0232!immed32_temp
@@ -19599,9 +20258,9 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 188 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 200 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			sdram[read, $$l0230!entrystate, l0220!relativebucketaddress, l0231!startinglocation, word_cnt_2], sig_done
-.%line 189 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 201 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			waitforsdram()
 .%line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				m358_wait#:
@@ -19611,12 +20270,12 @@ br[l107_start#]
 				nop
 .%line 29 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforsdram
-.%line 190 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 202 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
-.%line 192 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 204 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.local l0233!cstate
-.%line 194 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 206 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 .macro_ref 			immed32 (l0233!cstate, 0xf)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
@@ -19655,171 +20314,189 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 195 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 207 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_[l0233!cstate, l0233!cstate, and, $$l0230!entrystate]
-.%line 197 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 209 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.if (cstate == conn_entry_empty)
-.%line 197 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 209 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_shf_ri_[--,l0233!cstate,-,0,0]
-.%line 197 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-			br!=0_[l038_01#], defer[1]
+.%line 209 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+			br!=0_[l041_01#], defer[1]
 .%line 28 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 4 positions
 				nop
-.%line 202 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 214 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 
 
 
 				.if (freebucketindex == 0xffffffff)
-.%line 202 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 214 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				alu_shf_ri_[--,l0222!freebucketindex,+,1,0]
-.%line 202 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-				br!=0_[l039_01#]
-.%line 203 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 214 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+				br!=0_[l042_01#]
+.%line 215 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 					alu_[l0222!freebucketindex, --, b, l0221!currtableindex]
-.%line 204 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 216 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				.endif
-.%line 204 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-				l039_01#: 
-				l039_end#: 
-.%line 206 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 216 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				l042_01#: 
+				l042_end#: 
+.%line 218 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 				br[m349_addentry#]
-.%line 207 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 			.endif
-.%line 209 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 221 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 			.if (cstate == conn_entry_deleted)
-.%line 207 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-			l038_01#: 
-			l038_end#: 
-.%line 209 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+			l041_01#: 
+			l041_end#: 
+.%line 221 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 			alu_shf_ri_[--,l0233!cstate,-,1,0]
-.%line 209 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-			br!=0_[l040_01#]
-.%line 212 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 221 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+			br!=0_[l043_01#]
+.%line 224 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				;; grab the first free entry in the chain, 
 				;;  not the last
 				.if (freebucketindex == 0xffffffff)
-.%line 212 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 224 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				alu_shf_ri_[--,l0222!freebucketindex,+,1,0]
-.%line 212 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-				br!=0_[l041_01#]
-.%line 214 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 224 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				br!=0_[l044_01#]
+.%line 226 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 					;; save this bucket as free
 					alu_[l0222!freebucketindex, --, b, l0221!currtableindex]
-.%line 215 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 227 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				.endif
-.%line 216 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 228 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 			.else
-.%line 215 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-				l041_01#: 
-				l041_end#: 
-.%line 216 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-			br[l040_end#]
-.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 227 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				l044_01#: 
+				l044_end#: 
+.%line 228 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+			br[l043_end#]
+.%line 231 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				;; figure out if this is the entry to we are looking for
 
 				.if ($$entrypeerip == peerip) && ($$entrylocalip == localip) && ($$entryports == ports)
-.%line 216 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-			l040_01#: 
-.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 228 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+			l043_01#: 
+.%line 231 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				alu[--,$$l0230!entrypeerip,-,l0118!coreipaddress]
-.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-				br!=0_[l042_01#]
-.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 231 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+				br!=0_[l045_01#]
+.%line 231 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				alu_[--,$$l0230!entrylocalip,-,l0119!localipaddress]
-.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-				br!=0_[l042_01#]
-.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 231 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				br!=0_[l045_01#]
+.%line 231 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 				alu_[--,$$l0230!entryports,-,ports]
-.%line 219 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
-				br!=0_[l042_01#]
-.%line 224 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 231 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				br!=0_[l045_01#]
+.%line 236 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 					;; we have found it
 
 					;; record this for sending out
 					;;  yes, this is overloaded
 					alu[ ports, --, b, $$l0230!entrystate]
-.%line 229 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 241 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 					;; record that we found this entry
 					;;  Yes, this is overloaded like heck
 					br[m349_foundvalidentry#], defer[1]
-.%line 228 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 240 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 					alu_shf_ri[ l0119!localipaddress, --, b, 0,0]
-.%line 230 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 242 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 				.endif
-.%line 232 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 244 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.endif
-.%line 234 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 246 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.endlocal
-.%line 240 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 252 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			;; haven't found it, so keep looking
 
 
 
 			.if (numberoftrials == 1)
-.%line 230 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-				l042_01#: 
-				l042_end#: 
-.%line 232 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-			l040_end#: 
-.%line 240 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 242 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+				l045_01#: 
+				l045_end#: 
+.%line 244 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+			l043_end#: 
+.%line 252 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_shf_ri[--,l0228!numberoftrials,-,1,0]
-.%line 240 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-			br!=0_[l043_01#]
-.%line 242 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 252 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+			br!=0_[l046_01#]
+.%line 257 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+
+				;; check freeBucketIndex to see if we found a 
+				;;  free entry to put it into.  if so, use
+				;;  it
+				.if (freebucketindex != 0xffffffff)
+.%line 257 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				alu_shf_ri_[--,l0222!freebucketindex,+,1,0]
+.%line 257 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				br=0_[l047_01#]
+.%line 258 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+					br[m349_addentry#]
+.%line 259 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				.endif
+.%line 259 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				l047_01#: 
+				l047_end#: 
+.%line 262 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+
 
 				alu_shf_ri[ l0219!errorcode, --, b, 1,0]
-.%line 247 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 267 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 				;; a bit of a stretch
 
 				br[m349_endmacrotablelookup#], defer[1]
-.%line 245 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 265 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 				alu_shf_ri[ l0119!localipaddress, --, b, 0,0]
-.%line 248 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 268 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endif
-.%line 254 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 274 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
 
 
 			.local l0235!temp
-.%line 248 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-			l043_01#: 
-			l043_end#: 
-.%line 255 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 268 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+			l046_01#: 
+			l046_end#: 
+.%line 275 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_shf_ri[l0235!temp, l0228!numberoftrials, -, 1,0]
-.%line 256 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 276 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu[l0228!numberoftrials, --, b, l0235!temp]
-.%line 257 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 277 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
-.%line 261 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 281 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
 			alu[l0221!currtableindex, l0221!currtableindex, +, l0224!hash2value]
-.%line 264 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 284 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			;; mask the value to the needed number of bits
 			.local l0236!mask
-.%line 265 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 285 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			immed32(l0236!mask, 0x7ffff)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0237!immed32_temp
@@ -19857,15 +20534,15 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 266 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 286 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_[l0221!currtableindex, l0236!mask, and, l0221!currtableindex]
-.%line 267 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 287 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
-.%line 270 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 290 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 			br[m349_searchloop#]
-.%line 278 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 298 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 
 
@@ -19874,18 +20551,18 @@ br[l107_start#]
 
 
 		.endlocal
-.%line 280 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 300 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 		.endlocal
-.%line 282 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 302 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 		.endlocal
-.%line 286 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 306 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 
 
 		m349_addentry#:
-.%line 294 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+.%line 314 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 			;; at this point, freeBucketIndex has the index
 			;;  that we are going to use.  Since this could
 			;;  be different from the currTableIndex (and 
@@ -19894,30 +20571,30 @@ br[l107_start#]
 
 			;; convert the index into an address
 			alu_shf[l0220!relativebucketaddress, --, b, l0222!freebucketindex, <<2]
-.%line 296 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 316 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.endlocal
-.%line 297 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 317 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
-.%line 299 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 319 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.local $$l0238!entrystate $$l0238!entrypeerip $$l0238!entrylocalip $$l0238!entryports $$l0238!packetssent $$l0238!packetsrecv $$l0238!timestamp_hi $$l0238!timestamp_lo
-.%line 300 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 320 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.xfer_order $$l0238!entrystate $$l0238!entrypeerip $$l0238!entrylocalip $$l0238!entryports $$l0238!packetssent $$l0238!packetsrecv $$l0238!timestamp_hi $$l0238!timestamp_lo
-.%line 302 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 322 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			alu[$$l0238!entrypeerip, --, b,  l0118!coreipaddress]
-.%line 303 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 323 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_[$$l0238!entrylocalip, --, b,  l0119!localipaddress]
-.%line 304 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 324 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_[$$l0238!entryports, --, b,  ports]
-.%line 309 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 329 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			;; start the connection out as an unknown at this point
 			;;  load the correct CONN_TYPE_*
 			;; full field is CONN_ENTRY_UNKNOWN | ipType
 			.local l0239!st
-.%line 310 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 330 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			immed32 (l0239!st, 0x4)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0240!immed32_temp
@@ -19955,30 +20632,30 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 311 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 331 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_[$$l0238!entrystate, l0239!st, or,  l0120!iptype]
-.%line 314 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 334 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 			alu_[ ports, l0239!st, or,  l0120!iptype]
-.%line 315 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 335 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
-.%line 317 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 337 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			alu_shf_ri[$$l0238!packetssent, --, b, 0,0]
-.%line 318 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 338 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_shf_ri[$$l0238!packetsrecv, --, b, 0,0]
-.%line 321 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 341 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 			.local $l0241!currenttime_lo $l0241!currenttime_hi
-.%line 322 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 342 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.xfer_order $l0241!currenttime_lo $l0241!currenttime_hi
-.%line 325 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 345 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			; Read current time
 			csr[read, $l0241!currenttime_lo, cycle_cnt], sig_done
-.%line 326 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 346 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			waitforfbi ()
 .%line 68 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				m362_wait#:
@@ -19990,18 +20667,18 @@ br[l107_start#]
 				nop
 .%line 72 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforfbi
-.%line 327 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 347 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu[$$l0238!timestamp_lo, --, b, $l0241!currenttime_lo]
-.%line 328 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 348 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu[$$l0238!timestamp_hi, --, b, $l0241!currenttime_hi]
-.%line 330 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 350 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.endlocal
-.%line 333 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 353 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			;; write this out to memory
 			.local l0242!startinglocation
-.%line 334 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 354 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			immed32 [l0242!startinglocation, 20480]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0243!immed32_temp
@@ -20039,9 +20716,9 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 335 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 355 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			sdram[write, $$l0238!entrystate, l0220!relativebucketaddress, l0242!startinglocation, word_cnt_4], sig_done
-.%line 336 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 356 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			waitforsdram()
 .%line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				m364_wait#:
@@ -20053,20 +20730,20 @@ br[l107_start#]
 				nop
 .%line 29 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 .end_macro_ref 			waitforsdram
-.%line 337 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 357 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
-.%line 339 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 359 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.endlocal
-.%line 342 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 362 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			;; record that we had to added this entry
 			alu_shf_ri[ l0119!localipaddress, --, b, 1,0]
-.%line 345 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 365 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			;; update the count of the number of used entries
 			.local l0244!startinglocation
-.%line 346 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 366 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			immed32 (l0244!startinglocation, 176)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0245!immed32_temp
@@ -20104,7 +20781,7 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 348 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 368 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 .macro_ref 			downnumofentries ()
 .%line 260 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
@@ -20174,7 +20851,7 @@ br[l107_start#]
 .%line 272 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 				alu_shf_ri[--,$l0248!lockval,-,1,0]
 .%line 272 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				br!=0_[l044_01#], defer[2]
+				br!=0_[l048_01#], defer[2]
 .%line 55 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -20202,12 +20879,12 @@ br[l107_start#]
 
 .end_macro_ref 			downnumofentries
 .%line 274 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				l044_01#: 
-				l044_end#: 
-.%line 350 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
+				l048_01#: 
+				l048_end#: 
+.%line 370 "F:\SRC\DWARD\PROJECT\connHash.uc" 0
 
 			scratch_bi[incr, --, l0244!startinglocation, 3, word_cnt_1]
-.%line 352 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 372 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 .macro_ref 			upnumofentries ()
 .%line 288 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
@@ -20283,21 +20960,21 @@ br[l107_start#]
 .%line 304 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 
 .end_macro_ref 			upnumofentries
-.%line 354 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 374 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			.endlocal
-.%line 362 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 382 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 			;; relative bucket address has the address that we 
 			;; need, which is added to the start of the flow
 			;;  table and returned
 
 			.local l0252!startinglocation
-.%line 363 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 383 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 .macro_ref 			immed32 [l0252!startinglocation, 20480]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0253!immed32_temp
-.%line 356 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 376 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 		m349_foundvalidentry#:
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
@@ -20334,14 +21011,14 @@ br[l107_start#]
 			.endlocal
 .%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 364 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 384 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu_[l0117!connentryaddress, l0252!startinglocation, +, l0220!relativebucketaddress]
-.%line 365 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 385 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
-.%line 367 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 387 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 		.endlocal
-.%line 373 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 393 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 .end_macro_ref 		connlookup
 .%line 660 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
@@ -20352,7 +21029,7 @@ br[l107_start#]
 .%line 662 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 		.if (localipaddress == 1)
-.%line 371 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
+.%line 391 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 
 
 
@@ -20360,7 +21037,7 @@ br[l107_start#]
 .%line 662 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri[--,l0119!localipaddress,-,1,0]
 .%line 662 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l045_01#]
+		br!=0_[l049_01#]
 .%line 665 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			;; the entry was added.  Record this so that the flow
 			;;  stuff can track it later
@@ -20402,7 +21079,7 @@ br[l107_start#]
 
 
 
-		br[l045_end#], defer[1]
+		br[l049_end#], defer[1]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -20414,7 +21091,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0256!immed32_temp
 .%line 666 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l045_01#: 
+		l049_01#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -20452,7 +21129,7 @@ br[l107_start#]
 .%line 669 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		.endif
 .%line 669 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l045_end#: 
+		l049_end#: 
 .%line 671 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 		alu[l0105!packetinfo, l0105!packetinfo, or, l0254!added]
@@ -20465,7 +21142,7 @@ br[l107_start#]
 .%line 675 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0219!errorcode,-,0,0]
 .%line 675 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br=0_[l046_01#]
+		br=0_[l050_01#]
 .%line 684 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -20542,8 +21219,8 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 		.local l0260!immed32_temp
 .%line 692 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l046_01#: 
-		l046_end#: 
+		l050_01#: 
+		l050_end#: 
 .%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -20586,7 +21263,7 @@ br[l107_start#]
 .%line 706 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_[--,l0259!connstate,-,l0120!iptype]
 .%line 706 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br=0_[l047_01#]
+		br=0_[l051_01#]
 .%line 709 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			;; not the connection we are looking for, so jump
 			;;  to the no connection handling code
@@ -20621,8 +21298,8 @@ br[l107_start#]
 .%line 730 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.xfer_order $$l0262!packetssent $$l0262!packetsrecv $$l0262!savedtimehi $$l0262!savedtimelo
 .%line 710 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l047_01#: 
-		l047_end#: 
+		l051_01#: 
+		l051_end#: 
 .%line 732 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 		sdram_ai[read, $$l0262!packetssent, 2, l0117!connentryaddress, word_cnt_2], sig_done
@@ -20754,7 +21431,7 @@ br[l107_start#]
 .%line 757 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_[--,$l0261!currenttime_hi,-,l0263!expiredhi]
 .%line 757 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br<=0_[l048_01#], defer[2]
+		br<=0_[l052_01#], defer[2]
 .%line 70 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -20770,16 +21447,16 @@ br[l107_start#]
 .%line 759 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.elif ($currenttime_hi < expiredhi)
 .%line 759 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l048_end#]
+		br[l052_end#]
 .%line 759 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l048_01#: 
+		l052_01#: 
 		alu_[--,$l0261!currenttime_hi,-,l0263!expiredhi]
 .%line 759 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br>=0_[l048_02#]
+		br>=0_[l052_02#]
 .%line 761 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.else
 .%line 761 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l048_end#], defer[1]
+		br[l052_end#], defer[1]
 .%line 760 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -20789,11 +21466,11 @@ br[l107_start#]
 			;; compare lo word
 			.if ($currenttime_lo > expiredlo)
 .%line 761 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l048_02#: 
+		l052_02#: 
 .%line 763 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			alu_[--,$l0261!currenttime_lo,-,l0263!expiredlo]
 .%line 763 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			br<=0_[l049_01#]
+			br<=0_[l053_01#]
 .%line 764 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				br[farentry_completeconnreset#]
 .%line 765 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -20813,10 +21490,10 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 		.local l0268!immed32_temp
 .%line 765 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l049_01#: 
-			l049_end#: 
+			l053_01#: 
+			l053_end#: 
 .%line 766 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l048_end#: 
+		l052_end#: 
 .%line 112 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -20866,22 +21543,22 @@ br[l107_start#]
 .%line 781 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_[--,$l0261!currenttime_hi,-,l0263!expiredhi]
 .%line 781 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br<=0_[l050_01#]
+		br<=0_[l054_01#]
 .%line 782 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			br[farentry_connstatsreset#]
 .%line 783 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.elif ($currenttime_hi < expiredhi)
 .%line 783 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l050_end#]
+		br[l054_end#]
 .%line 783 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l050_01#: 
+		l054_01#: 
 		alu_[--,$l0261!currenttime_hi,-,l0263!expiredhi]
 .%line 783 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br>=0_[l050_02#]
+		br>=0_[l054_02#]
 .%line 785 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.else
 .%line 785 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l050_end#], defer[1]
+		br[l054_end#], defer[1]
 .%line 784 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -20891,11 +21568,11 @@ br[l107_start#]
 			;; compare lo word
 			.if ($currenttime_lo > expiredlo)
 .%line 785 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l050_02#: 
+		l054_02#: 
 .%line 787 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			alu_[--,$l0261!currenttime_lo,-,l0263!expiredlo]
 .%line 787 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			br<=0_[l051_01#]
+			br<=0_[l055_01#]
 .%line 788 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				br[farentry_connstatsreset#]
 .%line 789 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -20917,10 +21594,10 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 		.local l0270!immed32_temp
 .%line 789 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l051_01#: 
-			l051_end#: 
+			l055_01#: 
+			l055_end#: 
 .%line 790 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l050_end#: 
+		l054_end#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -20963,7 +21640,7 @@ br[l107_start#]
 .%line 803 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0269!cstate,-,2,0]
 .%line 803 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l052_01#]
+		br!=0_[l056_01#]
 .%line 805 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			;; pass this packet, baby!
 			.local l0271!pass
@@ -21031,8 +21708,8 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0274!immed32_temp
 .%line 809 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l052_01#: 
-		l052_end#: 
+		l056_01#: 
+		l056_end#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -21075,21 +21752,21 @@ br[l107_start#]
 .%line 825 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0273!dir,-,0,0]
 .%line 825 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l053_01#]
+		br!=0_[l057_01#]
 .%line 827 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			;; packet is inbound
 			alu[$$l0262!packetssent, --, b, $$l0262!packetssent]
 .%line 829 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.else
 .%line 829 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l053_end#], defer[1]
+		br[l057_end#], defer[1]
 .%line 828 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 			alu_shf_ri[$$l0262!packetsrecv, $$l0262!packetsrecv, +, 1,0]
 .%line 829 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l053_01#: 
+		l057_01#: 
 .%line 831 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			;; packet is outbound
 			alu_shf_ri[$$l0262!packetssent, $$l0262!packetssent, +, 1,0]
@@ -21101,7 +21778,7 @@ br[l107_start#]
 
 		.endlocal
 .%line 833 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l053_end#: 
+		l057_end#: 
 .%line 837 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 		sdram_ai[write, $$l0262!packetssent, 2, l0117!connentryaddress, word_cnt_1], sig_done
@@ -21199,7 +21876,7 @@ br[l107_start#]
 .%line 872 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0276!entrytype,-,4,0]
 .%line 872 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br!=0_[l054_01#], defer[1]
+		br!=0_[l058_01#], defer[1]
 .%line 863 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -21208,11 +21885,11 @@ br[l107_start#]
 .%line 872 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		alu_shf_ri[--,$$l0262!packetssent,-,3,0]
 .%line 872 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br>=0_[l054_01#]
+		br>=0_[l058_01#]
 .%line 872 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		alu_shf_ri[--,$$l0262!packetsrecv,-,1,0]
 .%line 872 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br>=0_[l054_01#]
+		br>=0_[l058_01#]
 .%line 876 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			;; not enough packets to classify, so 
 			;;  reset everything but don't classify it
@@ -21235,8 +21912,8 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 		.local l0279!immed32_temp
 .%line 877 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l054_01#: 
-		l054_end#: 
+		l058_01#: 
+		l058_end#: 
 .%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -21279,7 +21956,7 @@ br[l107_start#]
 .%line 889 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0278!protocol,-,1, <<16]
 .%line 889 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l055_01#]
+		br!=0_[l059_01#]
 .%line 890 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			br[farentry_handletcpconn#]
 .%line 891 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -21288,12 +21965,12 @@ br[l107_start#]
 
 		.if (protocol == conn_type_icmp)
 .%line 891 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l055_01#: 
-		l055_end#: 
+		l059_01#: 
+		l059_end#: 
 .%line 893 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		alu_shf_ri_[--,l0278!protocol,-,3, <<16]
 .%line 893 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l056_01#]
+		br!=0_[l060_01#]
 .%line 894 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			br[farentry_handleicmpconn#]
 .%line 895 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -21302,8 +21979,8 @@ br[l107_start#]
 
 		.endlocal
 .%line 895 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l056_01#: 
-		l056_end#: 
+		l060_01#: 
+		l060_end#: 
 .%line 900 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 		;; currently, do nothing for udp
@@ -21325,7 +22002,7 @@ br[l107_start#]
 .%line 909 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_[--,$$l0262!packetssent,-,l0280!rightside]
 .%line 909 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br<=0_[l057_01#]
+		br<=0_[l061_01#]
 .%line 910 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			immed32 (l0275!protocolstate, 0x3)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -21365,7 +22042,7 @@ br[l107_start#]
 
 
 
-		br[l057_end#], defer[1]
+		br[l061_end#], defer[1]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -21376,7 +22053,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0282!immed32_temp
 .%line 911 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l057_01#: 
+		l061_01#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -21467,7 +22144,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0285!immed32_temp
 .%line 920 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l057_end#: 
+		l061_end#: 
 .%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -21527,7 +22204,7 @@ br[l107_start#]
 .%line 937 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_[--,$$l0262!packetssent,-,l0286!rightside]
 .%line 937 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br<=0_[l058_01#]
+		br<=0_[l062_01#]
 .%line 938 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			immed32 (l0275!protocolstate, 0x3)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -21567,7 +22244,7 @@ br[l107_start#]
 
 
 
-		br[l058_end#], defer[1]
+		br[l062_end#], defer[1]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -21578,7 +22255,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0288!immed32_temp
 .%line 939 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l058_01#: 
+		l062_01#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -21669,7 +22346,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0291!immed32_temp
 .%line 948 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l058_end#: 
+		l062_end#: 
 .%line 99 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -21830,7 +22507,7 @@ br[l107_start#]
 .%line 989 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu[--,ports,-,l0275!protocolstate]
 .%line 989 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br=0_[l059_01#]
+		br=0_[l063_01#]
 .%line 994 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			;; the state has changed so we need to write 
 			;;   this out.  We need to read the data first
@@ -21889,8 +22566,8 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0297!immed32_temp
 .%line 1007 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l059_01#: 
-		l059_end#: 
+		l063_01#: 
+		l063_end#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -21933,21 +22610,21 @@ br[l107_start#]
 .%line 1015 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0296!dir,-,0,0]
 .%line 1015 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l060_01#]
+		br!=0_[l064_01#]
 .%line 1017 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			;; packet is inbound
 			alu_shf_ri[$$l0262!packetssent, --, b, 0,0]
 .%line 1019 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.else
 .%line 1019 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l060_end#], defer[1]
+		br[l064_end#], defer[1]
 .%line 1018 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 			alu_shf_ri[$$l0262!packetsrecv, --, b, 1,0]
 .%line 1019 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l060_01#: 
+		l064_01#: 
 .%line 1021 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			;; packet is outbound
 			alu_shf_ri[$$l0262!packetssent, --, b, 1,0]
@@ -21959,7 +22636,7 @@ br[l107_start#]
 
 		.endlocal
 .%line 1023 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l060_end#: 
+		l064_end#: 
 .%line 1027 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 		alu[$$l0262!savedtimehi, --, b, $l0261!currenttime_hi]
@@ -22096,7 +22773,7 @@ br[l107_start#]
 .%line 1106 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu[--,l0303!time_hi,-,$l0302!currenttime_hi]
 .%line 1106 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br<=0_[l061_01#], defer[2]
+		br<=0_[l065_01#], defer[2]
 .%line 71 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -22112,12 +22789,12 @@ br[l107_start#]
 .%line 1108 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.elif (time_hi < $currenttime_hi)
 .%line 1108 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l061_end#]
+		br[l065_end#]
 .%line 1108 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l061_01#: 
+		l065_01#: 
 		alu[--,l0303!time_hi,-,$l0302!currenttime_hi]
 .%line 1108 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br>=0_[l061_02#]
+		br>=0_[l065_02#]
 .%line 1109 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			br[farentry_reset#]
 .%line 1110 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -22127,19 +22804,19 @@ br[l107_start#]
 		; Compare lo word
 		.if (time_lo > $currenttime_lo)
 .%line 1110 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l061_02#: 
-		l061_end#: 
+		l065_02#: 
+		l065_end#: 
 .%line 1113 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		alu_[--,l0303!time_lo,-,$l0302!currenttime_lo]
 .%line 1113 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br<=0_[l062_01#]
+		br<=0_[l066_01#]
 .%line 1114 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			br[farentry_noreset#]
 .%line 1115 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.endif
 .%line 1115 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l062_01#: 
-		l062_end#: 
+		l066_01#: 
+		l066_end#: 
 .%line 1120 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 		;; need to calculate this to aid flow classification
@@ -22413,7 +23090,7 @@ br[l107_start#]
 .%line 1211 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_[--,$$l0313!tcpsentpackets,-,l0314!rightside]
 .%line 1211 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br<=0_[l063_01#]
+		br<=0_[l067_01#]
 .%line 1212 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri[l0310!currentbehavior, --, b, 0,0]
 .%line 1213 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -22438,8 +23115,8 @@ br[l107_start#]
 .%line 1228 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.xfer_order $$l0315!udprecpackets $$l0315!udpsentpackets $$l0315!udpconns $$l0315!udpunused
 .%line 1213 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l063_01#: 
-		l063_end#: 
+		l067_01#: 
+		l067_end#: 
 .%line 1230 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 		sdram_bi[read, $$l0315!udprecpackets, l0115!chunkaddress, 4, word_cnt_2], sig_done
@@ -22464,7 +23141,7 @@ br[l107_start#]
 .%line 1236 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri[--,$$l0315!udpconns,-,25, <<2]
 .%line 1236 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br<=0_[l064_01#], defer[1]
+		br<=0_[l068_01#], defer[1]
 .%line 1234 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -22473,7 +23150,7 @@ br[l107_start#]
 .%line 1236 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		alu_[--,$$l0315!udpsentpackets,-,l0316!t]
 .%line 1236 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br>=0_[l064_01#]
+		br>=0_[l068_01#]
 .%line 1237 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			immed32 (l0310!currentbehavior, 0)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -22532,8 +23209,8 @@ br[l107_start#]
 .%line 1251 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.xfer_order $$l0318!icmprecpackets $$l0318!icmpsentpackets
 .%line 1238 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l064_01#: 
-		l064_end#: 
+		l068_01#: 
+		l068_end#: 
 .%line 1253 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 		sdram_bi[read, $$l0318!icmprecpackets, l0115!chunkaddress, 6, word_cnt_1], sig_done
@@ -22564,7 +23241,7 @@ br[l107_start#]
 .%line 1262 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_[--,$$l0318!icmpsentpackets,-,l0319!rightside]
 .%line 1262 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br<=0_[l065_01#]
+		br<=0_[l069_01#]
 .%line 1263 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri[l0310!currentbehavior, --, b, 0,0]
 .%line 1264 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -22576,8 +23253,8 @@ br[l107_start#]
 
 		.endlocal
 .%line 1264 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l065_01#: 
-		l065_end#: 
+		l069_01#: 
+		l069_end#: 
 .%line 1275 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -22592,7 +23269,7 @@ br[l107_start#]
 .%line 1277 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri[--,l0309!droppedbytes,-,0,0]
 .%line 1277 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br>=0_[l066_01#]
+		br>=0_[l070_01#]
 .%line 1278 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri[l0309!droppedbytes, --, b, 0,0]
 .%line 1279 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -22605,8 +23282,8 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 		.local l0321!immed32_temp
 .%line 1279 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l066_01#: 
-		l066_end#: 
+		l070_01#: 
+		l070_end#: 
 .%line 102 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -22656,13 +23333,13 @@ br[l107_start#]
 .%line 1292 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0320!actualclass,-,0,0]
 .%line 1292 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l067_01#]
+		br!=0_[l071_01#]
 .%line 1293 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			.if (currentbehavior == behaving_attack)
 .%line 1293 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri[--,l0310!currentbehavior,-,0,0]
 .%line 1293 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br!=0_[l068_01#]
+			br!=0_[l072_01#]
 .%line 1295 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				;; change the classification to attack
 .macro_ref 				immed32(l0298!flowclassification, 0x40000000)
@@ -22711,39 +23388,39 @@ br[l107_start#]
 .%line 1298 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			.endif
 .%line 1298 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l068_01#: 
-			l068_end#: 
+			l072_01#: 
+			l072_end#: 
 .%line 1300 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 				;; else, do nothing because still normal
 				br[farentry_endofstatehandling#]
 .%line 1301 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.elif (actualclass == flow_attack)
 .%line 1301 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l067_end#]
+		br[l071_end#]
 .%line 1301 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l067_01#: 
+		l071_01#: 
 		alu_shf_ri_[--,l0320!actualclass,-,1, <<30]
 .%line 1301 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l067_02#]
+		br!=0_[l071_02#]
 .%line 1302 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			.if (currentbehavior == behaving_attack)
 .%line 1302 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri[--,l0310!currentbehavior,-,0,0]
 .%line 1302 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br!=0_[l069_01#]
+			br!=0_[l073_01#]
 .%line 1303 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				br[farentry_oldattack#]
 .%line 1304 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			.else
 .%line 1304 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br[l069_end#]
+			br[l073_end#]
 .%line 1306 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				;; change the classification to suspicious
 .macro_ref 				immed32(l0298!flowclassification, 0x80000000)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 				.local l0323!immed32_temp
 .%line 1304 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l069_01#: 
+			l073_01#: 
 .%line 102 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -22793,20 +23470,20 @@ br[l107_start#]
 .%line 1313 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		.elif (actualclass == flow_suspicious_slow)
 .%line 1312 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l069_end#: 
+			l073_end#: 
 .%line 1313 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br[l067_end#]
+		br[l071_end#]
 .%line 1313 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l067_02#: 
+		l071_02#: 
 		alu_shf_ri_[--,l0320!actualclass,-,1, <<31]
 .%line 1313 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l067_03#]
+		br!=0_[l071_03#]
 .%line 1314 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			.if (currentbehavior == behaving_attack)
 .%line 1314 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri[--,l0310!currentbehavior,-,0,0]
 .%line 1314 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br!=0_[l070_01#]
+			br!=0_[l074_01#]
 .%line 1316 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				;; change classification
 .macro_ref 				immed32 (l0298!flowclassification, 0x40000000)
@@ -22855,7 +23532,7 @@ br[l107_start#]
 .%line 1319 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			.else
 .%line 1319 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			br[l070_end#]
+			br[l074_end#]
 .%line 1325 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				;; have to figure out if it has been in the
 				;;  corner long enough
@@ -22868,7 +23545,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 				.local l0326!immed32_temp
 .%line 1319 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l070_01#: 
+			l074_01#: 
 .%line 105 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -22958,7 +23635,7 @@ br[l107_start#]
 .%line 1335 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 				alu_[--,l0299!shiftedtime,-,l0325!timetobeat]
 .%line 1335 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-				br<=0_[l071_01#]
+				br<=0_[l075_01#]
 .%line 1337 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 					;; yee-haw!  We are now to suspicious fast
 .macro_ref 					immed32(l0298!flowclassification, 0xc0000000)
@@ -23010,8 +23687,8 @@ br[l107_start#]
 
 				.endlocal
 .%line 1340 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-				l071_01#: 
-				l071_end#: 
+				l075_01#: 
+				l075_end#: 
 .%line 1344 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 				br[farentry_suspiciousslow#]
@@ -23020,20 +23697,20 @@ br[l107_start#]
 .%line 1346 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.elif (actualclass == flow_suspicious_fast)
 .%line 1345 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l070_end#: 
+			l074_end#: 
 .%line 1346 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l067_end#]
+		br[l071_end#]
 .%line 1346 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l067_03#: 
+		l071_03#: 
 		alu_shf_ri_[--,l0320!actualclass,-,3, <<30]
 .%line 1346 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l067_04#]
+		br!=0_[l071_04#]
 .%line 1347 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			.if (currentbehavior == behaving_attack)
 .%line 1347 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri[--,l0310!currentbehavior,-,0,0]
 .%line 1347 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br!=0_[l072_01#]
+			br!=0_[l076_01#]
 .%line 1349 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				;; change classification
 .macro_ref 				immed32 (l0298!flowclassification, 0x40000000)
@@ -23082,7 +23759,7 @@ br[l107_start#]
 .%line 1352 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			.else
 .%line 1352 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			br[l072_end#]
+			br[l076_end#]
 .%line 1355 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				;; compare rate limit to back to normal threshold
 
@@ -23092,7 +23769,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 				.local l0332!immed32_temp
 .%line 1352 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l072_01#: 
+			l076_01#: 
 .%line 112 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -23134,7 +23811,7 @@ br[l107_start#]
 .%line 1358 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 				alu[--,l0298!ratelimit,-,l0331!thresh]
 .%line 1358 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-				br<=0_[l073_01#]
+				br<=0_[l077_01#]
 .%line 1360 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 					;; we are back to normal
 .macro_ref 					immed32 (l0298!flowclassification, 0x00000000)
@@ -23184,8 +23861,8 @@ br[l107_start#]
 .%line 1363 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 				.endlocal
 .%line 1362 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-				l073_01#: 
-				l073_end#: 
+				l077_01#: 
+				l077_end#: 
 .%line 1365 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 				br[farentry_suspiciousfast#]
@@ -23194,22 +23871,22 @@ br[l107_start#]
 .%line 1367 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.else
 .%line 1366 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l072_end#: 
+			l076_end#: 
 .%line 1367 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l067_end#]
+		br[l071_end#]
 .%line 1368 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			.while (1)
 .%line 1367 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l067_04#: 
+		l071_04#: 
 .%line 1368 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l074_start#: 
+			l078_start#: 
 .%line 1369 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				nop
 .%line 1371 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			.endw
 .%line 1368 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			l074_cont#: 
-			br[l074_start#], defer[1]
+			l078_cont#: 
+			br[l078_start#], defer[1]
 .%line 1370 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -23226,7 +23903,7 @@ br[l107_start#]
 
 	.endlocal
 .%line 1372 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l067_end#: 
+		l071_end#: 
 .%line 1379 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 	farentry_newattack#:
@@ -23251,7 +23928,7 @@ br[l107_start#]
 .%line 1390 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu[--,l0298!ratelimit,-,l0308!gensentbytes]
 .%line 1390 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br<=0_[l075_01#]
+		br<=0_[l079_01#]
 .%line 1391 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu[l0298!ratelimit, --, b, l0308!gensentbytes]
 .%line 1392 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -23275,14 +23952,14 @@ br[l107_start#]
 			;; check boundary conditions
 			.if (inputa == 0)
 .%line 1392 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l075_01#: 
-		l075_end#: 
+		l079_01#: 
+		l079_end#: 
 .%line 32 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 
 		;; divide this by 2
 			alu_shf_ri_[--,l0308!gensentbytes,-,0,0]
 .%line 32 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br!=0_[l076_01#], defer[1]
+			br!=0_[l080_01#], defer[1]
 .%line 1395 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -23301,12 +23978,12 @@ br[l107_start#]
 
 			.if (inputb == 0)
 .%line 35 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l076_01#: 
-			l076_end#: 
+			l080_01#: 
+			l080_end#: 
 .%line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			alu_shf_ri[--,l0309!droppedbytes,-,0,0]
 .%line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			br!=0_[l077_01#]
+			br!=0_[l081_01#]
 .%line 39 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 				br[m423_endc#], defer[1]
 .%line 38 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
@@ -23317,8 +23994,8 @@ br[l107_start#]
 .%line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			.endif
 .%line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l077_01#: 
-			l077_end#: 
+			l081_01#: 
+			l081_end#: 
 .%line 43 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 			;; initialize registers
@@ -23347,7 +24024,7 @@ br[l107_start#]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			alu_shf_ri_[--,l0334!outputmask,-,16,0]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br>=0_[l078_end#], defer[2]
+			br>=0_[l082_end#], defer[2]
 .%line 49 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 
 
@@ -23361,11 +24038,11 @@ br[l107_start#]
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				.if (a >= c)
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l078_start#: 
+			l082_start#: 
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				alu[--,l0334!a,-,l0334!c]
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-				br<0_[l079_01#]
+				br<0_[l083_01#]
 .%line 65 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 					alu_[l0334!result, l0334!result, +, l0334!reducingvalue]
 .%line 67 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
@@ -23374,8 +24051,8 @@ br[l107_start#]
 .%line 68 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				.endif
 .%line 68 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-				l079_01#: 
-				l079_end#: 
+				l083_01#: 
+				l083_end#: 
 .%line 70 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 				alu_shf_[l0334!a, --, b, l0334!a, <<1]
@@ -23385,17 +24062,17 @@ br[l107_start#]
 .%line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			.endw
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l078_cont#: 
+			l082_cont#: 
 			alu_shf_ri_[--,l0334!outputmask,-,16,0]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br<0_[l078_start#], defer[1], guess_branch
+			br<0_[l082_start#], defer[1], guess_branch
 .%line 73 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 				alu_shf_[l0334!reducingvalue, --, b, l0334!reducingvalue, >>1]
 .%line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l078_end#: 
+			l082_end#: 
 .%line 76 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 		m423_endc#:
@@ -23473,7 +24150,7 @@ br[l107_start#]
 
 			alu_shf_ri_[--,l0308!gensentbytes,-,0,0]
 .%line 32 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br!=0_[l080_01#], defer[1]
+			br!=0_[l084_01#], defer[1]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -23492,12 +24169,12 @@ br[l107_start#]
 
 			.if (inputb == 0)
 .%line 35 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l080_01#: 
-			l080_end#: 
+			l084_01#: 
+			l084_end#: 
 .%line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			alu_shf_ri[--,l0309!droppedbytes,-,0,0]
 .%line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			br!=0_[l081_01#]
+			br!=0_[l085_01#]
 .%line 39 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 				br[m425_endc#], defer[1]
 .%line 38 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
@@ -23508,8 +24185,8 @@ br[l107_start#]
 .%line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			.endif
 .%line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l081_01#: 
-			l081_end#: 
+			l085_01#: 
+			l085_end#: 
 .%line 43 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 			;; initialize registers
@@ -23538,7 +24215,7 @@ br[l107_start#]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			alu_shf_ri_[--,l0337!outputmask,-,16,0]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br>=0_[l082_end#], defer[2]
+			br>=0_[l086_end#], defer[2]
 .%line 49 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 
 
@@ -23552,11 +24229,11 @@ br[l107_start#]
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				.if (a >= c)
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l082_start#: 
+			l086_start#: 
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				alu[--,l0337!a,-,l0337!c]
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-				br<0_[l083_01#]
+				br<0_[l087_01#]
 .%line 65 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 					alu_[l0337!result, l0337!result, +, l0337!reducingvalue]
 .%line 67 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
@@ -23565,8 +24242,8 @@ br[l107_start#]
 .%line 68 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				.endif
 .%line 68 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-				l083_01#: 
-				l083_end#: 
+				l087_01#: 
+				l087_end#: 
 .%line 70 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 				alu_shf_[l0337!a, --, b, l0337!a, <<1]
@@ -23576,17 +24253,17 @@ br[l107_start#]
 .%line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			.endw
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l082_cont#: 
+			l086_cont#: 
 			alu_shf_ri_[--,l0337!outputmask,-,16,0]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br<0_[l082_start#], defer[1], guess_branch
+			br<0_[l086_start#], defer[1], guess_branch
 .%line 73 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 				alu_shf_[l0337!reducingvalue, --, b, l0337!reducingvalue, >>1]
 .%line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l082_end#: 
+			l086_end#: 
 .%line 76 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 		m425_endc#:
@@ -23635,7 +24312,7 @@ br[l107_start#]
 		;; finc is 1 in this case
 			alu_shf_ri_[--,l0308!gensentbytes,-,0,0]
 .%line 32 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br!=0_[l084_01#], defer[1]
+			br!=0_[l088_01#], defer[1]
 .%line 1419 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -23654,12 +24331,12 @@ br[l107_start#]
 
 			.if (inputb == 0)
 .%line 35 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l084_01#: 
-			l084_end#: 
+			l088_01#: 
+			l088_end#: 
 .%line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			alu_shf_ri[--,l0309!droppedbytes,-,0,0]
 .%line 37 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			br!=0_[l085_01#]
+			br!=0_[l089_01#]
 .%line 39 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 				br[m426_endc#], defer[1]
 .%line 38 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
@@ -23670,8 +24347,8 @@ br[l107_start#]
 .%line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			.endif
 .%line 40 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l085_01#: 
-			l085_end#: 
+			l089_01#: 
+			l089_end#: 
 .%line 43 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 			;; initialize registers
@@ -23700,7 +24377,7 @@ br[l107_start#]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			alu_shf_ri_[--,l0339!outputmask,-,16,0]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br>=0_[l086_end#], defer[2]
+			br>=0_[l090_end#], defer[2]
 .%line 49 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 
 
@@ -23714,11 +24391,11 @@ br[l107_start#]
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				.if (a >= c)
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l086_start#: 
+			l090_start#: 
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				alu[--,l0339!a,-,l0339!c]
 .%line 64 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-				br<0_[l087_01#]
+				br<0_[l091_01#]
 .%line 65 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 					alu_[l0339!result, l0339!result, +, l0339!reducingvalue]
 .%line 67 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
@@ -23727,8 +24404,8 @@ br[l107_start#]
 .%line 68 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 				.endif
 .%line 68 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-				l087_01#: 
-				l087_end#: 
+				l091_01#: 
+				l091_end#: 
 .%line 70 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 				alu_shf_[l0339!a, --, b, l0339!a, <<1]
@@ -23738,17 +24415,17 @@ br[l107_start#]
 .%line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 			.endw
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l086_cont#: 
+			l090_cont#: 
 			alu_shf_ri_[--,l0339!outputmask,-,16,0]
 .%line 63 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
-			br<0_[l086_start#], defer[1], guess_branch
+			br<0_[l090_start#], defer[1], guess_branch
 .%line 73 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 				alu_shf_[l0339!reducingvalue, --, b, l0339!reducingvalue, >>1]
 .%line 74 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
-			l086_end#: 
+			l090_end#: 
 .%line 76 "F:\SRC\DWARD\PROJECT\mathFunctions.uc" 1
 
 		m426_endc#:
@@ -23823,7 +24500,7 @@ br[l107_start#]
 .%line 1437 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu[--,l0298!ratelimit,-,l0340!thresh]
 .%line 1437 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br>=0_[l088_01#]
+		br>=0_[l092_01#]
 .%line 1438 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu[l0298!ratelimit, --, b, l0340!thresh]
 .%line 1439 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -23852,8 +24529,8 @@ br[l107_start#]
 .%line 1457 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.xfer_order $$l0342!tratelimit $$l0342!tclass
 .%line 1439 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l088_01#: 
-		l088_end#: 
+		l092_01#: 
+		l092_end#: 
 .%line 1459 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 		alu_[$$l0342!tratelimit, --, b, l0298!ratelimit]
@@ -23975,7 +24652,7 @@ br[l107_start#]
 
 		alu_shf_ri[--,l0343!actualclass,-,0,0]
 .%line 1484 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br!=0_[l089_01#], defer[2]
+		br!=0_[l093_01#], defer[2]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -23989,7 +24666,7 @@ br[l107_start#]
 .%line 1484 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0345!info,-,0,0]
 .%line 1484 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l089_01#]
+		br!=0_[l093_01#]
 .%line 1485 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			immed32 (l0345!info, 0x4)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
@@ -24044,12 +24721,12 @@ br[l107_start#]
 
 		.if (resetstats == 1)
 .%line 1487 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l089_01#: 
-		l089_end#: 
+		l093_01#: 
+		l093_end#: 
 .%line 1495 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0300!resetstats,-,1,0]
 .%line 1495 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l090_01#]
+		br!=0_[l094_01#]
 .%line 1496 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 .macro_ref 			zerostats (l0115!chunkaddress)
 .%line 168 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
@@ -24269,12 +24946,12 @@ br[l107_start#]
 		;;  but not the connection stuff	
 		.if (resetstats == 0)
 .%line 1497 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l090_01#: 
-		l090_end#: 
+		l094_01#: 
+		l094_end#: 
 .%line 1509 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0300!resetstats,-,0,0]
 .%line 1509 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l091_01#]
+		br!=0_[l095_01#]
 .%line 1512 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
@@ -24317,7 +24994,7 @@ br[l107_start#]
 
 		.else
 .%line 1527 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l091_end#], defer[1]
+		br[l095_end#], defer[1]
 .%line 28 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -24327,7 +25004,7 @@ br[l107_start#]
 
 			.local l0355!connoffset
 .%line 1527 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l091_01#: 
+		l095_01#: 
 .%line 1530 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			alu_shf_ri_[l0355!connoffset, l0116!offsettoprotocolinfo, +, 1,0]
 .%line 1532 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
@@ -24366,7 +25043,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0357!immed32_temp
 .%line 1535 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l091_end#: 
+		l095_end#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -24409,18 +25086,18 @@ br[l107_start#]
 .%line 1550 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0356!added,-,0,0]
 .%line 1550 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br!=0_[l092_01#]
+		br!=0_[l096_01#]
 .%line 1552 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.else
 .%line 1552 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l092_end#], defer[1]
+		br[l096_end#], defer[1]
 .%line 1551 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 			alu_shf_ri[$$l0354!p_conns, $$l0354!p_conns, +, 1,0]
 .%line 1552 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l092_01#: 
+		l096_01#: 
 .%line 1555 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			;; move the connection info from the input trans reg
 			;;  to the output trans reg
@@ -24438,7 +25115,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0359!immed32_temp
 .%line 1556 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l092_end#: 
+		l096_end#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -24483,7 +25160,7 @@ br[l107_start#]
 .%line 1566 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
     	alu_shf_ri_[--,l0358!direction,-,0,0]
 .%line 1566 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-    	br!=0_[l093_01#]
+    	br!=0_[l097_01#]
 .%line 1568 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 			.endlocal
@@ -24496,7 +25173,7 @@ br[l107_start#]
 .%line 1573 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri_[--,l0300!resetstats,-,1,0]
 .%line 1573 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br!=0_[l094_01#]
+			br!=0_[l098_01#]
 .%line 1574 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				alu_shf_ri[$$l0353!received_from, --, b, 1,0]
 .%line 1575 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -24511,14 +25188,14 @@ br[l107_start#]
 .%line 1581 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			.else
 .%line 1581 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br[l094_end#], defer[1]
+			br[l098_end#], defer[1]
 .%line 1580 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 				alu_shf_ri[$$l0354!p_sent_to, --, b, 0,0]
 .%line 1581 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l094_01#: 
+			l098_01#: 
 .%line 1582 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 				alu_shf_ri[$$l0353!received_from, $$l0353!received_from, +, 1,0]
 .%line 1583 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
@@ -24538,20 +25215,20 @@ br[l107_start#]
 
 		.else
 .%line 1589 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l094_end#: 
+			l098_end#: 
 .%line 1591 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br[l093_end#]
+		br[l097_end#]
 .%line 1592 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			.local l0360!temp_sent_bytes
 .%line 1594 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 			.if (resetstats == 1)
 .%line 1591 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l093_01#: 
+		l097_01#: 
 .%line 1594 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			alu_shf_ri_[--,l0300!resetstats,-,1,0]
 .%line 1594 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			br!=0_[l095_01#]
+			br!=0_[l099_01#]
 .%line 1595 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				alu_shf_ri[$$l0353!received_from, --, b, 0,0]
 .%line 1596 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -24569,14 +25246,14 @@ br[l107_start#]
 			.else
 .%line 1604 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
-			br[l095_end#], defer[1]
+			br[l099_end#], defer[1]
 .%line 1603 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 				alu[l0360!temp_sent_bytes, --, b, l0114!totallength]
 .%line 1604 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l095_01#: 
+			l099_01#: 
 .%line 1605 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 				alu_shf_ri[$$l0353!received_from, $$l0353!received_from, or, 0,0]
 .%line 1606 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
@@ -24632,7 +25309,7 @@ br[l107_start#]
 
 			.if (temp_sent_bytes > ratelimit) && (past == packet_unknown)
 .%line 1614 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l095_end#: 
+			l099_end#: 
 .%line 1624 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 
@@ -24646,7 +25323,7 @@ br[l107_start#]
 
 			alu_[--,l0360!temp_sent_bytes,-,l0298!ratelimit]
 .%line 1624 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-			br<=0_[l096_01#], defer[2]
+			br<=0_[l100_01#], defer[2]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -24660,7 +25337,7 @@ br[l107_start#]
 .%line 1624 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			alu_shf_ri_[--,l0361!past,-,0,0]
 .%line 1624 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			br!=0_[l096_01#]
+			br!=0_[l100_01#]
 .%line 1626 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 				; drop the packet
 .macro_ref 				immed32 (l0361!past, 0x8)
@@ -24701,7 +25378,7 @@ br[l107_start#]
 
 
 
-			br[l096_end#], defer[1]
+			br[l100_end#], defer[1]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -24713,7 +25390,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				.local l0364!immed32_temp
 .%line 1627 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l096_01#: 
+			l100_01#: 
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -24751,7 +25428,7 @@ br[l107_start#]
 .%line 1630 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 			.endif
 .%line 1630 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-			l096_end#: 
+			l100_end#: 
 .%line 1632 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 			alu[l0105!packetinfo, l0105!packetinfo, or, l0361!past]
@@ -24764,7 +25441,7 @@ br[l107_start#]
 .%line 1637 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		.endif
 .%line 1637 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l093_end#: 
+		l097_end#: 
 .%line 1640 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 
@@ -24923,7 +25600,7 @@ br[l107_start#]
 .%line 96 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 				alu_shf_ri[--,$l0370!lockval,-,1,0]
 .%line 96 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				br!=0_[l097_01#], defer[2]
+				br!=0_[l101_01#], defer[2]
 .%line 55 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -24951,8 +25628,8 @@ br[l107_start#]
 
 .end_macro_ref 			down
 .%line 98 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				l097_01#: 
-				l097_end#: 
+				l101_01#: 
+				l101_end#: 
 .%line 230 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 			scratch_bi[read, $l0367!otherip1, l0365!scraddress, 5, word_cnt_2], sig_done
 .%line 231 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
@@ -24970,7 +25647,7 @@ br[l107_start#]
 .%line 234 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 			alu[--,$l0367!otherip1,-,l0118!coreipaddress]
 .%line 234 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-			br!=0_[l098_01#], defer[2]
+			br!=0_[l102_01#], defer[2]
 .%line 55 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -24986,14 +25663,14 @@ br[l107_start#]
 .%line 237 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 			.else
 .%line 237 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-			br[l098_end#], defer[1]
+			br[l102_end#], defer[1]
 .%line 236 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 				alu[$l0367!otherip2, --, b, $l0367!otherip2]
 .%line 237 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
-			l098_01#: 
+			l102_01#: 
 .%line 238 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				alu[$l0367!otherip1, --, b, $l0367!otherip1]
 .%line 239 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
@@ -25001,7 +25678,7 @@ br[l107_start#]
 .%line 240 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 			.endif
 .%line 240 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
-			l098_end#: 
+			l102_end#: 
 .%line 242 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 
 			scratch_bi[write, $l0367!otherip1, l0365!scraddress, 5, word_cnt_2], sig_done
@@ -25149,7 +25826,7 @@ br[l107_start#]
 .%line 1658 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		alu_shf_ri_[--,l0374!act,-,4,0]
 .%line 1658 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br!=0_[l099_01#], defer[2]
+		br!=0_[l103_01#], defer[2]
 .%line 55 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -25165,9 +25842,9 @@ br[l107_start#]
 .%line 1660 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 		.else
 .%line 1660 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br[l099_end#]
+		br[l103_end#]
 .%line 1660 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l099_01#: 
+		l103_01#: 
 .%line 1661 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			br[farentry_drop#]
 .%line 1662 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -25182,7 +25859,7 @@ br[l107_start#]
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 			.local l0377!immed32_temp
 .%line 1662 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l099_end#: 
+		l103_end#: 
 .%line 1664 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 
 	farentry_passunlock#:
@@ -25295,7 +25972,7 @@ br[l107_start#]
 .%line 96 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 				alu_shf_ri[--,$l0381!lockval,-,1,0]
 .%line 96 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				br!=0_[l100_01#], defer[2]
+				br!=0_[l104_01#], defer[2]
 .%line 55 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -25323,8 +26000,8 @@ br[l107_start#]
 
 .end_macro_ref 			down
 .%line 98 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-				l100_01#: 
-				l100_end#: 
+				l104_01#: 
+				l104_end#: 
 .%line 230 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 			scratch_bi[read, $l0378!otherip1, l0376!scraddress, 5, word_cnt_2], sig_done
 .%line 231 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
@@ -25342,7 +26019,7 @@ br[l107_start#]
 .%line 234 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 			alu[--,$l0378!otherip1,-,l0118!coreipaddress]
 .%line 234 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-			br!=0_[l101_01#], defer[2]
+			br!=0_[l105_01#], defer[2]
 .%line 55 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
@@ -25358,14 +26035,14 @@ br[l107_start#]
 .%line 237 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 			.else
 .%line 237 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
-			br[l101_end#], defer[1]
+			br[l105_end#], defer[1]
 .%line 236 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 				alu[$l0378!otherip2, --, b, $l0378!otherip2]
 .%line 237 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
-			l101_01#: 
+			l105_01#: 
 .%line 238 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 				alu[$l0378!otherip1, --, b, $l0378!otherip1]
 .%line 239 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
@@ -25373,7 +26050,7 @@ br[l107_start#]
 .%line 240 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 			.endif
 .%line 240 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
-			l101_end#: 
+			l105_end#: 
 .%line 242 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 
 			scratch_bi[write, $l0378!otherip1, l0376!scraddress, 5, word_cnt_2], sig_done
@@ -25597,7 +26274,7 @@ br[l107_start#]
 
 		alu_shf_ri_[--,l0104!data_collection,-,1,0]
 .%line 1696 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br!=0_[l102_01#], defer[2]
+		br!=0_[l106_01#], defer[2]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -25613,9 +26290,9 @@ br[l107_start#]
 .%line 1698 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		.else
 .%line 1698 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br[l102_end#]
+		br[l106_end#]
 .%line 1698 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l102_01#: 
+		l106_01#: 
 .%line 1699 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			scratch_bi[incr, --, l0386!scraddr, 11, word_cnt_1], no_signal
 .%line 1700 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
@@ -25624,7 +26301,7 @@ br[l107_start#]
 
 		.endlocal
 .%line 1700 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l102_end#: 
+		l106_end#: 
 .%line 1703 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 	    br[farentry_end#]
 .%line 1706 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
@@ -25711,7 +26388,7 @@ br[l107_start#]
 
 		alu_shf_ri_[--,l0104!data_collection,-,1,0]
 .%line 1711 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		br!=0_[l103_01#], defer[2]
+		br!=0_[l107_01#], defer[2]
 .%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -25727,9 +26404,9 @@ br[l107_start#]
 .%line 1713 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 		.else
 .%line 1713 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		br[l103_end#]
+		br[l107_end#]
 .%line 1713 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
-		l103_01#: 
+		l107_01#: 
 .%line 1714 "F:\SRC\DWARD\PROJECT\Dward.uc" 0
 			scratch_bi[incr, --, l0389!scraddr, 12, word_cnt_1], no_signal
 .%line 1715 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
@@ -25738,7 +26415,7 @@ br[l107_start#]
 
 		.endlocal
 .%line 1715 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
-		l103_end#: 
+		l107_end#: 
 .%line 1719 "F:\SRC\DWARD\PROJECT\Dward.uc" 1
 
 	    br[farentry_end#]
@@ -25762,7 +26439,9 @@ br[l107_start#]
 
 ; THE FOLLOWING WARNING MESSAGES WERE GENERATED BY THE PRE-PROCESSOR
 
+; WARNING:  Local register "ports" hides previous global definition.
 ; WARNING:  Unreachable Code.
+; WARNING:  The previous warning occurred while expanding macro.
 ; WARNING:  Unreachable Code.
 ; WARNING:  The previous warning occurred while expanding macro.
 ; WARNING:  Unreachable Code.
@@ -25774,4 +26453,8 @@ br[l107_start#]
 ; WARNING:  The previous warning occurred while expanding macro.
 ; WARNING:  GPR, "l0101!input_port", was assigned to but never referenced.
 ; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  GPR, "l0415!outresult1", was assigned to but never referenced.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  GPR, "l0415!outresult2", was assigned to but never referenced.
 ; WARNING:  The previous warning occurred while expanding macro.

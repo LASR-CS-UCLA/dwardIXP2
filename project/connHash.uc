@@ -53,11 +53,14 @@ waitForFBI()
 //  $hashVal0 gets the first 32 bits
 //  $hashVal1 gets the next 32 bits
 //  $hashVal2 gets the last 32 bits
-//  $hashVal3 gets zero
+//  I used to load $hashVal3 with 0.  I 
+//  then once ran into a odd time inwhich
+//  I got a outResult1 of 0.  Now I use
+//  inVal1
 alu[$hashVal0, --, B, inVal1]
 alu[$hashVal1, --, B, inVal2]
 alu[$hashVal2, --, B, inVal3]
-alu[$hashVal3, --, B, 0]
+alu[$hashVal3, --, B, inVal1]
 
 // hash them
 hash2_64[$hashVal0], sig_done
@@ -155,6 +158,15 @@ alu[hash1Value, mask, and, hash1Value]
 alu[hash2Value, mask, and, hash2Value]
 .endlocal // mask
 
+;; during testing I ran into a really odd problem.  At one
+;;  point this ended up being zero.  I don't know if this
+;;  was a random fluke or the result of sending 0 0 into
+;;  the hashing algorithm.  Either way, this will fix it
+
+.if (hash2Value == 0)
+	alu[hash2Value, --, B, 1]
+.endif
+
 ;; at this point hash1Value and hash2Values have valid
 ;;  indexes into the table
 
@@ -238,6 +250,14 @@ searchLoop#:
 	// compare to 1 because we do the decrement after the check,
 	//  not before
 	.if (numberOfTrials == 1)
+
+		;; check freeBucketIndex to see if we found a 
+		;;  free entry to put it into.  if so, use
+		;;  it
+		.if (freeBucketIndex != 0xffffffff)
+			br[addEntry#]
+		.endif
+
 		// collided too many times so bail out
 		alu[outError, --, B, ERROR_NOT_FOUND]
 		

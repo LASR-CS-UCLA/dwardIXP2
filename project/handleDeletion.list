@@ -2,7 +2,7 @@
 +switches:  
 +uca_version: 2.01a.212
 +uca_date: Mar 18 2002 14:43:56
-+current_date: Wed Feb 26 19:18:52 2003
++current_date: Thu Feb 27 17:54:19 2003
 
 .cpu_version 0x00000001 3 15
 
@@ -1057,20 +1057,20 @@
 .113 03000030 common_code
 	.%line 175 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
 	.macro_ref 				tablelookupnoadd (l0037!flowtableentryindex, l0037!outerror, l0037!lookupaddress)
-	.%line 543 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 556 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					alu_shf[ l0037!outerror, --, b, 0,0]
 .114 D9200040 common_code
-	.%line 550 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 563 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local l0038!relativebucketaddress
-	.%line 557 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 570 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local l0039!flowtableindex
-	.%line 561 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 574 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local $l0040!hashtableaddress $l0040!hashtableinfo
-	.%line 562 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 575 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.xfer_order $l0040!hashtableaddress $l0040!hashtableinfo
-	.%line 571 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 584 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local l0041!freebucketindex
-	.%line 572 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 585 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 				immed32(l0041!freebucketindex, 0xffffffff)
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 					.local l0042!immed32_temp
@@ -1081,11 +1081,11 @@
 					.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				immed32
-	.%line 577 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 590 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local l0043!hash1value l0043!hash2value
-	.%line 580 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 593 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local l0044!hash l0044!mask
-	.%line 581 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 594 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 				hash [l0044!hash,  l0037!lookupaddress]
 	.%line 35 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local $l0045!hashvalue0 $l0045!hashvalue1
@@ -1157,7 +1157,7 @@
 					.endlocal
 	.%line 65 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.end_macro_ref 				hash
-	.%line 584 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 597 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 				immed32[l0044!mask, 0x3ff]
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 					.local l0047!immed32_temp
@@ -1168,20 +1168,20 @@
 					.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				immed32
-	.%line 587 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 600 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					alu[l0043!hash1value, l0044!hash, and, l0044!mask]
 .131 2AA85242 common_code
-	.%line 589 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 602 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					alu_shf[l0043!hash2value, l0044!mask, and, l0044!hash, >>10]
 .132 988004C0 common_code
-	.%line 594 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 607 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.endlocal
-	.%line 597 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 610 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					alu[l0039!flowtableindex, --, b, l0043!hash1value]
 .133 DB400300 common_code
-	.%line 604 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 617 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.local l0048!numberoftrials
-	.%line 605 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 618 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 				immed32 [l0048!numberoftrials, 6]
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 					.local l0049!immed32_temp
@@ -1192,14 +1192,14 @@
 					.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				immed32
-	.%line 607 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 620 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					m020_searchloop#:
-	.%line 616 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 629 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu_shf[l0038!relativebucketaddress, --, b, l0039!flowtableindex, <<1]
 .135 DA806002 common_code
-	.%line 619 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 632 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.local l0050!startinglocation
-	.%line 620 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 633 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 					immed32 [l0050!startinglocation, 2240]
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 						.local l0051!immed32_temp
@@ -1210,10 +1210,10 @@
 						.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 					immed32
-	.%line 621 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 634 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						sram[read, $l0040!hashtableaddress, l0038!relativebucketaddress, l0050!startinglocation, 2], sig_done
 .137 FE404497 common_code
-	.%line 622 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 635 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 					waitforsram()
 	.%line 39 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 							m029_wait#:
@@ -1225,13 +1225,13 @@
 .139 D9440030 common_code
 	.%line 43 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 1
 	.end_macro_ref 					waitforsram
-	.%line 624 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 637 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endlocal
-	.%line 626 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 639 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.local l0052!status
-	.%line 629 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 642 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.local l0053!bucketstatusbits
-	.%line 630 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 643 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 					immed32 [l0053!bucketstatusbits, 0xc0000000]
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 						.local l0054!immed32_temp
@@ -1242,130 +1242,130 @@
 						.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 					immed32
-	.%line 631 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 644 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu[l0052!status, $l0040!hashtableinfo, and, l0053!bucketstatusbits]
 .141 060650B8 common_code
-	.%line 632 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 645 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endlocal
-	.%line 634 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 647 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.if (status != bucket_status_valid)
-	.%line 634 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 647 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu_shf[--,l0052!status,-,1, <<31]
 .142 E0204AA7 common_code
-	.%line 634 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+	.%line 647 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 						br=0[l013_01#], defer[1]
 .143 DE000000 common_code
 	.%line 42 "F:\SRC\DWARD\PROJECT\signalHelpers.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 4 positions
 							nop
 .144 060090BE common_code
-	.%line 639 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 652 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 							.if (freebucketindex == 0xffffffff)
-	.%line 639 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 652 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 							alu_shf[--,l0041!freebucketindex,+,1,0]
 .145 E2204987 common_code
-	.%line 639 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 652 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 							br!=0[l014_01#]
 .146 99384000 common_code
-	.%line 640 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 653 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 								alu[l0041!freebucketindex, --, b, l0039!flowtableindex]
 .147 F8005427 common_code
-	.%line 641 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 654 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 							.endif
-	.%line 641 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+	.%line 654 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 							l014_01#: 
 							l014_end#: 
-	.%line 645 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+	.%line 658 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 							br[m020_endmacrotablelookup#], defer[1]
 .148 030000B0 common_code
-	.%line 643 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+	.%line 656 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 							alu_shf[ l0037!outerror, --, b, 1,0]
 .149 060A51B8 common_code
-	.%line 646 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-						.endif
-	.%line 648 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-						.if (status == bucket_status_deleted)
-	.%line 646 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-						l013_01#: 
-						l013_end#: 
-	.%line 648 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-						alu_shf[--,l0052!status,-,3, <<30]
-.150 E2204C87 common_code
-	.%line 648 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-						br!=0[l015_01#]
-.151 F8004E27 common_code
-	.%line 651 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-						.else
-	.%line 651 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-							;; save this bucket as free
-						br[l015_end#], defer[1]
-.152 99384000 common_code
-	.%line 650 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
-	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-							alu[l0041!freebucketindex, --, b, l0039!flowtableindex]
-.153 9E188948 common_code
-	.%line 654 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-							;; figure out if this is the entry to we are looking for
-							.if ($hashtableaddress == addresstofind)
-	.%line 651 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-						l015_01#: 
-	.%line 654 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-							alu[--,$l0040!hashtableaddress,-,l0037!lookupaddress]
-.154 E2204E07 common_code
-	.%line 654 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-							br!=0[l016_01#]
-.155 F8005307 common_code
-	.%line 657 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-							br[m020_foundvalidentry#]
-.156 26001528 common_code
-	.%line 658 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
-							.endif
 	.%line 659 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endif
 	.%line 661 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+						.if (status == bucket_status_deleted)
+	.%line 659 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+						l013_01#: 
+						l013_end#: 
+	.%line 661 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+						alu_shf[--,l0052!status,-,3, <<30]
+.150 E2204C87 common_code
+	.%line 661 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+						br!=0[l015_01#]
+.151 F8004E27 common_code
+	.%line 664 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+						.else
+	.%line 664 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+							;; save this bucket as free
+						br[l015_end#], defer[1]
+.152 99384000 common_code
+	.%line 663 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
+							alu[l0041!freebucketindex, --, b, l0039!flowtableindex]
+.153 9E188948 common_code
+	.%line 667 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+							;; figure out if this is the entry to we are looking for
+							.if ($hashtableaddress == addresstofind)
+	.%line 664 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+						l015_01#: 
+	.%line 667 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+							alu[--,$l0040!hashtableaddress,-,l0037!lookupaddress]
+.154 E2204E07 common_code
+	.%line 667 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+							br!=0[l016_01#]
+.155 F8005307 common_code
+	.%line 670 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+							br[m020_foundvalidentry#]
+.156 26001528 common_code
+	.%line 671 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+							.endif
+	.%line 672 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+						.endif
+	.%line 674 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endlocal
-	.%line 665 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 678 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.if (numberoftrials == 1)
-	.%line 658 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 671 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 							l016_01#: 
 							l016_end#: 
-	.%line 659 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 672 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						l015_end#: 
-	.%line 665 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 678 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu_shf[--,l0048!numberoftrials,-,1,0]
 .157 E2205007 common_code
-	.%line 665 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 678 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						br!=0[l017_01#]
 .158 F8005427 common_code
-	.%line 668 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+	.%line 681 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 							br[m020_endmacrotablelookup#], defer[1]
 .159 030000B0 common_code
-	.%line 667 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
+	.%line 680 "F:\SRC\DWARD\PROJECT\flowHash.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 							alu_shf[ l0037!outerror, --, b, 1,0]
 .160 20A01528 common_code
-	.%line 669 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 682 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endif
-	.%line 675 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 688 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.local l0055!temp
-	.%line 669 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 682 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						l017_01#: 
 						l017_end#: 
-	.%line 676 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 689 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu_shf[l0055!temp, l0048!numberoftrials, -, 1,0]
 .161 9B585000 common_code
-	.%line 677 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 690 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu[l0048!numberoftrials, --, b, l0055!temp]
 .162 98A842CE common_code
-	.%line 678 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 691 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endlocal
-	.%line 682 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 695 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.local l0056!addedhash l0056!mask
-	.%line 683 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 696 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu[l0056!addedhash, l0039!flowtableindex, +, l0043!hash2value]
 .163 DA81FF80 common_code
-	.%line 684 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 697 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 					immed32[l0056!mask, 0x3ff]
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 						.local l0057!immed32_temp
@@ -1376,27 +1376,27 @@
 						.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 					immed32
-	.%line 685 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 698 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu[l0039!flowtableindex, l0056!addedhash, and, l0056!mask]
 .165 F8004307 common_code
-	.%line 686 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 699 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endlocal
-	.%line 689 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 702 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						br[m020_searchloop#]
 .166 D8A1FF80 common_code
-	.%line 695 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 708 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.endlocal
-	.%line 697 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 710 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.endlocal
-	.%line 699 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 712 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.endlocal
-	.%line 703 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 716 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.local l0058!mask
-	.%line 704 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 717 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.macro_ref 					immed32 [l0058!mask, 0x3ff]
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 						.local l0059!immed32_temp
-	.%line 701 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 714 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					m020_foundvalidentry#:
 	.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 						    immed[l0058!mask, 0x3ff]
@@ -1405,22 +1405,22 @@
 						.endlocal
 	.%line 117 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 					immed32
-	.%line 705 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 718 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						alu[l0037!flowtableentryindex, $l0040!hashtableinfo, and, l0058!mask]
 .168 26000428 common_code
-	.%line 706 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 719 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 						.endlocal
-	.%line 710 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 723 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.endlocal
-	.%line 711 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 724 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.endlocal
-	.%line 712 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 725 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					.endlocal
-	.%line 716 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 729 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 	.end_macro_ref 				tablelookupnoadd
 	.%line 177 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
 					.if (outerror != error_ok)
-	.%line 714 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
+	.%line 727 "F:\SRC\DWARD\PROJECT\flowHash.uc" 1
 					m020_endmacrotablelookup#:
 	.%line 177 "F:\SRC\DWARD\PROJECT\deletion.uc" 1
 					alu_shf[--,l0037!outerror,-,0,0]

@@ -259,6 +259,11 @@ alu[hash1Value, hash, AND, mask]
 // remember that the B operand is shifted before the op
 alu_shf[hash2Value, mask, AND, hash, >>FLOW_TABLE_PTR_LENGTH]
 
+;; make sure that we move somewhere for each iteration
+.if (hash2Value == 0)
+	alu[hash2Value, --, B, 1]
+.endif
+
 // for debugging only
 //immed32[hash1Value, 0]
 //immed32[hash2Value, 1]
@@ -331,8 +336,16 @@ searchLoop#:
 	// compare to 1 because we do the decrement after the check,
 	//  not before
 	.if (numberOfTrials == 1)
+		;; check freeBucketIndex to see if we found a 
+		;;  free entry to put it into.  if so, use
+		;;  it
+		.if (freeBucketIndex != 0xffffffff)
+			br[addEntry#]
+		.endif
+
 		// collided too many times so bail out
 		alu[outError, --, B, ERROR_NOT_FOUND]
+
 		br[endmacroTableLookup#]
 	.endif
 
