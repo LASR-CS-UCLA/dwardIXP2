@@ -20,6 +20,23 @@
 //                                                             //
 /////////////////////////////////////////////////////////////////
 
+#macro flowHashInit ()
+
+.local $hashValue0
+
+// load the hash multiplier.  this is the seed
+// FIX ME: this should be moved outside so that we don't
+//  have to load it each time.  Should do this once in 
+//  the init stuff
+immed [$hashValue0, 0xaaaa]
+csr[write, $hashValue0, hash_multiplier_48_lo], sig_done
+waitForFBI()
+
+.endlocal //$hashvalue0
+
+#endm
+
+
 // hash function
 //  the hashing algorithm requires two hash values from
 //  one input.  This function calculates these in one
@@ -35,14 +52,6 @@
 .local $hashValue0 $hashValue1
 // make sure the assembler keeps these in order
 .xfer_order $hashValue0 $hashValue1
-
-// load the hash multiplier.  this is the seed
-// FIX ME: this should be moved outside so that we don't
-//  have to load it each time.  Should do this once in 
-//  the init stuff
-immed [$hashValue0, 0xaaaa]
-csr[write, $hashValue0, hash_multiplier_48_lo], sig_done
-waitForFBI()
 
 // Load the values that we want to hash.
 // We are going to be hashing on reg0, so only 16 bits of

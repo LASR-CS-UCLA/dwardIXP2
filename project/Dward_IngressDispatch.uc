@@ -46,6 +46,9 @@ DL_Init[]
 EthernetIngress_Init[]
 Counter_Init[]
 
+flowHashInit ()
+connHashInit ()
+
 // for testing stuff only
 //br[testing#]
 nop

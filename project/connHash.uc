@@ -11,6 +11,22 @@
 #include "DwardControlBlock.h"
 #include "DwardImportVars.h"
 
+#macro connHashInit ()
+
+// load the hash multiplier.  this is the seed
+// we use 48 bit hashing for the flow stuff and 64 bit here,
+.local $hashVal0
+
+immed [$hashVal0, 0xaaaa]
+csr[write, $hashVal0, hash_multiplier_64_lo], sig_done
+waitForFBI()
+csr[write, $hashVal0, hash_multiplier_64_hi], sig_done
+waitForFBI()
+
+.endlocal
+
+#endm
+
 /////////////////////////////////////////////////////////////////
 //                                                             //
 //                 Connection Hash Function                    //
@@ -35,19 +51,6 @@
 // need four trans regs to load and get the result
 .local $hashVal0 $hashVal1 $hashVal2 $hashVal3
 .xfer_order $hashVal0 $hashVal1 $hashVal2 $hashVal3
-
-// load the hash multiplier.  this is the seed
-// FIX ME: this should be moved outside so that we don't
-//  have to load it each time.  Should do this once in 
-//  the init stuff
-// we use 48 bit hashing for the flow stuff and 64 bit here,
-//  so doing this twice won't cause problems.  Probably best
-//  to move it outside though, so we only do it once.
-immed [$hashVal0, 0xaaaa]
-csr[write, $hashVal0, hash_multiplier_64_lo], sig_done
-waitForFBI()
-csr[write, $hashVal0, hash_multiplier_64_hi], sig_done
-waitForFBI()
 
 // Load the values that we want to hash.
 //  $hashVal0 gets the first 32 bits
