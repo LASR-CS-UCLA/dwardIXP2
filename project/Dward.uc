@@ -799,11 +799,87 @@ ip_packet#:
 		immed32[offsetToProtocolInfo, 8]
 	.endif
 
-	// the number of bytes we have sent to the destination for
-	//  this flow.  We can't pull this from the transfer regs 
-	//  because the updates won't appear until the values are 
-	//  written out and pulled back in
-	.local temp_sent_bytes
+	// rate limit for this flow
+	.local rateLimit
+
+	// 1 if we need to reset the stats, 0 is we don't
+	.local resetStats
+
+	// 1 if we are going to drop the packet, 0 if we
+	//  don't
+	.local dropPacket
+
+	/////////////////////////////////////////////////////
+	// 
+	//                  Check Timestamp
+	//
+	/////////////////////////////////////////////////////
+
+
+	// we need to read the rate limiting information from
+	//  the entry
+	.local $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$doubleWord28
+	.xfer_order $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$doubleWord28
+
+	sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
+	waitForSdram ()
+
+	alu[rateLimit, --, B, $$transRateLimit]
+
+	// get the current time 
+	.local $currentTime_lo, $currentTime_hi
+	.xfer_order $currentTime_lo, $currentTime_hi
+
+	; Read current time
+	csr[read, $currentTime_lo, cycle_cnt], sig_done
+	waitForFBI ()
+
+	.local time_lo time_hi
+	alu[time_hi, --, B, $$timeToBeat_hi]
+	alu[time_lo, --, B, $$timeToBeat_lo]
+
+	; Compare hi word
+	.if (time_hi > $currentTime_hi)
+		br[noreset#]
+	.elif (time_hi < $currentTime_hi)
+		br[reset#]
+	.endif
+
+	; Compare lo word
+	.if (time_lo > $currentTime_lo)
+		br[noreset#]
+	.endif
+
+	.endlocal //time_lo...
+
+	; Reset timer
+reset#:
+	alu[resetStats, --, B, 1]
+
+	; Calculate new 64-bit time value
+	.local period
+
+	immed32(period, RATE_LIMIT_RESOLUTION)
+	alu[$$timeToBeat_lo, $currentTime_lo, +, period]
+	alu[$$timeToBeat_hi, $currentTime_hi, +carry, 0]
+	.endlocal //period
+
+	// don't write the rate limit back out
+	sdram[write, $$timeToBeat_lo, chunkAddress, 12, 1], sig_done
+	waitForSdram ()
+
+	.endlocal //$$currentTime_lo
+
+	.endlocal //$$timeToBeat_lo
+
+noreset#:
+
+	// put this up here because ran out of transfer regs 
+	// below
+	.if (resetStats == 1)
+		zeroStats (chunkAddress)
+	.endif
+
 
 	// registers to store the high level flow information in
 	.local $$received_from $$received_bytes $$sent_to $$sent_bytes
@@ -833,33 +909,79 @@ ip_packet#:
 	// at this point the flow data is loaded into the $$received_from
 	//  and $$p_received_from
 
+
 	// Depending on the packets direction we need to update
 	//  different sets of stats
     .if (packetDirection == PACKET_INBOUND)
-		alu[$$received_from, $$received_from, +, 1]
-		alu[$$received_bytes, $$received_bytes, +, totalLength]
-		alu[$$p_received_from, $$p_received_from, +, 1]
-		alu[$$p_received_bytes, $$p_received_bytes, +, totalLength]
 
-		alu[$$sent_to, $$sent_to, or, 0]
-		alu[$$sent_bytes, $$sent_bytes, or, 0]
-		alu[$$p_sent_to, $$p_sent_to, or, 0]
-		alu[$$p_sent_bytes, $$p_sent_bytes, or, 0]
+		; never drop for inbound packet
+		alu[dropPacket, --, B, 0]
 
-		alu[temp_sent_bytes, --, B, $$sent_bytes]
+		.if (resetStats == 1)
+			alu[$$received_from, --, B, 1]
+			alu[$$received_bytes, --, B, totalLength]
+			alu[$$p_received_from, --, B, 1]
+			alu[$$p_received_bytes, --, B, totalLength]
+
+			alu[$$sent_to, --, B, 0]
+			alu[$$sent_bytes, --, B, 0]
+			alu[$$p_sent_to, --, B, 0]
+			alu[$$p_sent_bytes, --, B, 0]
+		.else
+			alu[$$received_from, $$received_from, +, 1]
+			alu[$$received_bytes, $$received_bytes, +, totalLength]
+			alu[$$p_received_from, $$p_received_from, +, 1]
+			alu[$$p_received_bytes, $$p_received_bytes, +, totalLength]
+
+			alu[$$sent_to, $$sent_to, or, 0]
+			alu[$$sent_bytes, $$sent_bytes, or, 0]
+			alu[$$p_sent_to, $$p_sent_to, or, 0]
+			alu[$$p_sent_bytes, $$p_sent_bytes, or, 0]
+		.endif
+
 	.else
-		alu[$$received_from, $$received_from, or, 0]
-		alu[$$received_bytes, $$received_bytes, or, 0]
-		alu[$$p_received_from, $$p_received_from, or, 0]
-		alu[$$p_received_bytes, $$p_received_bytes, or, 0]
+		.local temp_sent_bytes
 
-		alu[$$sent_to, $$sent_to, +, 1]
-		alu[$$sent_bytes, $$sent_bytes, +, totalLength]
-		alu[$$p_sent_to, $$p_sent_to, +, 1]
-		alu[$$p_sent_bytes, $$p_sent_bytes, +, totalLength]
+		.if (resetStats == 1)
+			alu[$$received_from, --, B, 0]
+			alu[$$received_bytes, --, B, 0]
+			alu[$$p_received_from, --, B, 0]
+			alu[$$p_received_bytes, --, B, 0]
 
-		alu[temp_sent_bytes, $$sent_bytes, +, totalLength]
+			alu[$$sent_to, --, B, 1]
+			alu[$$sent_bytes, --, B, totalLength]
+			alu[$$p_sent_to, --, B, 1]
+			alu[$$p_sent_bytes, --, B, totalLength]
+
+			alu[temp_sent_bytes, --, B, totalLength]
+		.else
+			alu[$$received_from, $$received_from, or, 0]
+			alu[$$received_bytes, $$received_bytes, or, 0]
+			alu[$$p_received_from, $$p_received_from, or, 0]
+			alu[$$p_received_bytes, $$p_received_bytes, or, 0]
+
+			alu[$$sent_to, $$sent_to, +, 1]
+			alu[$$sent_bytes, $$sent_bytes, +, totalLength]
+			alu[$$p_sent_to, $$p_sent_to, +, 1]
+			alu[$$p_sent_bytes, $$p_sent_bytes, +, totalLength]
+
+			alu[temp_sent_bytes, $$sent_bytes, +, totalLength]
+		.endif
+
+		; we can't just branch to the correct label because we 
+		;  need to write the data out to memory first
+		.if (temp_sent_bytes > rateLimit)
+			; drop the packet
+			alu[dropPacket, --, B, 1]
+		.else
+			; pass the packet
+			alu[dropPacket, --, B, 0]
+		.endif
+
+		.endlocal ;; temp_sent_bytes
 	.endif
+
+
 
 	// FIX ME: We really need to decide if the packet is 
 	//  over the limits at this point... do this later
@@ -874,145 +996,19 @@ ip_packet#:
 
 	.endlocal // $$received_from $$received_bytes ...
 
-	//All inbound packets are passed, no matter what
-	.if (packetDirection == PACKET_INBOUND)
+	.if (dropPacket == 0)
 		br[pass#]
-	.endif
-
-	// if we reach this point in the code the packet must be
-	// outbound
-
-
-	//////////////////////// 
-	//    rate limiting code
-
-	// we need to read the rate limiting information from
-	//  the entry
-	.local $$timeToBeat_lo, $$timeToBeat_hi, $$rateLimit, $$doubleWord28
-	.xfer_order $$timeToBeat_lo, $$timeToBeat_hi, $$rateLimit, $$doubleWord28
-
-	sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
-	waitForSdram ()
-
-	// get the current time 
-	.local $currentTime_lo, $currentTime_hi
-	.xfer_order $currentTime_lo, $currentTime_hi
-
-	; Read current time
-	csr[read, $currentTime_lo, cycle_cnt], sig_done
-	waitForFBI ()
-
-	.local time_lo time_hi
-	alu[time_hi, --, B, $$timeToBeat_hi]
-	alu[time_lo, --, B, $$timeToBeat_lo]
-
-	; Compare hi word
-	.if (time_hi > $currentTime_hi)
-		br[noreset#]
-	.elif (time_hi < $currentTime_hi)
-		br[reset#]
-	.endif
-
-//	alu[--, $$timeToBeat_hi, -, $currentTime_hi]
-//	br>0[noreset#]
-//	br<0[reset#]
-
-	; Compare lo word
-	.if (time_lo > $currentTime_lo)
-		br[noreset#]
-	.endif
-
-	.endlocal //time_lo...
-
-
-
-//	alu[--, $$timeToBeat_lo, -, $currentTime_lo]
-//	br>0[noreset#]
-
-	; Reset timer
-reset#:
-
-	; Calculate new 64-bit time value
-	.local period
-
-	immed32(period, RATE_LIMIT_RESOLUTION)
-	alu[$$timeToBeat_lo, $currentTime_lo, +, period]
-	alu[$$timeToBeat_hi, $currentTime_hi, +carry, 0]
-	.endlocal //period
-
-	
-	// reset all of the values to zero, except for the 
-	//  corrresponding to this packet
-	// FIX ME:  if we are always inbound these never get
-	//     reset and will wrap.  Is this a problem?
-
-
-
-	// take the wholesale approach.  Zero all of the stats
-	//  first, and then reset those that correspond to the
-	//  current packet
-	zeroStats (chunkAddress)
-
-	.local $$sent_to $$sent_bytes
-	.xfer_order $$sent_to $$sent_bytes
-
-	.local $$protocol_sent_to $$protocol_sent_bytes
-	.xfer_order $$protocol_sent_to $$protocol_sent_bytes
-	 
-	alu[$$sent_to, --, B, 1]
-	alu[$$sent_bytes, --, B, totalLength]
-	alu[$$protocol_sent_to, --, B, 1]
-	alu[$$protocol_sent_bytes, --, B, totalLength]	
-
-	// write this data out to memory
-	// we are writing into the sent information part of the
-	//  data structure, and these all appear on the odd number
-	//  fields
-	// we have to adjust offsetToProtocolInfo accordingly
-	alu[offsetToProtocolInfo, offsetToProtocolInfo, +, 1]
-
-	sdram[write, $$sent_to, chunkAddress, 1, 1], sig_done
-	waitForSdram ()
- 	sdram[write, $$protocol_sent_to, chunkAddress, offsetToProtocolInfo, 1], sig_done
-	waitForSdram ()
-
-	// twiddle the rate limit so that we initialize the
-	//  write side of the tran reg
-//	alu[$rateLimit, --, B, $rateLimit]
-
-
-	// don't write the rate limit back out
-	sdram[write, $$timeToBeat_lo, chunkAddress, 12, 1], sig_done
-	waitForSdram ()
-
-	.endlocal //$$protocol_sent_to ....
-
-	.endlocal //$$sent_to
-
-noreset#:
-	// now, we need to check and see if we have room 
-	//  in this time period to send this packet without
-	//  overextending the rate limit
-
-	// $rateLimit has the maximum bytes we can send in
-	//  this interval.  We need to compare this against
-	//  the flow total
-
-//	.local temp_sent_bytes
-//	alu [temp_sent_bytes, --, B, $$sent_bytes]
-
-	.if (temp_sent_bytes > $$rateLimit)
-		// we drop it
-		br[drop#]
 	.else
-		br[pass#]
+		br[drop#]
 	.endif
 
-	.endlocal // $$currentTime_lo ....
 
-	.endlocal // $$timeToBeat_lo ....
 
-	.endlocal // temp_sent_bytes
+	.endlocal // dropPacket
+
+	.endlocal // resetStats
+
+	.endlocal // rateLimit
 
 	.endlocal // offsetToProtocolInfo
 
