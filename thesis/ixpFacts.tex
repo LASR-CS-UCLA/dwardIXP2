@@ -1,0 +1,49 @@
+% ixpFacts.tex
+% Greg Prier
+% Feb 2003
+
+% description of the ixp, and how it applies to what we are doing
+
+
+The following section covers only the general design of the IXP 1200 and
+details that are important to the iSAVE implementation.  For more
+specific information, please refer to [Johnson02] and [Intel].
+
+The Intel IXP programmable routers, like most routers on the market
+today, offer two different paths for packets.  Six microengines allow
+fast path packet handling and a StrongARM core processor supports slow
+path operations.  The microengines are designed specifically for packet
+processing and run special code written solely for them.  Developing
+this code is like programming an embedded system.  The microengines have
+a limited program store, but access to larger amounts of memory shared
+with the StrongARM processor.  The StrongARM processor forms the slow
+path as well as the control plane of the router.  It should handle
+infrequent exception events and responses that are too complex for
+processing in the streamlined, packet-driven, fast path.
+
+Microengines have access to several forms of memory.  There is 4K of
+very fast scratch memory, 8 Mbytes of SRAM, and 256 Mbytes of SDRAM. 
+This memory is shared among the microengines.  Each memory type has
+different memory access restrictions.  SRAM and scratch memory accesses
+must be word aligned and SDRAM must be double word (8 byte) aligned
+[Johnson02]. The microengine hardware also provides some commonly used
+functions and data structures in memory, such as hash functions and
+stacks.  These allow hardware parallelism and are faster then the
+corresponding software implementations.
+
+The microengines start as bare processors with no functionality.
+Everything must be built from the ground up.  The application must be
+broken into distinct chunks, and then the fast-path parts of these
+chunks must be written and assigned to microengines.  The slow-path
+parts must be written as well and run on the StrongARM.  Luckily, Intel
+provides some sample applications such as IPv4 packet forwarding and
+layer 2 bridging so that developers can start with code implementing
+basic router functionality.
+
+The slow path is implemented in the on-board StrongARM core processor. 
+This processor runs a version of the Linux operating system.  It shares
+both SRAM and SDRAM memory with the microengines.  The application runs
+just like any other program, but has special hooks to access the shared
+memory area.  Synchronization primitives are provided to give mutual
+exclusion to either the StrongARM or a given microengine.
+
