@@ -405,6 +405,7 @@ initFlowTableEntries ()
     {
       // set the next pointer to the next entry in the table
       flowTableEntries[curr].received_from = (unsigned) curr + (unsigned) 1;
+      flowTableEntries[curr].flowAddress = 0;
     }
 
   // we need to set the null value

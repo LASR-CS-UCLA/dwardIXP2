@@ -165,6 +165,49 @@ tryAgain#:
 
 #endm
 
+
+#define MUTEX_WAS_LOCKED 0
+#define MUTEX_WAS_UNLOCKED 
+
+#macro checkAndLockIP (prev, ip)
+
+	.local scrAddress
+	immed32 (scrAddress, _SCRATCH_STORAGE_AREA_LOCATION)
+
+	.local $lockIP1 $lockIP2
+	.xfer_order $lockIP1 $lockIP2
+
+	down ()
+
+	scratch[read, $lockIP1, scrAddress, 5, 2], sig_done
+	waitForScratch()
+
+	.if (ip == $lockIP1) || (ip == $lockIP2)
+		immed32 (prev, MUTEX_WAS_LOCKED)
+	.else
+		immed32 (prev, MUTEX_WAS_UNLOCKED)
+		.if ($lockIP1 == 0)
+			alu[$lockIP1, --, B, ip]
+			alu[$lockIP2, --, B, $lockIP2]
+		.else
+			alu[$lockIP1, --, B, $lockIP1]
+			alu[$lockIP2, --, B, ip]
+		.endif
+
+		scratch[write, $lockIP1, scrAddress, 5, 2], sig_done
+		waitForScratch ()
+	.endif
+
+	up ()
+
+	.endlocal //$lockIP
+	
+	.endlocal // scratchAddress
+
+#endm
+
+
+
 #macro unlockIP (ip)
 
 	.local scrAddress

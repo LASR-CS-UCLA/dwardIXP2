@@ -236,7 +236,7 @@ typedef struct _flow_table_entries
   uint32_t doubleWord28;	/* offset 14 */
   uint32_t doubleWord29;
   uint32_t doubleWord30;
-  uint32_t flowAddress;
+  uint32_t flowAddress;		/* if 0, then empty */
 
 } flowTableEntries_t __attribute__((packed));
 
@@ -365,6 +365,18 @@ connectionEntry_t * connectionEntries;
 // At what level to stop cleaning.
 //  Currently 70% of max
 #define FLOW_TABLE_STOP_CLEANING_THRESH 700
+
+// How long a flow remains inactive before we delete it
+//  These will be off of the actual numbers by the
+//  RATE_LIMIT_RESOLUTION_PERIOD above.  Since this is
+//  very small it shouldn't be too much of a problem
+#define FLOW_INACTIVE_INTERVAL_HI 19
+#define FLOW_INACTIVE_INTERVAL_LO 2275621376
+
+// How much we reduce the flow inactive interval on each
+//  sweep through the table
+#define FLOW_INACTIVE_INTERVAL_DELTA_HI 
+#define FLOW_INACTIVE_INTERVAL_DELTA_LO
 
 // How many entries we collect before we start cleaning the
 //  table.  Guess 95% for now

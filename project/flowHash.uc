@@ -372,18 +372,26 @@ addEntry#:
 	;;  this now.
 	alu_shf[relativeBucketAddress, --, B, freeBucketIndex, <<1]
 			
-	.endlocal // freeBucketIndex
-
 	// set address
 	alu[$hashTableAddress, --, B, addressToFind]
-	
+
+	// instead of using sdramalloc, use this for now
+	alu[ptrToFlowTableEntry, --, B, freeBucketIndex]
+
+	.endlocal // freeBucketIndex
+			
+#ifdef UNDEF
 	// get memory in SDRAM for this entry
 	.local errorVal
+
+	// for now, just do a one to one mapping so that we
+	//  don't have to lock data structures
 	sdramAlloc (ptrToFlowTableEntry, errorVal)
 	.if (errorVal != ERROR_OK)
 		br [endmacroTableLookup#]
 	.endif
 	.endlocal //errorVal
+#endif
 
 	// set up the the memory that we just allocated
 
@@ -701,6 +709,198 @@ foundValidEntry#:
 endmacroTableLookup#:
 
 #endm //tableLookupNoAdd  
+
+
+
+
+// FIX ME: change ptrToFlowTableEntry to a better name
+
+// Look up an address in the table.  If it isn't there then 
+//  return an error.  If it is there remove the sram reference,
+//  thereby deleting it.  Don't touch the sdram memory.
+//  ptrToFlowTableEntry: the index of the entry in the data
+//         structure
+//  Error: ERROR_OK if everything went fine and 
+//         ERROR_NOT_FOUND if we didn't find the entry
+//  addressToFind is the address that we are looking for
+#macro tableLookupRemoveSRAM(outError, addressToFind)
+
+// assume this will succeed until proven otherwise
+alu[outError, --, B, ERROR_OK]
+
+// we need to calculate the relative address from
+//  the start of the table.  Each bucket is 8 bytes
+//  so this is a simple shift.  We then
+//  use the information from the strongARM (the
+//  patched variables) to get the data.
+.local relativeBucketAddress
+
+// the "current" index in the flow table.  Since we are
+//  using double hashing this value has to remain valid
+//  throughout the loop below.  We will add the second
+//  hash value to it to calculate the next hash if this
+//  collides.
+.local flowTableIndex
+
+// The values in the current hash table bucket.  Make sure
+//  these registers are sequential so that the read works
+.local $hashTableAddress $hashTableInfo
+.xfer_order $hashTableAddress $hashTableInfo
+
+// Allowing deletion in the hash table forces us to 
+//  provide a way to skip over these deleted entries.
+//  The register will record which one of these we
+//  can fill in if, at the end of the hash chain, we
+//  don't find the entry.  It starts out sets to 
+//  0xffffffff, meaning that we haven't passed an 
+//  empty bucket yet.  It is an index into the array.
+.local freeBucketIndex
+immed32(freeBucketIndex, 0xffffffff)
+
+// hash1Value is the first hashed value of the address
+// hash2Value is the second hashed value of the address
+//   and is different from the hash1Value
+.local hash1Value hash2Value
+
+// hash the address
+.local hash mask
+Hash [hash, addressToFind]
+
+// mask defines how many bits are used
+immed32[mask, FLOW_TABLE_PTR_MASK]
+
+// from this hash we need to load our two hash values
+alu[hash1Value, hash, AND, mask]
+// remember that the B operand is shifted before the op
+alu_shf[hash2Value, mask, AND, hash, >>FLOW_TABLE_PTR_LENGTH]
+
+// for debugging only
+//immed32[hash1Value, 0]
+//immed32[hash2Value, 1]
+.endlocal //hash
+
+// load the first hash value as the first place to look
+alu[flowTableIndex, --, B, hash1Value]
+
+
+
+// keep track of the number of collisions that we have 
+//  encountered.  If this number increases about a certain
+//  threshold then bail.
+.local numberOfTrials
+immed32 [numberOfTrials, MAX_HASH_THRESHOLD]
+
+searchLoop#:
+
+	// get the data associated with the current bucket
+	
+	// The flowTableIndex refers to 8 byte entries in the 
+	//  flow table.  Memory access and, therefore, addressing,
+	//  is on 4 byte boundaries.  We need to multiply by 2 and
+	//  add to the overall offset to find the spot in memory
+	//  for this bucket
+	alu_shf[relativeBucketAddress, --, B, flowTableIndex, <<1]
+
+	// read the bucket (8 bytes) into the registers
+	.local startingLocation
+	immed32 [startingLocation, _FLOW_TABLE_STARTING_LOCATION]
+	sram[read, $hashTableAddress, startingLocation, relativeBucketAddress, 2], sig_done
+	waitForSram()
+	// FIX ME: should we only read on first?????
+	.endlocal //startingLocation
+
+	.local status
+
+	// check status of entry
+	.local bucketStatusBits
+	immed32 [bucketStatusBits, BUCKET_STATUS_BITS]
+	alu[status, $hashTableInfo, AND, bucketStatusBits]
+	.endlocal
+
+	.if (status != BUCKET_STATUS_VALID)
+
+		alu[outError, --, B, ERROR_NOT_FOUND]	
+
+		br[endmacroTableLookup#]
+	.endif
+
+	.if (status == BUCKET_STATUS_DELETED)
+		;; save this bucket as free
+		alu[freeBucketIndex, --, B, flowTableIndex]
+	.else
+		;; figure out if this is the entry to we are looking for
+
+		.if ($hashTableAddress == addressToFind)
+		// we found a valid entry and it is the one that we 
+		//  are looking for
+		br[foundValidEntry#]
+		.endif
+	.endif
+
+	.endlocal // status
+
+	// compare to 1 because we do the decrement after the check,
+	//  not before
+	.if (numberOfTrials == 1)
+		// collided too many times so bail out
+		alu[outError, --, B, ERROR_NOT_FOUND]
+		br[endmacroTableLookup#]
+	.endif
+
+	// if we get here we have collided on the wrong entry.
+	//  We have to go to the next entry in the hash chain
+
+	// decrease the trial counter
+	.local temp
+	alu[temp, numberOfTrials, -, 1]
+	alu[numberOfTrials, --, B, temp]
+	.endlocal //temp
+
+	// calculate the next bucket by adding flowTableIndex and hash2 and 
+	//  then taking the bits that we need
+	.local addedHash mask
+	alu[addedHash, flowTableIndex, +, hash2Value]
+	immed32[mask, FLOW_TABLE_PTR_MASK]
+	alu[flowTableIndex, addedHash, AND, mask]
+	.endlocal //addedhash mask
+	
+	// start the search at the next bucket
+	br[searchLoop#]
+
+
+// FIX ME: add debugging code to record if we have hit the max
+// number of trials.  put this in scratch.
+
+.endlocal //numberOfTrials
+
+.endlocal //hash1Value hash2Value
+
+.endlocal // freeBucketIndex
+
+foundValidEntry#:
+
+	// remove the sram entry
+	immed32 ($hashTableInfo, BUCKET_STATUS_DELETED)
+	immed32 ($hashTableAddress, 0)
+
+	// write the data back out, thereby deleting the entry
+	.local startingLocation
+	immed32 [startingLocation, _FLOW_TABLE_STARTING_LOCATION]
+	sram[write, $hashTableAddress, startingLocation, relativeBucketAddress, 2], sig_done
+	waitForSram()
+	.endlocal //startingLocation
+
+	// at this point the pointer has been loaded into memory
+
+.endlocal // $hashTableAddress $hashTableInfo
+.endlocal // flowTableIndex
+.endlocal // relativeBucketAddress
+
+endmacroTableLookup#:
+
+#endm //tableLookupNoAdd  
+
+
 
 
 #endif //FLOWHASH_UC
