@@ -89,8 +89,8 @@ the hash function is random enough then the modulus does not
 matter.  The \ixp{} hardware hashing units use a binary
 polynomial algorithm, much like a CRC, which should be random
 enough to allow us to use a power of 2 as the table size
-(\fixme{ref to ixp manual}).  This approach has not caused any
-problems in the implementation.
+\cite{hardwareRef}.  This approach has not caused any problems in
+the implementation.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -593,8 +593,8 @@ support for multiplication and division.
 The sticking point is the factor
 $\frac{B_{sent}}{B_{sent}+B_{dropped}}$.  This requires division,
 which is not native to the \microengines{}.  \idward{} implements
-a standard hardware division algorithm to get around this
-problem.\fixme{name of division alg?}  Since this value will be immediately be
+the standard restoring division algorithm to get around this
+problem.\cite{divisionAlg}  Since this value will be immediately be
 multiplied by another integer, these two steps are combined into
 one algorithm.  The answer is the same that would result on a
 general purpose processor with division and multiplication
