@@ -1,0 +1,35 @@
+.
+./dward_ace					- dward ace stuff
+./dward_ace/include				- header files for strongARM
+						  (some used too for uEngines)
+./dward_ace/include/DwardControlBlock.h		- main header file (both core 
+						  and uengines; change options
+						  here)
+./dward_ace/include/DwardImportVars.h		- for import vars only
+./dward_ace/include/DwardMicroAce.h		- header for init stuff.  add
+						  your own init functions into
+						  here
+./dward_ace/Makefile				- use this to build the strongarm
+						  (core) program
+./dward_ace/source				- source files for core programs
+./dward_ace/source/action.c
+./dward_ace/source/init.c			- where all of my additions are
+./interface_ace					- stuff you don't have to worry
+						  about
+./project					- main development environment
+						  directory.  This is entirely
+						  the windows side (but the 
+						  windows side uses stuff from
+						  linux side)
+./project/Dward.uc				- main dward implementation
+./project/Dward_IngressDispatch.uc		- dispatch loop (main code entry
+						  point for ME 0)
+./project/connHash.uc				- conn hash table imp.
+./project/deletion.uc
+./project/dward.dwp				- project file...open this one
+./project/flowHash.uc				- read thesis :)
+./project/handleDeletion.list			- read thesis :)
+./project/handleDeletion.uc			- read thesis :)
+./project/mathFunctions.uc			- read thesis :)
+./project/signalHelpers.uc			- read thesis :)
+./ucbuild					- don't need to touch this
