@@ -42,6 +42,8 @@ DL_Init[]
 EthernetIngress_Init[]
 Counter_Init[]
 
+
+
 ; Run the dispatch loop
 .while(1)
 	;this macro is called at the beginning of the dispatch loop to poll the SA-to-ME ring

@@ -46,14 +46,233 @@
 #macro Counter_Init()
 	// use this so that the var importer has something to do for
 	//  the symbol.  just for testing
-
-
 #endm
 
-	.local test_reg
-	immed32[test_reg, _FLOW_TABLE_STARTING_LOCATION]
-	immed32[test_reg, 1]
+/////////////////////////////////////////////////////////////////
+//                                                             //
+//                        Hash Function                        //
+//                                                             //
+/////////////////////////////////////////////////////////////////
+
+// hash function
+//  the hashing algorithm requires two hash values from
+//  one input.  This function calculates these in one
+//  hash operation.
+// outResult1: 32 bit general reg with the first hash value
+// outResult2: 32 bit general reg with the second hash value
+// inAddress: 32 bit general reg with the address to hash
+#macro Hash(outHashValue1, inAddressToHash)
+
+// define these as local to this function
+//  the dollar signs mean that these are SRAM transfer
+//  registers, not general purpose registers
+.local $hashValue0 $hashValue1
+// make sure the assembler keeps these in order
+.xfer_order $hashValue0 $hashValue1
+
+// load the hash multiplier.  this is the seed
+// FIX ME: this should be moved outside so that we don't
+//  have to load it each time.  Should do this once in 
+//  the init stuff
+immed [$hashValue0, 0xaaaa]
+csr[write, $hashValue0, hash_multiplier_48_lo], ctx_swap
+
+// Load the values that we want to hash.
+// We are going to be hashing on reg0, so only 16 bits of
+//  $hashValue0 will be used.  We want to put our value into
+//  $hashValue1 
+// $hashValue0 was used in the example.  It was not chosen
+//  for any particular reason
+alu[$hashValue1, --, B, inAddressToHash]
+immed32[$hashValue0, 0x33331111]
+
+// hash them, swapping out while we do it
+hash1_48[$hashValue0], ctx_swap
+
+// now, bring this value back into a general reg
+alu[outHashValue1, --, B, $hashValue1]
+
+.endlocal
+
+#endm // end Hash
+
+/////////////////////////////////////////////////////////////////
+//                                                             //
+//                    Memory allocation                        //
+//                                                             //
+/////////////////////////////////////////////////////////////////
+
+// allocate a chunk of memory for an entry in the flow table
+//  outMemoryLocation: where we allocated this memory
+#macro sdramAlloc(outMemoryLocation)
+
+//FIX ME: write this!!!!
+#endm
+
+
+
+/////////////////////////////////////////////////////////////////
+//                                                             //
+//                        Table Lookup                         //
+//                                                             //
+/////////////////////////////////////////////////////////////////
+
+// Look up an address in the table.  If it isn't there then make
+//  an entry for it.
+//  ptrToFlowTableEntry: a pointer to the SDRAM memory location 
+//  where the data for this address is stored 
+//  Error: ERROR_OK if everything went fine and 
+//         ERROR_NOT_FOUND if we didn't find the entry
+//  addressToFind is the address that we are looking for
+#macro tableLookup(ptrToFlowTableEntry, outError, addressToFind)
+
+// assume this will succeed until proven otherwise
+alu[outError, --, B, ERROR_OK]
+
+// we need to calculate the relative address from
+//  the start of the table.  Each bucket is 8 bytes
+//  so this is a simple shift.  We then
+//  use the information from the strongARM (the
+//  patched variables) to get the data.
+.local relativeBucketAddress
+
+// the "current" index in the flow table.  Since we are
+//  using double hashing this value has to remain valid
+//  throughout the loop below.  We will add the second
+//  hash value to it to calculate the next hash if this
+//  collides.
+.local flowTableIndex
+
+// The values in the current hash table bucket.  Make sure
+//  these registers are sequential so that the read works
+.local $hashTableAddress $hashTableInfo
+.xfer_order $hashTableAddress $hashTableInfo
+
+// hash1Value is the first hashed value of the address
+// hash2Value is the second hashed value of the address
+//   and is different from the hash1Value
+.local hash1Value hash2Value
+
+// hash the address
+.local hash
+Hash [hash, addressToFind]
+
+// from this hash we need to load our two hash values
+alu[hash1Value, hash, AND, FLOW_TABLE_PTR_MASK]
+// remember that the B operand is shifted before the op
+alu_shf[hash2Value, FLOW_TABLE_PTR_MASK, AND, hash, >>FLOW_TABLE_PTR_LENGTH]
+.endlocal //hash
+
+// load the first hash value as the first place to look
+alu[flowTableIndex, --, B, hash1Value]
+
+// keep track of the number of collisions that we have 
+//  encountered.  If this number increases about a certain
+//  threshold then bail.
+.local numberOfTrials
+alu[numberOfTrials, --, B, MAX_HASH_THRESHOLD]
+
+searchLoop#:
+
+	// get the data associated with the current bucket
+
+	
+	// multiply the flowTableIndex by 8 (the bucket size)
+	//  to get the offset in the table
+	alu_shf[relativeBucketAddress, B, flowTableIndex, <<3]
+
+	// read the bucket into the registers
+	sram[read, $hashTableAddress, relativeBucketAddress, _FLOW_TABLE_STARTING_LOCATION, 2], ctx_swap
+	// FIX ME: should we only read on first?????
+
+	// check status of entry
+	alu[status, $$hashTableInfo, AND, BUCKET_STATUS_BITS]
+
+	.if (status != BUCKET_STATUS_VALID)
+		// we didn't find the entry so we can add it
+		br[addEntry#]
+    .elif ($hashTableAddress == addressToFind)
+		// we found a valid entry and it is the one that we 
+		//  are looking for
+		br[foundValidEntry#]
+	.endif
+
+	
+	// compare to 1 because we do the decrement after the check,
+	//  not before
+	.if (numberOfTrials == 1)
+		// collided too many times so bail out
+		alu[outError, --, B, ERROR_NOT_FOUND]
+		br[endmacroTableLookup#]
+	.endif
+
+	// if we get here we have collided on the wrong entry.
+	//  We have to go to the next entry in the hash chain
+
+	// decrease the trial counter
+	.local temp
+	alu[temp, numberOfTrials, -, 1]
+	alu[numberOfTrials, --, B, temp]
 	.endlocal
+
+	// calculate the next bucket by adding flowTableIndex and hash2 and 
+	//  then taking the bits that we need
+	.local addedHesh
+	alu[addedHash, flowTableIndex, +, hash2Value]
+	alu[flowTableIndex, addedHash, AND, FLOW_TABLE_INDEX_MASK]
+	.endlocal
+	
+	// start the search at the next bucket
+	br[searchLoop#]
+
+
+// FIX ME: add debugging code to record if we have hit the max
+// number of trials.  put this in scratch.
+
+.endlocal //numberOfTrials
+
+.endlocal //hash1Value hash2Value
+
+// add an entry into the table
+addEntry#:
+
+	// set address
+	alu[$hashTableAddress, --, B, addressToFind]
+	
+	// get memory in SDRAM for this entry
+	sdramAlloc (ptrToTableEntry)
+	
+	// load this location into the hash bucket
+	.local temp
+	alu[temp, --, B, BUCKET_STATUS_VALID]
+	alu[$hashTableInfo, temp, OR, ptrToTableEntry]
+	.endlocal //temp
+
+	sram[write, $hashTableAddress, relativeBucketAddress, _FLOW_TABLE_STARTING_LOCATION, 2], ctx_swap
+
+	// at this point the pointer has been loaded
+	//  into the bucket.
+	
+	br[endmacroTableLookup]
+	
+foundValidEntry#:
+
+	alu[ptrToFlowTableEntry, $hashTableInfo, AND, FLOW_TABLE_PTR_MASK]
+
+	// at this point the pointer has been loaded into memory
+
+.endlocal // $hashTableAddress $hashTableInfo
+.endlocal // flowTableIndex
+.endlocal // relativeBucketAddress
+
+endmacroTableLookup#:
+
+#endm //tableLookup
+
+
+
+
+
 
 #macro Counter()
 .local input_port exception_code stats_addr
@@ -62,6 +281,8 @@
 	DL_SetQueueNum[input_port]
 	immed32[stats_addr, _COUNT_STATS_BLOCK]
 	Count_IncrementPacketCounter[stats_addr]
+
+
 .endlocal
 #endm
 

@@ -24093,9 +24093,65 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .line 37 "F:\src\dward\project\Dward.uc"
 
 .line 1 "F:\src\dward\dward_ace\include\DwardImportVars.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -24423,6 +24479,21 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .line 45 "F:\src\dward\project\Dward.uc"
 
 
@@ -24432,10 +24503,6 @@
 
 
 
-	.local test_reg
-.macro_ref 	immed32[test_reg, 15136960]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
-	.local immed32_temp
 
 
 
@@ -24461,27 +24528,6 @@
 
 
 
-			immed_w0[test_reg, ( 15136960 & 0xFFFF)]
-			immed_w1[test_reg, (( 15136960 >> 16) & 0xFFFF)]
-
-
-	.endlocal
-.end_macro_ref 	immed32
-.line 55 "F:\src\dward\project\Dward.uc"
-.macro_ref 	immed32[test_reg, 1]
-.line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
-	.local immed32_temp
-
-
-
-
-
-
-
-
-
-
-	    immed[test_reg, 1]
 
 
 
@@ -24500,10 +24546,188 @@
 
 
 
-	.endlocal
-.end_macro_ref 	immed32
-.line 56 "F:\src\dward\project\Dward.uc"
-	.endlocal
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -24574,7 +24798,7 @@
 .end_macro_ref             dl_setthreadid
 .line 142 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
         .endlocal
-        br!=ctx[0, M006_wait_for_signal#]
+        br!=ctx[0, M004_wait_for_signal#]
 
         ; _slow_ingress_rcv_state_ctx0 holds our rcv_rdy critical section
         ; _slow_ingress_rcv_state_ctx1 holds our rcv_rec critical section,
@@ -24829,7 +25053,7 @@
             
         .endlocal
 
-        M006_wait_for_signal#:
+        M004_wait_for_signal#:
         ctx_arb[inter_thread]
 .end_macro_ref     slowingress_init
 .line 34 "F:\src\dward\interface_ace\microblock\EthernetIngress.uc"
@@ -24839,14 +25063,14 @@
 .line 47 "F:\src\dward\project\Dward.uc"
 
 
-
-
 .end_macro_ref counter_init
 .line 44 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
+
+
 ; Run the dispatch loop
 .while(1)
-.line 46 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 48 "F:\src\dward\project\Dward_IngressDispatch.uc"
 l001_start#: 
 	;this macro is called at the beginning of the dispatch loop to poll the SA-to-ME ring
 .macro_ref 	DL_SASource[ ]
@@ -24859,7 +25083,7 @@ l001_start#:
 .end_macro_ref 		dl_getthreadid
 .line 751 "F:\src\dward\project\DispatchLoop_h.uc"
 		alu[--, myTID, -, 0]
-		br!=0[M018_end#], guess_branch
+		br!=0[M016_end#], guess_branch
 .macro_ref 			DL_IncrAndGetSAcount[SAcount]
 .line 284 "F:\src\dward\project\DispatchLoop_h.uc"
 .macro_ref 				DL_GetSAcount[SAcount]
@@ -24877,7 +25101,7 @@ l001_start#:
 .line 754 "F:\src\dward\project\DispatchLoop_h.uc"
 			immed[tempa, 31]
 			alu[--, tempa, -, SAcount]
-			br!=0[M018_end#], guess_branch
+			br!=0[M016_end#], guess_branch
 				immed[SAcount, 0]
 .macro_ref 				DL_SetSAcount[SAcount]
 .line 242 "F:\src\dward\project\DispatchLoop_h.uc"
@@ -24980,7 +25204,7 @@ l001_start#:
 .line 916 "F:\src\microace\include\Buf_h.uc"
     				br!=0[l002_01#]
 				        immed[dl_buffer_handle, 0]
-				        br[M024_end#]
+				        br[M022_end#]
 				    .endif
 .line 919 "F:\src\microace\include\Buf_h.uc"
     				l002_01#: 
@@ -25072,7 +25296,7 @@ l001_start#:
 				    alu[$cons, $cons, +, 1]
 				    sram[write, $cons, meta, 3, 1], ctx_swap
 
-				M024_end#:
+				M022_end#:
 				.endlocal
 .end_macro_ref 				buf_getfromsa
 .line 760 "F:\src\dward\project\DispatchLoop_h.uc"
@@ -25137,35 +25361,35 @@ l001_start#:
 				l003_01#: 
 .line 772 "F:\src\dward\project\DispatchLoop_h.uc"
 				l003_end#: 
-	M018_end#:
+	M016_end#:
 	.endlocal
 .end_macro_ref 	dl_sasource
-.line 49 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 51 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.if (dl_buffer_handle == ix_buffer_null)
-.line 49 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 51 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,dl_buffer_handle,-,0]
-.line 49 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 51 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br!=0[l004_01#]
 		br[Main#]
 	; insert buffer at Count
 	.elif (dl_next_block == count_tag)
-.line 52 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 54 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br[l004_end#]
-.line 52 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 54 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l004_01#: 
-.line 52 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 54 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,dl_next_block,-,2]
-.line 52 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 54 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br!=0[l004_02#]
 		br[1#]
 	.else
-.line 54 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 56 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br[l004_end#]
-.line 54 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 56 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l004_02#: 
 		br[DL_Drop#]
 	.endif
-.line 56 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 58 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l004_end#: 
 
 Main#:
@@ -25224,9 +25448,9 @@ Main#:
 	            ;               out_rfifo_slot, 
 	            ;               out_flags,
 	            ;               in_read_token)
-	                br=ctx[1, M039_ctx1#]
-	                br=ctx[2, M039_ctx2#]
-	                br=ctx[3, M039_ctx3#]
+	                br=ctx[1, M037_ctx1#]
+	                br=ctx[2, M037_ctx2#]
+	                br=ctx[3, M037_ctx3#]
 
 	                ; ctx0
 .macro_ref 	                immed32( rfifo_slot,  0)
@@ -25299,9 +25523,9 @@ Main#:
 	                .endlocal
 .end_macro_ref 	                immed32
 .line 338 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                br[M039_finish#]
+	                br[M037_finish#]
 
-	                M039_ctx1#:
+	                M037_ctx1#:
 	                ; ctx1
 .macro_ref 	                immed32( rfifo_slot,  1)
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -25373,9 +25597,9 @@ Main#:
 	                .endlocal
 .end_macro_ref 	                immed32
 .line 344 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                br[M039_finish#]
+	                br[M037_finish#]
 
-	                M039_ctx2#:
+	                M037_ctx2#:
 	                ; ctx2
 .macro_ref 	                immed32( rfifo_slot,  2)
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -25447,9 +25671,9 @@ Main#:
 	                .endlocal
 .end_macro_ref 	                immed32
 .line 350 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                br[M039_finish#]
+	                br[M037_finish#]
 
-	                M039_ctx3#:
+	                M037_ctx3#:
 	                ; ctx3
 .macro_ref 	                immed32( rfifo_slot,  3)
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -25522,7 +25746,7 @@ Main#:
 .end_macro_ref 	                immed32
 .line 356 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
 
-	                M039_finish#:
+	                M037_finish#:
 
 	                .local cntl_blk offset
 	                    local_csr_rd[active_ctx_sts]
@@ -25619,7 +25843,7 @@ Main#:
 	                ;               io_abs_reg, 
 	                ;               in_bit_num)
 	                .local reg
-	                M047_begin#:
+	                M045_begin#:
 .macro_ref 	                    move(reg, @_slow_ingress_rcv_state_ctx0)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -25661,12 +25885,12 @@ Main#:
 	                    .endlocal
 .end_macro_ref 	                    alu_shf_right
 .line 503 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br=0[M047_end#], guess_branch
+	                    br=0[M045_end#], guess_branch
 	                    ctx_arb[voluntary]
 	                    nop ;
 	                    nop ; added due to restriction in instruction sequencing for 2k
-	                    br[M047_begin#]
-	                M047_end#:
+	                    br[M045_begin#]
+	                M045_end#:
 .macro_ref 	                    alu_shf_left(reg, reg, OR, 1,  17)
 .line 451 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	                    .local _tempa _temp
@@ -25826,10 +26050,10 @@ Main#:
 .macro_ref 	            CONSUME_START_RCV()
 .line 89 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
 	            .local $ignored
-	                br_!signal[start_receive, M055_skip#], guess_branch
+	                br_!signal[start_receive, M053_skip#], guess_branch
 	                nop
 	                csr[read, $ignored, rcv_cntl], ctx_swap
-	                M055_skip#:
+	                M053_skip#:
 	            .endlocal
 .end_macro_ref 	            consume_start_rcv
 .line 230 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
@@ -25839,7 +26063,7 @@ Main#:
 	            ;               io_abs_reg, 
 	            ;               in_bit_num)
 	            .local reg
-	            M056_begin#:
+	            M054_begin#:
 .macro_ref 	                move(reg, @_slow_ingress_rcv_state_ctx1)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -25881,12 +26105,12 @@ Main#:
 	                .endlocal
 .end_macro_ref 	                alu_shf_right
 .line 503 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                br=0[M056_end#], guess_branch
+	                br=0[M054_end#], guess_branch
 	                ctx_arb[voluntary]
 	                nop ;
 	                nop ; added due to restriction in instruction sequencing for 2k
-	                br[M056_begin#]
-	            M056_end#:
+	                br[M054_begin#]
+	            M054_end#:
 .macro_ref 	                alu_shf_left(reg, reg, OR, 1,  17)
 .line 451 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	                .local _tempa _temp
@@ -26083,8 +26307,8 @@ Main#:
 	            ;               in_slot_num)
 	            .local jump_val
 	                alu[jump_val, --, B,  local_thread_num, <<1]
-	                jump[jump_val, M069_ctx0#], targets[M069_ctx0#, M069_ctx1#, M069_ctx2#, M069_ctx3#]
-	                M069_ctx0#:
+	                jump[jump_val, M067_ctx0#], targets[M067_ctx0#, M067_ctx1#, M067_ctx2#, M067_ctx3#]
+	                M067_ctx0#:
 .macro_ref 	                    move(ignored, @_slow_ingress_rcv_state_ctx0)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26094,8 +26318,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 407 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M069_end#]
-	                M069_ctx1#:
+	                    br[M067_end#]
+	                M067_ctx1#:
 .macro_ref 	                    move(ignored, @_slow_ingress_rcv_state_ctx1)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26105,8 +26329,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 410 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M069_end#]
-	                M069_ctx2#:
+	                    br[M067_end#]
+	                M067_ctx2#:
 .macro_ref 	                    move(ignored, @_slow_ingress_rcv_state_ctx2)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26116,8 +26340,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 413 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M069_end#]
-	                M069_ctx3#:
+	                    br[M067_end#]
+	                M067_ctx3#:
 .macro_ref 	                    move(ignored, @_slow_ingress_rcv_state_ctx3)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26127,8 +26351,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 416 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M069_end#]
-	            M069_end#:
+	                    br[M067_end#]
+	            M067_end#:
 .macro_ref 	                move( buf_handle, _slow_ingress_buf_handle)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26501,8 +26725,8 @@ Main#:
 	            ;               in_slot_num)
 	            .local jump_val
 	                alu[jump_val, --, B,   local_thread_num, <<1]
-	                jump[jump_val, M088_ctx0#], targets[M088_ctx0#, M088_ctx1#, M088_ctx2#, M088_ctx3#]
-	                M088_ctx0#:
+	                jump[jump_val, M086_ctx0#], targets[M086_ctx0#, M086_ctx1#, M086_ctx2#, M086_ctx3#]
+	                M086_ctx0#:
 .macro_ref 	                    move(state, @_slow_ingress_rcv_state_ctx0)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26512,8 +26736,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 407 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M088_end#]
-	                M088_ctx1#:
+	                    br[M086_end#]
+	                M086_ctx1#:
 .macro_ref 	                    move(state, @_slow_ingress_rcv_state_ctx1)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26523,8 +26747,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 410 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M088_end#]
-	                M088_ctx2#:
+	                    br[M086_end#]
+	                M086_ctx2#:
 .macro_ref 	                    move(state, @_slow_ingress_rcv_state_ctx2)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26534,8 +26758,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 413 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M088_end#]
-	                M088_ctx3#:
+	                    br[M086_end#]
+	                M086_ctx3#:
 .macro_ref 	                    move(state, @_slow_ingress_rcv_state_ctx3)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -26545,8 +26769,8 @@ Main#:
 
 .end_macro_ref 	                    move
 .line 416 "F:\src\dward\interface_ace\include\SlowIngress_h.uc"
-	                    br[M088_end#]
-	            M088_end#:
+	                    br[M086_end#]
+	            M086_end#:
 .macro_ref 	                move( dl_buffer_handle, _slow_ingress_buf_handle)
 .line 148 "F:\src\microace\include\ixpblocks\stdmac.uc"
 
@@ -27124,7 +27348,7 @@ Main#:
 .end_macro_ref 	                        immed32
 .line 280 "F:\src\dward\interface_ace\include\Ingress_h.uc"
 	                        alu[--,  eth_type, -, tmp_type]
-	                        br=0[M108_end#], defer[1], guess_branch
+	                        br=0[M106_end#], defer[1], guess_branch
 	                        immed[ cls_result, 2]
 
 	                        ; .if (in_eth_type == ETH_TYPE_ARP)
@@ -27200,7 +27424,7 @@ Main#:
 .end_macro_ref 	                        immed32
 .line 288 "F:\src\dward\interface_ace\include\Ingress_h.uc"
 	                        alu[--,  eth_type, -, tmp_type]
-	                        br=0[M108_end#]
+	                        br=0[M106_end#]
 
 	                        ; Unknown
 .macro_ref 	                        immed32( cls_result, 1)
@@ -27239,7 +27463,7 @@ Main#:
 .end_macro_ref 	                        immed32
 .line 293 "F:\src\dward\interface_ace\include\Ingress_h.uc"
 
-	                    M108_end#:
+	                    M106_end#:
 	                    .endlocal
 .end_macro_ref 	                    _ingress_classify
 .line 249 "F:\src\dward\interface_ace\include\Ingress_h.uc"
@@ -27253,7 +27477,7 @@ Main#:
 	                    ;               in_flags,
 	                    ;               in_port)
 	                        ; Check for broadcast/multicast
-	                        br_bclr[dmac_hi, 24, M113_not_multicast#], guess_branch
+	                        br_bclr[dmac_hi, 24, M111_not_multicast#], guess_branch
 
 	                        ; Check for broadcast, a special case of multicast
 	                        .if (in_dmac_lo == ingress_broadcast_mac_lo)
@@ -27307,7 +27531,7 @@ Main#:
 	                                .endlocal
 .end_macro_ref 	                                immed32
 .line 345 "F:\src\dward\interface_ace\include\Ingress_h.uc"
-	                                br[M113_pass#]
+	                                br[M111_pass#]
 	                            .endif
 .line 346 "F:\src\dward\interface_ace\include\Ingress_h.uc"
         	                    l010_01#: 
@@ -27360,15 +27584,15 @@ Main#:
     	                    alu[--,flags,AND,2]
 .line 351 "F:\src\dward\interface_ace\include\Ingress_h.uc"
     	                    br=0[l011_01#]
-	                            br[M113_pass#]
+	                            br[M111_pass#]
 	                        .endif
 .line 353 "F:\src\dward\interface_ace\include\Ingress_h.uc"
     	                    l011_01#: 
 .line 353 "F:\src\dward\interface_ace\include\Ingress_h.uc"
     	                    l011_end#: 
-	                        br[M113_check_promisc#]
+	                        br[M111_check_promisc#]
 
-	                        M113_not_multicast#:
+	                        M111_not_multicast#:
 .macro_ref 	                        immed32(rx_stat, 1)
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 	                        .local immed32_temp
@@ -27405,15 +27629,15 @@ Main#:
 .end_macro_ref 	                        immed32
 .line 358 "F:\src\dward\interface_ace\include\Ingress_h.uc"
 
-	                        M113_check_promisc#:
+	                        M111_check_promisc#:
 	                        ; Check for promiscuous mode, assume we are in promisc mode, and back
 	                        ; out later if this turns out not to be the case
 	                        alu[--,    flags, AND, 1]
-	                        br=0[M113_not_promisc#], guess_branch
+	                        br=0[M111_not_promisc#], guess_branch
 	                        alu[rx_stat, rx_stat, OR, 8]
-	                        br[M113_pass#]
+	                        br[M111_pass#]
 
-	                        M113_not_promisc#:
+	                        M111_not_promisc#:
 	                        ; Search the MAC addr hash table
 	                        .local index index_mask cur_port port_mask next_index
 .macro_ref 	                            xbuf_alloc($cur_entry, 2)
@@ -27483,41 +27707,41 @@ Main#:
 	                            immed[index_mask, 0x3ff]
 	                            immed[port_mask, 0x3f]
 	                            alu[next_index, next_index, AND, index_mask, >>1]
-	                            br!=0[M113_loop#], guess_branch
+	                            br!=0[M111_loop#], guess_branch
 	                            ; A hash of zero is invalid, set it to 1
 	                            immed[next_index, 1]
-	                    M113_loop#:
+	                    M111_loop#:
 	                            alu_shf[index, --, b, next_index, <<1]
 	                            sram[read, $cur_entry[0],    mac_filters_addr, index, 2], priority, ctx_swap
 	                            alu_shf[next_index, $cur_entry[1], AND, index_mask]
-	                            br=0[M113_not_found#]
+	                            br=0[M111_not_found#]
 
 	                            alu_shf[--, next_index, -, index, >>1]
-	                            br!=0[M113_next#], defer[2]
+	                            br!=0[M111_next#], defer[2]
 	                            alu_shf[cur_port, port_mask, AND, $cur_entry[1], >>10]
 	                            alu[--, cur_port, -,    port]
-	                            br!=0[M113_not_found#]
+	                            br!=0[M111_not_found#]
 
 	                            alu[--,  dmac_hi, -, $cur_entry[0]]
-	                            br!=0 [M113_not_found#]
+	                            br!=0 [M111_not_found#]
 	                            alu[--,  dmac_lo, -, $cur_entry[1], >>16]
-	                            br=0[M113_end#], defer[1], guess_branch
+	                            br=0[M111_end#], defer[1], guess_branch
 	                            alu[--, --, B, 1]
-	                            br[M113_not_found#]
+	                            br[M111_not_found#]
 
-	                    M113_next#:
-	                            br!=0[M113_loop#]
+	                    M111_next#:
+	                            br!=0[M111_loop#]
 	                            alu[--,  dmac_hi, -, $cur_entry[0]]
-	                            br!=0 [M113_loop#]
+	                            br!=0 [M111_loop#]
 	                            alu[--,  dmac_lo, -, $cur_entry[1], >>16]
-	                            br=0[M113_end#], defer[1], guess_branch
+	                            br=0[M111_end#], defer[1], guess_branch
 	                            alu[--, --, B, 1]
-	                            br[M113_loop#]
+	                            br[M111_loop#]
 
-	                    M113_not_found#:
+	                    M111_not_found#:
 	                            ; we didn't find the address, so discard the packet
 	                            alu[--, --, B, 0]
-	                            br[M113_end#]
+	                            br[M111_end#]
 .macro_ref 	                            xbuf_free($cur_entry)
 .line 130 "F:\src\microace\include\ixpblocks\xbuf.uc"
 
@@ -27558,10 +27782,10 @@ Main#:
 .line 411 "F:\src\dward\interface_ace\include\Ingress_h.uc"
 	                        .endlocal
 
-	                    M113_pass#:
+	                    M111_pass#:
 	                        ; Clear the zero condition code since we will keep this packet
 	                        alu[--, --, B, 1]
-	                    M113_end#:
+	                    M111_end#:
 .end_macro_ref 	                    _ingress_filtermac
 .line 250 "F:\src\dward\interface_ace\include\Ingress_h.uc"
 	                .endlocal
@@ -28641,47 +28865,47 @@ Main#:
 .line 38 "F:\src\dward\interface_ace\microblock\EthernetIngress.uc"
 		immed[dl_next_block, 1]
 .end_macro_ref 	ethernetingress
-.line 61 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 63 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.if (dl_buffer_handle == ix_buffer_null)
-.line 61 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 63 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,dl_buffer_handle,-,0]
-.line 61 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 63 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br!=0[l016_01#]
 		.continue
-.line 62 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 64 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		br[l001_cont#]
 	.endif
-.line 63 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 65 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l016_01#: 
-.line 63 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 65 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l016_end#: 
 
 	.if (dl_next_block != 1)
-.line 65 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 67 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,dl_next_block,-,1]
-.line 65 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 67 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br=0[l017_01#]
 		br[DL_Drop#]
 	.else
-.line 67 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 69 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br[l017_end#]
-.line 67 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 69 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l017_01#: 
 1#:
 .macro_ref 		Counter()
-.line 59 "F:\src\dward\project\Dward.uc"
+.line 278 "F:\src\dward\project\Dward.uc"
 		.local input_port exception_code stats_addr
 .macro_ref 			DL_GetInputPort[input_port]
 .line 84 "F:\src\dward\project\DispatchLoop_h.uc"
 				alu_shf[input_port, --, B, dl_reg1, >>24]
 .end_macro_ref 			dl_getinputport
-.line 61 "F:\src\dward\project\Dward.uc"
+.line 280 "F:\src\dward\project\Dward.uc"
 			immed[dl_next_block, 1]
 .macro_ref 			DL_SetQueueNum[input_port]
 .line 435 "F:\src\dward\project\DispatchLoop_h.uc"
 				ld_field[dl_reg3, 0011, input_port]
 .end_macro_ref 			dl_setqueuenum
-.line 63 "F:\src\dward\project\Dward.uc"
+.line 282 "F:\src\dward\project\Dward.uc"
 .macro_ref 			immed32[stats_addr, 160]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
@@ -28716,7 +28940,7 @@ Main#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 64 "F:\src\dward\project\Dward.uc"
+.line 283 "F:\src\dward\project\Dward.uc"
 .macro_ref 			Count_IncrementPacketCounter[stats_addr]
 .line 16 "F:\src\dward\project\Dward-internal_h.uc"
 			.local index port
@@ -28729,14 +28953,16 @@ Main#:
 
 			.endlocal
 .end_macro_ref 			count_incrementpacketcounter
-.line 65 "F:\src\dward\project\Dward.uc"
+.line 284 "F:\src\dward\project\Dward.uc"
+
+
 		.endlocal
 .end_macro_ref 		counter
-.line 70 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 72 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		.if (dl_next_block == ix_exception)
-.line 70 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 72 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		alu[--,dl_next_block,-,0]
-.line 70 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 72 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		br!=0[l018_01#]
 			.local ace_tag
 .macro_ref 			immed32[ace_tag, 2]
@@ -28773,35 +28999,35 @@ Main#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 73 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 75 "F:\src\dward\project\Dward_IngressDispatch.uc"
 .macro_ref 			DL_SetAceTag[ace_tag]
 .line 196 "F:\src\dward\project\DispatchLoop_h.uc"
 				ld_field[dl_reg2, 1000, ace_tag, <<24]
 .end_macro_ref 			dl_setacetag
-.line 74 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 76 "F:\src\dward\project\Dward_IngressDispatch.uc"
 			.endlocal
 			br[DL_SASink#]
 		.elif (dl_next_block == 1)
-.line 76 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 78 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		br[l018_end#]
-.line 76 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 78 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		l018_01#: 
-.line 76 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 78 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		alu[--,dl_next_block,-,1]
-.line 76 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 78 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		br!=0[l018_02#]
 			br[DL_MESink#]
 		.else
-.line 78 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 80 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		br[l018_end#]
-.line 78 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 80 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		l018_02#: 
 			br[DL_Drop#]
 		.endif
-.line 80 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 82 "F:\src\dward\project\Dward_IngressDispatch.uc"
 		l018_end#: 
 	.endif
-.line 81 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 83 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l017_end#: 
 
 DL_SASink#:
@@ -29192,7 +29418,7 @@ DL_SASink#:
 .end_macro_ref 		            immed32
 .line 850 "F:\src\microace\include\Buf_h.uc"
 		            sram[unlock, --, meta, 2, 1], priority
-		            br[M189_end#]
+		            br[M187_end#]
 		        .endif
 .line 852 "F:\src\microace\include\Buf_h.uc"
         		l019_01#: 
@@ -29343,7 +29569,7 @@ DL_SASink#:
 .line 873 "F:\src\microace\include\Buf_h.uc"
 		    sram[write_unlock, $prod, meta, 2, 1], priority, ctx_swap
 
-		    M189_end#:
+		    M187_end#:
 		    .endlocal
 .end_macro_ref 		buf_sendtosa
 .line 669 "F:\src\dward\project\DispatchLoop_h.uc"
@@ -29416,9 +29642,9 @@ DL_SASink#:
 .line 673 "F:\src\dward\project\DispatchLoop_h.uc"
 	.endlocal
 .end_macro_ref 	dl_sasink
-.line 85 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 87 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.continue
-.line 85 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 87 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br[l001_cont#]
 
 DL_MESink#:
@@ -29430,11 +29656,11 @@ DL_MESink#:
 .line 84 "F:\src\dward\project\DispatchLoop_h.uc"
 		alu_shf[incomingPort, --, B, dl_reg1, >>24]
 .end_macro_ref 	dl_getinputport
-.line 93 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.if (incomingport == 0)
-.line 93 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,incomingPort,-,0]
-.line 93 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br!=0[l021_01#]
 .macro_ref 		immed32[outputPort, 1]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -29470,15 +29696,15 @@ DL_MESink#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.elif (incomingport == 1)
-.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br[l021_end#]
-.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l021_01#: 
-.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	alu[--,incomingPort,-,1]
-.line 95 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br!=0[l021_02#]
 .macro_ref 		immed32[outputPort, 0]
 .line 86 "F:\src\microace\include\ixpblocks\stdmac.uc"
@@ -29514,11 +29740,11 @@ DL_MESink#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.endif
-.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l021_02#: 
-.line 97 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 99 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	l021_end#: 
 
 
@@ -29530,7 +29756,7 @@ DL_MESink#:
 .end_macro_ref 		dl_setqueuenum
 .line 478 "F:\src\dward\project\DispatchLoop_h.uc"
 .end_macro_ref 	dl_setoutputport
-.line 101 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 103 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	.endlocal
 
 
@@ -29717,7 +29943,7 @@ DL_MESink#:
 				br!=0[l022_01#]
 					immed[full, 1]
 					sram[unlock, --, meta, 2, 1], priority
-					br[M220_end#]
+					br[M218_end#]
 				.endif
 .line 606 "F:\src\microace\include\Buf_h.uc"
 				l022_01#: 
@@ -29871,13 +30097,13 @@ DL_MESink#:
 
 
 
-		    M220_end#:
+		    M218_end#:
 		    .endlocal
 .end_macro_ref 		buf_enqueue_slow
 .line 706 "F:\src\dward\project\DispatchLoop_h.uc"
 		nop
 		nop
-		br[M216_done_enq#]
+		br[M214_done_enq#]
 	0x0201#:
 .macro_ref 		Buf_Enqueue_Fast[full, queue_grp, queue_num, dl_buffer_handle, dl_reg1]
 .line 495 "F:\src\microace\include\Buf_h.uc"
@@ -29911,7 +30137,7 @@ DL_MESink#:
 		        alu[addr, addr, -, $conscnt]
 
 		        alu[--, addr, -, tempa]
-		        br<0[M237_end#], defer [1], guess_branch
+		        br<0[M235_end#], defer [1], guess_branch
 		        immed[full, 0]
 		        immed[full, 1]
 
@@ -29921,11 +30147,11 @@ DL_MESink#:
 
 
 
-		    M237_end#:
+		    M235_end#:
 		    .endlocal
 .end_macro_ref 		    buf_queuefull
 .line 508 "F:\src\microace\include\Buf_h.uc"
-		    br!=byte[full, 0, 0, M235_full_end#], defer[2]
+		    br!=byte[full, 0, 0, M233_full_end#], defer[2]
 
 		    ; Calculate the address of ring meta data
 .macro_ref 		    immed32[meta, 0]
@@ -30156,9 +30382,9 @@ DL_MESink#:
 
 
 
-			br[M235_end#]
+			br[M233_end#]
 
-			M235_full_end#:
+			M233_full_end#:
 .macro_ref 			DL_WaitAndIncrSeqNum[ ]
 .line 878 "F:\src\dward\project\DispatchLoop_h.uc"
 .macro_ref 			    DL_WaitForSeqNum[ ]
@@ -30200,13 +30426,13 @@ DL_MESink#:
 .end_macro_ref 			dl_waitandincrseqnum
 .line 544 "F:\src\microace\include\Buf_h.uc"
 
-			M235_end#:
+			M233_end#:
 			.endlocal
 .end_macro_ref 		buf_enqueue_fast
 .line 711 "F:\src\dward\project\DispatchLoop_h.uc"
-	M216_done_enq#:
+	M214_done_enq#:
 		alu[--, full, -, 0]
-		br=0[M216_end#], guess_branch
+		br=0[M214_end#], guess_branch
 .macro_ref 		Buf_Dispose[dl_buffer_handle]
 .line 414 "F:\src\microace\include\Buf_h.uc"
 		; macro Buf_Dispose(_buf_handle)
@@ -30250,14 +30476,14 @@ DL_MESink#:
 		;.if (full != 0)
 		;	Buf_Dispose[dl_buffer_handle]
 		;.endif
-	M216_end#:
+	M214_end#:
 	.endlocal
 .end_macro_ref 	dl_mesink
-.line 105 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 107 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	ingress_eop#:			; for simulation perf measurements
 	nop
 	.continue
-.line 107 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 109 "F:\src\dward\project\Dward_IngressDispatch.uc"
 	br[l001_cont#]
 
 DL_Drop#:
@@ -30344,14 +30570,14 @@ DL_Drop#:
 .end_macro_ref 		buf_dispose
 .line 821 "F:\src\dward\project\DispatchLoop_h.uc"
 .end_macro_ref 	dl_drop
-.line 111 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 113 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 .endw
-.line 46 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 48 "F:\src\dward\project\Dward_IngressDispatch.uc"
 l001_cont#: 
-.line 46 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 48 "F:\src\dward\project\Dward_IngressDispatch.uc"
 br[l001_start#]
-.line 112 "F:\src\dward\project\Dward_IngressDispatch.uc"
+.line 114 "F:\src\dward\project\Dward_IngressDispatch.uc"
 
 nop
 nop

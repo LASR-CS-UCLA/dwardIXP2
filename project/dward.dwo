@@ -244,6 +244,23 @@ DISPLAYED = TRUE
 # End Chip
 # End History Options
 
+# Begin Location Breakpoint List
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 114
+ENABLED = TRUE
+# End Breakpoint
+
+# Begin Breakpoint
+CHIP_NAME = IXAEDU
+MICROENGINE_NUMBER = 0
+LINE_NUMBER = 142
+ENABLED = TRUE
+# End Breakpoint
+# End Location Breakpoint List
+
 # Start Data Watches
 # End Data Watches
 
