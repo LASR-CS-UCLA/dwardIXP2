@@ -69,8 +69,6 @@ general purpose PC.  The PC runs Linux and can communicate with
 the \bv{} board across the PCI bus or through a serial
 port on the Bridalveil board.
 
-\fixme{include graph of this setup}.
-
 In general, the link between the general purpose PC and the
 \bv{} board is for debugging.  It would be possible to do
 application related work on the PC's processor, but the Brideveil
@@ -158,9 +156,33 @@ when the application is started.
 
 \subsection{shared mem}
 
+\begin{table}
+\centering
+%\renewcommand{\baselinestretch}{1}
+
+\renewcommand{\arraystretch}{1.5}
+
+\linespread{1.0}
+\small \normalsize
+
+\begin{tabular}{|p{1.0in}|p{1.0in}|p{1.0in}|p{1.0in}|}
+\hline
+{\centering
+ Memory Type} & 
+{\centering{ Addressable Unit}} & 
+{\centering Total Size \newline (Bytes)}\\ \hline
+\scratch{} & 4 & 4K \\ \hline
+\sram{} & 4 & 8M \\ \hline
+\sdram{} & 8 & 256M \\ \hline
+\end{tabular}
+
+\caption{Memory Types and Sizes}
+\label{tableMemTypes}
+\end{table}
+
 There are three types of user accessible memory on the \ixp{}:
-\scratch{}, \sram{}, and \sdram{}.  The sizes, addressable units,
-and latencies are listed in table \fixme{table}.  The addressable
+\scratch{}, \sram{}, and \sdram{}.  The sizes and addressable units
+are listed in table \ref{tableMemoryTypes}.  The addressable
 units are important, for none of this memory is byte addressable.
 Memory is either double word or quad word addressable, as stated
 in the table.  A word is 2 bytes on the \ixp{}.  The memory
@@ -418,6 +440,8 @@ packets and doesn't have to respond to ARP requests.  This is the
 beauty of a bridging solution.
 
 \fixme{need general design section....whole ball of wax....explained}
+
+do we mention pros,cons of bridging////........??
 
 
 \fixme{transition into next chapter????}

@@ -1,0 +1,49 @@
+% Greg Prier
+% introduction.tex
+% Feb 2003
+
+
+% description of the implementation of dward on the ixp
+
+\chapter{Introduction}
+
+Distributed denial-of-service attacks are comprised of packet
+streams from disparate sources. These streams converge on the
+victim, consuming some key resource and rendering it unavailable
+to legitimate clients.  The attackers can exploit vulnerabilities
+in systems or protocols at the victim network, or merely request
+normal, valid services at very intense rates.  The vast number of
+hosts on the Internet and the poor state of security on most of
+them make it easy for an attacker to enlist very large numbers of
+sites for an attack.  These machines working together can send
+much more traffic toward a victim then one machine working alone.
+
+Researchers have tried to prevent \ddos{} attacks from the victim
+side of the network and from in the core.  \dward{}, an
+implementation of which is described in this thesis, takes a
+different approach.  It stops the attack traffic close to the
+source, specifically at the exit router for a given subnet.
+Stopping the attack close to the source reduces the amount of
+traffic that flows through the core and gives the system a better
+chance of letting legitimate traffic through while stopping the
+attack traffic.
+
+This thesis doesn't describe \dward{} itself, but a version of it
+implemented on Intel's \ixp{} network processor.  The original
+\dward{} implementation, known as \ldward{}, was implemented on a
+\linux{} software router.  It performed quite well, but there
+were some limitations that hopefully could be overcome by using
+the \ixp{}.  Furthermore, developing on the \ixp{} is completely
+different from developing on a general purpose machine, and
+learning how to use the \ixp{} was a big part of the project.
+Most of the time was spent setting up, designing, and debugging
+the code that controls the \ixp{}.
+
+This thesis is organized as follows.  Chapter \ref{chapterDward}
+introduces the \dward{} system, and chapter \ref{chatperIxp}
+introduces the \ixp{}.  Chapter \ref{chapterImplementation}
+discusses the design and implementation of \dward{} on the
+\ixp{}, and \ref{chapterResults} discusses the performance of the
+system.  The thesis concludes with a discussion of possibilities
+for future work (chapter \ref{chapterFutureWork}) and the
+conclusion (chapter \ref{chapterConclusion}).
