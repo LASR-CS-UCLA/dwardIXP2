@@ -11,4 +11,4 @@ set output "connEstRates.10secondWaitTime.eps"
 
 
 plot [-1000:41000] \
-"connEst.10secondwaitTime.graphInput" using 1:2:3 title "512K" with yerrorbars
+"connEst.10secondwaitTime.graphInput" using 1:4:5 title "512K" with yerrorbars
