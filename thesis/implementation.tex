@@ -5,7 +5,7 @@
 
 % description of the implementation of dward on the ixp
 
-\chapter{Implementation}
+\chapter{\idward{} Design and Implementation}
 
 This chapter, as the title suggests, discusses the implementation
 of \proj{} on the \ixp{}.  It starts with a discussion of the
@@ -189,7 +189,7 @@ about this flow.  These are the number of packets and bytes
 destined to this address and the number of packets and bytes
 received from this address.  These correspond respectively to the
 amount of traffic outbound from the local network and the number
-of traffic inbound.  The per protocol stastitics covers the TCP,
+of traffic inbound.  The per protocol stastitics cover the TCP,
 UCP, and ICMP protocols.  All other IP protocols are lumped in
 the other category.  Each of these categories maintains
 information concerning the number of packets sent to and received
@@ -200,7 +200,7 @@ and belonging to this flow.
 Since SDRAM memory reads occur only on 8 byte boundaries, it is
 wise to waste the last double word in the protocol specific
 parts of the data structure.  This keeps all of the protocol
-specific data quad word aligned.  If we didn't do this reseting
+specific data quad word aligned.  If this wasn't done reseting
 certain values would involve reading them in first.  It also
 allows us to use offsets to access the protocol specific values,
 which is much cleaner than special casing them.
@@ -210,11 +210,13 @@ can easily convert array indexes into memory addresses.  It is
 possible to make these buckets smaller at the expense of making
 the conversion function more complicated.  If this was done, one
 would definitely want to make sure that the buckets were
-quad-word aligned.  The extra space also allows for easily collecting
-more statistics in the future, which might be needed for
-different methods of flow classification.
-
-\fixme{mention which of these are actively used?}
+quad-word aligned.  Currently, the ``Outbound bytes'' and
+``Outbound packets'' fields, the ``TCP Connections'' and ``ICMP
+Connections'' fields, all of the "OTHER" fields, and the "Inbound
+UDP Packets" field, are not used.  The extra space also allows
+for easily collecting more statistics in the future, when
+different flow classification methods are incorporated into
+\dward{}.
 
 The flow table size is 1024 entries, and previous tests in
 \ldward{} shows that this provides ample space.  The hash algorithm
@@ -250,16 +252,17 @@ value.  This value is converted into a flow table index as
 described in
 \fixme{what section?}.
 
-For each connection, \dward{} must track the packets sent and
-packets received for this connection over a given time interval.
-The timestamp records the last time that this connection was
-updated.  Please note that this is different from how timestamps
-in the \flowhash{} are recorded.  This information is used by the
-flow classifier to determine when the flow is \state{GOOD},
+For each connection, \dward{} must track the number of packets
+out from the network and the number of packets inbound to the
+network.  These stastics are kept over the observation time
+interval, which is one second.  The timestamp records the last
+time that this connection was updated.  Please note that this is
+different from how timestamps in the \flowhash{} are recorded.
+This information is used by the flow classifier to determine when
+the flow is \state{GOOD},
 \state{BAD}, or \state{UNKNOWN}.  This information is stored in
 the state field, which also records if this bucket is empty or
 deleted.
-
 
 The available memory on the \ixp{} allows a table of about
 780,000 entries.  The nearest powers of 2, however, are $2^{19} =
@@ -319,8 +322,6 @@ unused.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Packet Based Processing}
-
-mention observation interval
 
 Statistics for flows are collected over the course of a second.
 At this point, the flows and connections need to be classified to
@@ -1027,6 +1028,39 @@ table for the entire processing cycle.
 
 \section{Core}
 
-explain what the core does in all of this mess.....
+As mentioned before, the \strongarm{} part of \idward{} has very
+little to do once the application is running.  The first order of
+business is to initialize the connection table and the flow
+table.  It then initializes the variables in the general scatch
+storage area.  At this point the \microcode is loaded onto the
+\microengines{} and the packet handling code begins accepting
+packets.
+
+After the \microengines{} have started, the \strongarm{} does not
+play a part in the the \dward{} functionality.  It does allow the
+user to view statistics concerning the current operation of the
+system.  For debugging, the system can periodically print out
+information about all of the flows currently in the flow table
+and all of the connections currently in the connection hash
+table.  These features produces lots of output during attacks and
+are normally turned off.  There are some high level debugging
+variables that are always printed.  For instance, the number of
+entries currently used in the flow and connection tables along
+with other values in memory are printed.
+
+One has to be very careful when interpreting the data from the
+\strongarm{}.  Since it runs independent of the \microengines{},
+the view is a memory snapshot and must be treated as such.  The
+\strongarm{} prints statistics on a regular, periodic basis
+chosen by the user.  Since different things are happening at
+different times on the processor, data oddities are often caused
+by the sampling interval and not the underlying system.  One has
+to be very careful to not draw incorrect conclusions from the
+data reported by the \strongarm{}.  In general, the testing
+involved treating \idward{} like a black box for this reason.
+The black box behavior was much easier to collect then the
+internal behavior.
+
+
 
 

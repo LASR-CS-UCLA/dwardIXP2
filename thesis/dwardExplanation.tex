@@ -181,19 +181,27 @@ autonomously, without communication with other routers or human
 intervention.  No secure communication and cooperation amoung
 nodes or organization entities is needed.
 
-\section{Other Information}
+\section{Related Work}
 
-\dward{} was originally conceived by Jelena Mirkovic \fixme{her
-last name latexed}, a Ph.D. student in the Laboratory for
-Advanced Systems Research (LASR) at the University of California,
-Los Angeles.  The design work and implementation of the first
-version was completed in the spring of 2002.  This version,
-called \ldward{}, runs on a Linux software router.  This work was
-published in \fixme{icnp confer nmae} in \fixme{which
-year?}.\fixme{other referens?}  A
-half year before Intel also gave LASR a grant to
+The related work concerning this project occurs on the \dward{}
+side of things.  \dward{} was originally conceived by Jelena
+Mirkovic \fixme{her last name latexed}, a Ph.D. student in the
+Laboratory for Advanced Systems Research (LASR) at the University
+of California, Los Angeles.  The design work and implementation
+of the first version was completed in the spring of 2002.  This
+version, called \ldward{}, runs on a Linux software router.  This
+work was published in \fixme{icnp confer nmae} in \fixme{which
+year?}.  This paper enumerates other approaches to preventing
+\ddos{} attacks.  It suffices to say that many other solutions
+have been proposed but \dward{} is unique in that it works
+entirely from the source side of the network.
+
+A half year before Intel also gave LASR a grant to
 setup. investigate, and develop software for a couple of
-programmable routers, known as \ixp{}s.  
+programmable routers, known as \ixp{}s.  The lab implemented
+another protocol, iSave, \ref{iSave}, on the routers as well as
+\idward{}.  This is the first attempted port of \dward{} onto the
+\ixp{}.
 
 This thesis discusses the design, implementation, and performance
 of \dward{} on the \ixp{}.  The \ixp{} implementation of \dward{}
@@ -221,5 +229,3 @@ performance.  Chapter blah discusses the implementation of
 \idward{}, and chapter blah discuess the performance of the
 system.  Chapter blah mentions some future work that should be
 persued, and chapter blah concludes the paper.
-
-\fixme{did I discuss the \ldward{} limitations?}
