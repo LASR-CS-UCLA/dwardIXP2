@@ -20041,10 +20041,10 @@ br[l113_start#]
 		;; first, mask the value to the needed number of bits
 		.local l0228!mask
 .%line 155 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-.macro_ref 		immed32(l0228!mask, 0x7ffff)
+.macro_ref 		immed32(l0228!mask, 0xffff)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 		.local l0229!immed32_temp
-.%line 105 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
@@ -20055,16 +20055,16 @@ br[l113_start#]
 
 
 
-
-
-
-
-
-
-
-
-		    immed_neg[l0228!mask, -65529, <<16]
+		    immed[l0228!mask, 0xffff]
 .%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
 
 
 
@@ -20464,10 +20464,10 @@ br[l113_start#]
 			;; mask the value to the needed number of bits
 			.local l0238!mask
 .%line 284 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-.macro_ref 			immed32(l0238!mask, 0x7ffff)
+.macro_ref 			immed32(l0238!mask, 0xffff)
 .%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0239!immed32_temp
-.%line 105 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
@@ -20478,16 +20478,16 @@ br[l113_start#]
 
 
 
-
-
-
-
-
-
-
-
-			    immed_neg[l0238!mask, -65529, <<16]
+			    immed[l0238!mask, 0xffff]
 .%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
 
 
 

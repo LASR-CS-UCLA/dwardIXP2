@@ -298,9 +298,37 @@ flowTableEntries_t * flowTableEntries;
 
 // number of entries in the connection hash table.  Must be a power of
 //  two
-// if change these, change the cleaning constants as well.
+// if change these by not using the preprocessor option, change the 
+// cleaning constants as well.
+
+//#define CONN_TABLE_512K
+//#define CONN_TABLE_256K
+//#define CONN_TABLE_128K
+#define CONN_TABLE_64K
+
+#ifdef CONN_TABLE_512K
 #define CONN_TABLE_SIZE 524288
 #define CONN_TABLE_SIZE_MASK 0x7ffff
+#endif
+
+#ifdef CONN_TABLE_256K
+#define CONN_TABLE_SIZE 262144
+#define CONN_TABLE_SIZE_MASK 0x3ffff
+#endif
+
+#ifdef CONN_TABLE_128K
+#define CONN_TABLE_SIZE 131072
+#define CONN_TABLE_SIZE_MASK 0x1ffff
+#endif
+
+#ifdef CONN_TABLE_64K
+#define CONN_TABLE_SIZE 65536
+#define CONN_TABLE_SIZE_MASK 0xffff
+#endif
+
+#ifndef CONN_TABLE_SIZE
+#error "ERROR: Conn table size not specified"
+#endif
 
 // how many collisions are allowed before we bail and return
 //  an error
@@ -390,6 +418,7 @@ connectionEntry_t * connectionEntries;
 #define FLOW_INACTIVE_INTERVAL_DELTA_HI 1
 #define FLOW_INACTIVE_INTERVAL_DELTA_LO 165032704
 
+#ifdef CONN_TABLE_512K
 // How many entries we collect before we start cleaning the
 //  table.  Guess 85% for now
 #define CONN_TABLE_CLEANING_THRESH 445644
@@ -397,6 +426,26 @@ connectionEntry_t * connectionEntries;
 // At what level to stop cleaning.
 //  Currently 50% of max
 #define CONN_TABLE_STOP_CLEANING_THRESH 262144
+#endif
+
+#ifdef CONN_TABLE_256K
+#define CONN_TABLE_CLEANING_THRESH 222822
+#define CONN_TABLE_STOP_CLEANING_THRESH 131072
+#endif
+
+#ifdef CONN_TABLE_128K
+#define CONN_TABLE_CLEANING_THRESH 111411
+#define CONN_TABLE_STOP_CLEANING_THRESH 65536
+#endif
+
+#ifdef CONN_TABLE_64K
+#define CONN_TABLE_CLEANING_THRESH 55705
+#define CONN_TABLE_STOP_CLEANING_THRESH 32768
+#endif
+
+#ifndef CONN_TABLE_CLEANING_THRESH
+#error "ERROR: Conn table cleaning sizes not specified"
+#endif
 
 // Transient connections are deleted after this long
 // (6, 2190196224) = 120 s

@@ -2,7 +2,7 @@
 +switches:  
 +uca_version: 2.01a.212
 +uca_date: Mar 18 2002 14:43:56
-+current_date: Thu Mar 13 16:21:50 2003
++current_date: Sun Mar 16 19:22:53 2003
 
 .cpu_version 0x00000001 3 15
 
@@ -7413,7 +7413,7 @@
 .1359 9A2009C0 common_code
 	.%line 75 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			alu[ l0226!hash2value, --, b, $l0227!hashval3]
-.1360 D925FC7F common_code
+.1360 D921FFBF common_code
 	.%line 77 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 			.endlocal
 	.%line 79 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
@@ -7423,11 +7423,11 @@
 			;; first, mask the value to the needed number of bits
 			.local l0228!mask
 	.%line 155 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-	.macro_ref 		immed32(l0228!mask, 0x7ffff)
+	.macro_ref 		immed32(l0228!mask, 0xffff)
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0229!immed32_temp
-	.%line 105 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
-			    immed[l0228!mask, -65529, <<16]
+	.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+			    immed[l0228!mask, 0xffff]
 .1361 9A489142 common_code
 	.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 			.endlocal
@@ -7715,16 +7715,16 @@
 				.endlocal
 	.%line 280 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 				alu[l0223!currtableindex, l0223!currtableindex, +, l0226!hash2value]
-.1410 DA05FC7F common_code
+.1410 DA01FFBF common_code
 	.%line 283 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
 				;; mask the value to the needed number of bits
 				.local l0238!mask
 	.%line 284 "F:\SRC\DWARD\PROJECT\connHash.uc" 1
-	.macro_ref 			immed32(l0238!mask, 0x7ffff)
+	.macro_ref 			immed32(l0238!mask, 0xffff)
 	.%line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				.local l0239!immed32_temp
-	.%line 105 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
-				    immed[l0238!mask, -65529, <<16]
+	.%line 97 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
+				    immed[l0238!mask, 0xffff]
 .1411 98984042 common_code
 	.%line 116 "F:\SRC\microace\include\ixpblocks\stdmac.uc" 1
 				.endlocal

@@ -24712,6 +24712,55 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .line 37 "F:\SRC\DWARD\PROJECT\Dward.uc"
 
 .line 1 "F:\SRC\DWARD\dward_ace\include\DwardImportVars.h"
@@ -26193,6 +26242,55 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .line 12 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 .line 1 "F:\SRC\DWARD\dward_ace\include\DwardImportVars.h"
@@ -26690,6 +26788,55 @@
 
 
 .line 1 "F:\SRC\DWARD\dward_ace\include\DwardControlBlock.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -43047,7 +43194,7 @@ l001_start#:
 
 		;; first, mask the value to the needed number of bits
 		.local mask
-.macro_ref 		immed32(mask, 0x7ffff)
+.macro_ref 		immed32(mask, 0xffff)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
@@ -43060,6 +43207,7 @@ l001_start#:
 
 
 
+		    immed[mask, 0xffff]
 
 
 
@@ -43068,7 +43216,6 @@ l001_start#:
 
 
 
-		    immed[mask, (0xFFFF0000 | ( 0x7ffff >> 16)), <<16]
 
 
 
@@ -43393,7 +43540,7 @@ l001_start#:
 
 			;; mask the value to the needed number of bits
 			.local mask
-.macro_ref 			immed32(mask, 0x7ffff)
+.macro_ref 			immed32(mask, 0xffff)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 			.local immed32_temp
 
@@ -43406,6 +43553,7 @@ l001_start#:
 
 
 
+			    immed[mask, 0xffff]
 
 
 
@@ -43414,7 +43562,6 @@ l001_start#:
 
 
 
-			    immed[mask, (0xFFFF0000 | ( 0x7ffff >> 16)), <<16]
 
 
 
