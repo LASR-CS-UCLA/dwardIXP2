@@ -18,7 +18,7 @@
 ix_error
 ix_init(int argc, char **argv, ix_ace **acep)
 {
-
+  
   myAce *thisAce;
 
   ix_time then[1];
@@ -36,7 +36,8 @@ ix_init(int argc, char **argv, ix_ace **acep)
   ECK(ix_ace_init(thisAce->base, thisAce->name));
   ECK(ix_event_init(thisAce->tick->base));
 
-  /* Set a timestamp value to represent an elapsed time of a specified number of seconds and nanoseconds */
+  /* Set a timestamp value to represent an elapsed time of a specified
+     number of seconds and nanoseconds */
  ECK(ix_time_set(thisAce->tick->period, 0 , 666666666));
 
 
@@ -45,15 +46,18 @@ ix_init(int argc, char **argv, ix_ace **acep)
 
   ECK(MicroAceInit(thisAce));
   /* Register a callback function for an event */
-  /* The specified callback function is called when the event is triggered */
+  /* The specified callback function is called when the event is
+     triggered */
   thisAce->tick->acep = thisAce;
   ECK(ix_event_call(thisAce->tick->base, my_tick));
 
-  /* Acquire an exact current timestamp value from the hardware clock */
+  /* Acquire an exact current timestamp value from the hardware
+     clock */
   ECK(ix_time_real(then));
 
   /* Adds a specified number of seconds to a time */
-  /* The time structures need not be distinct. You can add seconds to a time and store the results in the same structure */
+  /* The time structures need not be distinct. You can add seconds to
+     a time and store the results in the same structure */
  
   ECK(ix_time_add_secs(then, then, 30));
   
@@ -114,11 +118,12 @@ ix_error ParseOptions(int argc, char **argv, myAce* thisAce)
   if (argc < 3)
     {
       fprintf(stderr,"too few arguments - need meMask\n");
-      return IX_ERROR_NEW(IX_ERROR_LEVEL_LOCAL,IX_ERROR_OOM, 0, "Too few arguments on command line");
+      return IX_ERROR_NEW(IX_ERROR_LEVEL_LOCAL,IX_ERROR_OOM, 0, 
+			  "Too few arguments on command line");
     }
 
-  /* This is the bit mask of microengines that the ace runs on. This is
-     used when symbols need to be patched for this microace
+  /* This is the bit mask of microengines that the ace runs on. This
+     is used when symbols need to be patched for this microace
   */
 
   thisAce->meMask = atoi(argv[2]);
@@ -194,7 +199,9 @@ ix_error MicroAceInit(myAce *thisAce)
   int meNum,i, meCount=0;
   RmImportedSymbol linkerVar;
   
-  /* In the final running system, _COUNT_STATS_BLOCK will have a value obtained from my ACE by allocating scratch memory from the Resource Manager */
+  /* In the final running system, _COUNT_STATS_BLOCK will have a value
+     obtained from my ACE by allocating scratch memory from the
+     Resource Manager */
   /* In Counting ACE SA part, need to do couple of things */
   LOG("In MicroAceInit()");
 
@@ -204,8 +211,11 @@ ix_error MicroAceInit(myAce *thisAce)
 
   /* Now register an exception packet handler with the resource manager */
 
-  /* In this first-cut, we actually do not need to handle exception packets */
-  /* But this call RmRegister is still needed because microACE's initialization Function ix_init calls this function to register itself with Resource Manager */
+  /* In this first-cut, we actually do not need to handle exception
+     packets */
+  /* But this call RmRegister is still needed because microACE's
+     initialization Function ix_init calls this function to register
+     itself with Resource Manager */
   ECK(RmRegister(&thisAce->tag, thisAce->blockName, thisAce->base, \
                  ExceptionHandler, thisAce, thisAce->meMask));
 
@@ -223,6 +233,10 @@ IMPORTANT NOTE:
 
   */
 
+  /*****************************************************************
+   *    patch count symbols
+   *****************************************************************/
+
   /* Need to do all this before */
   /* patching */
   /* ptr=RmMalloc(RM_SCRATCH,.....) */
@@ -238,14 +252,22 @@ IMPORTANT NOTE:
   
 
    /* Get the physical offset in words for the memory allocated */
-   /* The function returns the offset in physical memory for the start of a buffer allocated by RmMalloc(). The offset returned is dependent on the type of memory */
-   /* This function is useful because microcode only knows physical offsets */
-   /* So, if a data structure needs to be allocated and the pointer for it stored in the control block, then it needs to be a physical offset */
+   /* The function returns the offset in physical memory for the start
+      of a buffer allocated by RmMalloc(). The offset returned is
+      dependent on the type of memory */
+   /* This function is useful because microcode only knows physical
+      offsets */
+   /* So, if a data structure needs to be allocated and the pointer
+      for it stored in the control block, then it needs to be a
+      physical offset */
    ECK(RmGetPhysOffset(RM_SCRATCH, (unsigned char *)stats, &offset));
    
 
    /* Provide an array of imported variables to be patched on the microcode*/
-   /* MicroACEs use this call to specify which imported variables should be patched with what values. The call also specifies the uengine number because the value may be different for different microengines */
+   /* MicroACEs use this call to specify which imported variables
+      should be patched with what values. The call also specifies the
+      uengine number because the value may be different for different
+      microengines */
 
    /* Count how many MEs we are loaded on */
    for(meNum =0;thisAce-> meMask;(thisAce-> meMask) >>=1){
@@ -261,6 +283,99 @@ IMPORTANT NOTE:
 	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
    }
 
+   /**************************************************************
+    *
+    *  Get memory for flow table
+    *
+    **************************************************************/
+
+   /*
+    * Get the memory from the resource manager
+    *
+    * The flow table will be in SRAM. The flowTableMemoryArea is where
+    * the memory will be placed.  The size is defined from the constants
+    * in CountControlBlock.h 
+    */ 
+   ECK(RmMalloc(RM_SRAM, (unsigned char **)&flowTableMemoryArea,
+		FLOW_TABLE_NUMBER_OF_BUCKETS * FLOW_TABLE_SIZE_OF_BUCKET));
+
+   /**************************************************************
+    *
+    *  Patch FLOW_TABLE_STARTING_LOCATION
+    *
+    **************************************************************/
+
+   /* Get the physical offset in words for the memory allocated */
+   /* 
+    * The function returns the offset in physical memory for the start
+    * of a buffer allocated by RmMalloc(). The offset returned is
+    * dependent on the type of memory.  This function is useful
+    * because microcode only knows physical offsets So, if a data
+    * structure needs to be allocated and the pointer for it stored in
+    * the control block, then it needs to be a physical offset.
+    *
+    * offset is where this data ends up.
+    */
+   ECK(RmGetPhysOffset(RM_SCRATCH, 
+		       (unsigned char *)flowTableMemoryArea, 
+		       &offset));
+   
+   /* Provide an array of imported variables to be patched on the
+      microcode. MicroACEs use this call to specify which imported
+      variables should be patched with what values. The call also
+      specifies the uengine number because the value may be different
+      for different microengines */
+
+   /*
+    * Patch the variable into the resource manager
+    */
+       
+   /* Count how many MEs we are loaded on */
+   for(meNum =0;thisAce-> meMask;(thisAce-> meMask) >>=1){
+	if(thisAce->meMask & 1){
+		++meCount;
+	}
+   }
+   for (meNum=0; meNum <meCount; meNum++){
+	linkerVar.meNumber=meNum;
+	strcpy(linkerVar.name,  FLOW_TABLE_STARTING_LOCATION_STR);
+	linkerVar.value=offset;
+	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x\n", 
+	       linkerVar.meNumber, linkerVar.name, linkerVar.value);
+	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
+   }
+
+
+   /**************************************************************
+    *
+    *  Patch FLOW_TABLE_NUMBER_OF_BUCKETS_STR
+    *
+    **************************************************************/
+
+   /* Provide an array of imported variables to be patched on the
+      microcode. MicroACEs use this call to specify which imported
+      variables should be patched with what values. The call also
+      specifies the uengine number because the value may be different
+      for different microengines */
+
+   /*
+    * Patch the variable into the resource manager
+    */
+       
+   /* Count how many MEs we are loaded on */
+   for(meNum =0;thisAce-> meMask;(thisAce-> meMask) >>=1){
+	if(thisAce->meMask & 1){
+		++meCount;
+	}
+   }
+   for (meNum=0; meNum <meCount; meNum++){
+	linkerVar.meNumber=meNum;
+	strcpy(linkerVar.name, FLOW_TABLE_NUMBER_OF_BUCKETS_STR);
+	linkerVar.value = FLOW_TABLE_NUMBER_OF_BUCKETS;
+	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x\n", 
+	       linkerVar.meNumber, linkerVar.name, linkerVar.value);
+	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
+   }
 
  	
   return 0;
