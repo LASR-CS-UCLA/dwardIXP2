@@ -11,6 +11,8 @@
 
 #include "flowHash.uc"
 
+#include "mathFunctions.uc"
+
 // clean the connection entry hash table.  Remove enough 
 //  stuff to get it below the level specified in the 
 //  defines.
@@ -23,7 +25,10 @@
 	;;  remove different things on each pass
 	.local pass
 	alu[pass, --, B, 0]
-
+           
+	.local entriesThresh
+	immed32 (entriesThresh, CONN_TABLE_STOP_CLEANING_THRESH)
+					
 	.while (pass < 3) && (numOfUsedEntries > entriesThresh)
 
 	.local currentEntry
@@ -34,9 +39,7 @@
 	.local bucketAddress
 	immed32 (bucketAddress, _CONN_TABLE_LOCATION)
 
-	.local entriesThresh
-	immed32 (entriesThresh, CONN_TABLE_STOP_CLEANING_THRESH)
-					
+
 	.local upperLimit
 	immed32 (upperLimit, CONN_TABLE_SIZE)
 
@@ -247,16 +250,19 @@ connLeaveIt#:
 		
 	.endlocal // upperLimit
 
-	.endlocal // entriesThresh
-	
 	.endlocal // bucketAddress
 	
 	.endlocal // currentEntry
 
 	// move to the next pass
 	alu[pass, pass, +, 1]
+
+
+	
 	
 	.endw // pass < 3
+
+	.endlocal // entriesThresh
 
 	.endlocal // pass		
 #endm
@@ -273,7 +279,7 @@ connLeaveIt#:
 	.local deletingThresh
 	immed32 (deletingThresh, FLOW_TABLE_STOP_CLEANING_THRESH)
 
-	.while (numOfEntries < deletingThresh)
+	.while (numOfEntries > deletingThresh)
 
 	.local currentEntry
 	immed32 (currentEntry, 0)
@@ -283,13 +289,10 @@ connLeaveIt#:
 	.local bucketAddress
 	immed32 (bucketAddress, _FLOW_TABLE_ENTRIES_LOCATION)
 
-	.local entriesThresh
-	immed32 (entriesThresh, FLOW_TABLE_STOP_CLEANING_THRESH)
-
 	.local upperLimit
 	immed32 (upperLimit, FLOW_ENTRIES_NUMBER_OF_ENTRIES)
 
-	.while (currentEntry < 	upperLimit) && (numOfUsedEntries > entriesThresh)
+	.while (currentEntry < upperLimit) && (numOfEntries > deletingThresh)
 
 		.local workingAddress
 
@@ -352,6 +355,9 @@ connLeaveIt#:
 
 flowRemoveIt#:
 
+		;; record that we are removing this entry
+		alu[numOfEntries, numOfEntries, -, 1]
+
 		;; it is possible that we caught the entry when
 		;;  when it was being added.  This is bad b/c
 		;;  it could be in an inconsitent state.  Instead
@@ -381,8 +387,10 @@ flowRemoveIt#:
 		alu[sramAddress, sramAddress, +, currentEntry, <<1]
 
 		.local $bAddr $bState
+		.xfer_order $bAddr $bState
+
 		immed32 ($bAddr, 0)
-		immed32 ($bState, BUCKET_STATE_DELETED)
+		immed32 ($bState, BUCKET_STATUS_DELETED)
 
 		sram[write, $bAddr, sramAddress, 0, 2], sig_done
 		waitForSram()
@@ -390,175 +398,71 @@ flowRemoveIt#:
 		.endlocal // $bAddr
 		.endlocal // sramAddress
 
-
 		;; remove from sdram....
+		;; this isn't needed for the lookup code, because it
+		;;  goes through sram.  It is needed for debugging and 
+		;;  printing on the strong ARM side, since it looks
+		;;  through the sdram entries only when printing out
+		;;  connection information
 
-		;; unlock...
+		.local $$d30 $$addr
+		.xfer_order $$d30 $$addr
 
+		immed32 ($$d30, 0)
+		immed32 ($$addr, 0)
 
-		we are done????????
+		sdram[write, $$d30, bucketAddress, 15, 1], sig_done
+		waitForSdram ()
 
-
-
-
-		.local errorVal
-		tableLookupRemoveSRAM(errorVal, workingAddress)
-
-		.if (errorVal == ERROR_NOT_FOUND)
-			;; we have problems :)
-			unlockIP (workingAddress)
-			br[flowLeaveIt#]
-		.endif
-
-		.endlocal // errorVal
-
-		;; remove the value from the sdram area
-
-
-
-
-		;; lookup the flow entry for this connection.  We need
-		;;  to reduce the per protocol connection stats
-		.local flowTableEntriesAddress
-
-		.local offsetToProtocolInfo
-
-		.local addressToLock
-
-		.local outError lookupAddress flowTableEntryIndex
-
-		alu[lookupAddress, --, B, $$peerIP]
-
-		tableLookupNoAdd (flowTableEntryIndex, outError, lookupAddress)
-
-		.if (outError != ERROR_OK)
-			;; we shouldn't get an error because the entry
-			;;  should already exist.  Flows are added
-			;;  before connections and we are working in 
-			;;  the reverse here.  If we do get an error
-			;;  spin forever so that it will get noticed
-			.while (1)
-			.endw
-		.endif
-
-		;; now, we have the index of the entry in the flow 
-		;;  entries data structure.  We need to read
-		;;  these values into registers
-
-		immed32[flowTableEntriesAddress, _FLOW_TABLE_ENTRIES_LOCATION]
-		alu_shf[flowTableEntriesAddress, flowTableEntriesAddress, +, flowTableEntryIndex, <<4]
-
-		.endlocal // outError ...
-		
-		;; figure out the offset to the correct protocol
-		;;  fields
-		.local IPtype
-		immed32 (IPtype, CONN_TYPE_MASK)
-		alu[IPtype, IPtype, and, $$connState]
-
-		.if (IPtype == CONN_TYPE_TCP)
-			immed32[offsetToProtocolInfo, 3]
-		.elif (IPtype == CONN_TYPE_UDP)
-			immed32[offsetToProtocolInfo, 5]
-		.elif (IPtype == CONN_TYPE_ICMP)
-			immed32[offsetToProtocolInfo, 7]
-		.else // CONN_TYPE_OTHER
-			immed32[offsetToProtocolInfo, 9]
-		.endif
-		
-		.endlocal // IPtype
-
-
-		;; lock the data structure
-		;;  we don't have to do it before because these 
-		;;  are all reads.  We are now getting ready to
-		;;  change stuff
-		
-//		.local addressToLock
-		alu[addressToLock, --, B, $$peerIP]
-
-		lockIP (addressToLock)
-
-//		.endlocal //addressToLock
-
-		;; now in a critical section
-
-		.local $$conns $$junk
-		.xfer_order $$conns $$junk
-
-		sdram[read, $$conns, flowTableEntriesAddress, offsetToProtocolInfo, 1], sig_done
-		waitForSdram()
-
-		;; decrement is by 1 because have one less connection
-		alu[$$conns, $$conns, -, 1]
-
-		;; write it back out
-		sdram[write, $$conns, flowTableEntriesAddress, offsetToProtocolInfo, 1], sig_done
-		waitForSdram()
-	
-		immed32 ($$connState, CONN_ENTRY_DELETED)
-		;; reset to zero for completeness.  Doesn't matter
-		immed32 ($$peerIP, 0)
-
-		;; write out only the state info
-		sdram[write, $$connState, bucketAddress, 0, 1], sig_done
-		waitForSdram()		
-
-		;; unlock this ip
-		unlockIP (addressToLock);
+		.endlocal // $$d30 ...
 				
-		;; end of critical section	
+		;; unlock
+		unlockIP (workingAddress)
 
-		;; record that we are deleting this entry
-		alu[numOfUsedEntries, numOfUsedEntries, -, 1]
-
-
-		.endlocal // conns ...
-
-		.endlocal //addressToLock
-
-		.endlocal // offsetToProtocolInfo
-
-		.endlocal // flowTableEntrieAddress
-
-connLeaveIt#:
+		.endlocal // workingAddress
+		
+flowLeaveIt#:
 		;; advance to the next entry
 		
-		;; each connection entry is 32 bytes, doing 8 bytes 
+		;; each connection entry is 128 bytes, doing 8 bytes 
 		;;  reads, so advance by 4
-		alu[bucketAddress, bucketAddress, +, 4]
+		alu[bucketAddress, bucketAddress, +, 16]
 
 		;; for loop counter
 		alu[currentEntry, currentEntry, +, 1]
-
-		.endlocal // $$connState ...
-
-	.endw
-
-	// move to the next pass
-	alu[pass, pass, +, 1]
 	
-	.endw // pass < 3
 		
+	.endw // go through each entry
+
 	.endlocal // upperLimit
-
-	.endlocal // entriesThresh
-	
-	.endlocal // pass
-
+//	.endlocal // entriesThresh
 	.endlocal // bucketAddress
-	
 	.endlocal // currentEntry
 
+	;; reduce the current age limit on each subsequent pass
+	.local reducer_hi reducer_lo
 
+	immed32 (reducer_hi, FLOW_INACTIVE_INTERVAL_DELTA_HI)
+	immed32 (reducer_lo, FLOW_INACTIVE_INTERVAL_DELTA_LO)
 
+	// pass by reference, and the results regs are used for
+	//  temp stats, so we have to include some collect regs
+	.local coll_hi coll_lo
+	subtract64bits (coll_hi, coll_lo, age_hi, age_lo, reducer_hi, reducer_lo)
 
-	/ How long a flow remains inactive before we delete it
-#define FLOW_INACTIVE_INTERVAL_HI 19
-#define FLOW_INACTIVE_INTERVAL_LO 2275621376
+	alu[age_hi, --, B, coll_hi]
+	alu[age_lo, --, B, coll_lo]
 
+	.endlocal // coll_hi coll_lo
+	.endlocal // reducer_hi reducer_lo
+	
 
+	
+	.endw // numOfEntries < deletingThresh
 
+	.endlocal // deletingThresh
+
+	.endlocal // age_hi ..
 
 
 #endm

@@ -229,13 +229,13 @@ searchLoop#:
 		br[addEntry#]
 	.endif
 
-	;; FIX ME: if we want to grab the first free entry
-	;;  in the chain, not the last, add a check for 
-	;;  freeBucketIndex == 0xffffffff here
-
 	.if (cstate == CONN_ENTRY_DELETED)
-		;; save this bucket as free
-		alu[freeBucketIndex, --, B, currTableIndex]
+		;; grab the first free entry in the chain, 
+		;;  not the last
+		.if (freeBucketIndex == 0xffffffff)
+			;; save this bucket as free
+			alu[freeBucketIndex, --, B, currTableIndex]
+		.endif
 	.else
 		;; figure out if this is the entry to we are looking for
 
@@ -359,7 +359,12 @@ addEntry#:
 	.local startingLocation
 	immed32 (startingLocation, _SCRATCH_STORAGE_AREA_LOCATION)
 
+	downNumOfEntries ()
+
 	scratch[incr, --, startingLocation, 3, 1]
+
+	upNumOfEntries ()
+
 	.endlocal //startingLocation
 	
 foundValidEntry#:

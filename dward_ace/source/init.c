@@ -294,6 +294,7 @@ IMPORTANT NOTE:
    scratchStorageArea->currIPLock1 = 0;
    scratchStorageArea->currIPLock2 = 0;
    scratchStorageArea->lock = 0;
+   scratchStorageArea->numEntriesLock = 0;
 
    return 0;
 }
@@ -510,48 +511,15 @@ my_tick(ix_event *bev)
    * we will only print the data that is valid
    * not the free list
    */
-  
-  /* 
-   * zero the internal data structure for tracking which free
-   * list entries are used.
-   */
-  for (i = 0; i < FLOW_ENTRIES_NUMBER_OF_ENTRIES; i++)
-    {
-      freeList[i] = 1;		/* assume used because we will
-				   be walking through the free
-				   elements 
-				 */
-    }
 
-  /* 
-   * walk the free list, marking the entries that are currently
-   * free.
-   */
-  currEntry = scratchStorageArea->flowEntriesFreeListHead;
-
-
-  //  printf ("Free List: ");
-
-  while (currEntry != FLOW_ENTRIES_LIST_END)
-    {
-      freeList[currEntry] = 0;
-
-      //  printf ("%d, ", currEntry);
-
-				/* get the next free cell */
-      currEntry = flowTableEntries[currEntry].received_from;
-    }
-  
-  //  printf ("END\n");
   printf ("-----FLOWS-------------------------\n");
 
   /*
-   * now, freeList has a 1 for cells that are used and a 0 for
-   * cells that are free.
+   * a flowAddress field of zero means an empty entry
    */
   for (i = 0; i < FLOW_ENTRIES_NUMBER_OF_ENTRIES; i++)
     {
-      if (freeList[i] == 1)
+      if (flowTableEntries[i].flowAddress != 0)
 	{	  
 	  /* it is used */
 	  /* find the string form of the ip so that we can print it

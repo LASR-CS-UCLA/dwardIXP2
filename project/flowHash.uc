@@ -70,6 +70,8 @@ alu[outHashValue1, --, B, $hashValue1]
 //                                                             //
 /////////////////////////////////////////////////////////////////
 
+// if we use this again we need to add data structure locking!!!
+//  maybe !!!!!!
 // allocate a chunk of memory for an entry in the flow table
 //  outMemoryLocation: where we allocated this memory
 //                     this is an offset from the start of the 
@@ -311,8 +313,11 @@ searchLoop#:
 	.endif
 
 	.if (status == BUCKET_STATUS_DELETED)
-		;; save this bucket as free
-		alu[freeBucketIndex, --, B, flowTableIndex]
+		;; grab the free index closest to the beginning
+		.if (freeBucketIndex == 0xffffffff)
+			;; save this bucket as free
+			alu[freeBucketIndex, --, B, flowTableIndex]
+		.endif
 	.else
 		;; figure out if this is the entry to we are looking for
 
@@ -361,12 +366,6 @@ searchLoop#:
 
 // add an entry into the table
 addEntry#:
-
-	// FIX ME?????????????????????????????????????????
-	//!!!!!!!!!!!!!!!!
-	// we won't be adding into the deleted entries, so they
-	//  are lost.  deleting also might not work.....!!!!!!!
-
 	;; use the freeBucketIndex.  We might have skipped a 
 	;;  deleted bucket during our search.  We should fill
 	;;  this now.
@@ -499,9 +498,15 @@ addEntry#:
 	.local baseLocation
 	immed32 (baseLocation, _SCRATCH_STORAGE_AREA_LOCATION)
 
+	;; lock before changing
+	downNumOfEntries ()
+
 	scratch[incr, --, baseLocation, 1, 1]
 	.endlocal //startingLocation
 		
+	;; unlock afterwards
+	upNumOfEntries ()
+
 	br[endmacroTableLookup#]
 	
 foundValidEntry#:
@@ -713,6 +718,9 @@ endmacroTableLookup#:
 
 
 
+
+#ifdef UNDEF
+
 // FIX ME: change ptrToFlowTableEntry to a better name
 
 // Look up an address in the table.  If it isn't there then 
@@ -900,7 +908,7 @@ endmacroTableLookup#:
 
 #endm //tableLookupNoAdd  
 
-
+#endif
 
 
 #endif //FLOWHASH_UC

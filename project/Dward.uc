@@ -186,7 +186,9 @@
 	//  this is an absolute address in memory
 	.local connEntryAddress
 
-	.local coreIPAddress localIPAddress
+	.local coreIPAddress
+
+	.local localIPAddress
 
 	// the ip packet type field
 	.local IPtype
@@ -457,6 +459,11 @@ endGetPorts#:
 
 	xbuf_free ($$ip_header)
 
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;; start critical section
+
+	lockIP (coreIPAddress)
+
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;;
 	;;                      Flow Table Lookup
@@ -473,7 +480,7 @@ endGetPorts#:
 		// if we have an error on the lookup we want to
 		//  pass the packet.  We give the packet the 
 		//  benefit of the doubt in this case.
-		br[pass#]
+		br[passUnlock#]
 	.endif
 
 	.endlocal //errorCode
@@ -568,7 +575,7 @@ endGetPorts#:
 
 	.endlocal // IPtype
 
-	.endlocal // coreIPAddress localIPAddress
+	.endlocal // localIPAddress
 
 
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -1501,6 +1508,11 @@ noreset#:
 
 	.endlocal // $$received_from $$received_bytes ...
 
+	;; End critical section
+	;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	unlockIP (coreIPAddress)
+	
 	.local act
 	immed32 (act, PACKET_DROP_MASK)
 	alu[act, packetInfo, and, act]
@@ -1511,6 +1523,11 @@ noreset#:
 		br[drop#]
 	.endif
 
+passUnlock#:
+	unlockIP (coreIPAddress)
+
+	br[pass#]
+
 	.endlocal // act
 
 	.endlocal // resetStats
@@ -1518,6 +1535,8 @@ noreset#:
 	.endlocal // shiftedTime
 
 	.endlocal // rateLimit flowClassification
+
+	.endlocal // coreIPAddress
 
 	.endlocal // connEntryAddress
 

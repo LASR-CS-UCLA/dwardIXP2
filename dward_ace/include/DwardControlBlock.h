@@ -117,11 +117,13 @@
 
 // the length of each SDRAM ptr in bits.  Use this to pull the
 //  correct bits out of the field
-#define FLOW_TABLE_PTR_LENGTH 14
+//#define FLOW_TABLE_PTR_LENGTH 14
+#define FLOW_TABLE_PTR_LENGTH 10
 
 // a mask specifying the correct bits for the flow table ptr.  This should
 //  correspond to the FLOW_TABLE_PTR_LENGTH above
-#define FLOW_TABLE_PTR_MASK 0x3fff
+//#define FLOW_TABLE_PTR_MASK 0x3fff
+#define FLOW_TABLE_PTR_MASK 0x3ff
 
 // The status bits occupy the 2 high order bits of the second 
 // longword.  This mask pulls them out
@@ -370,13 +372,15 @@ connectionEntry_t * connectionEntries;
 //  These will be off of the actual numbers by the
 //  RATE_LIMIT_RESOLUTION_PERIOD above.  Since this is
 //  very small it shouldn't be too much of a problem
+// (19, 2275621376) = 360 s
 #define FLOW_INACTIVE_INTERVAL_HI 19
 #define FLOW_INACTIVE_INTERVAL_LO 2275621376
 
 // How much we reduce the flow inactive interval on each
 //  sweep through the table
-#define FLOW_INACTIVE_INTERVAL_DELTA_HI 
-#define FLOW_INACTIVE_INTERVAL_DELTA_LO
+// (1, 165032704) = 20 s
+#define FLOW_INACTIVE_INTERVAL_DELTA_HI 1
+#define FLOW_INACTIVE_INTERVAL_DELTA_LO 165032704
 
 // How many entries we collect before we start cleaning the
 //  table.  Guess 95% for now
@@ -437,6 +441,8 @@ typedef struct _scratch_memory_patched_vars
   uint32_t currIPLock2;
 
   uint32_t lock;		/* offset 7 */
+
+  uint32_t numEntriesLock;	/* offset 8 */
   //  uint32_t debugErrors;
 } scratchStorageArea_t;
 

@@ -4,7 +4,8 @@
 
 ;; a bunch of math functions needed for dward
 
-
+#ifndef MATH_FUNCTIONS_UC
+#define MATH_FUNCTIONS_UC
 
 
 ;; D-Ward uses the value a/(a + b) to control
@@ -80,7 +81,23 @@ endC#:
 
 #endm  //AoverAplusB
 
+// calculate a - b
+#macro subtract64bits (result_hi, result_lo, a_hi, a_lo, b_hi, b_lo)
 
+	alu[result_lo, --, ~B, b_lo]
+	alu[result_hi, --, ~B, b_hi]
+
+	;; load carry
+	.local t
+	immed32 (t, 0xffffffff)
+	alu[--, t, +, 1]
+	;; carry is now 1
+	.endlocal //t
+
+	alu[result_lo, a_lo, +carry, result_lo]
+	alu[result_hi, a_hi, +carry, result_hi]
+
+#endm
 
 /// for testing purposes only
 #macro testMath ()
@@ -108,3 +125,6 @@ endC#:
 	.endlocal
 
 #endm
+
+
+#endif // MATH_FUNCTIONS_UC

@@ -65,7 +65,7 @@
 
 
 // testing
-br[testing#]
+//br[testing#]
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
@@ -90,6 +90,8 @@ br[testing#]
 	.local $numConnEntries $cleanEntries
 	.xfer_order $numConnEntries $cleanEntries
 
+	;; don't need to lock because we will correct for descrepancies
+	;;  later
 	scratch[read, $numConnEntries, scratchAddress, 3, 2], sig_done
 	waitForScratch ()
 
@@ -98,6 +100,42 @@ br[testing#]
 
 	.if ($numConnEntries >= limit) || ($cleanEntries == 1)
 		cleanConnEntries (limit, $currTime_lo, $currTime_hi)
+
+		;; limit now has the number of entries that are left, 
+		;;  from this threads point of view.  Others could have
+		;;  been added from the other ME that we don't know
+		;;  about.  To account for this we reread the num of 
+		;;  entries stored in memory, compare it to the original,
+		;;  and adjust it accordingly
+		.local original
+		alu[original, --, B, $numConnEntries]
+
+		;; have to lock because we need an atomic read, modify,
+		;;  a write cycle
+		downNumOfEntries ()
+
+		;; only read one
+		scratch[read, $numConnEntries, scratchAddress, 3, 1], sig_done
+		waitForScratch ()
+
+		.local diff
+		;; the number in memory can only be larger since we are
+		;;  the only thread deleting and the other threads (ME) 
+		;;  can only add. This is therefore safe.
+		alu[diff, $numConnEntries, -, original]
+
+		alu[original, original, +, diff]
+
+		.endlocal // diff
+		alu[$numConnEntries, --, B, original]
+
+		scratch[write, $numConnEntries, scratchAddress, 3, 1], sig_done
+		waitForScratch ()
+
+		upNumOfEntries()
+
+		.endlocal // original		
+
 	.endif
 	.endlocal // limit
 
@@ -113,12 +151,49 @@ br[testing#]
 	.local limit
 	immed32 (limit, FLOW_TABLE_CLEANING_THRESH)
 	.if ($numFlowEntries >= limit) || ($cleanEntries == 1)
-		cleanFlowEntries (limit)
+		cleanFlowEntries (limit, $currTime_lo, $currTime_hi)
+
+		;; limit now has the number of entries that are left, 
+		;;  from this threads point of view.  Others could have
+		;;  been added from the other ME that we don't know
+		;;  about.  To account for this we reread the num of 
+		;;  entries stored in memory, compare it to the original,
+		;;  and adjust it accordingly
+		.local original
+		alu[original, --, B, $numFlowEntries]
+
+		;; have to lock because we need an atomic read, modify,
+		;;  a write cycle
+		downNumOfEntries ()
+
+		;; only read one
+		scratch[read, $numFlowEntries, scratchAddress, 3, 1], sig_done
+		waitForScratch ()
+
+		.local diff
+		;; the number in memory can only be larger since we are
+		;;  the only thread deleting and the other threads (ME) 
+		;;  can only add. This is therefore safe.
+		alu[diff, $numFlowEntries, -, original]
+
+		alu[original, original, +, diff]
+
+		.endlocal // diff
+		alu[$numFlowEntries, --, B, original]
+
+		scratch[write, $numFlowEntries, scratchAddress, 3, 1], sig_done
+		waitForScratch ()
+
+		upNumOfEntries()
+
+		.endlocal // original
+
 	.endif
 
 	.endlocal // limit
 	.endlocal // $numFlowEntries $cleanEntries
 
+	;; reset the clean entries flags
 	.local $zero
 	immed32 ($zero, 0)
 
@@ -180,8 +255,65 @@ sleepEnd#:
 .endw
 
 
-// testing area
+
+//////////////////////////////////
+//// testing area
 testing#:
+
+#ifdef UNDEF
+
+;; subtraction test
+
+.local a_hi a_lo b_hi b_lo coll_hi coll_lo
+
+immed32 (a_hi, 19)
+immed32 (a_lo, 2000000000)
+immed32 (b_hi, 15)
+immed32 (b_lo, 4000000000)
+
+
+alu[b_lo, --, ~B, b_lo]
+alu[b_hi, --, ~B, b_hi]
+
+;; load carry
+.local t
+immed32 (t, 0xffffffff)
+alu[--, t, +, 1]
+;; carry is now 1
+.endlocal //t
+
+alu[coll_lo, a_lo, +carry, b_lo]
+alu[coll_hi, a_hi, +carry, b_hi]
+
+nop
+nop
+
+immed32 (a_hi, 19)
+immed32 (a_lo, 4000000000)
+immed32 (b_hi, 15)
+immed32 (b_lo, 2000000000)
+
+alu[b_lo, --, ~B, b_lo]
+alu[b_hi, --, ~B, b_hi]
+
+;; load carry
+.local t
+immed32 (t, 0xffffffff)
+alu[--, t, +, 1]
+;; carry is now 1
+.endlocal //t
+
+alu[coll_lo, a_lo, +carry, b_lo]
+alu[coll_hi, a_hi, +carry, b_hi]
+
+nop
+nop
+
+.endlocal 
+#endif
+
+
+#ifdef UNDEF
 	;; wait 17 seconds
 	.local sleepTime
 	.local ipToLock
@@ -223,12 +355,16 @@ waitForScratch()
 	immed32 (ipToLock, 4)
 	unlockIP (ipToLock)
 
+	.endlocal
+	.endlocal
+
+
+#endif
+
 	.while (1)
 		nop
 	.endw
 
-	.endlocal
-	.endlocal
 
 
 .endlocal // reg1
