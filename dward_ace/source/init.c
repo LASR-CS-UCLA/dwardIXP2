@@ -484,6 +484,7 @@ my_tick(ix_event *bev)
   unsigned int currEntry;	/* entry we are currently working on */
 
   char ipAddress[16];		/* ip address in string form */
+  char ipAddress1[16];
 
   ev = (my_event *)bev;
   acep = ev->acep;
@@ -526,7 +527,7 @@ my_tick(ix_event *bev)
     }
   
   //  printf ("END\n");
-
+  printf ("-----FLOWS-------------------------\n");
 
   /*
    * now, freeList has a 1 for cells that are used and a 0 for
@@ -537,18 +538,23 @@ my_tick(ix_event *bev)
       if (freeList[i] == 1)
 	{	  
 	  /* it is used */
+	  /* find the string form of the ip so that we can print it
+	   * out
+	   */
+	  intIPtoDotIP (flowTableEntries[i].flowAddress, ipAddress);
+	  //	  printf ( "%s\n", ipAddress);
 
           printf ( 
-                   "%2d            Recv pkts   Recv byts   Snt pkts "
-                   "    Snt byts   (IPhdr + proto)\n", i);
-	  printf ( "%s %12d %12d %12d\n", 
-		   "General:",
+                   "%d %16s Recv pkts   Recv byts   Snt pkts "
+                   "    Snt byts   (IPhdr + proto)\n", i, ipAddress);
+	  printf ( "%s %12d %12d %12d %12d\n", 
+		   "General:  ",
 		   flowTableEntries[i].received_from,
 		   flowTableEntries[i].received_bytes,
 		   flowTableEntries[i].sent_to,
 		   flowTableEntries[i].sent_bytes);
           printf ( 
-		  "              Recv pkts   Recv byts   Conns ");
+		  "                Recv pkts   Sent pkts       Conns\n");
 	  printf ( "%s %12d %12d %12d\n", 
 		   "TCP:    ",
 		   flowTableEntries[i].TCP_received_from,
@@ -576,11 +582,7 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].rateLimit,
 		   flowTableEntries[i].flowClassification);
 
-	  /* find the string form of the ip so that we can print it
-	   * out
-	   */
-	  intIPtoDotIP (flowTableEntries[i].flowAddress, ipAddress);
-	  printf ( "%s\n", ipAddress);
+
 
 	}
     }
@@ -591,15 +593,20 @@ my_tick(ix_event *bev)
   /*                                                         */
   /***********************************************************/
 
+  printf ("-----CONNECTIONS-------------------------\n");
+
   for (i = 0; i < CONN_TABLE_SIZE; i++)
     {
-      if (connectionEntries[i].peerIP != 0)
+      if (connectionEntries[i].state != 0)
 	{
+	  intIPtoDotIP (connectionEntries[i].peerIP, ipAddress);
+	  intIPtoDotIP (connectionEntries[i].localIP, ipAddress1);
+
 	  /* it is a valid entry */
-	  printf ("peerIP: %u  localIP: %u  peerPt: %hu  localPt: %hu"
-		  " state: %x\n",
-		  connectionEntries[i].peerIP,
-		  connectionEntries[i].localIP,
+	  printf ("peerIP: %s  localIP: %s  peerPt: %hu  localPt: %hu"
+		  " state: 0x%x\n",
+		  ipAddress,
+		  ipAddress1,
 		  connectionEntries[i].peerPort,
 		  connectionEntries[i].localPort,
 		  connectionEntries[i].state);

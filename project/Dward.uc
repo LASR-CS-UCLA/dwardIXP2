@@ -363,6 +363,16 @@ alu[outError, --, B, ERROR_OK]
 .local $hashTableAddress $hashTableInfo
 .xfer_order $hashTableAddress $hashTableInfo
 
+// Allowing deletion in the hash table forces us to 
+//  provide a way to skip over these deleted entries.
+//  The register will record which one of these we
+//  can fill in if, at the end of the hash chain, we
+//  don't find the entry.  It starts out sets to 
+//  0xffffffff, meaning that we haven't passed an 
+//  empty bucket yet.  It is an index into the array.
+.local freeBucketIndex
+immed32(freeBucketIndex, 0xffffffff)
+
 // hash1Value is the first hashed value of the address
 // hash2Value is the second hashed value of the address
 //   and is different from the hash1Value
@@ -387,6 +397,8 @@ alu_shf[hash2Value, mask, AND, hash, >>FLOW_TABLE_PTR_LENGTH]
 
 // load the first hash value as the first place to look
 alu[flowTableIndex, --, B, hash1Value]
+
+
 
 // keep track of the number of collisions that we have 
 //  encountered.  If this number increases about a certain
@@ -421,13 +433,29 @@ searchLoop#:
 
 	.if (status != BUCKET_STATUS_VALID)
 		// we didn't find the entry so we can add it
+
+		// if we don't already have a free bucket picked out
+		//  use the current one
+		.if (freeBucketIndex == 0xffffffff)
+			alu[freeBucketIndex, --, B, flowTableIndex]
+		.endif
+
 		br[addEntry#]
-    .elif ($hashTableAddress == addressToFind)
+	.endif
+
+	.if (status == BUCKET_STATUS_DELETED)
+		;; save this bucket as free
+		alu[freeBucketIndex, --, B, flowTableIndex]
+	.else
+		;; figure out if this is the entry to we are looking for
+
+		.if ($hashTableAddress == addressToFind)
 		// we found a valid entry and it is the one that we 
 		//  are looking for
 		br[foundValidEntry#]
+		.endif
 	.endif
-	
+
 	// compare to 1 because we do the decrement after the check,
 	//  not before
 	.if (numberOfTrials == 1)
@@ -472,6 +500,12 @@ addEntry#:
 	// we won't be adding into the deleted entries, so they
 	//  are lost.  deleting also might not work.....!!!!!!!
 
+	;; use the freeBucketIndex.  We might have skipped a 
+	;;  deleted bucket during our search.  We should fill
+	;;  this now.
+	alu_shf[relativeBucketAddress, --, B, freeBucketIndex, <<1]
+			
+	.endlocal // freeBucketIndex
 
 	// set address
 	alu[$hashTableAddress, --, B, addressToFind]
@@ -644,7 +678,7 @@ endmacroTableLookup#:
 #define PACKET_NO_ADDED_CONN 0x2	//no
 
 // whether to drop or pass it
-#define PACKET_DROP_MASK 0x12
+#define PACKET_DROP_MASK 0xc
 #define PACKET_UNKNOWN 0x0
 #define PACKET_PASS  0x4
 #define PACKET_DROP 0x8
@@ -863,7 +897,7 @@ getPortsTCPUDP#:
 	;;  sig 2 bytes are the header
 	;;  length (in words), so grab the lower 16 bits
 	.local mask
-	immed32 (mask, 0xffff)
+	immed32 (mask, 0xf)
 	alu[headerLength, headerLength, and, mask]
 
 	.endlocal //mask
@@ -1080,7 +1114,7 @@ endGetPorts#:
 
 	.if (connState != IPtype)
 		;; not the connection we are looking for, so jump
-		;;  jump to the no connection handling code
+		;;  to the no connection handling code
 		br[noConnectionFound#]		
 	.endif
 
@@ -1173,7 +1207,7 @@ endGetPorts#:
 	;;  we can reset it.  put the info into packetInfo
 	.local cstate
 	immed32 (cstate, CONN_ENTRY_MASK)
-	alu[cstate, cstate, or, ports]
+	alu[cstate, cstate, and, ports]
 
 	.if (cstate == CONN_ENTRY_GOOD)
 		;; pass this packet, baby!
@@ -1197,19 +1231,16 @@ endGetPorts#:
 	immed32 (dir, PACKET_DIRECTION_MASK)
 	alu[dir, packetInfo, and, dir]
 
-	.local choice
-	immed32 (choice, PACKET_INBOUND)
-	.if (dir == choice)
+	.if (dir == PACKET_INBOUND)
 		;; packet is inbound
 		alu[$$packetsSent, --, B, $$packetsSent]
-		alu[$$packetsRecv, $$packetsRecv, +, totalLength]
+		alu[$$packetsRecv, $$packetsRecv, +, 1]
 	.else
 		;; packet is outbound
-		alu[$$packetsSent, $$packetsSent, +, totalLength]
+		alu[$$packetsSent, $$packetsSent, +, 1]
 		alu[$$packetsRecv, --, B, $$packetsRecv]
 	.endif
 
-	.endlocal // choice
 	.endlocal // dir
 	
 	sdram[write, $$packetsSent, connEntryAddress, 2, 1], sig_done
@@ -1236,22 +1267,25 @@ connStatsReset#:
 	;; whether it is good, bad, or unknown
 	.local protocolState	
 
+	;; initialize this to the current protocolState 
+	;;  field
+	alu[protocolState, --, B, ports]
+
 	;; if the conn is transient then we need a 
 	;;  certain number of packets per time period
 	;;  to get it out of the transient phase
-	.local entryType choice
+	.local entryType
 	immed32 (entryType, CONN_ENTRY_MASK)
-	alu[entryType, protocolState, and, entryType]
+	alu[entryType, ports, and, entryType]
 
-	immed32 (choice, CONN_ENTRY_UNKNOWN)
-	.if (entryType == choice) && ($$packetsSent < 3) && ($$packetsRecv < 1)
+	.if (entryType == CONN_ENTRY_UNKNOWN) && ($$packetsSent < 3) && ($$packetsRecv < 1)
 		;; not enough packets to classify, so 
 		;;  reset everything but don't classify it
 
 		br[doneHandlingConnProtocol#]
 	.endif
 	
-	.endlocal // entryType choice
+	.endlocal // entryType
 
 	;; first, get the protocol type
 
@@ -1259,25 +1293,19 @@ connStatsReset#:
 	;;  (I hope :) ) 
 	.local protocol
 	immed32 (protocol, CONN_TYPE_MASK)
-	alu[protocol, protocol, or, ports]
+	alu[protocol, protocol, and, ports]
 
-	.local choice
-
-	immed32 (choice, CONN_TYPE_TCP)
-	.if (protocol == choice)
+	.if (protocol == CONN_TYPE_TCP)
 		br[handleTCPconn#]
 	.endif
 
-	immed32 (choice, CONN_TYPE_ICMP)
-	.if (protocol == choice)
+	.if (protocol == CONN_TYPE_ICMP)
 		br[handleICMPconn#]
 	.endif
 
-	.endlocal // choice
 	.endlocal // protocol
 
 	;; currently, do nothing for udp
-
 	br[doneHandlingConnProtocol#]
 
 handleTCPconn#:
@@ -1299,9 +1327,6 @@ handleTCPconn#:
 
 		;; need to do some checking to 
 	.endif
-	
-	;; what about the transient time .... how long is
-	;;  it considered transient??????
 
 	;; overload, again
 	immed32 (rightSide, CONN_TYPE_TCP)
@@ -1310,6 +1335,7 @@ handleTCPconn#:
 	.endlocal // rightSide
 
 	br[doneHandlingConnProtocol#]
+
 handleICMPconn#:
 	.local rightSide
 
@@ -1322,16 +1348,13 @@ handleICMPconn#:
 	.else
 		immed32 (protocolState, CONN_ENTRY_GOOD)
 
+		;; pass all good packets automatically
 		.local pass
 		immed32 (pass, PACKET_PASS)
 		alu[packetInfo, packetInfo, or, pass]
 		.endlocal //pass
-
-		;; need to do some checking to 
+	 
 	.endif
-	
-	;; what about the transient time .... how long is
-	;;  it considered transient??????
 
 	;; overload, again
 	immed32 (rightSide, CONN_TYPE_ICMP)
@@ -1347,22 +1370,24 @@ handleICMPconn#:
 	;;  goes back to unknown and the stats are reset
 completeConnReset#:
 
+	;; initialize this to the current protocolState 
+	;;  field
+	alu[protocolState, --, B, ports]
+
 	;; ports has the previous state value.  Reset the
 	;;  type field without reseting the protocol field
 
-	.local val mask
-	immed32 (val, 0xffffffff)
-	immed32 (mask, CONN_ENTRY_MASK)
-	alu[val, val, xor, mask]
-
-	;; reset the entry bits
-	alu[protocolState, protocolState, and, val]
-
-	;; set the entry bits to UNKNOWN
-	immed32 (val, CONN_ENTRY_UNKNOWN)
-	alu[protocolState, protocolState, or, val]
+	.local type mask
+	immed32 (mask, CONN_TYPE_MASK)
+	alu[type, protocolState, and, mask]
 	
-	.endlocal //val mask
+	;; set the entry bits to UNKNOWN
+	immed32 (protocolState, CONN_ENTRY_UNKNOWN)
+	
+	;; set the protocol type back
+	alu[protocolState, protocolState, or, type]
+	
+	.endlocal //type mask
 
 doneHandlingConnProtocol#:
 
@@ -1390,11 +1415,24 @@ doneHandlingConnProtocol#:
 		.endlocal // $$stateField $$peerIP
 	.endif
 
-
 	;; write out packet stats and timestamp	
 
-	alu[$$packetsSent, --, B, 0]
-	alu[$$packetsRecv, --, B, 0]
+	.local dir
+	immed32 (dir, PACKET_DIRECTION_MASK)
+	alu[dir, packetInfo, and, dir]
+
+	.if (dir == PACKET_INBOUND)
+		;; packet is inbound
+		alu[$$packetsSent, --, B, 0]
+		alu[$$packetsRecv, --, B, 1]
+	.else
+		;; packet is outbound
+		alu[$$packetsSent, --, B, 1]
+		alu[$$packetsRecv, --, B, 0]
+	.endif
+
+	.endlocal // dir
+
 	alu[$$savedTimeHi, --, B, $currentTime_hi]
 	alu[$$savedTimeLo, --, B, $currentTime_lo]
 
@@ -1920,6 +1958,10 @@ noreset#:
 
 	.if (added == PACKET_YES_ADDED_CONN)
 		alu[$$p_conns, $$p_conns, +, 1]
+	.else
+		;; move the connection info from the input trans reg
+		;;  to the output trans reg
+		alu[$$p_conns, --, B, $$p_conns]
 	.endif
 	.endlocal //added
 

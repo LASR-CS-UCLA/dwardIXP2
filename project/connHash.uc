@@ -227,6 +227,10 @@ searchLoop#:
 		br[addEntry#]
 	.endif
 
+	;; FIX ME: if we want to grab the first free entry
+	;;  in the chain, not the last, add a check for 
+	;;  freeBucketIndex == 0xffffffff here
+
 	.if (cstate == CONN_ENTRY_DELETED)
 		;; save this bucket as free
 		alu[freeBucketIndex, --, B, currTableIndex]

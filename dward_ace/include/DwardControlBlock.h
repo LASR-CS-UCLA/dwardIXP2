@@ -38,6 +38,10 @@
 // 1 second = 166 M cycles
 // 20 second = 3320 M 
 //#define RATE_LIMIT_RESOLUTION 3320000000
+// FIX ME:  If we change this I think that we also need to change
+//  the rate limit code.  It currently calculates all limits assuming
+//  a 1 second interval.  We would need to scale this if we change
+//  this constant.
 #define RATE_LIMIT_RESOLUTION 233000000
 
 // use this for now until we start doing flow classification
