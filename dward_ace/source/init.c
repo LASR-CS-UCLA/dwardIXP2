@@ -283,7 +283,12 @@ allocAndPatch (myAce * thisAce,
   uint32_t offset;
   int meNum,i, meCount=0;
   RmImportedSymbol linkerVar;
-  
+  int mask;			/* which processors this microace
+				   is on
+				 */
+
+  fprintf (stderr, "Debug: name to patch is %s.\n", variableName);
+
   /**************************************************************
    *
    *  Get memory
@@ -327,8 +332,20 @@ allocAndPatch (myAce * thisAce,
     */
        
    /* Count how many MEs we are loaded on */
-   for(meNum =0;thisAce-> meMask;(thisAce-> meMask) >>=1){
-	if(thisAce->meMask & 1){
+  
+  /*
+   * Changed by greg.  Originally they changed the global structure
+   * thisAce->mask.  Thus, this function worked the first time it
+   * was called but not each time after.  I don't know why they did
+   * this.  Laziness and mistake come to mind. I hope that they don't
+   * rely on this mask being zero in the future.  Seems like they 
+   * shouldn't, though.  For now we will do the changes locally instead
+   * of globally and hope that this works.
+   */
+  mask = thisAce->meMask;
+
+   for(meNum =0;mask;(mask) >>=1){
+	if(mask & 1){
 	  ++meCount;
 	}
    }

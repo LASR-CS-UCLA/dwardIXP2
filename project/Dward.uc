@@ -104,10 +104,74 @@ alu[outHashValue1, --, B, $hashValue1]
 
 // allocate a chunk of memory for an entry in the flow table
 //  outMemoryLocation: where we allocated this memory
-#macro sdramAlloc(outMemoryLocation)
+//                     this is an offset from the start of the 
+//                     data structure
+#macro sdramAlloc(outMemoryLocation, outError)
 
-//FIX ME: write this!!!!
-#endm
+	.local scratchInfoMemoryArea
+	.local $freeListHead $numOfEntriesUsed
+	.xfer_order $freeListHead $numOfEntriesUsed
+
+	// first, we need to read the list head out of the
+	//  scratch memory area
+	
+	// load the memory address into a register
+	immed32[scratchInfoMemoryArea, _SCRATCH_STORAGE_AREA_LOCATION]
+
+	// read 8 bytes from memory.  These correspond to the first
+	//  two 32 bit ints in the data structure, which give us the
+	//  table data.  We might as well read the second one because
+	//  we should be changeing it.
+	scratch[read, $freeListHead, scratchInfoMemoryArea, 0, 2], ctx_swap
+
+	// if there is no more room
+	.if ($freeListHead == FLOW_ENTRIES_LIST_END)
+		// bail out
+		alu [outError, --, B, ERROR_FULL]
+	.else
+		// there is room so allocate the memory
+
+		// copy the allocated memory location into the 
+		// outgoing register
+		alu [$outMemoryLocation, --, B, $freeListHead]
+				
+		// freeListHead has the offset to the first free block
+		//  we need to save this and move freeListHead to the next free
+		//  block, which is stored in the first long-word (32 bits)
+		//  of this block
+		
+		// a temp to get around memory bank restrictions
+
+		// sdram reads are eight bytes, so we must give 2 subsequent 
+		//  registers even though we will only use the first one
+		.local $$nextValue1 $$nextValue2 baseLocation
+		.xfer_order $$nextValue1 $$nextValue2
+		immed32 [baseLocation, _FLOW_TABLE_ENTRIES_LOCATION]
+		sdram[read, $$nextValue1, baseLocation, $freeListHead, 1], ctx_swap
+		// FIX ME: do we want to do a swap here???????
+
+		// update the freeListHead
+		alu	[$freeListHead, --, B, $$nextValue1]
+		.endlocal //$nextValue
+			
+		// increment the number of entries currently used
+		.local temp
+		alu [temp, $numOfEntriesUsed, +, 1]
+		alu [$numOfEntriesUsed, --, B, temp]
+		.endlocal //temp
+
+		// write the data structure info out to memory
+	 	scratch[write, $freeListHead, sratchInfoMemoryArea, 0, 2], ctx_swap
+
+		// no errors 		
+		alu[outError, --, B, ERROR_OK]
+
+	.endif		
+
+	.endlocal //scratchInfoMemoryArea
+	.endlocal //i$freeListHead $numOfEntriesUsed
+
+#endm  //sdramAlloc
 
 
 
@@ -154,13 +218,16 @@ alu[outError, --, B, ERROR_OK]
 .local hash1Value hash2Value
 
 // hash the address
-.local hash
+.local hash mask
 Hash [hash, addressToFind]
 
+// mask defines how many bits are used
+immed32[mask, FLOW_TABLE_PTR_MASK]
+
 // from this hash we need to load our two hash values
-alu[hash1Value, hash, AND, FLOW_TABLE_PTR_MASK]
+alu[hash1Value, hash, AND, mask]
 // remember that the B operand is shifted before the op
-alu_shf[hash2Value, FLOW_TABLE_PTR_MASK, AND, hash, >>FLOW_TABLE_PTR_LENGTH]
+alu_shf[hash2Value, mask, AND, hash, >>FLOW_TABLE_PTR_LENGTH]
 .endlocal //hash
 
 // load the first hash value as the first place to look
@@ -170,7 +237,7 @@ alu[flowTableIndex, --, B, hash1Value]
 //  encountered.  If this number increases about a certain
 //  threshold then bail.
 .local numberOfTrials
-alu[numberOfTrials, --, B, MAX_HASH_THRESHOLD]
+immed32 [numberOfTrials, MAX_HASH_THRESHOLD]
 
 searchLoop#:
 
@@ -179,14 +246,20 @@ searchLoop#:
 	
 	// multiply the flowTableIndex by 8 (the bucket size)
 	//  to get the offset in the table
-	alu_shf[relativeBucketAddress, B, flowTableIndex, <<3]
+	alu_shf[relativeBucketAddress, --, B, flowTableIndex, <<3]
 
 	// read the bucket into the registers
-	sram[read, $hashTableAddress, relativeBucketAddress, _FLOW_TABLE_STARTING_LOCATION, 2], ctx_swap
+	.local startingLocation
+	immed32 [startingLocation, _FLOW_TABLE_STARTING_LOCATION]
+	sram[read, $hashTableAddress, relativeBucketAddress, startingLocation, 2], ctx_swap
 	// FIX ME: should we only read on first?????
+	.endlocal //startingLocation
 
 	// check status of entry
-	alu[status, $$hashTableInfo, AND, BUCKET_STATUS_BITS]
+	.local bucketStatusBits
+	immed32 [bucketStatusBits, BUCKET_STATUS_BITS]
+	alu[status, $$hashTableInfo, AND, bucketStatusBits]
+	.endlocal
 
 	.if (status != BUCKET_STATUS_VALID)
 		// we didn't find the entry so we can add it
@@ -213,14 +286,15 @@ searchLoop#:
 	.local temp
 	alu[temp, numberOfTrials, -, 1]
 	alu[numberOfTrials, --, B, temp]
-	.endlocal
+	.endlocal //temp
 
 	// calculate the next bucket by adding flowTableIndex and hash2 and 
 	//  then taking the bits that we need
-	.local addedHesh
+	.local addedHash mask
 	alu[addedHash, flowTableIndex, +, hash2Value]
-	alu[flowTableIndex, addedHash, AND, FLOW_TABLE_INDEX_MASK]
-	.endlocal
+	immed32[mask, FLOW_TABLE_PTR_MASK]
+	alu[flowTableIndex, addedHash, AND, mask]
+	.endlocal //addedhash mask
 	
 	// start the search at the next bucket
 	br[searchLoop#]
@@ -240,24 +314,35 @@ addEntry#:
 	alu[$hashTableAddress, --, B, addressToFind]
 	
 	// get memory in SDRAM for this entry
-	sdramAlloc (ptrToTableEntry)
-	
+	.local errorVal
+	sdramAlloc (ptrToFlowTableEntry, errorVal)
+	.if (errorVal != ERROR_OK)
+		br [endmacroTableLookup#]
+	.endif
+	.endlocal //errorVal
+
 	// load this location into the hash bucket
 	.local temp
-	alu[temp, --, B, BUCKET_STATUS_VALID]
+	immed32 [temp, BUCKET_STATUS_VALID]
 	alu[$hashTableInfo, temp, OR, ptrToTableEntry]
 	.endlocal //temp
 
-	sram[write, $hashTableAddress, relativeBucketAddress, _FLOW_TABLE_STARTING_LOCATION, 2], ctx_swap
+	.local baseLocation
+	immed32 [baseLocation, _FLOW_TABLE_STARTING_LOCATION]
+	sram[write, $hashTableAddress, relativeBucketAddress, baseLocation, 2], ctx_swap
+	.endlocal //baseLocation
 
 	// at this point the pointer has been loaded
 	//  into the bucket.
 	
-	br[endmacroTableLookup]
+	br[endmacroTableLookup#]
 	
 foundValidEntry#:
 
-	alu[ptrToFlowTableEntry, $hashTableInfo, AND, FLOW_TABLE_PTR_MASK]
+	.local mask
+	immed32 [mask, FLOW_TABLE_PTR_MASK]
+	alu[ptrToFlowTableEntry, $hashTableInfo, AND, mask]
+	.endlocal //mask
 
 	// at this point the pointer has been loaded into memory
 
@@ -274,6 +359,10 @@ endmacroTableLookup#:
 
 
 
+
+
+
+
 #macro Counter()
 .local input_port exception_code stats_addr
 	DL_GetInputPort[input_port]
@@ -282,6 +371,10 @@ endmacroTableLookup#:
 	immed32[stats_addr, _COUNT_STATS_BLOCK]
 	Count_IncrementPacketCounter[stats_addr]
 
+
+	.local debug1 debug2 debug3
+	tableLookup (debug1, debug2, debug3)
+	.endlocal
 
 .endlocal
 #endm

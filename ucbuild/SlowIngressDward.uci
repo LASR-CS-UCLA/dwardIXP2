@@ -110,14 +110,17 @@ ALU_OP/=<3:0>,.default=<ALU_OP/B>,.validity=<.GTR[.TIME1, 0]>
 
 .toc "   REL_A_OP:  specifies a relative A operand register address"
 REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       1A
 	$$l0013!ring_data1 =    18
 	$$l0013!ring_data2 =    19
-	$$l0114!ring_data1 =    18
-	$$l0114!ring_data2 =    19
-	$$l0133!ring_data1 =    18
-	$$l0133!ring_data2 =    19
-	$$l0142!ring_data1 =    18
-	$$l0142!ring_data2 =    19
+	$$l0132!nextvalue1 =    18
+	$$l0132!nextvalue2 =    19
+	$$l0145!ring_data1 =    18
+	$$l0145!ring_data2 =    19
+	$$l0164!ring_data1 =    18
+	$$l0164!ring_data2 =    19
+	$$l0173!ring_data1 =    18
+	$$l0173!ring_data2 =    19
 	$l0012!meta =           12
 	$l0013!cons =           11
 	$l0013!prod =           10
@@ -134,85 +137,96 @@ REL_A_OP/=<16:12>,.default=<REL_A_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]
 	$l0070!eth_hdr3 =       13
 	$l0081!cur_entry0 =     10
 	$l0081!cur_entry1 =     11
-	$l0113!meta =           10
-	$l0114!cons =           11
-	$l0114!prod =           10
-	$l0133!cons =           11
-	$l0133!prod =           10
-	$l0142!cons =           13
-	$l0142!prod =           12
-	$l0143!conscnt =        11
-	$l0143!prodcnt =        10
+	$l0113!hashtableaddress = 12
+	$l0113!hashtableinfo =  13
+	$l0116!hashvalue0 =     10
+	$l0116!hashvalue1 =     11
+	$l0130!freelisthead =   10
+	$l0130!numofentriesused = 11
+	$l0144!meta =           10
+	$l0145!cons =           11
+	$l0145!prod =           10
+	$l0164!cons =           11
+	$l0164!prod =           10
+	$l0173!cons =           13
+	$l0173!prod =           12
+	$l0174!conscnt =        11
+	$l0174!prodcnt =        10
+	$outmemorylocation =    14
+	_slow_ingress_buf_handle = 0B
 	dl_reg4 =               08
 	l0000!dl_buffer_handle = 09
-	l0000!dl_next_block =   0B
 	l0000!dl_reg1 =         00
 	l0000!dl_reg2 =         02
 	l0000!dl_reg3 =         06
+	l0003!_thread_mask =    01
+	l0009!i =               03
 	l0011!indirect_val =    01
+	l0012!meta_ptr =        05
 	l0012!tempa =           01
 	l0013!cons =            03
 	l0013!ring_handle =     04
-	l0018!local_thread_num = 0C
+	l0013!temp =            0A
+	l0018!flags =           0C
 	l0018!mac_filters_addr = 04
 	l0029!cntl_blk =        01
+	l0033!reg =             01
+	l0036!reg =             01
+	l0040!reg =             01
 	l0044!temp =            01
+	l0046!reg =             01
+	l0048!buf_handle =      03
+	l0048!ignored =         05
+	l0049!jump_val =        01
+	l0050!meta_ptr =        01
 	l0052!critsect_bit =    01
+	l0054!n =               01
 	l0057!buf_data_ptr =    03
-	l0058!jump_val =        01
-	l0059!meta_ptr =        01
-	l0067!rfifo_qwd_addr =  01
+	l0057!rfifo =           0D
 	l0069!eth_type =        0A
-	l0069!rfifo_qwd_addr =  0D
 	l0076!__immed_big_const = 01
 	l0080!cur_port =        01
 	l0080!next_index =      05
-	l0082!meta_ptr =        01
+	l0080!port_mask =       0E
 	l0084!critsect_bit =    01
-	l0086!n =               01
-	l0093!rfifo_qwd_addr =  01
 	l0095!critsect_bit =    01
-	l0097!empty_state =     05
 	l0098!critsect_bit =    01
 	l0103!eop_bytes =       01
-	l0107!stats_addr =      01
-	l0112!full =            05
-	l0113!meta_ptr =        03
-	l0113!temp =            01
-	l0114!data =            03
-	l0114!meta =            04
-	l0120!census =          01
-	l0121!prod_idx =        0A
-	l0125!temp =            01
-	l0128!meta_ptr =        01
-	l0129!incomingport =    01
-	l0132!full =            01
-	l0133!prod =            04
-	l0133!ring_handle =     03
-	l0135!census =          05
-	l0136!prod_idx =        0A
-	l0139!temp =            05
-	l0142!prod =            04
-	l0142!ring_handle =     03
-	l0143!tempa =           05
-	l0147!temp =            05
-	l0150!meta_ptr =        03
-	l0151!meta_ptr =        01
+	l0107!stats_addr =      03
+	l0111!relativebucketaddress = 01
+	l0112!flowtableindex =  04
+	l0115!hash =            05
+	l0126!addedhash =       05
+	l0135!temp =            05
+	l0144!temp =            01
+	l0145!data =            03
+	l0145!meta =            04
+	l0156!temp =            01
+	l0163!full =            01
+	l0164!prod =            04
+	l0164!ring_handle =     03
+	l0173!prod =            04
+	l0173!ring_handle =     03
+	l0174!tempa =           05
 	state =                 07
+	status =                0F
     _DEFAULT_VALUE_ =   0
     -- =   0
     @UINT
 
 .toc "   ABS_A_OP:  specifies an absolute A operand register address"
 ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       9A
 	$$l0013!ring_data1 =    98
 	$$l0013!ring_data2 =    99
-	$$l0114!ring_data1 =    98
-	$$l0114!ring_data2 =    99
-	$$l0133!ring_data1 =    98
-	$$l0133!ring_data2 =    99
-	$$l0142!ring_data1 =    98
-	$$l0142!ring_data2 =    99
+	$$l0132!nextvalue1 =    98
+	$$l0132!nextvalue2 =    99
+	$$l0145!ring_data1 =    98
+	$$l0145!ring_data2 =    99
+	$$l0164!ring_data1 =    98
+	$$l0164!ring_data2 =    99
+	$$l0173!ring_data1 =    98
+	$$l0173!ring_data2 =    99
 	$l0012!meta =           92
 	$l0013!cons =           91
 	$l0013!prod =           90
@@ -229,74 +243,79 @@ ABS_A_OP/=<19:12>,.default=<ABS_A_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0070!eth_hdr3 =       93
 	$l0081!cur_entry0 =     90
 	$l0081!cur_entry1 =     91
-	$l0113!meta =           90
-	$l0114!cons =           91
-	$l0114!prod =           90
-	$l0133!cons =           91
-	$l0133!prod =           90
-	$l0142!cons =           93
-	$l0142!prod =           92
-	$l0143!conscnt =        91
-	$l0143!prodcnt =        90
-	@_slow_ingress_rcv_state_ctx0 = 6F
-	@_slow_ingress_rcv_state_ctx2 = 4F
-	@_slow_ingress_rcv_state_ctx3 = 2F
+	$l0113!hashtableaddress = 92
+	$l0113!hashtableinfo =  93
+	$l0116!hashvalue0 =     90
+	$l0116!hashvalue1 =     91
+	$l0130!freelisthead =   90
+	$l0130!numofentriesused = 91
+	$l0144!meta =           90
+	$l0145!cons =           91
+	$l0145!prod =           90
+	$l0164!cons =           91
+	$l0164!prod =           90
+	$l0173!cons =           93
+	$l0173!prod =           92
+	$l0174!conscnt =        91
+	$l0174!prodcnt =        90
+	$outmemorylocation =    94
+	_slow_ingress_buf_handle = 8B
 	dl_reg4 =               88
 	l0000!dl_buffer_handle = 89
-	l0000!dl_next_block =   8B
 	l0000!dl_reg1 =         80
 	l0000!dl_reg2 =         82
 	l0000!dl_reg3 =         86
+	l0003!_thread_mask =    81
+	l0009!i =               83
 	l0011!indirect_val =    81
+	l0012!meta_ptr =        85
 	l0012!tempa =           81
 	l0013!cons =            83
 	l0013!ring_handle =     84
-	l0018!local_thread_num = 8C
+	l0013!temp =            8A
+	l0018!flags =           8C
 	l0018!mac_filters_addr = 84
 	l0029!cntl_blk =        81
+	l0033!reg =             81
+	l0036!reg =             81
+	l0040!reg =             81
 	l0044!temp =            81
+	l0046!reg =             81
+	l0048!buf_handle =      83
+	l0048!ignored =         85
+	l0049!jump_val =        81
+	l0050!meta_ptr =        81
 	l0052!critsect_bit =    81
+	l0054!n =               81
 	l0057!buf_data_ptr =    83
-	l0058!jump_val =        81
-	l0059!meta_ptr =        81
-	l0067!rfifo_qwd_addr =  81
+	l0057!rfifo =           8D
 	l0069!eth_type =        8A
-	l0069!rfifo_qwd_addr =  8D
 	l0076!__immed_big_const = 81
 	l0080!cur_port =        81
 	l0080!next_index =      85
-	l0082!meta_ptr =        81
+	l0080!port_mask =       8E
 	l0084!critsect_bit =    81
-	l0086!n =               81
-	l0093!rfifo_qwd_addr =  81
 	l0095!critsect_bit =    81
-	l0097!empty_state =     85
 	l0098!critsect_bit =    81
 	l0103!eop_bytes =       81
-	l0107!stats_addr =      81
-	l0112!full =            85
-	l0113!meta_ptr =        83
-	l0113!temp =            81
-	l0114!data =            83
-	l0114!meta =            84
-	l0120!census =          81
-	l0121!prod_idx =        8A
-	l0125!temp =            81
-	l0128!meta_ptr =        81
-	l0129!incomingport =    81
-	l0132!full =            81
-	l0133!prod =            84
-	l0133!ring_handle =     83
-	l0135!census =          85
-	l0136!prod_idx =        8A
-	l0139!temp =            85
-	l0142!prod =            84
-	l0142!ring_handle =     83
-	l0143!tempa =           85
-	l0147!temp =            85
-	l0150!meta_ptr =        83
-	l0151!meta_ptr =        81
+	l0107!stats_addr =      83
+	l0111!relativebucketaddress = 81
+	l0112!flowtableindex =  84
+	l0115!hash =            85
+	l0126!addedhash =       85
+	l0135!temp =            85
+	l0144!temp =            81
+	l0145!data =            83
+	l0145!meta =            84
+	l0156!temp =            81
+	l0163!full =            81
+	l0164!prod =            84
+	l0164!ring_handle =     83
+	l0173!prod =            84
+	l0173!ring_handle =     83
+	l0174!tempa =           85
 	state =                 87
+	status =                8F
     -- =   0
     @UINT
 
@@ -388,14 +407,17 @@ FAST_WR_DATA/=<26:17>,.default=<FAST_WR_DATA/_DEFAULT_VALUE_>,.validity=<.GTR[.T
 
 .toc "   REL_B_OP:  specifies a relative B operand register address"
 REL_B_OP/=<11:7>,.default=<REL_B_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       1A
 	$$l0013!ring_data1 =    18
 	$$l0013!ring_data2 =    19
-	$$l0114!ring_data1 =    18
-	$$l0114!ring_data2 =    19
-	$$l0133!ring_data1 =    18
-	$$l0133!ring_data2 =    19
-	$$l0142!ring_data1 =    18
-	$$l0142!ring_data2 =    19
+	$$l0132!nextvalue1 =    18
+	$$l0132!nextvalue2 =    19
+	$$l0145!ring_data1 =    18
+	$$l0145!ring_data2 =    19
+	$$l0164!ring_data1 =    18
+	$$l0164!ring_data2 =    19
+	$$l0173!ring_data1 =    18
+	$$l0173!ring_data2 =    19
 	$l0012!meta =           12
 	$l0013!cons =           11
 	$l0013!prod =           10
@@ -412,67 +434,67 @@ REL_B_OP/=<11:7>,.default=<REL_B_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]>
 	$l0070!eth_hdr3 =       13
 	$l0081!cur_entry0 =     10
 	$l0081!cur_entry1 =     11
-	$l0113!meta =           10
-	$l0114!cons =           11
-	$l0114!prod =           10
-	$l0133!cons =           11
-	$l0133!prod =           10
-	$l0142!cons =           13
-	$l0142!prod =           12
-	$l0143!conscnt =        11
-	$l0143!prodcnt =        10
-	_slow_ingress_buf_handle = 0A
+	$l0113!hashtableaddress = 12
+	$l0113!hashtableinfo =  13
+	$l0116!hashvalue0 =     10
+	$l0116!hashvalue1 =     11
+	$l0130!freelisthead =   10
+	$l0130!numofentriesused = 11
+	$l0144!meta =           10
+	$l0145!cons =           11
+	$l0145!prod =           10
+	$l0164!cons =           11
+	$l0164!prod =           10
+	$l0173!cons =           13
+	$l0173!prod =           12
+	$l0174!conscnt =        11
+	$l0174!prodcnt =        10
+	$outmemorylocation =    14
+	l0000!dl_next_block =   0B
 	l0001!queue_grp =       01
 	l0001!sacount =         00
 	l0002!mytid =           00
-	l0003!_thread_mask =    01
-	l0009!i =               01
 	l0009!tid =             00
 	l0012!buffer_length =   01
 	l0012!fastport_seqnum = 03
 	l0012!frame_offset =    02
 	l0012!input_port =      00
-	l0012!meta_ptr =        09
 	l0012!mytid =           06
 	l0012!output_port =     05
 	l0012!sacount =         04
 	l0013!data =            07
 	l0013!meta =            08
-	l0013!temp =            0B
-	l0018!flags =           0B
+	l0018!local_thread_num = 0C
 	l0018!port =            00
 	l0018!rcv_cntrl =       02
 	l0018!rfifo_slot =      08
 	l0029!offset =          01
-	l0033!reg =             01
-	l0036!reg =             01
-	l0040!reg =             01
 	l0043!mytid =           01
-	l0046!reg =             01
-	l0048!buf_handle =      03
-	l0048!ignored =         04
-	l0049!jump_val =        01
-	l0050!meta_ptr =        01
 	l0052!valid_state =     01
-	l0054!n =               01
 	l0057!cls_result =      07
 	l0057!mpkt_count =      06
-	l0057!rfifo =           0C
 	l0057!rx_stat =         04
+	l0058!jump_val =        01
+	l0059!meta_ptr =        01
 	l0060!sentinal =        01
 	l0063!offset =          01
 	l0065!header_pad =      01
+	l0067!rfifo_qwd_addr =  01
 	l0069!dmac_hi =         05
 	l0069!dmac_lo =         09
+	l0069!rfifo_qwd_addr =  0D
 	l0071!tmp_type =        01
 	l0080!index =           01
 	l0080!index_mask =      03
-	l0080!port_mask =       0D
+	l0082!meta_ptr =        01
 	l0084!valid_state =     01
+	l0086!n =               01
 	l0088!offset =          01
 	l0090!header_pad =      01
 	l0092!mask =            01
+	l0093!rfifo_qwd_addr =  03
 	l0095!valid_state =     03
+	l0097!empty_state =     03
 	l0098!valid_state =     01
 	l0100!mask =            01
 	l0103!tot_bytes =       01
@@ -480,39 +502,74 @@ REL_B_OP/=<11:7>,.default=<REL_B_OP/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]>
 	l0104!sop_seq =         05
 	l0107!input_port =      00
 	l0109!port =            01
-	l0110!ace_tag =         00
-	l0112!ace_tag =         04
-	l0112!exception_code =  06
-	l0112!length =          05
-	l0113!input_port =      03
-	l0113!offset =          00
-	l0113!output_port =     02
-	l0113!rxstat =          01
-	l0114!prod =            00
-	l0114!ring_handle =     01
-	l0129!outputport =      00
-	l0132!queue_grp =       04
-	l0132!queue_num =       00
-	l0133!data =            01
-	l0133!meta =            02
-	l0142!data =            02
-	l0142!meta =            03
-	l0143!addr =            01
-	l0149!temp =            01
+	l0110!debug1 =          03
+	l0110!debug2 =          04
+	l0110!debug3 =          05
+	l0114!hash1value =      06
+	l0114!hash2value =      02
+	l0115!mask =            01
+	l0117!immed32_temp =    07
+	l0119!numberoftrials =  07
+	l0121!startinglocation = 01
+	l0123!bucketstatusbits = 01
+	l0125!temp =            01
+	l0126!mask =            01
+	l0128!errorval =        01
+	l0129!scratchinfomemoryarea = 02
+	l0132!baselocation =    06
+	l0134!temp =            06
+	l0137!baselocation =    01
+	l0139!mask =            01
+	l0141!ace_tag =         00
+	l0143!ace_tag =         04
+	l0143!exception_code =  06
+	l0143!full =            07
+	l0143!length =          05
+	l0144!input_port =      03
+	l0144!meta_ptr =        08
+	l0144!offset =          00
+	l0144!output_port =     02
+	l0144!rxstat =          01
+	l0145!prod =            00
+	l0145!ring_handle =     01
+	l0151!census =          02
+	l0152!prod_idx =        03
+	l0159!meta_ptr =        00
+	l0160!incomingport =    01
+	l0160!outputport =      00
+	l0163!queue_grp =       04
+	l0163!queue_num =       00
+	l0164!data =            01
+	l0164!meta =            02
+	l0166!census =          03
+	l0167!prod_idx =        05
+	l0170!temp =            03
+	l0173!data =            02
+	l0173!meta =            03
+	l0174!addr =            01
+	l0178!temp =            01
+	l0180!temp =            01
+	l0181!meta_ptr =        01
+	l0182!meta_ptr =        00
+	ptrtotableentry =       0A
+	sratchinfomemoryarea =  0E
     _DEFAULT_VALUE_ =   0
     -- =   0
     @UINT
 
 .toc "   AB_REL_SRC:  specifies a relative A or B operand register address"
 AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       2A
 	$$l0013!ring_data1 =    28
 	$$l0013!ring_data2 =    29
-	$$l0114!ring_data1 =    28
-	$$l0114!ring_data2 =    29
-	$$l0133!ring_data1 =    28
-	$$l0133!ring_data2 =    29
-	$$l0142!ring_data1 =    28
-	$$l0142!ring_data2 =    29
+	$$l0132!nextvalue1 =    28
+	$$l0132!nextvalue2 =    29
+	$$l0145!ring_data1 =    28
+	$$l0145!ring_data2 =    29
+	$$l0164!ring_data1 =    28
+	$$l0164!ring_data2 =    29
+	$$l0173!ring_data1 =    28
+	$$l0173!ring_data2 =    29
 	$l0012!meta =           22
 	$l0013!cons =           21
 	$l0013!prod =           20
@@ -529,34 +586,41 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	$l0070!eth_hdr3 =       23
 	$l0081!cur_entry0 =     20
 	$l0081!cur_entry1 =     21
-	$l0113!meta =           20
-	$l0114!cons =           21
-	$l0114!prod =           20
-	$l0133!cons =           21
-	$l0133!prod =           20
-	$l0142!cons =           23
-	$l0142!prod =           22
-	$l0143!conscnt =        21
-	$l0143!prodcnt =        20
-	_slow_ingress_buf_handle = 1A
+	$l0113!hashtableaddress = 22
+	$l0113!hashtableinfo =  23
+	$l0116!hashvalue0 =     20
+	$l0116!hashvalue1 =     21
+	$l0130!freelisthead =   20
+	$l0130!numofentriesused = 21
+	$l0144!meta =           20
+	$l0145!cons =           21
+	$l0145!prod =           20
+	$l0164!cons =           21
+	$l0164!prod =           20
+	$l0173!cons =           23
+	$l0173!prod =           22
+	$l0174!conscnt =        21
+	$l0174!prodcnt =        20
+	$outmemorylocation =    24
+	_slow_ingress_buf_handle = 0B
 	dl_reg4 =               08
 	l0000!dl_buffer_handle = 09
-	l0000!dl_next_block =   0B
+	l0000!dl_next_block =   1B
 	l0000!dl_reg1 =         00
 	l0000!dl_reg2 =         02
 	l0000!dl_reg3 =         06
 	l0001!queue_grp =       11
 	l0001!sacount =         10
 	l0002!mytid =           10
-	l0003!_thread_mask =    11
-	l0009!i =               11
+	l0003!_thread_mask =    01
+	l0009!i =               03
 	l0009!tid =             10
 	l0011!indirect_val =    01
 	l0012!buffer_length =   11
 	l0012!fastport_seqnum = 13
 	l0012!frame_offset =    12
 	l0012!input_port =      10
-	l0012!meta_ptr =        19
+	l0012!meta_ptr =        05
 	l0012!mytid =           16
 	l0012!output_port =     15
 	l0012!sacount =         14
@@ -565,61 +629,61 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0013!data =            17
 	l0013!meta =            18
 	l0013!ring_handle =     04
-	l0013!temp =            1B
-	l0018!flags =           1B
-	l0018!local_thread_num = 0C
+	l0013!temp =            0A
+	l0018!flags =           0C
+	l0018!local_thread_num = 1C
 	l0018!mac_filters_addr = 04
 	l0018!port =            10
 	l0018!rcv_cntrl =       12
 	l0018!rfifo_slot =      18
 	l0029!cntl_blk =        01
 	l0029!offset =          11
-	l0033!reg =             11
-	l0036!reg =             11
-	l0040!reg =             11
+	l0033!reg =             01
+	l0036!reg =             01
+	l0040!reg =             01
 	l0043!mytid =           11
 	l0044!temp =            01
-	l0046!reg =             11
-	l0048!buf_handle =      13
-	l0048!ignored =         14
-	l0049!jump_val =        11
-	l0050!meta_ptr =        11
+	l0046!reg =             01
+	l0048!buf_handle =      03
+	l0048!ignored =         05
+	l0049!jump_val =        01
+	l0050!meta_ptr =        01
 	l0052!critsect_bit =    01
 	l0052!valid_state =     11
-	l0054!n =               11
+	l0054!n =               01
 	l0057!buf_data_ptr =    03
 	l0057!cls_result =      17
 	l0057!mpkt_count =      16
-	l0057!rfifo =           1C
+	l0057!rfifo =           0D
 	l0057!rx_stat =         14
-	l0058!jump_val =        01
-	l0059!meta_ptr =        01
+	l0058!jump_val =        11
+	l0059!meta_ptr =        11
 	l0060!sentinal =        11
 	l0063!offset =          11
 	l0065!header_pad =      11
-	l0067!rfifo_qwd_addr =  01
+	l0067!rfifo_qwd_addr =  11
 	l0069!dmac_hi =         15
 	l0069!dmac_lo =         19
 	l0069!eth_type =        0A
-	l0069!rfifo_qwd_addr =  0D
+	l0069!rfifo_qwd_addr =  1D
 	l0071!tmp_type =        11
 	l0076!__immed_big_const = 01
 	l0080!cur_port =        01
 	l0080!index =           11
 	l0080!index_mask =      13
 	l0080!next_index =      05
-	l0080!port_mask =       1D
-	l0082!meta_ptr =        01
+	l0080!port_mask =       0E
+	l0082!meta_ptr =        11
 	l0084!critsect_bit =    01
 	l0084!valid_state =     11
-	l0086!n =               01
+	l0086!n =               11
 	l0088!offset =          11
 	l0090!header_pad =      11
 	l0092!mask =            11
-	l0093!rfifo_qwd_addr =  01
+	l0093!rfifo_qwd_addr =  13
 	l0095!critsect_bit =    01
 	l0095!valid_state =     13
-	l0097!empty_state =     05
+	l0097!empty_state =     13
 	l0098!critsect_bit =    01
 	l0098!valid_state =     11
 	l0100!mask =            11
@@ -628,63 +692,92 @@ AB_REL_SRC/=<26:21>,.default=<AB_REL_SRC/_DEFAULT_VALUE_>,.validity=<.GTR[.TIME1
 	l0104!pad =             13
 	l0104!sop_seq =         15
 	l0107!input_port =      10
-	l0107!stats_addr =      01
+	l0107!stats_addr =      03
 	l0109!port =            11
-	l0110!ace_tag =         10
-	l0112!ace_tag =         14
-	l0112!exception_code =  16
-	l0112!full =            05
-	l0112!length =          15
-	l0113!input_port =      13
-	l0113!meta_ptr =        03
-	l0113!offset =          10
-	l0113!output_port =     12
-	l0113!rxstat =          11
-	l0113!temp =            01
-	l0114!data =            03
-	l0114!meta =            04
-	l0114!prod =            10
-	l0114!ring_handle =     11
-	l0120!census =          01
-	l0121!prod_idx =        0A
-	l0125!temp =            01
-	l0128!meta_ptr =        01
-	l0129!incomingport =    01
-	l0129!outputport =      10
-	l0132!full =            01
-	l0132!queue_grp =       14
-	l0132!queue_num =       10
-	l0133!data =            11
-	l0133!meta =            12
-	l0133!prod =            04
-	l0133!ring_handle =     03
-	l0135!census =          05
-	l0136!prod_idx =        0A
-	l0139!temp =            05
-	l0142!data =            12
-	l0142!meta =            13
-	l0142!prod =            04
-	l0142!ring_handle =     03
-	l0143!addr =            11
-	l0143!tempa =           05
-	l0147!temp =            05
-	l0149!temp =            11
-	l0150!meta_ptr =        03
-	l0151!meta_ptr =        01
+	l0110!debug1 =          13
+	l0110!debug2 =          14
+	l0110!debug3 =          15
+	l0111!relativebucketaddress = 01
+	l0112!flowtableindex =  04
+	l0114!hash1value =      16
+	l0114!hash2value =      12
+	l0115!hash =            05
+	l0115!mask =            11
+	l0117!immed32_temp =    17
+	l0119!numberoftrials =  17
+	l0121!startinglocation = 11
+	l0123!bucketstatusbits = 11
+	l0125!temp =            11
+	l0126!addedhash =       05
+	l0126!mask =            11
+	l0128!errorval =        11
+	l0129!scratchinfomemoryarea = 12
+	l0132!baselocation =    16
+	l0134!temp =            16
+	l0135!temp =            05
+	l0137!baselocation =    11
+	l0139!mask =            11
+	l0141!ace_tag =         10
+	l0143!ace_tag =         14
+	l0143!exception_code =  16
+	l0143!full =            17
+	l0143!length =          15
+	l0144!input_port =      13
+	l0144!meta_ptr =        18
+	l0144!offset =          10
+	l0144!output_port =     12
+	l0144!rxstat =          11
+	l0144!temp =            01
+	l0145!data =            03
+	l0145!meta =            04
+	l0145!prod =            10
+	l0145!ring_handle =     11
+	l0151!census =          12
+	l0152!prod_idx =        13
+	l0156!temp =            01
+	l0159!meta_ptr =        10
+	l0160!incomingport =    11
+	l0160!outputport =      10
+	l0163!full =            01
+	l0163!queue_grp =       14
+	l0163!queue_num =       10
+	l0164!data =            11
+	l0164!meta =            12
+	l0164!prod =            04
+	l0164!ring_handle =     03
+	l0166!census =          13
+	l0167!prod_idx =        15
+	l0170!temp =            13
+	l0173!data =            12
+	l0173!meta =            13
+	l0173!prod =            04
+	l0173!ring_handle =     03
+	l0174!addr =            11
+	l0174!tempa =           05
+	l0178!temp =            11
+	l0180!temp =            11
+	l0181!meta_ptr =        11
+	l0182!meta_ptr =        10
+	ptrtotableentry =       1A
+	sratchinfomemoryarea =  1E
 	state =                 07
+	status =                0F
     _DEFAULT_VALUE_ =   0
     @UINT
 
 .toc "   ABS_B_OP:  specifies an absolute B operand register address"
 ABS_B_OP/=<6:4,11:7>,.default=<ABS_B_OP/-->,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       9A
 	$$l0013!ring_data1 =    98
 	$$l0013!ring_data2 =    99
-	$$l0114!ring_data1 =    98
-	$$l0114!ring_data2 =    99
-	$$l0133!ring_data1 =    98
-	$$l0133!ring_data2 =    99
-	$$l0142!ring_data1 =    98
-	$$l0142!ring_data2 =    99
+	$$l0132!nextvalue1 =    98
+	$$l0132!nextvalue2 =    99
+	$$l0145!ring_data1 =    98
+	$$l0145!ring_data2 =    99
+	$$l0164!ring_data1 =    98
+	$$l0164!ring_data2 =    99
+	$$l0173!ring_data1 =    98
+	$$l0173!ring_data2 =    99
 	$l0012!meta =           92
 	$l0013!cons =           91
 	$l0013!prod =           90
@@ -701,68 +794,71 @@ ABS_B_OP/=<6:4,11:7>,.default=<ABS_B_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0070!eth_hdr3 =       93
 	$l0081!cur_entry0 =     90
 	$l0081!cur_entry1 =     91
-	$l0113!meta =           90
-	$l0114!cons =           91
-	$l0114!prod =           90
-	$l0133!cons =           91
-	$l0133!prod =           90
-	$l0142!cons =           93
-	$l0142!prod =           92
-	$l0143!conscnt =        91
-	$l0143!prodcnt =        90
-	@_slow_ingress_rcv_state_ctx1 = 6F
-	_slow_ingress_buf_handle = 8A
+	$l0113!hashtableaddress = 92
+	$l0113!hashtableinfo =  93
+	$l0116!hashvalue0 =     90
+	$l0116!hashvalue1 =     91
+	$l0130!freelisthead =   90
+	$l0130!numofentriesused = 91
+	$l0144!meta =           90
+	$l0145!cons =           91
+	$l0145!prod =           90
+	$l0164!cons =           91
+	$l0164!prod =           90
+	$l0173!cons =           93
+	$l0173!prod =           92
+	$l0174!conscnt =        91
+	$l0174!prodcnt =        90
+	$outmemorylocation =    94
+	@_slow_ingress_rcv_state_ctx0 = 6F
+	@_slow_ingress_rcv_state_ctx1 = 4F
+	@_slow_ingress_rcv_state_ctx2 = 2F
+	@_slow_ingress_rcv_state_ctx3 = 0F
+	l0000!dl_next_block =   8B
 	l0001!queue_grp =       81
 	l0001!sacount =         80
 	l0002!mytid =           80
-	l0003!_thread_mask =    81
-	l0009!i =               81
 	l0009!tid =             80
 	l0012!buffer_length =   81
 	l0012!fastport_seqnum = 83
 	l0012!frame_offset =    82
 	l0012!input_port =      80
-	l0012!meta_ptr =        89
 	l0012!mytid =           86
 	l0012!output_port =     85
 	l0012!sacount =         84
 	l0013!data =            87
 	l0013!meta =            88
-	l0013!temp =            8B
-	l0018!flags =           8B
+	l0018!local_thread_num = 8C
 	l0018!port =            80
 	l0018!rcv_cntrl =       82
 	l0018!rfifo_slot =      88
 	l0029!offset =          81
-	l0033!reg =             81
-	l0036!reg =             81
-	l0040!reg =             81
 	l0043!mytid =           81
-	l0046!reg =             81
-	l0048!buf_handle =      83
-	l0048!ignored =         84
-	l0049!jump_val =        81
-	l0050!meta_ptr =        81
 	l0052!valid_state =     81
-	l0054!n =               81
 	l0057!cls_result =      87
 	l0057!mpkt_count =      86
-	l0057!rfifo =           8C
 	l0057!rx_stat =         84
+	l0058!jump_val =        81
+	l0059!meta_ptr =        81
 	l0060!sentinal =        81
 	l0063!offset =          81
 	l0065!header_pad =      81
+	l0067!rfifo_qwd_addr =  81
 	l0069!dmac_hi =         85
 	l0069!dmac_lo =         89
+	l0069!rfifo_qwd_addr =  8D
 	l0071!tmp_type =        81
 	l0080!index =           81
 	l0080!index_mask =      83
-	l0080!port_mask =       8D
+	l0082!meta_ptr =        81
 	l0084!valid_state =     81
+	l0086!n =               81
 	l0088!offset =          81
 	l0090!header_pad =      81
 	l0092!mask =            81
+	l0093!rfifo_qwd_addr =  83
 	l0095!valid_state =     83
+	l0097!empty_state =     83
 	l0098!valid_state =     81
 	l0100!mask =            81
 	l0103!tot_bytes =       81
@@ -770,38 +866,73 @@ ABS_B_OP/=<6:4,11:7>,.default=<ABS_B_OP/-->,.validity=<.GTR[.TIME1, 0]>
 	l0104!sop_seq =         85
 	l0107!input_port =      80
 	l0109!port =            81
-	l0110!ace_tag =         80
-	l0112!ace_tag =         84
-	l0112!exception_code =  86
-	l0112!length =          85
-	l0113!input_port =      83
-	l0113!offset =          80
-	l0113!output_port =     82
-	l0113!rxstat =          81
-	l0114!prod =            80
-	l0114!ring_handle =     81
-	l0129!outputport =      80
-	l0132!queue_grp =       84
-	l0132!queue_num =       80
-	l0133!data =            81
-	l0133!meta =            82
-	l0142!data =            82
-	l0142!meta =            83
-	l0143!addr =            81
-	l0149!temp =            81
+	l0110!debug1 =          83
+	l0110!debug2 =          84
+	l0110!debug3 =          85
+	l0114!hash1value =      86
+	l0114!hash2value =      82
+	l0115!mask =            81
+	l0117!immed32_temp =    87
+	l0119!numberoftrials =  87
+	l0121!startinglocation = 81
+	l0123!bucketstatusbits = 81
+	l0125!temp =            81
+	l0126!mask =            81
+	l0128!errorval =        81
+	l0129!scratchinfomemoryarea = 82
+	l0132!baselocation =    86
+	l0134!temp =            86
+	l0137!baselocation =    81
+	l0139!mask =            81
+	l0141!ace_tag =         80
+	l0143!ace_tag =         84
+	l0143!exception_code =  86
+	l0143!full =            87
+	l0143!length =          85
+	l0144!input_port =      83
+	l0144!meta_ptr =        88
+	l0144!offset =          80
+	l0144!output_port =     82
+	l0144!rxstat =          81
+	l0145!prod =            80
+	l0145!ring_handle =     81
+	l0151!census =          82
+	l0152!prod_idx =        83
+	l0159!meta_ptr =        80
+	l0160!incomingport =    81
+	l0160!outputport =      80
+	l0163!queue_grp =       84
+	l0163!queue_num =       80
+	l0164!data =            81
+	l0164!meta =            82
+	l0166!census =          83
+	l0167!prod_idx =        85
+	l0170!temp =            83
+	l0173!data =            82
+	l0173!meta =            83
+	l0174!addr =            81
+	l0178!temp =            81
+	l0180!temp =            81
+	l0181!meta_ptr =        81
+	l0182!meta_ptr =        80
+	ptrtotableentry =       8A
+	sratchinfomemoryarea =  8E
     -- =   0
     @UINT
 
 .toc "   REL_DEST:  specifies a relative destination register address"
 REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       2A
 	$$l0013!ring_data1 =    28
 	$$l0013!ring_data2 =    29
-	$$l0114!ring_data1 =    28
-	$$l0114!ring_data2 =    29
-	$$l0133!ring_data1 =    28
-	$$l0133!ring_data2 =    29
-	$$l0142!ring_data1 =    28
-	$$l0142!ring_data2 =    29
+	$$l0132!nextvalue1 =    28
+	$$l0132!nextvalue2 =    29
+	$$l0145!ring_data1 =    28
+	$$l0145!ring_data2 =    29
+	$$l0164!ring_data1 =    28
+	$$l0164!ring_data2 =    29
+	$$l0173!ring_data1 =    28
+	$$l0173!ring_data2 =    29
 	$l0012!meta =           22
 	$l0013!cons =           21
 	$l0013!prod =           20
@@ -818,34 +949,41 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0070!eth_hdr3 =       23
 	$l0081!cur_entry0 =     20
 	$l0081!cur_entry1 =     21
-	$l0113!meta =           20
-	$l0114!cons =           21
-	$l0114!prod =           20
-	$l0133!cons =           21
-	$l0133!prod =           20
-	$l0142!cons =           23
-	$l0142!prod =           22
-	$l0143!conscnt =        21
-	$l0143!prodcnt =        20
-	_slow_ingress_buf_handle = 1A
+	$l0113!hashtableaddress = 22
+	$l0113!hashtableinfo =  23
+	$l0116!hashvalue0 =     20
+	$l0116!hashvalue1 =     21
+	$l0130!freelisthead =   20
+	$l0130!numofentriesused = 21
+	$l0144!meta =           20
+	$l0145!cons =           21
+	$l0145!prod =           20
+	$l0164!cons =           21
+	$l0164!prod =           20
+	$l0173!cons =           23
+	$l0173!prod =           22
+	$l0174!conscnt =        21
+	$l0174!prodcnt =        20
+	$outmemorylocation =    24
+	_slow_ingress_buf_handle = 0B
 	dl_reg4 =               08
 	l0000!dl_buffer_handle = 09
-	l0000!dl_next_block =   0B
+	l0000!dl_next_block =   1B
 	l0000!dl_reg1 =         00
 	l0000!dl_reg2 =         02
 	l0000!dl_reg3 =         06
 	l0001!queue_grp =       11
 	l0001!sacount =         10
 	l0002!mytid =           10
-	l0003!_thread_mask =    11
-	l0009!i =               11
+	l0003!_thread_mask =    01
+	l0009!i =               03
 	l0009!tid =             10
 	l0011!indirect_val =    01
 	l0012!buffer_length =   11
 	l0012!fastport_seqnum = 13
 	l0012!frame_offset =    12
 	l0012!input_port =      10
-	l0012!meta_ptr =        19
+	l0012!meta_ptr =        05
 	l0012!mytid =           16
 	l0012!output_port =     15
 	l0012!sacount =         14
@@ -854,61 +992,61 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0013!data =            17
 	l0013!meta =            18
 	l0013!ring_handle =     04
-	l0013!temp =            1B
-	l0018!flags =           1B
-	l0018!local_thread_num = 0C
+	l0013!temp =            0A
+	l0018!flags =           0C
+	l0018!local_thread_num = 1C
 	l0018!mac_filters_addr = 04
 	l0018!port =            10
 	l0018!rcv_cntrl =       12
 	l0018!rfifo_slot =      18
 	l0029!cntl_blk =        01
 	l0029!offset =          11
-	l0033!reg =             11
-	l0036!reg =             11
-	l0040!reg =             11
+	l0033!reg =             01
+	l0036!reg =             01
+	l0040!reg =             01
 	l0043!mytid =           11
 	l0044!temp =            01
-	l0046!reg =             11
-	l0048!buf_handle =      13
-	l0048!ignored =         14
-	l0049!jump_val =        11
-	l0050!meta_ptr =        11
+	l0046!reg =             01
+	l0048!buf_handle =      03
+	l0048!ignored =         05
+	l0049!jump_val =        01
+	l0050!meta_ptr =        01
 	l0052!critsect_bit =    01
 	l0052!valid_state =     11
-	l0054!n =               11
+	l0054!n =               01
 	l0057!buf_data_ptr =    03
 	l0057!cls_result =      17
 	l0057!mpkt_count =      16
-	l0057!rfifo =           1C
+	l0057!rfifo =           0D
 	l0057!rx_stat =         14
-	l0058!jump_val =        01
-	l0059!meta_ptr =        01
+	l0058!jump_val =        11
+	l0059!meta_ptr =        11
 	l0060!sentinal =        11
 	l0063!offset =          11
 	l0065!header_pad =      11
-	l0067!rfifo_qwd_addr =  01
+	l0067!rfifo_qwd_addr =  11
 	l0069!dmac_hi =         15
 	l0069!dmac_lo =         19
 	l0069!eth_type =        0A
-	l0069!rfifo_qwd_addr =  0D
+	l0069!rfifo_qwd_addr =  1D
 	l0071!tmp_type =        11
 	l0076!__immed_big_const = 01
 	l0080!cur_port =        01
 	l0080!index =           11
 	l0080!index_mask =      13
 	l0080!next_index =      05
-	l0080!port_mask =       1D
-	l0082!meta_ptr =        01
+	l0080!port_mask =       0E
+	l0082!meta_ptr =        11
 	l0084!critsect_bit =    01
 	l0084!valid_state =     11
-	l0086!n =               01
+	l0086!n =               11
 	l0088!offset =          11
 	l0090!header_pad =      11
 	l0092!mask =            11
-	l0093!rfifo_qwd_addr =  01
+	l0093!rfifo_qwd_addr =  13
 	l0095!critsect_bit =    01
 	l0095!valid_state =     13
-	l0097!empty_state =     05
+	l0097!empty_state =     13
 	l0098!critsect_bit =    01
 	l0098!valid_state =     11
 	l0100!mask =            11
@@ -917,62 +1055,91 @@ REL_DEST/=<26:21>,.default=<REL_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0104!pad =             13
 	l0104!sop_seq =         15
 	l0107!input_port =      10
-	l0107!stats_addr =      01
+	l0107!stats_addr =      03
 	l0109!port =            11
-	l0110!ace_tag =         10
-	l0112!ace_tag =         14
-	l0112!exception_code =  16
-	l0112!full =            05
-	l0112!length =          15
-	l0113!input_port =      13
-	l0113!meta_ptr =        03
-	l0113!offset =          10
-	l0113!output_port =     12
-	l0113!rxstat =          11
-	l0113!temp =            01
-	l0114!data =            03
-	l0114!meta =            04
-	l0114!prod =            10
-	l0114!ring_handle =     11
-	l0120!census =          01
-	l0121!prod_idx =        0A
-	l0125!temp =            01
-	l0128!meta_ptr =        01
-	l0129!incomingport =    01
-	l0129!outputport =      10
-	l0132!full =            01
-	l0132!queue_grp =       14
-	l0132!queue_num =       10
-	l0133!data =            11
-	l0133!meta =            12
-	l0133!prod =            04
-	l0133!ring_handle =     03
-	l0135!census =          05
-	l0136!prod_idx =        0A
-	l0139!temp =            05
-	l0142!data =            12
-	l0142!meta =            13
-	l0142!prod =            04
-	l0142!ring_handle =     03
-	l0143!addr =            11
-	l0143!tempa =           05
-	l0147!temp =            05
-	l0149!temp =            11
-	l0150!meta_ptr =        03
-	l0151!meta_ptr =        01
+	l0110!debug1 =          13
+	l0110!debug2 =          14
+	l0110!debug3 =          15
+	l0111!relativebucketaddress = 01
+	l0112!flowtableindex =  04
+	l0114!hash1value =      16
+	l0114!hash2value =      12
+	l0115!hash =            05
+	l0115!mask =            11
+	l0117!immed32_temp =    17
+	l0119!numberoftrials =  17
+	l0121!startinglocation = 11
+	l0123!bucketstatusbits = 11
+	l0125!temp =            11
+	l0126!addedhash =       05
+	l0126!mask =            11
+	l0128!errorval =        11
+	l0129!scratchinfomemoryarea = 12
+	l0132!baselocation =    16
+	l0134!temp =            16
+	l0135!temp =            05
+	l0137!baselocation =    11
+	l0139!mask =            11
+	l0141!ace_tag =         10
+	l0143!ace_tag =         14
+	l0143!exception_code =  16
+	l0143!full =            17
+	l0143!length =          15
+	l0144!input_port =      13
+	l0144!meta_ptr =        18
+	l0144!offset =          10
+	l0144!output_port =     12
+	l0144!rxstat =          11
+	l0144!temp =            01
+	l0145!data =            03
+	l0145!meta =            04
+	l0145!prod =            10
+	l0145!ring_handle =     11
+	l0151!census =          12
+	l0152!prod_idx =        13
+	l0156!temp =            01
+	l0159!meta_ptr =        10
+	l0160!incomingport =    11
+	l0160!outputport =      10
+	l0163!full =            01
+	l0163!queue_grp =       14
+	l0163!queue_num =       10
+	l0164!data =            11
+	l0164!meta =            12
+	l0164!prod =            04
+	l0164!ring_handle =     03
+	l0166!census =          13
+	l0167!prod_idx =        15
+	l0170!temp =            13
+	l0173!data =            12
+	l0173!meta =            13
+	l0173!prod =            04
+	l0173!ring_handle =     03
+	l0174!addr =            11
+	l0174!tempa =           05
+	l0178!temp =            11
+	l0180!temp =            11
+	l0181!meta_ptr =        11
+	l0182!meta_ptr =        10
+	ptrtotableentry =       1A
+	sratchinfomemoryarea =  1E
 	state =                 07
+	status =                0F
     -- =     30
 
 .toc "   ABS_DEST:  specifies an absolute destination register address"
 ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       EA
 	$$l0013!ring_data1 =    E8
 	$$l0013!ring_data2 =    E9
-	$$l0114!ring_data1 =    E8
-	$$l0114!ring_data2 =    E9
-	$$l0133!ring_data1 =    E8
-	$$l0133!ring_data2 =    E9
-	$$l0142!ring_data1 =    E8
-	$$l0142!ring_data2 =    E9
+	$$l0132!nextvalue1 =    E8
+	$$l0132!nextvalue2 =    E9
+	$$l0145!ring_data1 =    E8
+	$$l0145!ring_data2 =    E9
+	$$l0164!ring_data1 =    E8
+	$$l0164!ring_data2 =    E9
+	$$l0173!ring_data1 =    E8
+	$$l0173!ring_data2 =    E9
 	$l0012!meta =           E2
 	$l0013!cons =           E1
 	$l0013!prod =           E0
@@ -989,82 +1156,90 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0070!eth_hdr3 =       E3
 	$l0081!cur_entry0 =     E0
 	$l0081!cur_entry1 =     E1
-	$l0113!meta =           E0
-	$l0114!cons =           E1
-	$l0114!prod =           E0
-	$l0133!cons =           E1
-	$l0133!prod =           E0
-	$l0142!cons =           E3
-	$l0142!prod =           E2
-	$l0143!conscnt =        E1
-	$l0143!prodcnt =        E0
-	@_slow_ingress_rcv_state_ctx0 = 3F
-	@_slow_ingress_rcv_state_ctx2 = 2F
-	@_slow_ingress_rcv_state_ctx3 = 1F
+	$l0113!hashtableaddress = E2
+	$l0113!hashtableinfo =  E3
+	$l0116!hashvalue0 =     E0
+	$l0116!hashvalue1 =     E1
+	$l0130!freelisthead =   E0
+	$l0130!numofentriesused = E1
+	$l0144!meta =           E0
+	$l0145!cons =           E1
+	$l0145!prod =           E0
+	$l0164!cons =           E1
+	$l0164!prod =           E0
+	$l0173!cons =           E3
+	$l0173!prod =           E2
+	$l0174!conscnt =        E1
+	$l0174!prodcnt =        E0
+	$outmemorylocation =    E4
+	_slow_ingress_buf_handle = CB
 	dl_reg4 =               C8
 	l0000!dl_buffer_handle = C9
-	l0000!dl_next_block =   CB
 	l0000!dl_reg1 =         C0
 	l0000!dl_reg2 =         C2
 	l0000!dl_reg3 =         C6
+	l0003!_thread_mask =    C1
+	l0009!i =               C3
 	l0011!indirect_val =    C1
+	l0012!meta_ptr =        C5
 	l0012!tempa =           C1
 	l0013!cons =            C3
 	l0013!ring_handle =     C4
-	l0018!local_thread_num = CC
+	l0013!temp =            CA
+	l0018!flags =           CC
 	l0018!mac_filters_addr = C4
 	l0029!cntl_blk =        C1
+	l0033!reg =             C1
+	l0036!reg =             C1
+	l0040!reg =             C1
 	l0044!temp =            C1
+	l0046!reg =             C1
+	l0048!buf_handle =      C3
+	l0048!ignored =         C5
+	l0049!jump_val =        C1
+	l0050!meta_ptr =        C1
 	l0052!critsect_bit =    C1
+	l0054!n =               C1
 	l0057!buf_data_ptr =    C3
-	l0058!jump_val =        C1
-	l0059!meta_ptr =        C1
-	l0067!rfifo_qwd_addr =  C1
+	l0057!rfifo =           CD
 	l0069!eth_type =        CA
-	l0069!rfifo_qwd_addr =  CD
 	l0076!__immed_big_const = C1
 	l0080!cur_port =        C1
 	l0080!next_index =      C5
-	l0082!meta_ptr =        C1
+	l0080!port_mask =       CE
 	l0084!critsect_bit =    C1
-	l0086!n =               C1
-	l0093!rfifo_qwd_addr =  C1
 	l0095!critsect_bit =    C1
-	l0097!empty_state =     C5
 	l0098!critsect_bit =    C1
 	l0103!eop_bytes =       C1
-	l0107!stats_addr =      C1
-	l0112!full =            C5
-	l0113!meta_ptr =        C3
-	l0113!temp =            C1
-	l0114!data =            C3
-	l0114!meta =            C4
-	l0120!census =          C1
-	l0121!prod_idx =        CA
-	l0125!temp =            C1
-	l0128!meta_ptr =        C1
-	l0129!incomingport =    C1
-	l0132!full =            C1
-	l0133!prod =            C4
-	l0133!ring_handle =     C3
-	l0135!census =          C5
-	l0136!prod_idx =        CA
-	l0139!temp =            C5
-	l0142!prod =            C4
-	l0142!ring_handle =     C3
-	l0143!tempa =           C5
-	l0147!temp =            C5
-	l0150!meta_ptr =        C3
-	l0151!meta_ptr =        C1
+	l0107!stats_addr =      C3
+	l0111!relativebucketaddress = C1
+	l0112!flowtableindex =  C4
+	l0115!hash =            C5
+	l0126!addedhash =       C5
+	l0135!temp =            C5
+	l0144!temp =            C1
+	l0145!data =            C3
+	l0145!meta =            C4
+	l0156!temp =            C1
+	l0163!full =            C1
+	l0164!prod =            C4
+	l0164!ring_handle =     C3
+	l0173!prod =            C4
+	l0173!ring_handle =     C3
+	l0174!tempa =           C5
 	state =                 C7
+	status =                CF
+	$$hashtableinfo =       EA
 	$$l0013!ring_data1 =    E8
 	$$l0013!ring_data2 =    E9
-	$$l0114!ring_data1 =    E8
-	$$l0114!ring_data2 =    E9
-	$$l0133!ring_data1 =    E8
-	$$l0133!ring_data2 =    E9
-	$$l0142!ring_data1 =    E8
-	$$l0142!ring_data2 =    E9
+	$$l0132!nextvalue1 =    E8
+	$$l0132!nextvalue2 =    E9
+	$$l0145!ring_data1 =    E8
+	$$l0145!ring_data2 =    E9
+	$$l0164!ring_data1 =    E8
+	$$l0164!ring_data2 =    E9
+	$$l0173!ring_data1 =    E8
+	$$l0173!ring_data2 =    E9
 	$l0012!meta =           E2
 	$l0013!cons =           E1
 	$l0013!prod =           E0
@@ -1081,68 +1256,71 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0070!eth_hdr3 =       E3
 	$l0081!cur_entry0 =     E0
 	$l0081!cur_entry1 =     E1
-	$l0113!meta =           E0
-	$l0114!cons =           E1
-	$l0114!prod =           E0
-	$l0133!cons =           E1
-	$l0133!prod =           E0
-	$l0142!cons =           E3
-	$l0142!prod =           E2
-	$l0143!conscnt =        E1
-	$l0143!prodcnt =        E0
-	@_slow_ingress_rcv_state_ctx1 = 7F
-	_slow_ingress_buf_handle = DA
+	$l0113!hashtableaddress = E2
+	$l0113!hashtableinfo =  E3
+	$l0116!hashvalue0 =     E0
+	$l0116!hashvalue1 =     E1
+	$l0130!freelisthead =   E0
+	$l0130!numofentriesused = E1
+	$l0144!meta =           E0
+	$l0145!cons =           E1
+	$l0145!prod =           E0
+	$l0164!cons =           E1
+	$l0164!prod =           E0
+	$l0173!cons =           E3
+	$l0173!prod =           E2
+	$l0174!conscnt =        E1
+	$l0174!prodcnt =        E0
+	$outmemorylocation =    E4
+	@_slow_ingress_rcv_state_ctx0 = 7F
+	@_slow_ingress_rcv_state_ctx1 = 6F
+	@_slow_ingress_rcv_state_ctx2 = 5F
+	@_slow_ingress_rcv_state_ctx3 = 4F
+	l0000!dl_next_block =   DB
 	l0001!queue_grp =       D1
 	l0001!sacount =         D0
 	l0002!mytid =           D0
-	l0003!_thread_mask =    D1
-	l0009!i =               D1
 	l0009!tid =             D0
 	l0012!buffer_length =   D1
 	l0012!fastport_seqnum = D3
 	l0012!frame_offset =    D2
 	l0012!input_port =      D0
-	l0012!meta_ptr =        D9
 	l0012!mytid =           D6
 	l0012!output_port =     D5
 	l0012!sacount =         D4
 	l0013!data =            D7
 	l0013!meta =            D8
-	l0013!temp =            DB
-	l0018!flags =           DB
+	l0018!local_thread_num = DC
 	l0018!port =            D0
 	l0018!rcv_cntrl =       D2
 	l0018!rfifo_slot =      D8
 	l0029!offset =          D1
-	l0033!reg =             D1
-	l0036!reg =             D1
-	l0040!reg =             D1
 	l0043!mytid =           D1
-	l0046!reg =             D1
-	l0048!buf_handle =      D3
-	l0048!ignored =         D4
-	l0049!jump_val =        D1
-	l0050!meta_ptr =        D1
 	l0052!valid_state =     D1
-	l0054!n =               D1
 	l0057!cls_result =      D7
 	l0057!mpkt_count =      D6
-	l0057!rfifo =           DC
 	l0057!rx_stat =         D4
+	l0058!jump_val =        D1
+	l0059!meta_ptr =        D1
 	l0060!sentinal =        D1
 	l0063!offset =          D1
 	l0065!header_pad =      D1
+	l0067!rfifo_qwd_addr =  D1
 	l0069!dmac_hi =         D5
 	l0069!dmac_lo =         D9
+	l0069!rfifo_qwd_addr =  DD
 	l0071!tmp_type =        D1
 	l0080!index =           D1
 	l0080!index_mask =      D3
-	l0080!port_mask =       DD
+	l0082!meta_ptr =        D1
 	l0084!valid_state =     D1
+	l0086!n =               D1
 	l0088!offset =          D1
 	l0090!header_pad =      D1
 	l0092!mask =            D1
+	l0093!rfifo_qwd_addr =  D3
 	l0095!valid_state =     D3
+	l0097!empty_state =     D3
 	l0098!valid_state =     D1
 	l0100!mask =            D1
 	l0103!tot_bytes =       D1
@@ -1150,25 +1328,57 @@ ABS_DEST/=<28:21>,.default=<ABS_DEST/-->,.validity=<.GTR[.TIME1, 0]>
 	l0104!sop_seq =         D5
 	l0107!input_port =      D0
 	l0109!port =            D1
-	l0110!ace_tag =         D0
-	l0112!ace_tag =         D4
-	l0112!exception_code =  D6
-	l0112!length =          D5
-	l0113!input_port =      D3
-	l0113!offset =          D0
-	l0113!output_port =     D2
-	l0113!rxstat =          D1
-	l0114!prod =            D0
-	l0114!ring_handle =     D1
-	l0129!outputport =      D0
-	l0132!queue_grp =       D4
-	l0132!queue_num =       D0
-	l0133!data =            D1
-	l0133!meta =            D2
-	l0142!data =            D2
-	l0142!meta =            D3
-	l0143!addr =            D1
-	l0149!temp =            D1
+	l0110!debug1 =          D3
+	l0110!debug2 =          D4
+	l0110!debug3 =          D5
+	l0114!hash1value =      D6
+	l0114!hash2value =      D2
+	l0115!mask =            D1
+	l0117!immed32_temp =    D7
+	l0119!numberoftrials =  D7
+	l0121!startinglocation = D1
+	l0123!bucketstatusbits = D1
+	l0125!temp =            D1
+	l0126!mask =            D1
+	l0128!errorval =        D1
+	l0129!scratchinfomemoryarea = D2
+	l0132!baselocation =    D6
+	l0134!temp =            D6
+	l0137!baselocation =    D1
+	l0139!mask =            D1
+	l0141!ace_tag =         D0
+	l0143!ace_tag =         D4
+	l0143!exception_code =  D6
+	l0143!full =            D7
+	l0143!length =          D5
+	l0144!input_port =      D3
+	l0144!meta_ptr =        D8
+	l0144!offset =          D0
+	l0144!output_port =     D2
+	l0144!rxstat =          D1
+	l0145!prod =            D0
+	l0145!ring_handle =     D1
+	l0151!census =          D2
+	l0152!prod_idx =        D3
+	l0159!meta_ptr =        D0
+	l0160!incomingport =    D1
+	l0160!outputport =      D0
+	l0163!queue_grp =       D4
+	l0163!queue_num =       D0
+	l0164!data =            D1
+	l0164!meta =            D2
+	l0166!census =          D3
+	l0167!prod_idx =        D5
+	l0170!temp =            D3
+	l0173!data =            D2
+	l0173!meta =            D3
+	l0174!addr =            D1
+	l0178!temp =            D1
+	l0180!temp =            D1
+	l0181!meta_ptr =        D1
+	l0182!meta_ptr =        D0
+	ptrtotableentry =       DA
+	sratchinfomemoryarea =  DE
     -- =     F0
 
 .toc "   IMMED_OP:  specifies whether to interpret absolute or relative A operand as immediate data"
@@ -1411,14 +1621,17 @@ EXT_2_OP_CMD2/=<3:0>,.default=<EXT_2_OP_CMD2/ZERO>,.validity=<.GTR[.TIME1, 0]>
 
 .toc "   XFER_REG:  specifies the transfer register associated with this ref"
 XFER_REG/=<22:20>,.default=<XFER_REG/-->,.validity=<.GTR[.TIME1, 0]>
+	$$hashtableinfo =       02
 	$$l0013!ring_data1 =    00
 	$$l0013!ring_data2 =    01
-	$$l0114!ring_data1 =    00
-	$$l0114!ring_data2 =    01
-	$$l0133!ring_data1 =    00
-	$$l0133!ring_data2 =    01
-	$$l0142!ring_data1 =    00
-	$$l0142!ring_data2 =    01
+	$$l0132!nextvalue1 =    00
+	$$l0132!nextvalue2 =    01
+	$$l0145!ring_data1 =    00
+	$$l0145!ring_data2 =    01
+	$$l0164!ring_data1 =    00
+	$$l0164!ring_data2 =    01
+	$$l0173!ring_data1 =    00
+	$$l0173!ring_data2 =    01
 	$l0012!meta =           02
 	$l0013!cons =           01
 	$l0013!prod =           00
@@ -1435,15 +1648,22 @@ XFER_REG/=<22:20>,.default=<XFER_REG/-->,.validity=<.GTR[.TIME1, 0]>
 	$l0070!eth_hdr3 =       03
 	$l0081!cur_entry0 =     00
 	$l0081!cur_entry1 =     01
-	$l0113!meta =           00
-	$l0114!cons =           01
-	$l0114!prod =           00
-	$l0133!cons =           01
-	$l0133!prod =           00
-	$l0142!cons =           03
-	$l0142!prod =           02
-	$l0143!conscnt =        01
-	$l0143!prodcnt =        00
+	$l0113!hashtableaddress = 02
+	$l0113!hashtableinfo =  03
+	$l0116!hashvalue0 =     00
+	$l0116!hashvalue1 =     01
+	$l0130!freelisthead =   00
+	$l0130!numofentriesused = 01
+	$l0144!meta =           00
+	$l0145!cons =           01
+	$l0145!prod =           00
+	$l0164!cons =           01
+	$l0164!prod =           00
+	$l0173!cons =           03
+	$l0173!prod =           02
+	$l0174!conscnt =        01
+	$l0174!prodcnt =        00
+	$outmemorylocation =    04
     -- =             0
 
 .toc "   PRIORITY_QUEUE:  specifies that ref is destined for the high priority queue"
@@ -2240,84 +2460,95 @@ TARGETS             "DUMMY/DUMMY"
 
 ;
 ; Register Allocation:
-; A-Bank, relative GPRs (56)
+; A-Bank, relative GPRs (57)
 ;   00 l0000!dl_reg1
-;   01 l0151!meta_ptr
-;      l0132!full
-;      l0129!incomingport
-;      l0128!meta_ptr
-;      l0125!temp
-;      l0120!census
-;      l0113!temp
-;      l0107!stats_addr
+;   01 l0163!full
+;      l0156!temp
+;      l0144!temp
+;      l0111!relativebucketaddress
 ;      l0103!eop_bytes
 ;      l0098!critsect_bit
 ;      l0095!critsect_bit
-;      l0093!rfifo_qwd_addr
-;      l0086!n
 ;      l0084!critsect_bit
-;      l0082!meta_ptr
 ;      l0080!cur_port
 ;      l0076!__immed_big_const
-;      l0067!rfifo_qwd_addr
-;      l0059!meta_ptr
-;      l0058!jump_val
+;      l0054!n
 ;      l0052!critsect_bit
+;      l0050!meta_ptr
+;      l0049!jump_val
+;      l0046!reg
 ;      l0044!temp
+;      l0040!reg
+;      l0036!reg
+;      l0033!reg
 ;      l0029!cntl_blk
 ;      l0012!tempa
 ;      l0011!indirect_val
+;      l0003!_thread_mask
 ;   02 l0000!dl_reg2
-;   03 l0150!meta_ptr
-;      l0142!ring_handle
-;      l0133!ring_handle
-;      l0114!data
-;      l0113!meta_ptr
+;   03 l0173!ring_handle
+;      l0164!ring_handle
+;      l0145!data
+;      l0107!stats_addr
 ;      l0057!buf_data_ptr
+;      l0048!buf_handle
 ;      l0013!cons
-;   04 l0142!prod
-;      l0133!prod
-;      l0114!meta
+;      l0009!i
+;   04 l0173!prod
+;      l0164!prod
+;      l0145!meta
+;      l0112!flowtableindex
 ;      l0018!mac_filters_addr
 ;      l0013!ring_handle
-;   05 l0147!temp
-;      l0143!tempa
-;      l0139!temp
-;      l0135!census
-;      l0112!full
-;      l0097!empty_state
+;   05 l0174!tempa
+;      l0135!temp
+;      l0126!addedhash
+;      l0115!hash
 ;      l0080!next_index
+;      l0048!ignored
+;      l0012!meta_ptr
 ;   06 l0000!dl_reg3
 ;   07 state
 ;   08 dl_reg4
 ;   09 l0000!dl_buffer_handle
-;   0A l0136!prod_idx
-;      l0121!prod_idx
-;      l0069!eth_type
-;   0B l0000!dl_next_block
-;   0C l0018!local_thread_num
-;   0D l0069!rfifo_qwd_addr
-; A-Bank, absolute GPRs (03)
-;   1F @_slow_ingress_rcv_state_ctx3
-;   2F @_slow_ingress_rcv_state_ctx2
-;   3F @_slow_ingress_rcv_state_ctx0
-; B-Bank, relative GPRs (78)
-;   00 l0132!queue_num
-;      l0129!outputport
-;      l0114!prod
-;      l0113!offset
-;      l0110!ace_tag
+;   0A l0069!eth_type
+;      l0013!temp
+;   0B _slow_ingress_buf_handle
+;   0C l0018!flags
+;   0D l0057!rfifo
+;   0E l0080!port_mask
+;   0F status
+; A-Bank, absolute GPRs (00)
+; B-Bank, relative GPRs (103)
+;   00 l0182!meta_ptr
+;      l0163!queue_num
+;      l0160!outputport
+;      l0159!meta_ptr
+;      l0145!prod
+;      l0144!offset
+;      l0141!ace_tag
 ;      l0107!input_port
 ;      l0018!port
 ;      l0012!input_port
 ;      l0009!tid
 ;      l0002!mytid
 ;      l0001!sacount
-;   01 l0149!temp
-;      l0143!addr
-;      l0133!data
-;      l0114!ring_handle
-;      l0113!rxstat
+;   01 l0181!meta_ptr
+;      l0180!temp
+;      l0178!temp
+;      l0174!addr
+;      l0164!data
+;      l0160!incomingport
+;      l0145!ring_handle
+;      l0144!rxstat
+;      l0139!mask
+;      l0137!baselocation
+;      l0128!errorval
+;      l0126!mask
+;      l0125!temp
+;      l0123!bucketstatusbits
+;      l0121!startinglocation
+;      l0115!mask
 ;      l0109!port
 ;      l0103!tot_bytes
 ;      l0100!mask
@@ -2325,68 +2556,85 @@ TARGETS             "DUMMY/DUMMY"
 ;      l0092!mask
 ;      l0090!header_pad
 ;      l0088!offset
+;      l0086!n
 ;      l0084!valid_state
+;      l0082!meta_ptr
 ;      l0080!index
 ;      l0071!tmp_type
+;      l0067!rfifo_qwd_addr
 ;      l0065!header_pad
 ;      l0063!offset
 ;      l0060!sentinal
-;      l0054!n
+;      l0059!meta_ptr
+;      l0058!jump_val
 ;      l0052!valid_state
-;      l0050!meta_ptr
-;      l0049!jump_val
-;      l0046!reg
 ;      l0043!mytid
-;      l0040!reg
-;      l0036!reg
-;      l0033!reg
 ;      l0029!offset
 ;      l0012!buffer_length
-;      l0009!i
-;      l0003!_thread_mask
 ;      l0001!queue_grp
-;   02 l0142!data
-;      l0133!meta
-;      l0113!output_port
+;   02 l0173!data
+;      l0164!meta
+;      l0151!census
+;      l0144!output_port
+;      l0129!scratchinfomemoryarea
+;      l0114!hash2value
 ;      l0018!rcv_cntrl
 ;      l0012!frame_offset
-;   03 l0142!meta
-;      l0113!input_port
+;   03 l0173!meta
+;      l0170!temp
+;      l0166!census
+;      l0152!prod_idx
+;      l0144!input_port
+;      l0110!debug1
 ;      l0104!pad
+;      l0097!empty_state
 ;      l0095!valid_state
+;      l0093!rfifo_qwd_addr
 ;      l0080!index_mask
-;      l0048!buf_handle
 ;      l0012!fastport_seqnum
-;   04 l0132!queue_grp
-;      l0112!ace_tag
+;   04 l0163!queue_grp
+;      l0143!ace_tag
+;      l0110!debug2
 ;      l0057!rx_stat
-;      l0048!ignored
 ;      l0012!sacount
-;   05 l0112!length
+;   05 l0167!prod_idx
+;      l0143!length
+;      l0110!debug3
 ;      l0104!sop_seq
 ;      l0069!dmac_hi
 ;      l0012!output_port
-;   06 l0112!exception_code
+;   06 l0143!exception_code
+;      l0134!temp
+;      l0132!baselocation
+;      l0114!hash1value
 ;      l0057!mpkt_count
 ;      l0012!mytid
-;   07 l0057!cls_result
+;   07 l0143!full
+;      l0119!numberoftrials
+;      l0117!immed32_temp
+;      l0057!cls_result
 ;      l0013!data
-;   08 l0018!rfifo_slot
+;   08 l0144!meta_ptr
+;      l0018!rfifo_slot
 ;      l0013!meta
 ;   09 l0069!dmac_lo
-;      l0012!meta_ptr
-;   0A _slow_ingress_buf_handle
-;   0B l0018!flags
-;      l0013!temp
-;   0C l0057!rfifo
-;   0D l0080!port_mask
-; B-Bank, absolute GPRs (01)
-;   3F @_slow_ingress_rcv_state_ctx1
-; Relative SRAMs (25)
-;   00 $l0143!prodcnt
-;      $l0133!prod
-;      $l0114!prod
-;      $l0113!meta
+;   0A ptrtotableentry
+;   0B l0000!dl_next_block
+;   0C l0018!local_thread_num
+;   0D l0069!rfifo_qwd_addr
+;   0E sratchinfomemoryarea
+; B-Bank, absolute GPRs (04)
+;   0F @_slow_ingress_rcv_state_ctx3
+;   1F @_slow_ingress_rcv_state_ctx2
+;   2F @_slow_ingress_rcv_state_ctx1
+;   3F @_slow_ingress_rcv_state_ctx0
+; Relative SRAMs (32)
+;   00 $l0174!prodcnt
+;      $l0164!prod
+;      $l0145!prod
+;      $l0144!meta
+;      $l0130!freelisthead
+;      $l0116!hashvalue0
 ;      $l0081!cur_entry0
 ;      $l0070!eth_hdr0
 ;      $l0061!cell0
@@ -2396,65 +2644,73 @@ TARGETS             "DUMMY/DUMMY"
 ;      $l0039!ignored
 ;      $l0032!rcv_rdy
 ;      $l0013!prod
-;   01 $l0143!conscnt
-;      $l0133!cons
-;      $l0114!cons
+;   01 $l0174!conscnt
+;      $l0164!cons
+;      $l0145!cons
+;      $l0130!numofentriesused
+;      $l0116!hashvalue1
 ;      $l0081!cur_entry1
 ;      $l0070!eth_hdr1
 ;      $l0020!flags
 ;      $l0013!cons
-;   02 $l0142!prod
+;   02 $l0173!prod
+;      $l0113!hashtableaddress
 ;      $l0070!eth_hdr2
 ;      $l0012!meta
-;   03 $l0142!cons
+;   03 $l0173!cons
+;      $l0113!hashtableinfo
 ;      $l0070!eth_hdr3
-; Relative SDRAMs (08)
-;   00 $$l0142!ring_data1
-;      $$l0133!ring_data1
-;      $$l0114!ring_data1
+;   04 $outmemorylocation
+; Relative SDRAMs (11)
+;   00 $$l0173!ring_data1
+;      $$l0164!ring_data1
+;      $$l0145!ring_data1
+;      $$l0132!nextvalue1
 ;      $$l0013!ring_data1
-;   01 $$l0142!ring_data2
-;      $$l0133!ring_data2
-;      $$l0114!ring_data2
+;   01 $$l0173!ring_data2
+;      $$l0164!ring_data2
+;      $$l0145!ring_data2
+;      $$l0132!nextvalue2
 ;      $$l0013!ring_data2
+;   02 $$hashtableinfo
 ;
 ;
 ;   Static Uword Distribution:
 ;
-;   alu:        101  (17.38%)
-;   alu_shf:    151  (25.99%)
+;   alu:        117  (18.08%)
+;   alu_shf:    163  (25.19%)
 ;   dbl_shf:      0  ( 0.00%)
-;   ld_field:    30  ( 5.16%)
-;   sram:        21  ( 3.61%)
-;   scratch:      3  ( 0.52%)
-;   sdram:        6  ( 1.03%)
+;   ld_field:    30  ( 4.64%)
+;   sram:        23  ( 3.55%)
+;   scratch:      5  ( 0.77%)
+;   sdram:        7  ( 1.08%)
 ;   pci_dma:      0  ( 0.00%)
 ;   t_fifo_wr:    0  ( 0.00%)
-;   r_fifo_rd:    1  ( 0.17%)
-;   hash:         0  ( 0.00%)
-;   csr:          5  ( 0.86%)
-;   fast_wr:      1  ( 0.17%)
-;   branch:     129  (22.20%)
-;   br_bit:       6  ( 1.03%)
-;   br?=byte:     1  ( 0.17%)
-;   jump:         2  ( 0.34%)
+;   r_fifo_rd:    1  ( 0.15%)
+;   hash:         1  ( 0.15%)
+;   csr:          6  ( 0.93%)
+;   fast_wr:      1  ( 0.15%)
+;   branch:     142  (21.95%)
+;   br_bit:       6  ( 0.93%)
+;   br?=byte:     1  ( 0.15%)
+;   jump:         2  ( 0.31%)
 ;   rtn:          0  ( 0.00%)
-;   ctx_arb:     10  ( 1.72%)
+;   ctx_arb:     10  ( 1.55%)
 ;   load_addr:    0  ( 0.00%)
 ;   find_bset:    0  ( 0.00%)
 ;   load_bset_resultx:    0  ( 0.00%)
-;   immed:       99  (17.04%)
-;   local_csr_rd:  2  ( 0.34%)
+;   immed:      117  (18.08%)
+;   local_csr_rd:  2  ( 0.31%)
 ;   local_csr_wr:  0  ( 0.00%)
-;   nop:         13  ( 2.24%)
+;   nop:         13  ( 2.01%)
 ;   alu:          0  (100.00%)
 ;
-;   total:      581
+;   total:      647
 ;
-; Number of exposed branch latency bubbles:  149 (66.22%)
+; Number of exposed branch latency bubbles:  169 (67.60%)
 ;
 ;
-; Number of branch latency slots filled by optimizer:  65
+; Number of branch latency slots filled by optimizer:  70
 ;
 .PAGE "Microcode Listing"
 
@@ -2546,7 +2802,7 @@ TARGETS             "DUMMY/DUMMY"
 .%line 636 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
             		local_csr_rd[active_ctx_sts]
 .%line 637 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
-            		alu_shf_ri_[l0002!mytid, l0003!_thread_mask, and, 0,0]
+            		alu_shf_ri[l0002!mytid, l0003!_thread_mask, and, 0,0]
 .%line 638 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
             		alu_shf_ri_[l0002!mytid, l0002!mytid, +,  0, <<2]
 .%line 639 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -2836,12 +3092,12 @@ TARGETS             "DUMMY/DUMMY"
 .%line 106 "F:\src\microace\include\Utils_h.uc" 1
 .end_macro_ref                 _signal
 .%line 167 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
-                alu_shf_ri_[l0009!i, l0009!i, +, 1,0]
+                alu_shf_ri[l0009!i, l0009!i, +, 1,0]
 .%line 168 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
             .until (i == 4)
 .%line 168 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
             l000_cont#: 
-            alu_shf_ri_[--,l0009!i,-,4,0]
+            alu_shf_ri[--,l0009!i,-,4,0]
 .%line 168 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
             br!=0_[l000_start#], defer[1], guess_branch
 .%line 166 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
@@ -3038,7 +3294,7 @@ l001_start#:
 .%line 916 "F:\src\microace\include\Buf_h.uc" 1
 				    .if(temp == $cons)
 .%line 916 "F:\src\microace\include\Buf_h.uc" 1
-    				alu_[--,l0013!temp,-,$l0013!cons]
+    				alu[--,l0013!temp,-,$l0013!cons]
 .%line 916 "F:\src\microace\include\Buf_h.uc" 1
     				br!=0_[l002_01#]
 .%line 918 "F:\src\microace\include\Buf_h.uc" 0
@@ -3133,7 +3389,7 @@ l001_start#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 				    immed32
 .%line 924 "F:\src\microace\include\Buf_h.uc" 1
-				    alu[l0013!cons, $l0013!cons, and, l0013!temp]
+				    alu_[l0013!cons, $l0013!cons, and, l0013!temp]
 .%line 926 "F:\src\microace\include\Buf_h.uc" 1
 
 				    sdram[read, $$l0013!ring_data1, l0013!cons, l0013!data, word_cnt_1], ctx_swap
@@ -3212,7 +3468,7 @@ l001_start#:
 .%line 216 "F:\src\microace\include\Buf_h.uc" 1
 .end_macro_ref 					buf_getmeta
 .%line 767 "F:\src\dward\project\DispatchLoop_h.uc" 0
-					sram_ai[read, $l0012!meta, 7, l0012!meta_ptr, word_cnt_1], defer[1], ctx_swap
+					sram_bi[read, $l0012!meta, l0012!meta_ptr, 7, word_cnt_1], defer[1], ctx_swap
 .%line 154 "F:\src\dward\project\DispatchLoop_h.uc" 0
 
 
@@ -3260,7 +3516,7 @@ l001_start#:
 	br[l004_end#]
 .%line 54 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	l004_01#: 
-	alu_shf_ri[--,l0000!dl_next_block,-,2,0]
+	alu_shf_ri_[--,l0000!dl_next_block,-,2,0]
 .%line 54 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	br!=0_[l004_02#]
 .%line 55 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -3693,7 +3949,7 @@ main#:
 .%line 361 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	                    immed[l0018!local_thread_num, 0]
 .%line 362 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
-	                    alu_shf_ri[l0018!local_thread_num, l0018!local_thread_num, and, 0x3,0]
+	                    alu_shf_ri_[l0018!local_thread_num, l0018!local_thread_num, and, 0x3,0]
 .%line 364 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 
 .macro_ref 	                    immed32(l0029!cntl_blk, 786427)
@@ -3737,7 +3993,7 @@ main#:
 .%line 367 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 
 	                    ; Start the read of the flags
-	                    alu_shf_ri[l0029!offset, l0018!local_thread_num, +, 1,0]
+	                    alu_shf_ri_[l0029!offset, l0018!local_thread_num, +, 1,0]
 .%line 368 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	                    sram[read,  $l0020!flags, l0029!cntl_blk, l0029!offset, word_cnt_1],  sig_done
 .%line 371 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -3805,7 +4061,7 @@ main#:
 
 
 
-	                    	    alu_[l0033!reg, --, b,  @_slow_ingress_rcv_state_ctx0]
+	                    	    alu[l0033!reg, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                    move
@@ -3821,7 +4077,7 @@ main#:
 
 
 
-	                    				alu_shf_li[--,  1,  and,  l0033!reg, >>17]
+	                    				alu_shf_li_[--,  1,  and,  l0033!reg, >>17]
 .%line 416 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -3874,7 +4130,7 @@ main#:
 
 
 
-	                    			alu_shf_ri_[l0033!reg,  l0033!reg,  or,  1, <<17]
+	                    			alu_shf_ri[l0033!reg,  l0033!reg,  or,  1, <<17]
 .%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -3904,7 +4160,7 @@ main#:
 
 
 
-	                    	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0033!reg]
+	                    	    alu_[@_slow_ingress_rcv_state_ctx0, --, b,  l0033!reg]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                    move
@@ -3927,7 +4183,7 @@ main#:
 
 
 
-	                    	    alu_[l0036!reg, --, b,  @_slow_ingress_rcv_state_ctx0]
+	                    	    alu[l0036!reg, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                    move
@@ -3946,7 +4202,7 @@ main#:
 
 
 
-	                    			alu_shf_ri_[l0036!reg,  l0036!reg,  and~,  1, <<17]
+	                    			alu_shf_ri[l0036!reg,  l0036!reg,  and~,  1, <<17]
 .%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -3976,7 +4232,7 @@ main#:
 
 
 
-	                    	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0036!reg]
+	                    	    alu_[@_slow_ingress_rcv_state_ctx0, --, b,  l0036!reg]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                    move
@@ -4081,7 +4337,7 @@ main#:
 
 
 
-	                				alu_shf_li[--,  1,  and,  l0040!reg, >>17]
+	                				alu_shf_li_[--,  1,  and,  l0040!reg, >>17]
 .%line 416 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -4134,7 +4390,7 @@ main#:
 
 
 
-	                			alu_shf_ri_[l0040!reg,  l0040!reg,  or,  1, <<17]
+	                			alu_shf_ri[l0040!reg,  l0040!reg,  or,  1, <<17]
 .%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -4164,7 +4420,7 @@ main#:
 
 
 
-	                	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0040!reg]
+	                	    alu_[@_slow_ingress_rcv_state_ctx1, --, b,  l0040!reg]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                move
@@ -4273,7 +4529,7 @@ main#:
 
 
 
-	                			alu_shf_ri_[l0046!reg,  l0046!reg,  and~,  1, <<17]
+	                			alu_shf_ri[l0046!reg,  l0046!reg,  and~,  1, <<17]
 .%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -4303,7 +4559,7 @@ main#:
 
 
 
-	                	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0046!reg]
+	                	    alu_[@_slow_ingress_rcv_state_ctx1, --, b,  l0046!reg]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                move
@@ -4333,7 +4589,7 @@ main#:
 	        ; or the port being disabled
 	        br_bset[l0018!rcv_cntrl, 19, main_discard#], defer[1]
 .%line 246 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
-	        alu_shf_ri_[--, l0018!flags, and, 4,0]
+	        alu_shf_ri[--, l0018!flags, and, 4,0]
 .%line 247 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	        br!=0_[main_no_discard#], guess_branch
 .%line 249 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4351,7 +4607,7 @@ main#:
 .%line 248 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	        main_discard#:
 .%line 403 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
-	                alu_shf_[l0049!jump_val, --, b,  l0018!local_thread_num, <<1]
+	                alu_shf[l0049!jump_val, --, b,  l0018!local_thread_num, <<1]
 .%line 404 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	                jump[l0049!jump_val, m067_ctx0#], targets
 .%line 406 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4370,7 +4626,7 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                    	    alu_[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx0]
+	                    	    alu[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 409 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 .macro_ref 	                    move(l0048!ignored, @_slow_ingress_rcv_state_ctx1)
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4404,7 +4660,7 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                    	    alu_[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx2]
+	                    	    alu[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx2]
 .%line 415 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 .macro_ref 	                    move(l0048!ignored, @_slow_ingress_rcv_state_ctx3)
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4421,7 +4677,7 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                    	    alu_[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx3]
+	                    	    alu[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx3]
 .%line 418 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 .macro_ref 	                move( l0048!buf_handle, _slow_ingress_buf_handle)
 .%line 417 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4430,7 +4686,7 @@ main#:
 
 
 
-	                	    alu[ l0048!buf_handle, --, b,  _slow_ingress_buf_handle]
+	                	    alu_[ l0048!buf_handle, --, b,  _slow_ingress_buf_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                move
@@ -4441,7 +4697,7 @@ main#:
 .%line 252 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	            .if (buf_handle != 0)
 .%line 252 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
-        	    alu_shf_ri_[--,l0048!buf_handle,-,0,0]
+        	    alu_shf_ri[--,l0048!buf_handle,-,0,0]
 .%line 252 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
         	    br=0_[l005_01#]
 .%line 253 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4463,7 +4719,7 @@ main#:
 
 
 
-	                            	    alu[l0050!meta_ptr, --, b,    l0048!buf_handle]
+	                            	    alu_[l0050!meta_ptr, --, b,    l0048!buf_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                            move
@@ -4482,7 +4738,7 @@ main#:
 
 
 
-	                    sram_ai[push, --, 0, l0050!meta_ptr, 1]
+	                    sram_bi[push, --, l0050!meta_ptr, 0, 1]
 .%line 428 "F:\src\microace\include\Buf_h.uc" 1
 	                .endlocal
 .%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -4539,14 +4795,14 @@ main#:
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 
 	    			    ; We must preserve the critical section bit
-    	    			alu_shf_ri[--,l0018!local_thread_num,-,0,0]
+    	    			alu_shf_ri_[--,l0018!local_thread_num,-,0,0]
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
     	    			br!=0_[l006_01#], defer[2]
 .%line 448 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
-	    			    alu_shf_ri_[l0052!valid_state,  l0048!ignored, or, 1, <<31]
+	    			    alu_shf_ri[l0052!valid_state,  l0048!ignored, or, 1, <<31]
 .%line 451 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 
 
@@ -4558,7 +4814,7 @@ main#:
 
 
 
-	    			            	    alu_[l0052!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
+	    			            	    alu[l0052!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	    			            move
@@ -4585,7 +4841,7 @@ main#:
 	    			            	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0052!valid_state]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    			l006_01#: 
-    	    			alu_shf_ri[--,l0018!local_thread_num,-,1,0]
+    	    			alu_shf_ri_[--,l0018!local_thread_num,-,1,0]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    			br!=0_[l006_02#]
 .%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4621,7 +4877,7 @@ main#:
 	    			            	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0052!valid_state]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    			l006_02#: 
-    	    			alu_shf_ri[--,l0018!local_thread_num,-,2,0]
+    	    			alu_shf_ri_[--,l0018!local_thread_num,-,2,0]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    			br!=0_[l006_03#]
 .%line 464 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4643,7 +4899,7 @@ main#:
 	    			            	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0052!valid_state]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    			l006_03#: 
-    	    			alu_shf_ri[--,l0018!local_thread_num,-,3,0]
+    	    			alu_shf_ri_[--,l0018!local_thread_num,-,3,0]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    			br!=0_[l006_04#]
 .%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4774,12 +5030,12 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	    		        alu_shf_ri_[l0054!n, l0054!n, -, 1,0]
+	    		        alu_shf_ri[l0054!n, l0054!n, -, 1,0]
 .%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    		    .until(n <= 0)
 .%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    		l007_cont#: 
-    	    		alu_shf_ri_[--,l0054!n,-,0,0]
+    	    		alu_shf_ri[--,l0054!n,-,0,0]
 .%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	    		br>0_[l007_start#], guess_branch
 .%line 82 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -4863,7 +5119,7 @@ main#:
 .%line 403 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 
 	            ; Extract the rfifo element from the rcv_cntrl
-	                alu_shf_[l0058!jump_val, --, b,   l0018!local_thread_num, <<1]
+	                alu_shf[l0058!jump_val, --, b,   l0018!local_thread_num, <<1]
 .%line 404 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	                jump[l0058!jump_val, m086_ctx0#], defer[2], targets
 .%line 591 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
@@ -4892,7 +5148,7 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                    	    alu_[state, --, b,  @_slow_ingress_rcv_state_ctx0]
+	                    	    alu[state, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 409 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 .macro_ref 	                    move(state, @_slow_ingress_rcv_state_ctx1)
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4926,7 +5182,7 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                    	    alu_[state, --, b,  @_slow_ingress_rcv_state_ctx2]
+	                    	    alu[state, --, b,  @_slow_ingress_rcv_state_ctx2]
 .%line 415 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 .macro_ref 	                    move(state, @_slow_ingress_rcv_state_ctx3)
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4943,7 +5199,7 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                    	    alu_[state, --, b,  @_slow_ingress_rcv_state_ctx3]
+	                    	    alu[state, --, b,  @_slow_ingress_rcv_state_ctx3]
 .%line 418 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 .macro_ref 	                move( l0000!dl_buffer_handle, _slow_ingress_buf_handle)
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4968,7 +5224,7 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                	    alu[ l0000!dl_buffer_handle, --, b,  _slow_ingress_buf_handle]
+	                	    alu_[ l0000!dl_buffer_handle, --, b,  _slow_ingress_buf_handle]
 .%line 600 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	                ; If we get a spurious SOP (or missing EOP actually), don't leak memory
 	                alu_shf_ri[--, l0000!dl_buffer_handle, -, 0,0]
@@ -5012,7 +5268,7 @@ main#:
 
 
 
-	                    sram_bi[push, --, l0059!meta_ptr, 0, 1]
+	                    sram_ai[push, --, 0, l0059!meta_ptr, 1]
 .%line 428 "F:\src\microace\include\Buf_h.uc" 1
 	                .endlocal
 .%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -5311,7 +5567,7 @@ main#:
 .%line 163 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 	                    ; The sdram[r_fifo_rd] command wants rfifo addr, not slot
 	                    ; so convert the slot to addr by multiplying by 8
-	                    alu_shf[l0067!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
+	                    alu_shf_[l0067!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
 .%line 164 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 .macro_ref 	                    dram_rfifo_read(l0057!buf_data_ptr, 0, l0067!rfifo_qwd_addr, 0, 8,  sig_done)
 .%line 420 "F:\src\microace\include\ixpblocks\dram.uc" 1
@@ -5345,7 +5601,7 @@ main#:
 
 
 
-	                    			alu_shf_[--, --, b,  l0067!rfifo_qwd_addr, <<4]
+	                    			alu_shf[--, --, b,  l0067!rfifo_qwd_addr, <<4]
 .%line 477 "F:\src\microace\include\ixpblocks\dram.uc" 0
 
 
@@ -5421,7 +5677,7 @@ main#:
 	                .local l0069!rfifo_qwd_addr l0069!eth_type l0069!dmac_hi l0069!dmac_lo
 .%line 241 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 	                    ; Read in the dmac from the RFIFO
-	                    alu_shf[l0069!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
+	                    alu_shf_[l0069!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
 .%line 242 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 .macro_ref 	                    xbuf_alloc($eth_hdr, 4)
 .%line 97 "F:\src\microace\include\ixpblocks\xbuf.uc" 0
@@ -5482,7 +5738,7 @@ main#:
 
 .end_macro_ref 	                    xbuf_alloc
 .%line 243 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
-	                    r_fifo_rd_bi[$l0070!eth_hdr0, l0069!rfifo_qwd_addr, 0, word_cnt_2], ctx_swap
+	                    r_fifo_rd_ai[$l0070!eth_hdr0, 0, l0069!rfifo_qwd_addr, word_cnt_2], ctx_swap
 .%line 244 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 .macro_ref 	                    move(l0069!dmac_hi, $l0070!eth_hdr0)
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -5848,7 +6104,7 @@ main#:
 
 
 
-    	                    alu_shf_ri_[--,l0018!flags,and,2,0]
+    	                    alu_shf_ri[--,l0018!flags,and,2,0]
 .%line 351 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
     	                    br=0_[l011_01#], defer[1]
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
@@ -5912,7 +6168,7 @@ main#:
 .%line 362 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 	                        ; Check for promiscuous mode, assume we are in promisc mode, and back
 	                        ; out later if this turns out not to be the case
-	                        alu_shf_ri_[--,    l0018!flags, and, 1,0]
+	                        alu_shf_ri[--,    l0018!flags, and, 1,0]
 .%line 363 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 	                        br=0_[m111_not_promisc#], guess_branch
 .%line 364 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
@@ -6024,7 +6280,7 @@ main#:
 .%line 385 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 	                            br!=0_[m111_next#], defer[2]
 .%line 386 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
-	                            alu_shf_[l0080!cur_port, l0080!port_mask, and, $l0081!cur_entry1, >>10]
+	                            alu_shf[l0080!cur_port, l0080!port_mask, and, $l0081!cur_entry1, >>10]
 .%line 387 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 	                            alu[--, l0080!cur_port, -,    l0018!port]
 .%line 388 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
@@ -6167,7 +6423,7 @@ main#:
 
 
 
-	                    sram_bi[push, --, l0082!meta_ptr, 0, 1]
+	                    sram_ai[push, --, 0, l0082!meta_ptr, 1]
 .%line 428 "F:\src\microace\include\Buf_h.uc" 1
 	                .endlocal
 .%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -6242,7 +6498,7 @@ main#:
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 
 	                        ; We must preserve the critical section bit
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,0,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,0,0]
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
     	                    br!=0_[l012_01#], defer[2]
 .%line 448 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
@@ -6261,7 +6517,7 @@ main#:
 
 
 
-	                                	    alu_[l0084!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
+	                                	    alu[l0084!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                                move
@@ -6288,7 +6544,7 @@ main#:
 	                                	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0084!valid_state]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    l012_01#: 
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,1,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,1,0]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    br!=0_[l012_02#]
 .%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -6324,7 +6580,7 @@ main#:
 	                                	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0084!valid_state]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    l012_02#: 
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,2,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,2,0]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    br!=0_[l012_03#]
 .%line 464 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -6346,7 +6602,7 @@ main#:
 	                                	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0084!valid_state]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    l012_03#: 
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,3,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,3,0]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    br!=0_[l012_04#]
 .%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -6487,12 +6743,12 @@ main#:
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-	                        alu_shf_ri[l0086!n, l0086!n, -, 1,0]
+	                        alu_shf_ri_[l0086!n, l0086!n, -, 1,0]
 .%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	                    .until(n <= 0)
 .%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                l013_cont#: 
-    	                alu_shf_ri[--,l0086!n,-,0,0]
+    	                alu_shf_ri_[--,l0086!n,-,0,0]
 .%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                br>0_[l013_start#], guess_branch
 .%line 82 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -6642,7 +6898,7 @@ main#:
 .%line 163 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 	                        ; The sdram[r_fifo_rd] command wants rfifo addr, not slot
 	                        ; so convert the slot to addr by multiplying by 8
-	                        alu_shf[l0093!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
+	                        alu_shf_[l0093!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
 .%line 164 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 .macro_ref 	                        dram_rfifo_read(l0057!buf_data_ptr, 0, l0093!rfifo_qwd_addr, 0, 8,  sig_done)
 .%line 420 "F:\src\microace\include\ixpblocks\dram.uc" 1
@@ -6676,7 +6932,7 @@ main#:
 
 
 
-	                        			alu_shf_[--, --, b,  l0093!rfifo_qwd_addr, <<4]
+	                        			alu_shf[--, --, b,  l0093!rfifo_qwd_addr, <<4]
 .%line 477 "F:\src\microace\include\ixpblocks\dram.uc" 0
 
 
@@ -6763,7 +7019,7 @@ main#:
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 
 	                        ; We must preserve the critical section bit
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,0,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,0,0]
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
     	                    br!=0_[l014_01#], defer[2]
 .%line 448 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
@@ -6782,7 +7038,7 @@ main#:
 
 
 
-	                                	    alu_[l0095!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
+	                                	    alu[l0095!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                                move
@@ -6809,7 +7065,7 @@ main#:
 	                                	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0095!valid_state]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    l014_01#: 
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,1,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,1,0]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    br!=0_[l014_02#]
 .%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -6845,7 +7101,7 @@ main#:
 	                                	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0095!valid_state]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    l014_02#: 
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,2,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,2,0]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    br!=0_[l014_03#]
 .%line 464 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -6867,7 +7123,7 @@ main#:
 	                                	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0095!valid_state]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    l014_03#: 
-    	                    alu_shf_ri[--,l0018!local_thread_num,-,3,0]
+    	                    alu_shf_ri_[--,l0018!local_thread_num,-,3,0]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                    br!=0_[l014_04#]
 .%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -6970,14 +7226,14 @@ main#:
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 
 	                    ; We must preserve the critical section bit
-    	                alu_shf_ri[--,l0018!local_thread_num,-,0,0]
+    	                alu_shf_ri_[--,l0018!local_thread_num,-,0,0]
 .%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
     	                br!=0_[l015_01#], defer[2]
 .%line 448 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
-	                    alu_shf_ri[l0098!valid_state,  l0097!empty_state, or, 1, <<31]
+	                    alu_shf_ri_[l0098!valid_state,  l0097!empty_state, or, 1, <<31]
 .%line 451 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 
 
@@ -6989,7 +7245,7 @@ main#:
 
 
 
-	                            	    alu_[l0098!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
+	                            	    alu[l0098!critsect_bit, --, b,  @_slow_ingress_rcv_state_ctx0]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 	                            move
@@ -7016,7 +7272,7 @@ main#:
 	                            	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0098!valid_state]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                l015_01#: 
-    	                alu_shf_ri[--,l0018!local_thread_num,-,1,0]
+    	                alu_shf_ri_[--,l0018!local_thread_num,-,1,0]
 .%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                br!=0_[l015_02#]
 .%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -7052,7 +7308,7 @@ main#:
 	                            	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0098!valid_state]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                l015_02#: 
-    	                alu_shf_ri[--,l0018!local_thread_num,-,2,0]
+    	                alu_shf_ri_[--,l0018!local_thread_num,-,2,0]
 .%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                br!=0_[l015_03#]
 .%line 464 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -7074,7 +7330,7 @@ main#:
 	                            	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0098!valid_state]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                l015_03#: 
-    	                alu_shf_ri[--,l0018!local_thread_num,-,3,0]
+    	                alu_shf_ri_[--,l0018!local_thread_num,-,3,0]
 .%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
     	                br!=0_[l015_04#]
 .%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -7435,7 +7691,7 @@ main#:
 	l016_01#: 
 	l016_end#: 
 .%line 67 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	alu_shf_ri[--,l0000!dl_next_block,-,1,0]
+	alu_shf_ri_[--,l0000!dl_next_block,-,1,0]
 .%line 67 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	br=0_[l017_01#]
 .%line 68 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -7446,9 +7702,9 @@ main#:
 	br[l017_end#]
 .%line 71 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 .macro_ref 		counter()
-.%line 278 "F:\src\dward\project\Dward.uc" 1
+.%line 367 "F:\src\dward\project\Dward.uc" 1
 		.local l0107!input_port l0107!exception_code l0107!stats_addr
-.%line 279 "F:\src\dward\project\Dward.uc" 1
+.%line 368 "F:\src\dward\project\Dward.uc" 1
 .macro_ref 			dl_getinputport[l0107!input_port]
 .%line 69 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	l017_01#: 
@@ -7458,18 +7714,205 @@ main#:
 				alu_shf_[l0107!input_port, --, b, l0000!dl_reg1, >>24]
 .%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 			dl_getinputport
-.%line 280 "F:\src\dward\project\Dward.uc" 1
+.%line 369 "F:\src\dward\project\Dward.uc" 1
 			immed[l0000!dl_next_block, 1]
-.%line 281 "F:\src\dward\project\Dward.uc" 1
+.%line 370 "F:\src\dward\project\Dward.uc" 1
 .macro_ref 			dl_setqueuenum[l0107!input_port]
 .%line 435 "F:\src\dward\project\DispatchLoop_h.uc" 1
 				ld_field_b[l0000!dl_reg3, 0011, l0107!input_port,0]
 .%line 436 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 			dl_setqueuenum
-.%line 282 "F:\src\dward\project\Dward.uc" 1
-.macro_ref 			immed32[l0107!stats_addr, 160]
+.%line 371 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 			immed32[l0107!stats_addr, 73925293]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			.local l0108!immed32_temp
+.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					immed_w0[l0107!stats_addr, 685]
+.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					immed_w1[l0107!stats_addr, 1128]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+			.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 			immed32
+.%line 372 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 			count_incrementpacketcounter[l0107!stats_addr]
+.%line 16 "F:\src\dward\project\Dward-internal_h.uc" 1
+			.local l0109!index l0109!port
+.%line 17 "F:\src\dward\project\Dward-internal_h.uc" 1
+.macro_ref 				dl_getinputport(l0109!port)
+.%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
+					alu_shf_[l0109!port, --, b, l0000!dl_reg1, >>24]
+.%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
+.end_macro_ref 				dl_getinputport
+.%line 18 "F:\src\dward\project\Dward-internal_h.uc" 1
+				scratch[incr, --, l0107!stats_addr, l0109!port, word_cnt_1]
+.%line 20 "F:\src\dward\project\Dward-internal_h.uc" 1
+
+			.endlocal
+.%line 21 "F:\src\dward\project\Dward-internal_h.uc" 1
+.end_macro_ref 			count_incrementpacketcounter
+.%line 375 "F:\src\dward\project\Dward.uc" 1
+
+
+			.local l0110!debug1 l0110!debug2 l0110!debug3
+.%line 376 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 			tablelookup (l0110!debug1, l0110!debug2, l0110!debug3)
+.%line 201 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+
+			.local l0111!relativebucketaddress
+.%line 208 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+
+			.local l0112!flowtableindex
+.%line 212 "F:\src\dward\project\Dward.uc" 1
+
+
+
+			.local $l0113!hashtableaddress $l0113!hashtableinfo
+.%line 213 "F:\src\dward\project\Dward.uc" 1
+			.xfer_order $l0113!hashtableaddress $l0113!hashtableinfo
+.%line 218 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+			.local l0114!hash1value l0114!hash2value
+.%line 221 "F:\src\dward\project\Dward.uc" 1
+
+
+			.local l0115!hash l0115!mask
+.%line 222 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 			hash [l0115!hash,  l0110!debug3]
+.%line 69 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+			.local $l0116!hashvalue0 $l0116!hashvalue1
+.%line 71 "F:\src\dward\project\Dward.uc" 1
+
+			.xfer_order $l0116!hashvalue0 $l0116!hashvalue1
+.%line 77 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+
+
+			immed[$l0116!hashvalue0, 0xaaaa]
+.%line 78 "F:\src\dward\project\Dward.uc" 0
+			csr[write, $l0116!hashvalue0, hash_multiplier_48_lo], defer[1], ctx_swap
+.%line 194 "F:\src\dward\project\Dward.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
+			alu_shf_ri[ l0110!debug2, --, b, 0,0]
+.%line 86 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+
+
+			alu[$l0116!hashvalue1, --, b,   l0110!debug3]
+.%line 87 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 			immed32[$l0116!hashvalue0, 0x33331111]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+			.local l0117!immed32_temp
+.%line 108 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+					immed_w0[l0117!immed32_temp, 4369]
+.%line 109 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					immed_w1[l0117!immed32_temp, 13107]
+.%line 110 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					alu[$l0116!hashvalue0, --, b, l0117!immed32_temp]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+			.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 			immed32
+.%line 90 "F:\src\dward\project\Dward.uc" 1
+
+
+			hash1_48[$l0116!hashvalue0], ctx_swap
+.%line 93 "F:\src\dward\project\Dward.uc" 1
+
+
+			alu[l0115!hash, --, b, $l0116!hashvalue1]
+.%line 95 "F:\src\dward\project\Dward.uc" 1
+
+			.endlocal
+.%line 97 "F:\src\dward\project\Dward.uc" 1
+
+.end_macro_ref 			hash
+.%line 225 "F:\src\dward\project\Dward.uc" 1
+
+
+.macro_ref 			immed32[l0115!mask, 0x3fff]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+			.local l0118!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7481,7 +7924,7 @@ main#:
 
 
 
-			    immed[l0107!stats_addr, 160]
+			    immed[l0115!mask, 0x3fff]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7504,41 +7947,29 @@ main#:
 			.endlocal
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
-.%line 283 "F:\src\dward\project\Dward.uc" 1
-.macro_ref 			count_incrementpacketcounter[l0107!stats_addr]
-.%line 16 "F:\src\dward\project\Dward-internal_h.uc" 1
-			.local l0109!index l0109!port
-.%line 17 "F:\src\dward\project\Dward-internal_h.uc" 1
-.macro_ref 				dl_getinputport(l0109!port)
-.%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
-					alu_shf_[l0109!port, --, b, l0000!dl_reg1, >>24]
-.%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.end_macro_ref 				dl_getinputport
-.%line 18 "F:\src\dward\project\Dward-internal_h.uc" 1
-				scratch[incr, --, l0107!stats_addr, l0109!port, word_cnt_1]
-.%line 20 "F:\src\dward\project\Dward-internal_h.uc" 1
+.%line 228 "F:\src\dward\project\Dward.uc" 1
 
+
+			alu[l0114!hash1value, l0115!hash, and, l0115!mask]
+.%line 230 "F:\src\dward\project\Dward.uc" 1
+
+			alu_shf_[l0114!hash2value, l0115!mask, and, l0115!hash, >>14]
+.%line 231 "F:\src\dward\project\Dward.uc" 1
 			.endlocal
-.%line 21 "F:\src\dward\project\Dward-internal_h.uc" 1
-.end_macro_ref 			count_incrementpacketcounter
-.%line 286 "F:\src\dward\project\Dward.uc" 1
+.%line 234 "F:\src\dward\project\Dward.uc" 1
 
 
-		.endlocal
-.%line 287 "F:\src\dward\project\Dward.uc" 1
-.end_macro_ref 		counter
-.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		.if (dl_next_block == ix_exception)
-.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		alu_shf_ri[--,l0000!dl_next_block,-,0,0]
-.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		br!=0_[l018_01#]
-.%line 73 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			.local l0110!ace_tag
-.%line 74 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-.macro_ref 			immed32[l0110!ace_tag, 2]
+			alu[l0112!flowtableindex, --, b, l0114!hash1value]
+.%line 239 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+			.local l0119!numberoftrials
+.%line 240 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 			immed32 [l0119!numberoftrials, 6]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			.local l0111!immed32_temp
+			.local l0120!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7550,7 +7981,665 @@ main#:
 
 
 
-			    immed[l0110!ace_tag, 2]
+			    immed[l0119!numberoftrials, 6]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 			immed32
+.%line 242 "F:\src\dward\project\Dward.uc" 1
+
+			m173_searchloop#:
+.%line 249 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+
+				alu_shf_[l0111!relativebucketaddress, --, b, l0112!flowtableindex, <<3]
+.%line 252 "F:\src\dward\project\Dward.uc" 1
+
+
+				.local l0121!startinglocation
+.%line 253 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 				immed32 [l0121!startinglocation, 58790570]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0122!immed32_temp
+.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						immed_w0[l0121!startinglocation, 4778]
+.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						immed_w1[l0121!startinglocation, 897]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+				.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 				immed32
+.%line 254 "F:\src\dward\project\Dward.uc" 1
+				sram[read, $l0113!hashtableaddress, l0111!relativebucketaddress, l0121!startinglocation, word_cnt_2], ctx_swap
+.%line 256 "F:\src\dward\project\Dward.uc" 1
+
+				.endlocal
+.%line 259 "F:\src\dward\project\Dward.uc" 1
+
+
+				.local l0123!bucketstatusbits
+.%line 260 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 				immed32 [l0123!bucketstatusbits, 0xc0000000]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0124!immed32_temp
+.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				    immed[l0123!bucketstatusbits, 49152, <<16]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 				immed32
+.%line 261 "F:\src\dward\project\Dward.uc" 1
+				alu[status, $$hashtableinfo, and, l0123!bucketstatusbits]
+.%line 262 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+.%line 264 "F:\src\dward\project\Dward.uc" 1
+
+				.if (status != bucket_status_valid)
+.%line 264 "F:\src\dward\project\Dward.uc" 1
+				alu_shf_ri[--,status,-,1, <<31]
+.%line 264 "F:\src\dward\project\Dward.uc" 1
+				br=0_[l018_01#]
+.%line 266 "F:\src\dward\project\Dward.uc" 1
+
+					br[m173_addentry#]
+.%line 267 "F:\src\dward\project\Dward.uc" 1
+			    .elif ($hashtableaddress == addresstofind)
+.%line 267 "F:\src\dward\project\Dward.uc" 1
+    			br[l018_end#]
+.%line 267 "F:\src\dward\project\Dward.uc" 1
+    			l018_01#: 
+    			alu[--,$l0113!hashtableaddress,-,l0110!debug3]
+.%line 267 "F:\src\dward\project\Dward.uc" 1
+    			br!=0_[l018_02#]
+.%line 270 "F:\src\dward\project\Dward.uc" 1
+
+
+					br[m173_foundvalidentry#]
+.%line 271 "F:\src\dward\project\Dward.uc" 1
+				.endif
+.%line 276 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+				.if (numberoftrials == 1)
+.%line 271 "F:\src\dward\project\Dward.uc" 1
+				l018_02#: 
+				l018_end#: 
+.%line 276 "F:\src\dward\project\Dward.uc" 1
+				alu_shf_ri_[--,l0119!numberoftrials,-,1,0]
+.%line 276 "F:\src\dward\project\Dward.uc" 1
+				br!=0_[l019_01#]
+.%line 279 "F:\src\dward\project\Dward.uc" 0
+
+					br[m173_endmacrotablelookup#], defer[1]
+.%line 278 "F:\src\dward\project\Dward.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
+					alu_shf_ri[ l0110!debug2, --, b, 1,0]
+.%line 280 "F:\src\dward\project\Dward.uc" 1
+				.endif
+.%line 286 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+				.local l0125!temp
+.%line 280 "F:\src\dward\project\Dward.uc" 1
+				l019_01#: 
+				l019_end#: 
+.%line 287 "F:\src\dward\project\Dward.uc" 1
+				alu_shf_ri_[l0125!temp, l0119!numberoftrials, -, 1,0]
+.%line 288 "F:\src\dward\project\Dward.uc" 1
+				alu[l0119!numberoftrials, --, b, l0125!temp]
+.%line 289 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+.%line 293 "F:\src\dward\project\Dward.uc" 1
+
+
+
+				.local l0126!addedhash l0126!mask
+.%line 294 "F:\src\dward\project\Dward.uc" 1
+				alu[l0126!addedhash, l0112!flowtableindex, +, l0114!hash2value]
+.%line 295 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 				immed32[l0126!mask, 0x3fff]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0127!immed32_temp
+.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+				    immed[l0126!mask, 0x3fff]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 				immed32
+.%line 296 "F:\src\dward\project\Dward.uc" 1
+				alu[l0112!flowtableindex, l0126!addedhash, and, l0126!mask]
+.%line 297 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+.%line 300 "F:\src\dward\project\Dward.uc" 1
+
+
+				br[m173_searchloop#]
+.%line 306 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+			.endlocal
+.%line 308 "F:\src\dward\project\Dward.uc" 1
+
+			.endlocal
+.%line 317 "F:\src\dward\project\Dward.uc" 1
+
+
+				.local l0128!errorval
+.%line 318 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 				sdramalloc (l0110!debug1, l0128!errorval)
+.%line 111 "F:\src\dward\project\Dward.uc" 1
+
+					.local l0129!scratchinfomemoryarea
+.%line 112 "F:\src\dward\project\Dward.uc" 1
+					.local $l0130!freelisthead $l0130!numofentriesused
+.%line 113 "F:\src\dward\project\Dward.uc" 1
+					.xfer_order $l0130!freelisthead $l0130!numofentriesused
+.%line 119 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+.macro_ref 					immed32[l0129!scratchinfomemoryarea, 73935292]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.local l0131!immed32_temp
+.%line 311 "F:\src\dward\project\Dward.uc" 1
+
+
+			m173_addentry#:
+.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+							immed_w0[l0129!scratchinfomemoryarea, 10684]
+.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+							immed_w1[l0129!scratchinfomemoryarea, 1128]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+					.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 					immed32
+.%line 125 "F:\src\dward\project\Dward.uc" 0
+
+
+
+
+
+					scratch_ai[read, $l0130!freelisthead, 0, l0129!scratchinfomemoryarea, word_cnt_2], defer[1], ctx_swap
+.%line 314 "F:\src\dward\project\Dward.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
+				alu[$l0113!hashtableaddress, --, b,  l0110!debug3]
+.%line 128 "F:\src\dward\project\Dward.uc" 1
+
+
+					.if ($freelisthead == flow_entries_list_end)
+.%line 128 "F:\src\dward\project\Dward.uc" 1
+					alu_shf_ri[--,$l0130!freelisthead,+,1,0]
+.%line 128 "F:\src\dward\project\Dward.uc" 1
+					br!=0_[l020_01#]
+.%line 131 "F:\src\dward\project\Dward.uc" 1
+					.else
+.%line 131 "F:\src\dward\project\Dward.uc" 0
+
+					br[l020_end#], defer[1]
+.%line 130 "F:\src\dward\project\Dward.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
+						alu_shf_ri[ l0128!errorval, --, b, 2,0]
+.%line 147 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+
+
+
+
+
+
+						.local $$l0132!nextvalue1 $$l0132!nextvalue2 l0132!baselocation
+.%line 148 "F:\src\dward\project\Dward.uc" 1
+						.xfer_order $$l0132!nextvalue1 $$l0132!nextvalue2
+.%line 149 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 						immed32 [l0132!baselocation, 88115541]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						.local l0133!immed32_temp
+.%line 131 "F:\src\dward\project\Dward.uc" 1
+					l020_01#: 
+.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+								immed_w0[l0132!baselocation, 35157]
+.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+								immed_w1[l0132!baselocation, 1344]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+						.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 						immed32
+.%line 150 "F:\src\dward\project\Dward.uc" 0
+						sdram[read, $$l0132!nextvalue1, $l0130!freelisthead, l0132!baselocation, word_cnt_1], defer[1], ctx_swap
+.%line 136 "F:\src\dward\project\Dward.uc" 0
+
+
+; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
+						alu[$outmemorylocation, --, b, $l0130!freelisthead]
+.%line 154 "F:\src\dward\project\Dward.uc" 1
+
+
+
+						alu[$l0130!freelisthead, --, b, $$l0132!nextvalue1]
+.%line 155 "F:\src\dward\project\Dward.uc" 1
+						.endlocal
+.%line 158 "F:\src\dward\project\Dward.uc" 1
+
+
+						.local l0134!temp
+.%line 159 "F:\src\dward\project\Dward.uc" 1
+						alu_shf_ri[l0134!temp, $l0130!numofentriesused, +, 1,0]
+.%line 160 "F:\src\dward\project\Dward.uc" 1
+						alu[$l0130!numofentriesused, --, b, l0134!temp]
+.%line 161 "F:\src\dward\project\Dward.uc" 1
+						.endlocal
+.%line 164 "F:\src\dward\project\Dward.uc" 1
+
+
+					 	scratch_ai[write, $l0130!freelisthead, 0, sratchinfomemoryarea, word_cnt_2], ctx_swap
+.%line 167 "F:\src\dward\project\Dward.uc" 1
+
+
+						alu_shf_ri[ l0128!errorval, --, b, 0,0]
+.%line 169 "F:\src\dward\project\Dward.uc" 1
+
+					.endif
+.%line 171 "F:\src\dward\project\Dward.uc" 1
+
+					.endlocal
+.%line 172 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+.%line 174 "F:\src\dward\project\Dward.uc" 1
+
+.end_macro_ref 				sdramalloc
+.%line 319 "F:\src\dward\project\Dward.uc" 1
+				.if (errorval != error_ok)
+.%line 169 "F:\src\dward\project\Dward.uc" 1
+					l020_end#: 
+.%line 319 "F:\src\dward\project\Dward.uc" 1
+				alu_shf_ri_[--,l0128!errorval,-,0,0]
+.%line 319 "F:\src\dward\project\Dward.uc" 1
+				br=0_[l021_01#]
+.%line 320 "F:\src\dward\project\Dward.uc" 1
+					br[m173_endmacrotablelookup#]
+.%line 321 "F:\src\dward\project\Dward.uc" 1
+				.endif
+.%line 322 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+.%line 325 "F:\src\dward\project\Dward.uc" 1
+
+
+				.local l0135!temp
+.%line 326 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 				immed32 [l0135!temp, 0x80000000]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0136!immed32_temp
+.%line 321 "F:\src\dward\project\Dward.uc" 1
+				l021_01#: 
+				l021_end#: 
+.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				    immed[l0135!temp, 32768, <<16]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 				immed32
+.%line 327 "F:\src\dward\project\Dward.uc" 1
+				alu[$l0113!hashtableinfo, l0135!temp, or, ptrtotableentry]
+.%line 328 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+.%line 330 "F:\src\dward\project\Dward.uc" 1
+
+				.local l0137!baselocation
+.%line 331 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 				immed32 [l0137!baselocation, 58790570]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0138!immed32_temp
+.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						immed_w0[l0137!baselocation, 4778]
+.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						immed_w1[l0137!baselocation, 897]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+				.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 				immed32
+.%line 332 "F:\src\dward\project\Dward.uc" 1
+				sram[write, $l0113!hashtableaddress, l0111!relativebucketaddress, l0137!baselocation, word_cnt_2], ctx_swap
+.%line 333 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+.%line 338 "F:\src\dward\project\Dward.uc" 1
+
+
+
+
+				br[m173_endmacrotablelookup#]
+.%line 342 "F:\src\dward\project\Dward.uc" 1
+
+				.local l0139!mask
+.%line 343 "F:\src\dward\project\Dward.uc" 1
+.macro_ref 				immed32 [l0139!mask, 0x3fff]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0140!immed32_temp
+.%line 340 "F:\src\dward\project\Dward.uc" 1
+
+			m173_foundvalidentry#:
+.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+				    immed[l0139!mask, 0x3fff]
+.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				.endlocal
+.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+.end_macro_ref 				immed32
+.%line 344 "F:\src\dward\project\Dward.uc" 1
+				alu[l0110!debug1, $l0113!hashtableinfo, and, l0139!mask]
+.%line 345 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+.%line 349 "F:\src\dward\project\Dward.uc" 1
+
+
+
+			.endlocal
+.%line 350 "F:\src\dward\project\Dward.uc" 1
+			.endlocal
+.%line 351 "F:\src\dward\project\Dward.uc" 1
+			.endlocal
+.%line 355 "F:\src\dward\project\Dward.uc" 1
+
+.end_macro_ref 			tablelookup
+.%line 377 "F:\src\dward\project\Dward.uc" 1
+			.endlocal
+.%line 379 "F:\src\dward\project\Dward.uc" 1
+
+		.endlocal
+.%line 380 "F:\src\dward\project\Dward.uc" 1
+.end_macro_ref 		counter
+.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
+		.if (dl_next_block == ix_exception)
+.%line 353 "F:\src\dward\project\Dward.uc" 1
+
+			m173_endmacrotablelookup#:
+.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
+		alu_shf_ri_[--,l0000!dl_next_block,-,0,0]
+.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
+		br!=0_[l022_01#]
+.%line 73 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
+			.local l0141!ace_tag
+.%line 74 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
+.macro_ref 			immed32[l0141!ace_tag, 2]
+.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+			.local l0142!immed32_temp
+.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+
+
+
+
+
+
+
+
+
+
+			    immed[l0141!ace_tag, 2]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7574,9 +8663,9 @@ main#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
 .%line 75 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-.macro_ref 			dl_setacetag[l0110!ace_tag]
+.macro_ref 			dl_setacetag[l0141!ace_tag]
 .%line 196 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				ld_field_b[l0000!dl_reg2, 1000, l0110!ace_tag, <<24]
+				ld_field_b[l0000!dl_reg2, 1000, l0141!ace_tag, <<24]
 .%line 197 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 			dl_setacetag
 .%line 76 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -7586,20 +8675,20 @@ main#:
 .%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.elif (dl_next_block == 1)
 .%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		br[l018_end#]
+		br[l022_end#]
 .%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		l018_01#: 
-		alu_shf_ri[--,l0000!dl_next_block,-,1,0]
+		l022_01#: 
+		alu_shf_ri_[--,l0000!dl_next_block,-,1,0]
 .%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		br!=0_[l018_02#]
+		br!=0_[l022_02#]
 .%line 79 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			br[dl_mesink#]
 .%line 80 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.else
 .%line 80 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		br[l018_end#]
+		br[l022_end#]
 .%line 80 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		l018_02#: 
+		l022_02#: 
 .%line 81 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			br[dl_drop#]
 .%line 82 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -7609,92 +8698,92 @@ main#:
 .%line 86 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 .macro_ref 	dl_sasink[ ]	;this macro is called whenever a microblock returns the value ix_exception
 .%line 646 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.local l0112!ace_tag l0112!full l0112!exception_code l0112!length
+	.local l0143!ace_tag l0143!full l0143!exception_code l0143!length
 .%line 647 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getacetag[l0112!ace_tag]
+.macro_ref 		dl_getacetag[l0143!ace_tag]
 .%line 82 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		l018_end#: 
+		l022_end#: 
 .%line 83 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	l017_end#: 
 .%line 85 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 
 dl_sasink#:
 .%line 218 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field_w_clr_a[l0112!ace_tag, 0001, l0000!dl_reg2, >>24]
+			ld_field_w_clr_a[l0143!ace_tag, 0001, l0000!dl_reg2, >>24]
 .%line 219 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getacetag
 .%line 648 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getexceptioncode[l0112!exception_code]
+.macro_ref 		dl_getexceptioncode[l0143!exception_code]
 .%line 542 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field_w_clr_a[l0112!exception_code, 0001, l0000!dl_reg3, >>24]
+			ld_field_w_clr_a[l0143!exception_code, 0001, l0000!dl_reg3, >>24]
 .%line 543 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getexceptioncode
 .%line 649 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getbufferlength[l0112!length]
+.macro_ref 		dl_getbufferlength[l0143!length]
 .%line 175 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getbufferlength
 .%line 653 "F:\src\dward\project\DispatchLoop_h.uc" 1
 
 		; Need to write one SRAM word in packet buffer meta data 
 		; containing <input_port, output_port, rxstat, offset>
-	.local l0113!input_port l0113!output_port l0113!offset l0113!rxstat $l0113!meta l0113!meta_ptr l0113!temp
+	.local l0144!input_port l0144!output_port l0144!offset l0144!rxstat $l0144!meta l0144!meta_ptr l0144!temp
 .%line 654 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getinputport[l0113!input_port]
+.macro_ref 		dl_getinputport[l0144!input_port]
 .%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu_shf_[l0113!input_port, --, b, l0000!dl_reg1, >>24]
+			alu_shf_[l0144!input_port, --, b, l0000!dl_reg1, >>24]
 .%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getinputport
 .%line 655 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getqueuenum[l0113!output_port]
+.macro_ref 		dl_getqueuenum[l0144!output_port]
 .%line 456 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu_shf_li_[l0113!output_port, 0, +16, l0000!dl_reg3,0]
+			alu_shf_li_[l0144!output_port, 0, +16, l0000!dl_reg3,0]
 .%line 457 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getqueuenum
 .%line 656 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getbufferoffset[l0113!offset]
+.macro_ref 		dl_getbufferoffset[l0144!offset]
 .%line 130 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field_w_clr_a[l0113!offset, 0001, l0000!dl_reg1, >>16]
+			ld_field_w_clr_a[l0144!offset, 0001, l0000!dl_reg1, >>16]
 .%line 131 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getbufferoffset
 .%line 657 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getrxstat[l0113!rxstat]
+.macro_ref 		dl_getrxstat[l0144!rxstat]
 .%line 374 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu_shf_li_[l0113!rxstat, 0, +8, l0000!dl_reg2,0]
+			alu_shf_li_[l0144!rxstat, 0, +8, l0000!dl_reg2,0]
 .%line 375 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getrxstat
 .%line 658 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		ld_field_b[l0113!temp, 0001, l0113!input_port,0]
+		ld_field_b[l0144!temp, 0001, l0144!input_port,0]
 .%line 659 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		ld_field_b[l0113!temp, 0010, l0113!output_port, <<8]
+		ld_field_b[l0144!temp, 0010, l0144!output_port, <<8]
 .%line 660 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		ld_field_b[l0113!temp, 0100, l0113!rxstat, <<16]
+		ld_field_b[l0144!temp, 0100, l0144!rxstat, <<16]
 .%line 661 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		ld_field_b[l0113!temp, 1000, l0113!offset, <<24]
+		ld_field_b[l0144!temp, 1000, l0144!offset, <<24]
 .%line 662 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		move[$l0113!meta, l0113!temp]
+.macro_ref 		move[$l0144!meta, l0144!temp]
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-			    alu_[$l0113!meta, --, b,  l0113!temp]
+			    alu_[$l0144!meta, --, b,  l0144!temp]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		move
 .%line 663 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		buf_getmeta[l0113!meta_ptr, l0000!dl_buffer_handle]
+.macro_ref 		buf_getmeta[l0144!meta_ptr, l0000!dl_buffer_handle]
 .%line 215 "F:\src\microace\include\Buf_h.uc" 1
 		; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-.macro_ref 		    _handle_getmeta(l0113!meta_ptr,  l0000!dl_buffer_handle)
+.macro_ref 		    _handle_getmeta(l0144!meta_ptr,  l0000!dl_buffer_handle)
 .%line 103 "F:\src\microace\include\Buf_h.uc" 1
 		    ; macro _Handle_GetMeta(
 		    ;               out_meta_ptr, 
 		    ;               in_handle)
-.macro_ref 		        move(l0113!meta_ptr,   l0000!dl_buffer_handle)
+.macro_ref 		        move(l0144!meta_ptr,   l0000!dl_buffer_handle)
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-		        	    alu_[l0113!meta_ptr, --, b,    l0000!dl_buffer_handle]
+		        	    alu_[l0144!meta_ptr, --, b,    l0000!dl_buffer_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		        move
@@ -7703,12 +8792,12 @@ dl_sasink#:
 .%line 216 "F:\src\microace\include\Buf_h.uc" 1
 .end_macro_ref 		buf_getmeta
 .%line 664 "F:\src\dward\project\DispatchLoop_h.uc" 0
-		sram_bi[write, $l0113!meta, l0113!meta_ptr, 7, word_cnt_1], defer[1], ctx_swap
+		sram_ai[write, $l0144!meta, 7, l0144!meta_ptr, word_cnt_1], defer[1], ctx_swap
 .%line 174 "F:\src\dward\project\DispatchLoop_h.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 11 positions
-			alu_shf_li_[l0112!length, 0, +16, l0000!dl_reg1,0]
+			alu_shf_li_[l0143!length, 0, +16, l0000!dl_reg1,0]
 .%line 665 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.endlocal
 .%line 667 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -7731,19 +8820,19 @@ dl_sasink#:
 
 .end_macro_ref 		dl_waitforseqnum
 .%line 668 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		buf_sendtosa[l0112!full, l0000!dl_buffer_handle, l0112!ace_tag, l0112!exception_code, l0112!length]
+.macro_ref 		buf_sendtosa[l0143!full, l0000!dl_buffer_handle, l0143!ace_tag, l0143!exception_code, l0143!length]
 .%line 826 "F:\src\microace\include\Buf_h.uc" 1
 		; macro Buf_SendToSA[_full, _buf_handle, _ace_tag, _exception_code, _length]
-		    .local $l0114!prod $l0114!cons l0114!meta l0114!data $$l0114!ring_data1 $$l0114!ring_data2 l0114!prod l0114!ring_handle
+		    .local $l0145!prod $l0145!cons l0145!meta l0145!data $$l0145!ring_data1 $$l0145!ring_data2 l0145!prod l0145!ring_handle
 .%line 827 "F:\src\microace\include\Buf_h.uc" 1
-		    .xfer_order $$l0114!ring_data1 $$l0114!ring_data2
+		    .xfer_order $$l0145!ring_data1 $$l0145!ring_data2
 .%line 828 "F:\src\microace\include\Buf_h.uc" 1
-		    .xfer_order $l0114!prod $l0114!cons
+		    .xfer_order $l0145!prod $l0145!cons
 .%line 830 "F:\src\microace\include\Buf_h.uc" 1
 
-.macro_ref 		    immed32[l0112!full, 0]
+.macro_ref 		    immed32[l0143!full, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0115!immed32_temp
+		    .local l0146!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7755,7 +8844,7 @@ dl_sasink#:
 
 
 
-		        immed[l0112!full, 0]
+		        immed[l0143!full, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7781,9 +8870,9 @@ dl_sasink#:
 .%line 833 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ;; initialize for simulation purposes
-.macro_ref 		    immed32[$$l0114!ring_data1, 0]
+.macro_ref 		    immed32[$$l0145!ring_data1, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0116!immed32_temp
+		    .local l0147!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7795,7 +8884,7 @@ dl_sasink#:
 
 
 
-		        immed[$$l0114!ring_data1, 0]
+		        immed[$$l0145!ring_data1, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7819,9 +8908,9 @@ dl_sasink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		    immed32
 .%line 834 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		    immed32[$$l0114!ring_data2, 0]
+.macro_ref 		    immed32[$$l0145!ring_data2, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0117!immed32_temp
+		    .local l0148!immed32_temp
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7847,9 +8936,9 @@ dl_sasink#:
 .%line 837 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Assume that the linker patches the ring handle
-.macro_ref 		    immed32[l0114!ring_handle, 31]
+.macro_ref 		    immed32[l0145!ring_handle, 31]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0118!immed32_temp
+		    .local l0149!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7871,7 +8960,7 @@ dl_sasink#:
 
 
 
-		        immed[l0114!ring_handle, 31]
+		        immed[l0145!ring_handle, 31]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7897,9 +8986,9 @@ dl_sasink#:
 .%line 840 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Get address of ring meta data
-.macro_ref 		    immed32[l0114!meta, 0]
+.macro_ref 		    immed32[l0145!meta, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0119!immed32_temp
+		    .local l0150!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7911,7 +9000,7 @@ dl_sasink#:
 
 
 
-		        immed[l0114!meta, 0]
+		        immed[l0145!meta, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7935,39 +9024,39 @@ dl_sasink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		    immed32
 .%line 841 "F:\src\microace\include\Buf_h.uc" 1
-		    alu_shf[l0114!meta, l0114!meta, +, l0114!ring_handle, <<2]
+		    alu_shf[l0145!meta, l0145!meta, +, l0145!ring_handle, <<2]
 .%line 843 "F:\src\microace\include\Buf_h.uc" 0
 
-		    sram_bi[read_lock, $l0114!prod, l0114!meta, 2, word_cnt_2], defer[1], ctx_swap
+		    sram_bi[read_lock, $l0145!prod, l0145!meta, 2, word_cnt_2], defer[1], ctx_swap
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 4 positions
-		        immed[$$l0114!ring_data2, 0]
+		        immed[$$l0145!ring_data2, 0]
 .%line 846 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; If the ring is full, indicate so and return
-		    .local l0120!census
+		    .local l0151!census
 .%line 847 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		        buf_getcensus[l0120!census, $l0114!prod, $l0114!cons]
+.macro_ref 		        buf_getcensus[l0151!census, $l0145!prod, $l0145!cons]
 .%line 961 "F:\src\microace\include\Buf_h.uc" 1
-		        .local l0121!prod_idx
+		        .local l0152!prod_idx
 .%line 962 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		            move[l0121!prod_idx,  $l0114!prod]
+.macro_ref 		            move[l0152!prod_idx,  $l0145!prod]
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-		            	    alu[l0121!prod_idx, --, b,   $l0114!prod]
+		            	    alu[l0152!prod_idx, --, b,   $l0145!prod]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		            move
 .%line 963 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		            sub[l0120!census, l0121!prod_idx,  $l0114!cons]
+.macro_ref 		            sub[l0151!census, l0152!prod_idx,  $l0145!cons]
 .%line 259 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-.macro_ref 		            alu_op[l0120!census,  l0121!prod_idx, -,   $l0114!cons]
+.macro_ref 		            alu_op[l0151!census,  l0152!prod_idx, -,   $l0145!cons]
 .%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		            .local l0122!_tempa l0122!_tempb
+		            .local l0153!_tempa l0153!_tempb
 .%line 213 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -7997,7 +9086,7 @@ dl_sasink#:
 
 
 
-		            	alu[l0120!census,   l0121!prod_idx,  -,    $l0114!cons]
+		            	alu_[l0151!census,   l0152!prod_idx,  -,    $l0145!cons]
 .%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 		            .endlocal
@@ -8012,13 +9101,13 @@ dl_sasink#:
 .%line 848 "F:\src\microace\include\Buf_h.uc" 1
 		        .if (census == rm_ring_capacity)
 .%line 848 "F:\src\microace\include\Buf_h.uc" 1
-        		alu_shf_ri[--,l0120!census,-,1, <<7]
+        		alu_shf_ri_[--,l0151!census,-,1, <<7]
 .%line 848 "F:\src\microace\include\Buf_h.uc" 1
-        		br!=0_[l019_01#]
+        		br!=0_[l023_01#]
 .%line 849 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		            immed32[l0112!full, 1]
+.macro_ref 		            immed32[l0143!full, 1]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		            .local l0123!immed32_temp
+		            .local l0154!immed32_temp
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8052,14 +9141,14 @@ dl_sasink#:
 
 
 
-		            sram_bi[unlock, --, l0114!meta, 2, word_cnt_1], priority
+		            sram_bi[unlock, --, l0145!meta, 2, word_cnt_1], priority
 .%line 851 "F:\src\microace\include\Buf_h.uc" 0
-		            br[m187_end#], defer[1]
+		            br[m201_end#], defer[1]
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
-		                immed[l0112!full, 1]
+		                immed[l0143!full, 1]
 .%line 852 "F:\src\microace\include\Buf_h.uc" 1
 		        .endif
 .%line 853 "F:\src\microace\include\Buf_h.uc" 1
@@ -8067,12 +9156,12 @@ dl_sasink#:
 .%line 856 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Get address of ring data
-.macro_ref 		    immed32[l0114!data, 0]
+.macro_ref 		    immed32[l0145!data, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0124!immed32_temp
+		    .local l0155!immed32_temp
 .%line 852 "F:\src\microace\include\Buf_h.uc" 1
-        		l019_01#: 
-        		l019_end#: 
+        		l023_01#: 
+        		l023_end#: 
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8084,7 +9173,7 @@ dl_sasink#:
 
 
 
-		        immed[l0114!data, 0]
+		        immed[l0145!data, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8108,14 +9197,14 @@ dl_sasink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		    immed32
 .%line 857 "F:\src\microace\include\Buf_h.uc" 1
-		    alu_shf[l0114!data, l0114!data, +, l0114!ring_handle, <<7]
+		    alu_shf[l0145!data, l0145!data, +, l0145!ring_handle, <<7]
 .%line 859 "F:\src\microace\include\Buf_h.uc" 1
 
-		    .local l0125!temp
+		    .local l0156!temp
 .%line 860 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		        immed32[l0125!temp, 127]
+.macro_ref 		        immed32[l0156!temp, 127]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		        .local l0126!immed32_temp
+		        .local l0157!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8127,7 +9216,7 @@ dl_sasink#:
 
 
 
-		            immed[l0125!temp, 127]
+		            immed[l0156!temp, 127]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8151,46 +9240,46 @@ dl_sasink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		        immed32
 .%line 861 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_[l0114!prod, $l0114!prod, and, l0125!temp]
+		        alu_[l0145!prod, $l0145!prod, and, l0156!temp]
 .%line 863 "F:\src\microace\include\Buf_h.uc" 1
 
-.macro_ref 		        move[$$l0114!ring_data2,  l0000!dl_buffer_handle]
+.macro_ref 		        move[$$l0145!ring_data2,  l0000!dl_buffer_handle]
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-		        	    alu_[$$l0114!ring_data2, --, b,   l0000!dl_buffer_handle]
+		        	    alu_[$$l0145!ring_data2, --, b,   l0000!dl_buffer_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		        move
 .%line 864 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_shf_li[l0125!temp, 0, +8,  l0112!exception_code,0]
+		        alu_shf_li[l0156!temp, 0, +8,  l0143!exception_code,0]
 .%line 865 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_shf[l0125!temp, l0125!temp, or,  l0112!ace_tag, <<8]
+		        alu_shf[l0156!temp, l0156!temp, or,  l0143!ace_tag, <<8]
 .%line 866 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_shf[l0125!temp, l0125!temp, or,  l0112!length, <<16]
+		        alu_shf[l0156!temp, l0156!temp, or,  l0143!length, <<16]
 .%line 867 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		        move[$$l0114!ring_data1, l0125!temp]
+.macro_ref 		        move[$$l0145!ring_data1, l0156!temp]
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-		        	    alu_[$$l0114!ring_data1, --, b,  l0125!temp]
+		        	    alu_[$$l0145!ring_data1, --, b,  l0156!temp]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		        move
 .%line 868 "F:\src\microace\include\Buf_h.uc" 1
-		        sdram[write, $$l0114!ring_data1, l0114!data, l0114!prod, word_cnt_1], ctx_swap
+		        sdram[write, $$l0145!ring_data1, l0145!data, l0145!prod, word_cnt_1], ctx_swap
 .%line 869 "F:\src\microace\include\Buf_h.uc" 1
 		    .endlocal
 .%line 872 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; increment and unlock the producer index
-.macro_ref 		    add[$l0114!prod, $l0114!prod, 1]
+.macro_ref 		    add[$l0145!prod, $l0145!prod, 1]
 .%line 229 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-.macro_ref 		    alu_op[$l0114!prod,  $l0114!prod, +,  1]
+.macro_ref 		    alu_op[$l0145!prod,  $l0145!prod, +,  1]
 .%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0127!_tempa l0127!_tempb
+		    .local l0158!_tempa l0158!_tempb
 .%line 203 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8210,7 +9299,7 @@ dl_sasink#:
 
 
 
-		    	alu_shf_ri[$l0114!prod,   $l0114!prod,  +,   1,0]
+		    	alu_shf_ri[$l0145!prod,   $l0145!prod,  +,   1,0]
 .%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8229,7 +9318,7 @@ dl_sasink#:
 .%line 230 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		    add
 .%line 873 "F:\src\microace\include\Buf_h.uc" 1
-		    sram_bi[write_unlock, $l0114!prod, l0114!meta, 2, word_cnt_1], priority, ctx_swap
+		    sram_bi[write_unlock, $l0145!prod, l0145!meta, 2, word_cnt_1], priority, ctx_swap
 .%line 876 "F:\src\microace\include\Buf_h.uc" 1
 		    .endlocal
 .%line 877 "F:\src\microace\include\Buf_h.uc" 1
@@ -8238,31 +9327,31 @@ dl_sasink#:
 		.if (full != 0)
 .%line 875 "F:\src\microace\include\Buf_h.uc" 1
 
-		    m187_end#:
+		    m201_end#:
 .%line 669 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		alu_shf_ri[--,l0112!full,-,0,0]
+		alu_shf_ri_[--,l0143!full,-,0,0]
 .%line 669 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		br=0_[l020_01#]
+		br=0_[l024_01#]
 .%line 670 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .macro_ref 			buf_dispose[l0000!dl_buffer_handle]
 .%line 415 "F:\src\microace\include\Buf_h.uc" 1
 			; macro Buf_Dispose(_buf_handle)
-			.local l0128!meta_ptr l0128!active_status $l0128!temp
+			.local l0159!meta_ptr l0159!active_status $l0159!temp
 .%line 416 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 			    buf_getmeta[l0128!meta_ptr, l0000!dl_buffer_handle]
+.macro_ref 			    buf_getmeta[l0159!meta_ptr, l0000!dl_buffer_handle]
 .%line 215 "F:\src\microace\include\Buf_h.uc" 1
 			    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-.macro_ref 			        _handle_getmeta(l0128!meta_ptr,  l0000!dl_buffer_handle)
+.macro_ref 			        _handle_getmeta(l0159!meta_ptr,  l0000!dl_buffer_handle)
 .%line 103 "F:\src\microace\include\Buf_h.uc" 1
 			        ; macro _Handle_GetMeta(
 			        ;               out_meta_ptr, 
 			        ;               in_handle)
-.macro_ref 			            move(l0128!meta_ptr,   l0000!dl_buffer_handle)
+.macro_ref 			            move(l0159!meta_ptr,   l0000!dl_buffer_handle)
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-			            	    alu_[l0128!meta_ptr, --, b,    l0000!dl_buffer_handle]
+			            	    alu_[l0159!meta_ptr, --, b,    l0000!dl_buffer_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 			            move
@@ -8281,7 +9370,7 @@ dl_sasink#:
 
 
 
-			    sram_bi[push, --, l0128!meta_ptr, 0, 1]
+			    sram_ai[push, --, 0, l0159!meta_ptr, 1]
 .%line 428 "F:\src\microace\include\Buf_h.uc" 1
 			.endlocal
 .%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -8313,34 +9402,34 @@ dl_sasink#:
 .%line 87 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	.continue
 .%line 671 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		l020_01#: 
-		l020_end#: 
+		l024_01#: 
+		l024_end#: 
 .%line 87 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	br[l001_cont#]
 .%line 93 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 
 	; we are going to send packets inbound on port 1 to 
 	;  outbound on port 2 and vice versa
-	.local l0129!outputport l0129!incomingport
+	.local l0160!outputport l0160!incomingport
 .%line 94 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-.macro_ref 	dl_getinputport[l0129!incomingport]
+.macro_ref 	dl_getinputport[l0160!incomingport]
 .%line 89 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 
 dl_mesink#:
 .%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		alu_shf_[l0129!incomingport, --, b, l0000!dl_reg1, >>24]
+		alu_shf_[l0160!incomingport, --, b, l0000!dl_reg1, >>24]
 .%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 	dl_getinputport
 .%line 95 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	.if (incomingport == 0)
 .%line 95 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	alu_shf_ri[--,l0129!incomingport,-,0,0]
+	alu_shf_ri_[--,l0160!incomingport,-,0,0]
 .%line 95 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	br!=0_[l021_01#]
+	br!=0_[l025_01#]
 .%line 96 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-.macro_ref 		immed32[l0129!outputport, 1]
+.macro_ref 		immed32[l0160!outputport, 1]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		.local l0130!immed32_temp
+		.local l0161!immed32_temp
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8376,21 +9465,21 @@ dl_mesink#:
 
 
 
-	br[l021_end#], defer[1]
+	br[l025_end#], defer[1]
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-		    immed[l0129!outputport, 1]
+		    immed[l0160!outputport, 1]
 .%line 97 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	l021_01#: 
-	alu_shf_ri[--,l0129!incomingport,-,1,0]
+	l025_01#: 
+	alu_shf_ri_[--,l0160!incomingport,-,1,0]
 .%line 97 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	br!=0_[l021_02#]
+	br!=0_[l025_02#]
 .%line 98 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-.macro_ref 		immed32[l0129!outputport, 0]
+.macro_ref 		immed32[l0160!outputport, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		.local l0131!immed32_temp
+		.local l0162!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8402,7 +9491,7 @@ dl_mesink#:
 
 
 
-		    immed[l0129!outputport, 0]
+		    immed[l0160!outputport, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8430,14 +9519,14 @@ dl_mesink#:
 .%line 102 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 
 
-.macro_ref 	dl_setoutputport[l0129!outputport]
+.macro_ref 	dl_setoutputport[l0160!outputport]
 .%line 477 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_setqueuenum[l0129!outputport]
+.macro_ref 		dl_setqueuenum[l0160!outputport]
 .%line 99 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	l021_02#: 
-	l021_end#: 
+	l025_02#: 
+	l025_end#: 
 .%line 435 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field_b[l0000!dl_reg3, 0011, l0129!outputport,0]
+			ld_field_b[l0000!dl_reg3, 0011, l0160!outputport,0]
 .%line 436 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_setqueuenum
 .%line 478 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -8449,43 +9538,43 @@ dl_mesink#:
 
 .macro_ref 	dl_mesink[ ]	;this macro is called at the end of the dispatch loop to pass the packet onto the next microblock group
 .%line 696 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.local l0132!queue_grp l0132!queue_num l0132!full
+	.local l0163!queue_grp l0163!queue_num l0163!full
 .%line 697 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getqueuegrp[l0132!queue_grp]
+.macro_ref 		dl_getqueuegrp[l0163!queue_grp]
 .%line 415 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field_w_clr_a[l0132!queue_grp, 0001, l0000!dl_reg3, >>16]
+			ld_field_w_clr_a[l0163!queue_grp, 0001, l0000!dl_reg3, >>16]
 .%line 416 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getqueuegrp
 .%line 698 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		dl_getoutputport[l0132!queue_num]
+.macro_ref 		dl_getoutputport[l0163!queue_num]
 .%line 498 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 			dl_getqueuenum[l0132!queue_num]
+.macro_ref 			dl_getqueuenum[l0163!queue_num]
 .%line 456 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				alu_shf_li_[l0132!queue_num, 0, +16, l0000!dl_reg3,0]
+				alu_shf_li_[l0163!queue_num, 0, +16, l0000!dl_reg3,0]
 .%line 457 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 			dl_getqueuenum
 .%line 499 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .end_macro_ref 		dl_getoutputport
 .%line 699 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		immed[l0132!full, 65]
+		immed[l0163!full, 65]
 .%line 700 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		alu_[--, l0132!queue_num, -, l0132!full]
+		alu_[--, l0163!queue_num, -, l0163!full]
 .%line 701 "F:\src\dward\project\DispatchLoop_h.uc" 0
 		br=0_[0x0201#], guess_branch, defer[1]
 .%line 702 "F:\src\dward\project\DispatchLoop_h.uc" 0
-		immed[l0132!full, 65]
+		immed[l0163!full, 65]
 .%line 703 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		alu_[--, l0132!queue_num, -, l0132!full]
+		alu_[--, l0163!queue_num, -, l0163!full]
 .%line 704 "F:\src\dward\project\DispatchLoop_h.uc" 1
 		br=0_[0x0201#], guess_branch
 .%line 705 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		buf_enqueue_slow[l0132!full, l0132!queue_grp, l0132!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
+.macro_ref 		buf_enqueue_slow[l0163!full, l0163!queue_grp, l0163!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
 .%line 578 "F:\src\microace\include\Buf_h.uc" 1
-		    .local $l0133!prod $l0133!cons l0133!meta l0133!data $$l0133!ring_data1 $$l0133!ring_data2 l0133!prod l0133!ring_handle
+		    .local $l0164!prod $l0164!cons l0164!meta l0164!data $$l0164!ring_data1 $$l0164!ring_data2 l0164!prod l0164!ring_handle
 .%line 579 "F:\src\microace\include\Buf_h.uc" 1
-		    .xfer_order $$l0133!ring_data1 $$l0133!ring_data2
+		    .xfer_order $$l0164!ring_data1 $$l0164!ring_data2
 .%line 580 "F:\src\microace\include\Buf_h.uc" 1
-		    .xfer_order $l0133!prod $l0133!cons
+		    .xfer_order $l0164!prod $l0164!cons
 .%line 587 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ;; initialize for simulation purposes
@@ -8493,19 +9582,19 @@ dl_mesink#:
 		   ; immed[$$ring_data2, 0]
 
 		    ; Calculate the ring_handle
-.macro_ref 		    buf_getqueue[l0133!ring_handle,  l0132!queue_grp,  l0132!queue_num]
+.macro_ref 		    buf_getqueue[l0164!ring_handle,  l0163!queue_grp,  l0163!queue_num]
 .%line 987 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_shf[l0133!ring_handle, --, b,   l0132!queue_grp, <<16]
+		        alu_shf[l0164!ring_handle, --, b,   l0163!queue_grp, <<16]
 .%line 988 "F:\src\microace\include\Buf_h.uc" 1
-		        alu[l0133!ring_handle, l0133!ring_handle, +16,   l0132!queue_num]
+		        alu[l0164!ring_handle, l0164!ring_handle, +16,   l0163!queue_num]
 .%line 989 "F:\src\microace\include\Buf_h.uc" 1
 .end_macro_ref 		    buf_getqueue
 .%line 592 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Calculate the address of ring meta data
-.macro_ref 		    immed32[l0133!meta, 0]
+.macro_ref 		    immed32[l0164!meta, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0134!immed32_temp
+		    .local l0165!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8518,7 +9607,7 @@ dl_mesink#:
 
 
 
-		        immed[l0133!meta, 0]
+		        immed[l0164!meta, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8542,7 +9631,7 @@ dl_mesink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		    immed32
 .%line 593 "F:\src\microace\include\Buf_h.uc" 1
-		    alu_shf_[l0133!meta, l0133!meta, +, l0133!ring_handle, <<2]
+		    alu_shf_[l0164!meta, l0164!meta, +, l0164!ring_handle, <<2]
 .%line 595 "F:\src\microace\include\Buf_h.uc" 1
 
 .macro_ref 			dl_waitforseqnum[ ]
@@ -8563,12 +9652,12 @@ dl_mesink#:
 
 .end_macro_ref 			dl_waitforseqnum
 .%line 596 "F:\src\microace\include\Buf_h.uc" 0
-			sram_ai[read_lock, $l0133!prod, 2, l0133!meta, word_cnt_2], defer[1], ctx_swap
+			sram_ai[read_lock, $l0164!prod, 2, l0164!meta, word_cnt_2], defer[1], ctx_swap
 .%line 589 "F:\src\microace\include\Buf_h.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
-			immed[l0132!full, 0]
+			immed[l0163!full, 0]
 .%line 597 "F:\src\microace\include\Buf_h.uc" 1
 .macro_ref 			dl_incrseqnum[ ]
 .%line 950 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -8590,27 +9679,27 @@ dl_mesink#:
 .%line 600 "F:\src\microace\include\Buf_h.uc" 1
 
 			; If the ring is full, indicate so and return
-			.local l0135!census
+			.local l0166!census
 .%line 601 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 				buf_getcensus[l0135!census, $l0133!prod, $l0133!cons]
+.macro_ref 				buf_getcensus[l0166!census, $l0164!prod, $l0164!cons]
 .%line 961 "F:\src\microace\include\Buf_h.uc" 1
-				.local l0136!prod_idx
+				.local l0167!prod_idx
 .%line 962 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 				    move[l0136!prod_idx,  $l0133!prod]
+.macro_ref 				    move[l0167!prod_idx,  $l0164!prod]
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-				    	    alu[l0136!prod_idx, --, b,   $l0133!prod]
+				    	    alu[l0167!prod_idx, --, b,   $l0164!prod]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 				    move
 .%line 963 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 				    sub[l0135!census, l0136!prod_idx,  $l0133!cons]
+.macro_ref 				    sub[l0166!census, l0167!prod_idx,  $l0164!cons]
 .%line 259 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-.macro_ref 				    alu_op[l0135!census,  l0136!prod_idx, -,   $l0133!cons]
+.macro_ref 				    alu_op[l0166!census,  l0167!prod_idx, -,   $l0164!cons]
 .%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				    .local l0137!_tempa l0137!_tempb
+				    .local l0168!_tempa l0168!_tempb
 .%line 213 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8640,7 +9729,7 @@ dl_mesink#:
 
 
 
-				    	alu[l0135!census,   l0136!prod_idx,  -,    $l0133!cons]
+				    	alu_[l0166!census,   l0167!prod_idx,  -,    $l0164!cons]
 .%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 				    .endlocal
@@ -8655,18 +9744,18 @@ dl_mesink#:
 .%line 602 "F:\src\microace\include\Buf_h.uc" 1
 				.if (census == rm_ring_capacity)
 .%line 602 "F:\src\microace\include\Buf_h.uc" 1
-				alu_shf_ri[--,l0135!census,-,1, <<7]
+				alu_shf_ri_[--,l0166!census,-,1, <<7]
 .%line 602 "F:\src\microace\include\Buf_h.uc" 1
-				br!=0_[l022_01#]
+				br!=0_[l026_01#]
 .%line 604 "F:\src\microace\include\Buf_h.uc" 1
-					sram_ai[unlock, --, 2, l0133!meta, word_cnt_1], priority
+					sram_ai[unlock, --, 2, l0164!meta, word_cnt_1], priority
 .%line 605 "F:\src\microace\include\Buf_h.uc" 0
-					br[m218_end#], defer[1]
+					br[m232_end#], defer[1]
 .%line 603 "F:\src\microace\include\Buf_h.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
-					immed[l0132!full, 1]
+					immed[l0163!full, 1]
 .%line 606 "F:\src\microace\include\Buf_h.uc" 1
 				.endif
 .%line 607 "F:\src\microace\include\Buf_h.uc" 1
@@ -8674,12 +9763,12 @@ dl_mesink#:
 .%line 610 "F:\src\microace\include\Buf_h.uc" 1
 
 			; Calculate the address of the ring data
-.macro_ref 			immed32[l0133!data, 0]
+.macro_ref 			immed32[l0164!data, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			.local l0138!immed32_temp
+			.local l0169!immed32_temp
 .%line 606 "F:\src\microace\include\Buf_h.uc" 1
-				l022_01#: 
-				l022_end#: 
+				l026_01#: 
+				l026_end#: 
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8691,7 +9780,7 @@ dl_mesink#:
 
 
 
-			    immed[l0133!data, 0]
+			    immed[l0164!data, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8715,15 +9804,15 @@ dl_mesink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			immed32
 .%line 611 "F:\src\microace\include\Buf_h.uc" 1
-			alu_shf_[l0133!data, l0133!data, +, l0133!ring_handle, <<7]
+			alu_shf_[l0164!data, l0164!data, +, l0164!ring_handle, <<7]
 .%line 614 "F:\src\microace\include\Buf_h.uc" 1
 
 			; Write the ring data
-			.local l0139!temp
+			.local l0170!temp
 .%line 615 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 				immed32[l0139!temp, 127]
+.macro_ref 				immed32[l0170!temp, 127]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				.local l0140!immed32_temp
+				.local l0171!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8735,7 +9824,7 @@ dl_mesink#:
 
 
 
-				    immed[l0139!temp, 127]
+				    immed[l0170!temp, 127]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8759,40 +9848,40 @@ dl_mesink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 				immed32
 .%line 616 "F:\src\microace\include\Buf_h.uc" 1
-				alu_[l0133!prod, $l0133!prod, and, l0139!temp]
+				alu[l0164!prod, $l0164!prod, and, l0170!temp]
 .%line 618 "F:\src\microace\include\Buf_h.uc" 1
 
-.macro_ref 				move($$l0133!ring_data2,  l0000!dl_buffer_handle)
+.macro_ref 				move($$l0164!ring_data2,  l0000!dl_buffer_handle)
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-					    alu_[$$l0133!ring_data2, --, b,   l0000!dl_buffer_handle]
+					    alu_[$$l0164!ring_data2, --, b,   l0000!dl_buffer_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 				move
 .%line 619 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 				move($$l0133!ring_data1,  l0000!dl_reg1)
+.macro_ref 				move($$l0164!ring_data1,  l0000!dl_reg1)
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-					    alu_[$$l0133!ring_data1, --, b,   l0000!dl_reg1]
+					    alu_[$$l0164!ring_data1, --, b,   l0000!dl_reg1]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 				move
 .%line 620 "F:\src\microace\include\Buf_h.uc" 1
-				sdram[write, $$l0133!ring_data1, l0133!prod, l0133!data, word_cnt_1], ctx_swap
+				sdram[write, $$l0164!ring_data1, l0164!prod, l0164!data, word_cnt_1], ctx_swap
 .%line 621 "F:\src\microace\include\Buf_h.uc" 1
 			.endlocal
 .%line 624 "F:\src\microace\include\Buf_h.uc" 1
 
 			; Increment and unlock produce index
-.macro_ref 			add($l0133!prod, $l0133!prod, 1)
+.macro_ref 			add($l0164!prod, $l0164!prod, 1)
 .%line 229 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-.macro_ref 			alu_op[$l0133!prod,  $l0133!prod, +,  1]
+.macro_ref 			alu_op[$l0164!prod,  $l0164!prod, +,  1]
 .%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			.local l0141!_tempa l0141!_tempb
+			.local l0172!_tempa l0172!_tempb
 .%line 203 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8812,7 +9901,7 @@ dl_mesink#:
 
 
 
-				alu_shf_ri[$l0133!prod,   $l0133!prod,  +,   1,0]
+				alu_shf_ri[$l0164!prod,   $l0164!prod,  +,   1,0]
 .%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -8831,7 +9920,7 @@ dl_mesink#:
 .%line 230 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 			add
 .%line 625 "F:\src\microace\include\Buf_h.uc" 1
-			sram_ai[write_unlock, $l0133!prod, 2, l0133!meta, word_cnt_1], priority, ctx_swap
+			sram_ai[write_unlock, $l0164!prod, 2, l0164!meta, word_cnt_1], priority, ctx_swap
 .%line 633 "F:\src\microace\include\Buf_h.uc" 1
 		    .endlocal
 .%line 634 "F:\src\microace\include\Buf_h.uc" 1
@@ -8843,24 +9932,24 @@ dl_mesink#:
 
 
 
-		    m218_end#:
+		    m232_end#:
 .%line 706 "F:\src\dward\project\DispatchLoop_h.uc" 1
 		nop
 .%line 708 "F:\src\dward\project\DispatchLoop_h.uc" 0
-		br[m214_done_enq#], defer[1]
+		br[m228_done_enq#], defer[1]
 .%line 707 "F:\src\dward\project\DispatchLoop_h.uc" 0
 
 
 ; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		nop
 .%line 710 "F:\src\dward\project\DispatchLoop_h.uc" 1
-.macro_ref 		buf_enqueue_fast[l0132!full, l0132!queue_grp, l0132!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
+.macro_ref 		buf_enqueue_fast[l0163!full, l0163!queue_grp, l0163!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
 .%line 495 "F:\src\microace\include\Buf_h.uc" 1
-		    .local $l0142!prod $l0142!cons l0142!meta l0142!data $$l0142!ring_data1 $$l0142!ring_data2 l0142!prod l0142!ring_handle
+		    .local $l0173!prod $l0173!cons l0173!meta l0173!data $$l0173!ring_data1 $$l0173!ring_data2 l0173!prod l0173!ring_handle
 .%line 496 "F:\src\microace\include\Buf_h.uc" 1
-		    .xfer_order $$l0142!ring_data1 $$l0142!ring_data2
+		    .xfer_order $$l0173!ring_data1 $$l0173!ring_data2
 .%line 497 "F:\src\microace\include\Buf_h.uc" 1
-		    .xfer_order $l0142!prod $l0142!cons
+		    .xfer_order $l0173!prod $l0173!cons
 .%line 504 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ;; initialize for simulation purposes
@@ -8868,45 +9957,45 @@ dl_mesink#:
 		   ; immed[$$ring_data2, 0]
 
 		    ; Calculate the ring_handle
-.macro_ref 		    buf_getqueue[l0142!ring_handle,  l0132!queue_grp,  l0132!queue_num]
+.macro_ref 		    buf_getqueue[l0173!ring_handle,  l0163!queue_grp,  l0163!queue_num]
 .%line 709 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	0x0201#:
 .%line 987 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_shf[l0142!ring_handle, --, b,   l0132!queue_grp, <<16]
+		        alu_shf[l0173!ring_handle, --, b,   l0163!queue_grp, <<16]
 .%line 988 "F:\src\microace\include\Buf_h.uc" 1
-		        alu[l0142!ring_handle, l0142!ring_handle, +16,   l0132!queue_num]
+		        alu[l0173!ring_handle, l0173!ring_handle, +16,   l0163!queue_num]
 .%line 989 "F:\src\microace\include\Buf_h.uc" 1
 .end_macro_ref 		    buf_getqueue
 .%line 507 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Check if we have space on the ring
-.macro_ref 		    buf_queuefull[l0132!full, l0142!ring_handle]
+.macro_ref 		    buf_queuefull[l0163!full, l0173!ring_handle]
 .%line 1055 "F:\src\microace\include\Buf_h.uc" 1
-		    .local $l0143!prodcnt $l0143!conscnt l0143!addr l0143!tempa
+		    .local $l0174!prodcnt $l0174!conscnt l0174!addr l0174!tempa
 .%line 1056 "F:\src\microace\include\Buf_h.uc" 1
-		    .xfer_order $l0143!prodcnt $l0143!conscnt
+		    .xfer_order $l0174!prodcnt $l0174!conscnt
 .%line 1058 "F:\src\microace\include\Buf_h.uc" 1
 
-		        immed[l0143!addr, 32]
+		        immed[l0174!addr, 32]
 .%line 1059 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_shf_[l0143!addr, l0143!addr, +,  l0142!ring_handle, <<1]
+		        alu_shf_[l0174!addr, l0174!addr, +,  l0173!ring_handle, <<1]
 .%line 1060 "F:\src\microace\include\Buf_h.uc" 0
-		        scratch_ai[read, $l0143!prodcnt, 0, l0143!addr, word_cnt_2], ctx_swap, defer[1]
+		        scratch_ai[read, $l0174!prodcnt, 0, l0174!addr, word_cnt_2], ctx_swap, defer[1]
 .%line 1061 "F:\src\microace\include\Buf_h.uc" 0
-		        immed[l0143!tempa, 120]
+		        immed[l0174!tempa, 120]
 .%line 1062 "F:\src\microace\include\Buf_h.uc" 1
-		        alu[l0143!addr, --, b, $l0143!prodcnt]
+		        alu[l0174!addr, --, b, $l0174!prodcnt]
 .%line 1063 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_[l0143!addr, l0143!addr, -, $l0143!conscnt]
+		        alu_[l0174!addr, l0174!addr, -, $l0174!conscnt]
 .%line 1065 "F:\src\microace\include\Buf_h.uc" 1
 
-		        alu_[--, l0143!addr, -, l0143!tempa]
+		        alu_[--, l0174!addr, -, l0174!tempa]
 .%line 1066 "F:\src\microace\include\Buf_h.uc" 0
-		        br<0_[m235_end#], defer[1], guess_branch
+		        br<0_[m249_end#], defer[1], guess_branch
 .%line 1067 "F:\src\microace\include\Buf_h.uc" 0
-		        immed[l0132!full, 0]
+		        immed[l0163!full, 0]
 .%line 1068 "F:\src\microace\include\Buf_h.uc" 1
-		        immed[l0132!full, 1]
+		        immed[l0163!full, 1]
 .%line 1077 "F:\src\microace\include\Buf_h.uc" 1
 		    .endlocal
 .%line 1078 "F:\src\microace\include\Buf_h.uc" 1
@@ -8919,15 +10008,15 @@ dl_mesink#:
 
 
 
-		    m235_end#:
+		    m249_end#:
 .%line 508 "F:\src\microace\include\Buf_h.uc" 0
-		    br!=byte[l0132!full, 0, 0, m233_full_end#], defer[2]
+		    br!=byte[l0163!full, 0, 0, m247_full_end#], defer[2]
 .%line 511 "F:\src\microace\include\Buf_h.uc" 0
 
 		    ; Calculate the address of ring meta data
-.macro_ref 		    immed32[l0142!meta, 0]
+.macro_ref 		    immed32[l0173!meta, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
-		    .local l0144!immed32_temp
+		    .local l0175!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -8939,7 +10028,7 @@ dl_mesink#:
 
 
 
-		        immed[l0142!meta, 0]
+		        immed[l0173!meta, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 
 
@@ -8963,7 +10052,7 @@ dl_mesink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 .end_macro_ref 		    immed32
 .%line 512 "F:\src\microace\include\Buf_h.uc" 0
-		    alu_shf_[l0142!meta, l0142!meta, +, l0142!ring_handle, <<2]
+		    alu_shf_[l0173!meta, l0173!meta, +, l0173!ring_handle, <<2]
 .%line 515 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Read and increment produce index
@@ -8985,7 +10074,7 @@ dl_mesink#:
 
 .end_macro_ref 			dl_waitforseqnum
 .%line 516 "F:\src\microace\include\Buf_h.uc" 1
-		    sram_ai[read_lock, $l0142!prod, 2, l0142!meta, word_cnt_1], ctx_swap
+		    sram_ai[read_lock, $l0173!prod, 2, l0173!meta, word_cnt_1], ctx_swap
 .%line 517 "F:\src\microace\include\Buf_h.uc" 1
 .macro_ref 			dl_incrseqnum[ ]
 .%line 950 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -9005,11 +10094,11 @@ dl_mesink#:
 
 .end_macro_ref 			dl_incrseqnum
 .%line 518 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		    add[$l0142!prod, $l0142!prod, 1]
+.macro_ref 		    add[$l0173!prod, $l0173!prod, 1]
 .%line 229 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-.macro_ref 		    alu_op[$l0142!prod,  $l0142!prod, +,  1]
+.macro_ref 		    alu_op[$l0173!prod,  $l0173!prod, +,  1]
 .%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0145!_tempa l0145!_tempb
+		    .local l0176!_tempa l0176!_tempb
 .%line 203 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -9029,7 +10118,7 @@ dl_mesink#:
 
 
 
-		    	alu_shf_ri[$l0142!prod,   $l0142!prod,  +,   1,0]
+		    	alu_shf_ri[$l0173!prod,   $l0173!prod,  +,   1,0]
 .%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -9048,13 +10137,13 @@ dl_mesink#:
 .%line 230 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		    add
 .%line 519 "F:\src\microace\include\Buf_h.uc" 1
-		    sram_ai[write_unlock, $l0142!prod, 2, l0142!meta, word_cnt_1], priority ;,ctx_swap
+		    sram_ai[write_unlock, $l0173!prod, 2, l0173!meta, word_cnt_1], priority ;,ctx_swap
 .%line 522 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Write the ring data
-.macro_ref 		    immed32[l0142!data, 0]
+.macro_ref 		    immed32[l0173!data, 0]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		    .local l0146!immed32_temp
+		    .local l0177!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -9066,7 +10155,7 @@ dl_mesink#:
 
 
 
-		        immed[l0142!data, 0]
+		        immed[l0173!data, 0]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -9090,14 +10179,14 @@ dl_mesink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		    immed32
 .%line 523 "F:\src\microace\include\Buf_h.uc" 1
-		    alu_shf_[l0142!data, l0142!data, +, l0142!ring_handle, <<7]
+		    alu_shf_[l0173!data, l0173!data, +, l0173!ring_handle, <<7]
 .%line 525 "F:\src\microace\include\Buf_h.uc" 1
 
-		    .local l0147!temp
+		    .local l0178!temp
 .%line 526 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		        immed32[l0147!temp, 127]
+.macro_ref 		        immed32[l0178!temp, 127]
 .%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-		        .local l0148!immed32_temp
+		        .local l0179!immed32_temp
 .%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -9109,7 +10198,7 @@ dl_mesink#:
 
 
 
-		            immed[l0147!temp, 127]
+		            immed[l0178!temp, 127]
 .%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
@@ -9133,43 +10222,43 @@ dl_mesink#:
 .%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 .end_macro_ref 		        immed32
 .%line 527 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_[l0142!prod, $l0142!prod, and, l0147!temp]   ; The read side of $prod has not been incremented
+		        alu[l0173!prod, $l0173!prod, and, l0178!temp]   ; The read side of $prod has not been incremented
 .%line 528 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		        move[$$l0142!ring_data2,  l0000!dl_buffer_handle]
+.macro_ref 		        move[$$l0173!ring_data2,  l0000!dl_buffer_handle]
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-		        	    alu_[$$l0142!ring_data2, --, b,   l0000!dl_buffer_handle]
+		        	    alu_[$$l0173!ring_data2, --, b,   l0000!dl_buffer_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		        move
 .%line 529 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		        move[$$l0142!ring_data1,  l0000!dl_reg1]
+.macro_ref 		        move[$$l0173!ring_data1,  l0000!dl_reg1]
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-		        	    alu_[$$l0142!ring_data1, --, b,   l0000!dl_reg1]
+		        	    alu_[$$l0173!ring_data1, --, b,   l0000!dl_reg1]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		        move
 .%line 530 "F:\src\microace\include\Buf_h.uc" 1
-		        sdram[write, $$l0142!ring_data1, l0142!prod, l0142!data, word_cnt_1], ctx_swap
+		        sdram[write, $$l0173!ring_data1, l0173!prod, l0173!data, word_cnt_1], ctx_swap
 .%line 531 "F:\src\microace\include\Buf_h.uc" 1
 		    .endlocal
 .%line 534 "F:\src\microace\include\Buf_h.uc" 1
 
 		    ; Increment the enqueued count
-.macro_ref 		    buf_increnqueuecnt[l0142!ring_handle]
+.macro_ref 		    buf_increnqueuecnt[l0173!ring_handle]
 .%line 1123 "F:\src\microace\include\Buf_h.uc" 1
-		    .local l0149!temp
+		    .local l0180!temp
 .%line 1124 "F:\src\microace\include\Buf_h.uc" 1
-		        immed[l0149!temp, 32]
+		        immed[l0180!temp, 32]
 .%line 1125 "F:\src\microace\include\Buf_h.uc" 1
-		        alu_shf_[l0149!temp, l0149!temp, +, l0142!ring_handle, <<1]
+		        alu_shf_[l0180!temp, l0180!temp, +, l0173!ring_handle, <<1]
 .%line 1126 "F:\src\microace\include\Buf_h.uc" 1
-		        scratch_ai[incr, --, 0, l0149!temp, word_cnt_1]
+		        scratch_ai[incr, --, 0, l0180!temp, word_cnt_1]
 .%line 1127 "F:\src\microace\include\Buf_h.uc" 1
 		    .endlocal
 .%line 1128 "F:\src\microace\include\Buf_h.uc" 1
@@ -9180,7 +10269,7 @@ dl_mesink#:
 
 
 
-			br[m233_end#]
+			br[m247_end#]
 .%line 543 "F:\src\microace\include\Buf_h.uc" 1
 .macro_ref 			dl_waitandincrseqnum[ ]
 .%line 878 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -9227,36 +10316,36 @@ dl_mesink#:
 .end_macro_ref 		buf_enqueue_fast
 .%line 542 "F:\src\microace\include\Buf_h.uc" 1
 
-			m233_full_end#:
+			m247_full_end#:
 .%line 545 "F:\src\microace\include\Buf_h.uc" 1
 
-			m233_end#:
+			m247_end#:
 .%line 711 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	m214_done_enq#:
+	m228_done_enq#:
 .%line 712 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		alu_shf_ri[--, l0132!full, -, 0,0]
+		alu_shf_ri[--, l0163!full, -, 0,0]
 .%line 713 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		br=0_[m214_end#], guess_branch
+		br=0_[m228_end#], guess_branch
 .%line 714 "F:\src\dward\project\DispatchLoop_h.uc" 1
 .macro_ref 		buf_dispose[l0000!dl_buffer_handle]
 .%line 415 "F:\src\microace\include\Buf_h.uc" 1
 		; macro Buf_Dispose(_buf_handle)
-		.local l0150!meta_ptr l0150!active_status $l0150!temp
+		.local l0181!meta_ptr l0181!active_status $l0181!temp
 .%line 416 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		    buf_getmeta[l0150!meta_ptr, l0000!dl_buffer_handle]
+.macro_ref 		    buf_getmeta[l0181!meta_ptr, l0000!dl_buffer_handle]
 .%line 215 "F:\src\microace\include\Buf_h.uc" 1
 		    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-.macro_ref 		        _handle_getmeta(l0150!meta_ptr,  l0000!dl_buffer_handle)
+.macro_ref 		        _handle_getmeta(l0181!meta_ptr,  l0000!dl_buffer_handle)
 .%line 103 "F:\src\microace\include\Buf_h.uc" 1
 		        ; macro _Handle_GetMeta(
 		        ;               out_meta_ptr, 
 		        ;               in_handle)
-.macro_ref 		            move(l0150!meta_ptr,   l0000!dl_buffer_handle)
+.macro_ref 		            move(l0181!meta_ptr,   l0000!dl_buffer_handle)
 .%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 
 
-		            	    alu_[l0150!meta_ptr, --, b,    l0000!dl_buffer_handle]
+		            	    alu_[l0181!meta_ptr, --, b,    l0000!dl_buffer_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		            move
@@ -9275,7 +10364,7 @@ dl_mesink#:
 
 
 
-		    sram_bi[push, --, l0150!meta_ptr, 0, 1]
+		    sram_ai[push, --, 0, l0181!meta_ptr, 1]
 .%line 428 "F:\src\microace\include\Buf_h.uc" 1
 		.endlocal
 .%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -9291,7 +10380,7 @@ dl_mesink#:
 		;.if (full != 0)
 		;	Buf_Dispose[dl_buffer_handle]
 		;.endif
-	m214_end#:
+	m228_end#:
 .%line 107 "F:\src\dward\project\Dward_IngressDispatch.uc" 0
 	ingress_eop#:			; for simulation perf measurements
 .%line 109 "F:\src\dward\project\Dward_IngressDispatch.uc" 0
@@ -9348,17 +10437,17 @@ dl_mesink#:
 .macro_ref 		buf_dispose[l0000!dl_buffer_handle]
 .%line 415 "F:\src\microace\include\Buf_h.uc" 1
 		; macro Buf_Dispose(_buf_handle)
-		.local l0151!meta_ptr l0151!active_status $l0151!temp
+		.local l0182!meta_ptr l0182!active_status $l0182!temp
 .%line 416 "F:\src\microace\include\Buf_h.uc" 1
-.macro_ref 		    buf_getmeta[l0151!meta_ptr, l0000!dl_buffer_handle]
+.macro_ref 		    buf_getmeta[l0182!meta_ptr, l0000!dl_buffer_handle]
 .%line 215 "F:\src\microace\include\Buf_h.uc" 1
 		    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-.macro_ref 		        _handle_getmeta(l0151!meta_ptr,  l0000!dl_buffer_handle)
+.macro_ref 		        _handle_getmeta(l0182!meta_ptr,  l0000!dl_buffer_handle)
 .%line 103 "F:\src\microace\include\Buf_h.uc" 1
 		        ; macro _Handle_GetMeta(
 		        ;               out_meta_ptr, 
 		        ;               in_handle)
-.macro_ref 		            move(l0151!meta_ptr,   l0000!dl_buffer_handle)
+.macro_ref 		            move(l0182!meta_ptr,   l0000!dl_buffer_handle)
 .%line 111 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 
 dl_drop#:
@@ -9366,7 +10455,7 @@ dl_drop#:
 
 
 
-		            	    alu_[l0151!meta_ptr, --, b,    l0000!dl_buffer_handle]
+		            	    alu_[l0182!meta_ptr, --, b,    l0000!dl_buffer_handle]
 .%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 
 .end_macro_ref 		            move
@@ -9385,7 +10474,7 @@ dl_drop#:
 
 
 
-		    sram_bi[push, --, l0151!meta_ptr, 0, 1]
+		    sram_ai[push, --, 0, l0182!meta_ptr, 1]
 .%line 428 "F:\src\microace\include\Buf_h.uc" 1
 		.endlocal
 .%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -9411,6 +10500,23 @@ nop
 
 ; THE FOLLOWING WARNING MESSAGES WERE GENERATED BY THE PRE-PROCESSOR
 
-; WARNING:  Register, "$l0142!cons" was defined but never used.
+; WARNING:  Register, "$l0173!cons" was defined but never used.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  GPR, "l0110!debug1", was assigned to but never referenced.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  GPR, "l0110!debug2", was assigned to but never referenced.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  GPR, "l0110!debug3", was referenced, but never assigned to.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  GPR, "ptrtotableentry", was referenced, but never assigned to.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  The previous warning occurred while expanding macro.
+; WARNING:  GPR, "sratchinfomemoryarea", was referenced, but never assigned to.
+; WARNING:  The previous warning occurred while expanding macro.
 ; WARNING:  The previous warning occurred while expanding macro.
 ; WARNING:  The previous warning occurred while expanding macro.

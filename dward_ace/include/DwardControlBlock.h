@@ -82,6 +82,11 @@
 #define BUCKET_STATUS_EMPTY	  0x00000000
 #define BUCKET_STATUS_DELETED 0xc0000000
 
+// The hash algorithm uses double hashing to find entries.  In this
+//  version after a certain number of trials we declare the data
+//  not found.  This constant specifies the number of trials
+#define MAX_HASH_THRESHOLD 6
+
 #ifndef MICROCODE
 
 typedef struct _flow_table_memory_area
@@ -233,7 +238,7 @@ scratchStorageArea_t * scratchStorageArea;
 // Functions might return errors.  The are
 #define ERROR_OK 0
 #define ERROR_NOT_FOUND 1
-
+#define ERROR_FULL 2
 
 //////////////////////////////////////////////////////////////////////////////
 

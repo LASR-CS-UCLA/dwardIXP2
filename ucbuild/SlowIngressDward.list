@@ -2,7 +2,7 @@
 +switches:  
 +uca_version: 2.01a.212
 +uca_date: Mar 18 2002 14:43:56
-+current_date: Mon Oct 07 14:19:14 2002
++current_date: Mon Oct 21 16:22:35 2002
 
 .cpu_version 0x00000001 0 15
 
@@ -11,15 +11,15 @@
 .%local_mem0_mode rel
 .%local_mem1_mode rel
 
-:0x0201# 540
+:0x0201# 606
 :1# 436
-:dl_drop# 575
-:dl_mesink# 498
-:dl_sasink# 453
-:ingress_eop# 573
+:dl_drop# 641
+:dl_mesink# 564
+:dl_sasink# 519
+:ingress_eop# 639
 :l000_cont# 26
 :l000_start# 22
-:l001_cont# 577
+:l001_cont# 643
 :l001_start# 30
 :l002_01# 51
 :l002_end# 51
@@ -65,19 +65,28 @@
 :l016_01# 432
 :l016_end# 432
 :l017_01# 436
-:l017_end# 453
-:l018_01# 448
-:l018_02# 452
-:l018_end# 453
-:l019_01# 481
-:l019_end# 481
-:l020_01# 497
+:l017_end# 519
+:l018_01# 467
+:l018_02# 470
+:l018_end# 470
+:l019_01# 474
+:l019_end# 474
+:l020_01# 488
 :l020_end# 497
-:l021_01# 503
-:l021_02# 506
-:l021_end# 506
-:l022_01# 528
-:l022_end# 528
+:l021_01# 500
+:l021_end# 500
+:l022_01# 514
+:l022_02# 518
+:l022_end# 519
+:l023_01# 547
+:l023_end# 547
+:l024_01# 563
+:l024_end# 563
+:l025_01# 569
+:l025_02# 572
+:l025_end# 572
+:l026_01# 594
+:l026_end# 594
 :m004_wait_for_signal# 29
 :m016_end# 75
 :m022_end# 63
@@ -109,13 +118,17 @@
 :m111_not_multicast# 264
 :m111_not_promisc# 269
 :m111_pass# 301
-:m187_end# 493
-:m214_done_enq# 569
-:m214_end# 573
-:m218_end# 537
-:m233_end# 569
-:m233_full_end# 569
-:m235_end# 552
+:m173_addentry# 480
+:m173_endmacrotablelookup# 508
+:m173_foundvalidentry# 506
+:m173_searchloop# 457
+:m201_end# 559
+:m228_done_enq# 635
+:m228_end# 639
+:m232_end# 603
+:m247_end# 635
+:m247_full_end# 635
+:m249_end# 618
 :main# 84
 :main_discard# 152
 :main_end# 428
@@ -130,25 +143,57 @@
 :main_no_discard_valid_mpacket# 345
 :main_no_discard_wait_end# 425
 *-- no_destination F0
-*l0149!temp gpr_b_rel D1
-*l0143!addr gpr_b_rel D1
-*l0142!meta gpr_b_rel D3
-*l0142!data gpr_b_rel D2
-*l0133!meta gpr_b_rel D2
-*l0133!data gpr_b_rel D1
-*l0132!queue_num gpr_b_rel D0
-*l0132!queue_grp gpr_b_rel D4
-*l0129!outputport gpr_b_rel D0
-*l0114!ring_handle gpr_b_rel D1
-*l0114!prod gpr_b_rel D0
-*l0113!rxstat gpr_b_rel D1
-*l0113!output_port gpr_b_rel D2
-*l0113!offset gpr_b_rel D0
-*l0113!input_port gpr_b_rel D3
-*l0112!length gpr_b_rel D5
-*l0112!exception_code gpr_b_rel D6
-*l0112!ace_tag gpr_b_rel D4
-*l0110!ace_tag gpr_b_rel D0
+*sratchinfomemoryarea gpr_b_rel DE
+*ptrtotableentry gpr_b_rel DA
+*l0182!meta_ptr gpr_b_rel D0
+*l0181!meta_ptr gpr_b_rel D1
+*l0180!temp gpr_b_rel D1
+*l0178!temp gpr_b_rel D1
+*l0174!addr gpr_b_rel D1
+*l0173!meta gpr_b_rel D3
+*l0173!data gpr_b_rel D2
+*l0170!temp gpr_b_rel D3
+*l0167!prod_idx gpr_b_rel D5
+*l0166!census gpr_b_rel D3
+*l0164!meta gpr_b_rel D2
+*l0164!data gpr_b_rel D1
+*l0163!queue_num gpr_b_rel D0
+*l0163!queue_grp gpr_b_rel D4
+*l0160!outputport gpr_b_rel D0
+*l0160!incomingport gpr_b_rel D1
+*l0159!meta_ptr gpr_b_rel D0
+*l0152!prod_idx gpr_b_rel D3
+*l0151!census gpr_b_rel D2
+*l0145!ring_handle gpr_b_rel D1
+*l0145!prod gpr_b_rel D0
+*l0144!rxstat gpr_b_rel D1
+*l0144!output_port gpr_b_rel D2
+*l0144!offset gpr_b_rel D0
+*l0144!meta_ptr gpr_b_rel D8
+*l0144!input_port gpr_b_rel D3
+*l0143!length gpr_b_rel D5
+*l0143!full gpr_b_rel D7
+*l0143!exception_code gpr_b_rel D6
+*l0143!ace_tag gpr_b_rel D4
+*l0141!ace_tag gpr_b_rel D0
+*l0139!mask gpr_b_rel D1
+*l0137!baselocation gpr_b_rel D1
+*l0134!temp gpr_b_rel D6
+*l0132!baselocation gpr_b_rel D6
+*l0129!scratchinfomemoryarea gpr_b_rel D2
+*l0128!errorval gpr_b_rel D1
+*l0126!mask gpr_b_rel D1
+*l0125!temp gpr_b_rel D1
+*l0123!bucketstatusbits gpr_b_rel D1
+*l0121!startinglocation gpr_b_rel D1
+*l0119!numberoftrials gpr_b_rel D7
+*l0117!immed32_temp gpr_b_rel D7
+*l0115!mask gpr_b_rel D1
+*l0114!hash2value gpr_b_rel D2
+*l0114!hash1value gpr_b_rel D6
+*l0110!debug3 gpr_b_rel D5
+*l0110!debug2 gpr_b_rel D4
+*l0110!debug1 gpr_b_rel D3
 *l0109!port gpr_b_rel D1
 *l0107!input_port gpr_b_rel D0
 *l0104!sop_seq gpr_b_rel D5
@@ -156,127 +201,128 @@
 *l0103!tot_bytes gpr_b_rel D1
 *l0100!mask gpr_b_rel D1
 *l0098!valid_state gpr_b_rel D1
+*l0097!empty_state gpr_b_rel D3
 *l0095!valid_state gpr_b_rel D3
+*l0093!rfifo_qwd_addr gpr_b_rel D3
 *l0092!mask gpr_b_rel D1
 *l0090!header_pad gpr_b_rel D1
 *l0088!offset gpr_b_rel D1
+*l0086!n gpr_b_rel D1
 *l0084!valid_state gpr_b_rel D1
-*l0080!port_mask gpr_b_rel DD
+*l0082!meta_ptr gpr_b_rel D1
 *l0080!index_mask gpr_b_rel D3
 *l0080!index gpr_b_rel D1
 *l0071!tmp_type gpr_b_rel D1
+*l0069!rfifo_qwd_addr gpr_b_rel DD
 *l0069!dmac_lo gpr_b_rel D9
 *l0069!dmac_hi gpr_b_rel D5
+*l0067!rfifo_qwd_addr gpr_b_rel D1
 *l0065!header_pad gpr_b_rel D1
 *l0063!offset gpr_b_rel D1
 *l0060!sentinal gpr_b_rel D1
+*l0059!meta_ptr gpr_b_rel D1
+*l0058!jump_val gpr_b_rel D1
 *l0057!rx_stat gpr_b_rel D4
-*l0057!rfifo gpr_b_rel DC
 *l0057!mpkt_count gpr_b_rel D6
 *l0057!cls_result gpr_b_rel D7
-*l0054!n gpr_b_rel D1
 *l0052!valid_state gpr_b_rel D1
-*l0050!meta_ptr gpr_b_rel D1
-*l0049!jump_val gpr_b_rel D1
-*l0048!ignored gpr_b_rel D4
-*l0048!buf_handle gpr_b_rel D3
-*l0046!reg gpr_b_rel D1
 *l0043!mytid gpr_b_rel D1
-*l0040!reg gpr_b_rel D1
-*l0036!reg gpr_b_rel D1
-*l0033!reg gpr_b_rel D1
 *l0029!offset gpr_b_rel D1
 *l0018!rfifo_slot gpr_b_rel D8
 *l0018!rcv_cntrl gpr_b_rel D2
 *l0018!port gpr_b_rel D0
-*l0018!flags gpr_b_rel DB
-*l0013!temp gpr_b_rel DB
+*l0018!local_thread_num gpr_b_rel DC
 *l0013!meta gpr_b_rel D8
 *l0013!data gpr_b_rel D7
 *l0012!sacount gpr_b_rel D4
 *l0012!output_port gpr_b_rel D5
 *l0012!mytid gpr_b_rel D6
-*l0012!meta_ptr gpr_b_rel D9
 *l0012!input_port gpr_b_rel D0
 *l0012!frame_offset gpr_b_rel D2
 *l0012!fastport_seqnum gpr_b_rel D3
 *l0012!buffer_length gpr_b_rel D1
 *l0009!tid gpr_b_rel D0
-*l0009!i gpr_b_rel D1
-*l0003!_thread_mask gpr_b_rel D1
 *l0002!mytid gpr_b_rel D0
 *l0001!sacount gpr_b_rel D0
 *l0001!queue_grp gpr_b_rel D1
-*_slow_ingress_buf_handle gpr_b_rel DA
-*@_slow_ingress_rcv_state_ctx1 gpr_b_abs 7F
+*l0000!dl_next_block gpr_b_rel DB
+*@_slow_ingress_rcv_state_ctx3 gpr_b_abs 4F
+*@_slow_ingress_rcv_state_ctx2 gpr_b_abs 5F
+*@_slow_ingress_rcv_state_ctx1 gpr_b_abs 6F
+*@_slow_ingress_rcv_state_ctx0 gpr_b_abs 7F
+*status gpr_a_rel CF
 *state gpr_a_rel C7
-*l0151!meta_ptr gpr_a_rel C1
-*l0150!meta_ptr gpr_a_rel C3
-*l0147!temp gpr_a_rel C5
-*l0143!tempa gpr_a_rel C5
-*l0142!ring_handle gpr_a_rel C3
-*l0142!prod gpr_a_rel C4
-*l0139!temp gpr_a_rel C5
-*l0136!prod_idx gpr_a_rel CA
-*l0135!census gpr_a_rel C5
-*l0133!ring_handle gpr_a_rel C3
-*l0133!prod gpr_a_rel C4
-*l0132!full gpr_a_rel C1
-*l0129!incomingport gpr_a_rel C1
-*l0128!meta_ptr gpr_a_rel C1
-*l0125!temp gpr_a_rel C1
-*l0121!prod_idx gpr_a_rel CA
-*l0120!census gpr_a_rel C1
-*l0114!meta gpr_a_rel C4
-*l0114!data gpr_a_rel C3
-*l0113!temp gpr_a_rel C1
-*l0113!meta_ptr gpr_a_rel C3
-*l0112!full gpr_a_rel C5
-*l0107!stats_addr gpr_a_rel C1
+*l0174!tempa gpr_a_rel C5
+*l0173!ring_handle gpr_a_rel C3
+*l0173!prod gpr_a_rel C4
+*l0164!ring_handle gpr_a_rel C3
+*l0164!prod gpr_a_rel C4
+*l0163!full gpr_a_rel C1
+*l0156!temp gpr_a_rel C1
+*l0145!meta gpr_a_rel C4
+*l0145!data gpr_a_rel C3
+*l0144!temp gpr_a_rel C1
+*l0135!temp gpr_a_rel C5
+*l0126!addedhash gpr_a_rel C5
+*l0115!hash gpr_a_rel C5
+*l0112!flowtableindex gpr_a_rel C4
+*l0111!relativebucketaddress gpr_a_rel C1
+*l0107!stats_addr gpr_a_rel C3
 *l0103!eop_bytes gpr_a_rel C1
 *l0098!critsect_bit gpr_a_rel C1
-*l0097!empty_state gpr_a_rel C5
 *l0095!critsect_bit gpr_a_rel C1
-*l0093!rfifo_qwd_addr gpr_a_rel C1
-*l0086!n gpr_a_rel C1
 *l0084!critsect_bit gpr_a_rel C1
-*l0082!meta_ptr gpr_a_rel C1
+*l0080!port_mask gpr_a_rel CE
 *l0080!next_index gpr_a_rel C5
 *l0080!cur_port gpr_a_rel C1
 *l0076!__immed_big_const gpr_a_rel C1
-*l0069!rfifo_qwd_addr gpr_a_rel CD
 *l0069!eth_type gpr_a_rel CA
-*l0067!rfifo_qwd_addr gpr_a_rel C1
-*l0059!meta_ptr gpr_a_rel C1
-*l0058!jump_val gpr_a_rel C1
+*l0057!rfifo gpr_a_rel CD
 *l0057!buf_data_ptr gpr_a_rel C3
+*l0054!n gpr_a_rel C1
 *l0052!critsect_bit gpr_a_rel C1
+*l0050!meta_ptr gpr_a_rel C1
+*l0049!jump_val gpr_a_rel C1
+*l0048!ignored gpr_a_rel C5
+*l0048!buf_handle gpr_a_rel C3
+*l0046!reg gpr_a_rel C1
 *l0044!temp gpr_a_rel C1
+*l0040!reg gpr_a_rel C1
+*l0036!reg gpr_a_rel C1
+*l0033!reg gpr_a_rel C1
 *l0029!cntl_blk gpr_a_rel C1
 *l0018!mac_filters_addr gpr_a_rel C4
-*l0018!local_thread_num gpr_a_rel CC
+*l0018!flags gpr_a_rel CC
+*l0013!temp gpr_a_rel CA
 *l0013!ring_handle gpr_a_rel C4
 *l0013!cons gpr_a_rel C3
 *l0012!tempa gpr_a_rel C1
+*l0012!meta_ptr gpr_a_rel C5
 *l0011!indirect_val gpr_a_rel C1
+*l0009!i gpr_a_rel C3
+*l0003!_thread_mask gpr_a_rel C1
 *l0000!dl_reg3 gpr_a_rel C6
 *l0000!dl_reg2 gpr_a_rel C2
 *l0000!dl_reg1 gpr_a_rel C0
-*l0000!dl_next_block gpr_a_rel CB
 *l0000!dl_buffer_handle gpr_a_rel C9
 *dl_reg4 gpr_a_rel C8
-*@_slow_ingress_rcv_state_ctx3 gpr_a_abs 1F
-*@_slow_ingress_rcv_state_ctx2 gpr_a_abs 2F
-*@_slow_ingress_rcv_state_ctx0 gpr_a_abs 3F
-*$l0143!prodcnt sram_rel E0
-*$l0143!conscnt sram_rel E1
-*$l0142!prod sram_rel E2
-*$l0142!cons sram_rel E3
-*$l0133!prod sram_rel E0
-*$l0133!cons sram_rel E1
-*$l0114!prod sram_rel E0
-*$l0114!cons sram_rel E1
-*$l0113!meta sram_rel E0
+*_slow_ingress_buf_handle gpr_a_rel CB
+*$outmemorylocation sram_rel E4
+*$l0174!prodcnt sram_rel E0
+*$l0174!conscnt sram_rel E1
+*$l0173!prod sram_rel E2
+*$l0173!cons sram_rel E3
+*$l0164!prod sram_rel E0
+*$l0164!cons sram_rel E1
+*$l0145!prod sram_rel E0
+*$l0145!cons sram_rel E1
+*$l0144!meta sram_rel E0
+*$l0130!numofentriesused sram_rel E1
+*$l0130!freelisthead sram_rel E0
+*$l0116!hashvalue1 sram_rel E1
+*$l0116!hashvalue0 sram_rel E0
+*$l0113!hashtableinfo sram_rel E3
+*$l0113!hashtableaddress sram_rel E2
 *$l0081!cur_entry1 sram_rel E1
 *$l0081!cur_entry0 sram_rel E0
 *$l0070!eth_hdr3 sram_rel E3
@@ -293,14 +339,17 @@
 *$l0013!prod sram_rel E0
 *$l0013!cons sram_rel E1
 *$l0012!meta sram_rel E2
-*$$l0142!ring_data2 sdram_rel E9
-*$$l0142!ring_data1 sdram_rel E8
-*$$l0133!ring_data2 sdram_rel E9
-*$$l0133!ring_data1 sdram_rel E8
-*$$l0114!ring_data2 sdram_rel E9
-*$$l0114!ring_data1 sdram_rel E8
+*$$l0173!ring_data2 sdram_rel E9
+*$$l0173!ring_data1 sdram_rel E8
+*$$l0164!ring_data2 sdram_rel E9
+*$$l0164!ring_data1 sdram_rel E8
+*$$l0145!ring_data2 sdram_rel E9
+*$$l0145!ring_data1 sdram_rel E8
+*$$l0132!nextvalue2 sdram_rel E9
+*$$l0132!nextvalue1 sdram_rel E8
 *$$l0013!ring_data2 sdram_rel E9
 *$$l0013!ring_data1 sdram_rel E8
+*$$hashtableinfo sdram_rel EA
 .0 D8000000 common_code
 	.import_var __chip_id __chip_revision __uengine_id
 	.%line 26 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -348,7 +397,7 @@
 	.macro_ref 	dl_setqueuegrp[l0001!queue_grp]
 	.%line 395 "F:\src\dward\project\DispatchLoop_h.uc" 1
 			ld_field[l0000!dl_reg3, 0100, l0001!queue_grp, <<16]
-.8 DA200180 common_code
+.8 D8200180 common_code
 	.%line 396 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 	dl_setqueuegrp
 	.%line 853 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -371,7 +420,7 @@
 .9 FE000228 common_code
 	.%line 636 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	            		local_csr_rd[active_ctx_sts]
-.10 220000A2 common_code
+.10 02001032 common_code
 	.%line 637 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	            		alu_shf[l0002!mytid, l0003!_thread_mask, and, 0,0]
 .11 3A1A002E common_code
@@ -393,11 +442,11 @@
 	        .endlocal
 	.%line 143 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	        br!=ctx[0, m004_wait_for_signal#], defer[1]
-.14 D9600000 common_code
+.14 DB600000 common_code
 	.%line 843 "F:\src\dward\project\DispatchLoop_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 10 positions
 		immed[l0000!dl_next_block, 0]
-.15 C7E40020 common_code
+.15 CFE40020 common_code
 	.%line 152 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	        ; _slow_ingress_rcv_state_ctx0 holds our rcv_rdy critical section
 	        ; _slow_ingress_rcv_state_ctx1 holds our rcv_rec critical section,
@@ -409,7 +458,7 @@
 	        .local l0004!immed32_temp
 	.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	            immed[@_slow_ingress_rcv_state_ctx0, 32768, <<16]
-.16 CFE40020 common_code
+.16 CDE40020 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	        .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -420,7 +469,7 @@
 	        .local l0005!immed32_temp
 	.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	            immed[@_slow_ingress_rcv_state_ctx1, 32768, <<16]
-.17 C5E40020 common_code
+.17 CBE40020 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	        .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -431,7 +480,7 @@
 	        .local l0006!immed32_temp
 	.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	            immed[@_slow_ingress_rcv_state_ctx2, 32768, <<16]
-.18 C3E40020 common_code
+.18 C9E40020 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	        .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -442,7 +491,7 @@
 	        .local l0007!immed32_temp
 	.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	            immed[@_slow_ingress_rcv_state_ctx3, 32768, <<16]
-.19 DB400000 common_code
+.19 D9600000 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	        .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -466,7 +515,7 @@
 	.macro_ref             dl_getthreadid(l0009!tid)
 	.%line 583 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	            	ld_field_w_clr[l0009!tid, 0001, dl_reg4, >>16]
-.21 DA200000 common_code
+.21 D8600000 common_code
 	.%line 584 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref             dl_getthreadid
 	.%line 163 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -497,14 +546,14 @@
 .24 E0003842 common_code
 	.%line 104 "F:\src\microace\include\Utils_h.uc" 0
 	                	fast_wr[0, inter_thd_sig], indirect_ref
-.25 222010AE common_code
+.25 006030BE common_code
 	.%line 105 "F:\src\microace\include\Utils_h.uc" 1
 	                .endlocal
 	.%line 106 "F:\src\microace\include\Utils_h.uc" 1
 	.end_macro_ref                 _signal
 	.%line 167 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	                alu_shf[l0009!i, l0009!i, +, 1,0]
-.26 260040A8 common_code
+.26 06003238 common_code
 	.%line 168 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	            .until (i == 4)
 	.%line 168 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -639,12 +688,12 @@
 	.%line 242 "F:\src\dward\project\DispatchLoop_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 4 positions
 						ld_field[l0000!dl_reg2, 0010, l0012!sacount, <<8]
-.46 9B600840 common_code
+.46 99400840 common_code
 	.%line 915 "F:\src\microace\include\Buf_h.uc" 1
 	.macro_ref 				    move[l0013!temp, $l0013!prod]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 					    	    alu[l0013!temp, --, b,  $l0013!prod]
-.47 9E1915C8 common_code
+.47 9E08A8C8 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				    move
 	.%line 916 "F:\src\microace\include\Buf_h.uc" 1
@@ -681,14 +730,14 @@
 	.end_macro_ref 				    immed32
 	.%line 922 "F:\src\microace\include\Buf_h.uc" 1
 					    alu_shf[l0013!data, l0013!data, +, l0013!ring_handle, <<7]
-.53 DB603F80 common_code
+.53 D9403F80 common_code
 	.%line 923 "F:\src\microace\include\Buf_h.uc" 1
 	.macro_ref 				    immed32[l0013!temp, 127]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 					    .local l0017!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 					        immed[l0013!temp, 127]
-.54 986915C2 common_code
+.54 9878A8C2 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 					    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -717,7 +766,7 @@
 .61 A01E3429 common_code
 	.%line 936 "F:\src\microace\include\Buf_h.uc" 0
 					    sram[write, $l0013!cons, 3, l0013!meta, 1], defer[1], ctx_swap
-.62 19600C40 common_code
+.62 1B600C40 common_code
 	.%line 932 "F:\src\microace\include\Buf_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 					    alu_shf[ l0000!dl_next_block, --, b, $$l0013!ring_data1, >>24]
@@ -751,7 +800,7 @@
 	.macro_ref 					dl_setseqnum[l0012!fastport_seqnum]
 	.%line 308 "F:\src\dward\project\DispatchLoop_h.uc" 1
 							ld_field[l0000!dl_reg2, 0100, l0012!fastport_seqnum, <<16]
-.68 9B389000 common_code
+.68 98B89000 common_code
 	.%line 309 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 					dl_setseqnum
 	.%line 765 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -770,7 +819,7 @@
 	.macro_ref 					        move(l0012!meta_ptr,   l0000!dl_buffer_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 						        	    alu[l0012!meta_ptr, --, b,    l0000!dl_buffer_handle]
-.69 A02E74A8 common_code
+.69 A02E53B8 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 					        move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -778,7 +827,7 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 					buf_getmeta
 	.%line 767 "F:\src\dward\project\DispatchLoop_h.uc" 0
-						sram[read, $l0012!meta, 7, l0012!meta_ptr, 1], defer[1], ctx_swap
+						sram[read, $l0012!meta, l0012!meta_ptr, 7, 1], defer[1], ctx_swap
 .70 A0600087 common_code
 	.%line 154 "F:\src\dward\project\DispatchLoop_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
@@ -831,7 +880,7 @@
 		.elif (dl_next_block == count_tag)
 	.%line 54 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		br[l004_end#]
-.79 0600B138 common_code
+.79 260025A8 common_code
 	.%line 54 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		l004_01#: 
 		alu_shf[--,l0000!dl_next_block,-,2,0]
@@ -846,7 +895,7 @@
 		.else
 	.%line 56 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		br[l004_end#]
-.83 F8011F87 common_code
+.83 F8014087 common_code
 	.%line 56 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		l004_02#: 
 	.%line 57 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -1016,10 +1065,10 @@
 		                m037_finish#:
 	.%line 360 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    local_csr_rd[active_ctx_sts]
-.100 D9800000 common_code
+.100 DB800000 common_code
 	.%line 361 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    immed[l0018!local_thread_num, 0]
-.101 0180C1B2 common_code
+.101 23803622 common_code
 	.%line 362 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                    alu_shf[l0018!local_thread_num, l0018!local_thread_num, and, 0x3,0]
 .102 D831FDBF common_code
@@ -1032,7 +1081,7 @@
 .103 D8340580 common_code
 	.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    		immed_w1[l0029!cntl_blk, 11]
-.104 0220C0BE common_code
+.104 2220162E common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1051,7 +1100,7 @@
 		                    .local l0031!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                        immed[ l0018!mac_filters_addr, 128]
-.107 9A36F000 common_code
+.107 982007B0 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1076,7 +1125,7 @@
 		                m045_begin#:
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    	    alu[l0033!reg, --, b,  @_slow_ingress_rcv_state_ctx0]
-.108 160410E2 common_code
+.108 360410F2 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                    move
 	.%line 502 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1105,7 +1154,7 @@
 	.%line 506 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    nop ; added due to restriction in instruction sequencing for 2k
-.114 2A3E10A6 common_code
+.114 083E10B6 common_code
 	.%line 509 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                    alu_shf_left(l0033!reg, l0033!reg, or, 1,  17)
 	.%line 451 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1114,7 +1163,7 @@
 		                m045_end#:
 	.%line 462 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    			alu_shf[l0033!reg,  l0033!reg,  or,  1, <<17]
-.115 87E000C0 common_code
+.115 8FF81000 common_code
 	.%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    .endlocal
 	.%line 483 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1132,7 +1181,7 @@
 	.end_macro_ref 	                _slowingress_critsectenter
 	.%line 214 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                csr[read, $l0032!rcv_rdy, rcv_rdy_lo], ctx_swap
-.117 9A36F000 common_code
+.117 982007B0 common_code
 	.%line 215 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                _slowingress_critsectexit(@_slow_ingress_rcv_state_ctx0, 17)
 	.%line 538 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1144,7 +1193,7 @@
 	.macro_ref 	                    move(l0036!reg, @_slow_ingress_rcv_state_ctx0)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    	    alu[l0036!reg, --, b,  @_slow_ingress_rcv_state_ctx0]
-.118 2A3E10A3 common_code
+.118 083E10B3 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                    move
 	.%line 540 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1153,7 +1202,7 @@
 		                    .local l0037!_tempa l0037!_temp
 	.%line 462 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    			alu_shf[l0036!reg,  l0036!reg,  and~,  1, <<17]
-.119 87E000C0 common_code
+.119 8FF81000 common_code
 	.%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                    .endlocal
 	.%line 483 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1201,7 +1250,7 @@
 .125 E00C0300 common_code
 	.%line 92 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                csr[read, $l0039!ignored, rcv_cntl], ctx_swap
-.126 9A2007B0 common_code
+.126 982007A0 common_code
 	.%line 94 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		            .endlocal
 	.%line 95 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1221,7 +1270,7 @@
 		            m054_begin#:
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                	    alu[l0040!reg, --, b,  @_slow_ingress_rcv_state_ctx1]
-.127 160410E2 common_code
+.127 360410F2 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                move
 	.%line 502 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1250,7 +1299,7 @@
 	.%line 506 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                nop ; added due to restriction in instruction sequencing for 2k
-.133 2A3E10A6 common_code
+.133 083E10B6 common_code
 	.%line 509 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                alu_shf_left(l0040!reg, l0040!reg, or, 1,  17)
 	.%line 451 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1259,7 +1308,7 @@
 		            m054_end#:
 	.%line 462 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                			alu_shf[l0040!reg,  l0040!reg,  or,  1, <<17]
-.134 8FE000C0 common_code
+.134 8DF81000 common_code
 	.%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                .endlocal
 	.%line 483 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1335,7 +1384,7 @@
 	.macro_ref 	                move(l0018!rcv_cntrl, $l0045!rcv) ; copy the rcv control into the output
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                	    alu[l0018!rcv_cntrl, --, b,  $l0045!rcv]
-.144 9A2007B0 common_code
+.144 982007A0 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                move
 	.%line 133 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
@@ -1353,7 +1402,7 @@
 	.macro_ref 	                move(l0046!reg, @_slow_ingress_rcv_state_ctx1)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                	    alu[l0046!reg, --, b,  @_slow_ingress_rcv_state_ctx1]
-.145 2A3E10A3 common_code
+.145 083E10B3 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                move
 	.%line 540 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1362,7 +1411,7 @@
 		                .local l0047!_tempa l0047!_temp
 	.%line 462 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                			alu_shf[l0046!reg,  l0046!reg,  and~,  1, <<17]
-.146 8FE000C0 common_code
+.146 8DF81000 common_code
 	.%line 482 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                .endlocal
 	.%line 483 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1381,7 +1430,7 @@
 	.%line 239 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		            ; wait for the read of the flags to complete
 		            ctx_arb[sram]
-.148 9B6008C0 common_code
+.148 998008C0 common_code
 	.%line 240 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	            move(l0018!flags, $l0020!flags)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1395,13 +1444,13 @@
 		        ; Check for discard from either the a failed receive request,
 		        ; or the port being disabled
 		        br_bset[l0018!rcv_cntrl, 19, main_discard#], defer[1]
-.150 260045A2 common_code
+.150 0600C232 common_code
 	.%line 246 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		        alu_shf[--, l0018!flags, and, 4,0]
 .151 E2206617 common_code
 	.%line 247 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		        br!=0[main_no_discard#], guess_branch
-.152 3A3EC000 common_code
+.152 183E0600 common_code
 	.%line 249 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		        .local l0048!ignored l0048!buf_handle
 	.%line 251 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1418,7 +1467,7 @@
 		        main_discard#:
 	.%line 403 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                alu_shf[l0049!jump_val, --, b,  l0018!local_thread_num, <<1]
-.153 5A204D00 common_code
+.153 58204D00 common_code
 	.%line 404 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                jump[l0049!jump_val, m067_ctx0#], targets
 .154 F8005127 common_code
@@ -1430,7 +1479,7 @@
 		                m067_ctx0#:
 	.%line 407 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m067_end#], defer[1]
-.155 9A96F000 common_code
+.155 98A007B0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx0]
@@ -1443,7 +1492,7 @@
 		                m067_ctx1#:
 	.%line 410 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m067_end#], defer[1]
-.157 9A8007B0 common_code
+.157 98A007A0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx1]
@@ -1456,7 +1505,7 @@
 		                m067_ctx2#:
 	.%line 413 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m067_end#], defer[1]
-.159 9A94F000 common_code
+.159 98A00790 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx2]
@@ -1469,18 +1518,18 @@
 		                m067_ctx3#:
 	.%line 416 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m067_end#], defer[1]
-.161 9A92F000 common_code
+.161 98A00780 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[l0048!ignored, --, b,  @_slow_ingress_rcv_state_ctx3]
-.162 9A600540 common_code
+.162 9878B000 common_code
 	.%line 418 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                move( l0048!buf_handle, _slow_ingress_buf_handle)
 	.%line 417 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		            m067_end#:
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                	    alu[ l0048!buf_handle, --, b,  _slow_ingress_buf_handle]
-.163 260001A8 common_code
+.163 06003038 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                move
 	.%line 419 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1494,7 +1543,7 @@
 .164 E0206007 common_code
 	.%line 252 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	        	    br=0[l005_01#]
-.165 9A2001C0 common_code
+.165 98383000 common_code
 	.%line 253 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                buf_dispose(l0048!buf_handle)
 	.%line 415 "F:\src\microace\include\Buf_h.uc" 1
@@ -1512,7 +1561,7 @@
 	.macro_ref 	                            move(l0050!meta_ptr,   l0048!buf_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                            	    alu[l0050!meta_ptr, --, b,    l0048!buf_handle]
-.166 A40000AB common_code
+.166 A400103B common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                            move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -1520,8 +1569,8 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 	                    buf_getmeta
 	.%line 427 "F:\src\microace\include\Buf_h.uc" 1
-		                    sram[push, --, 0, l0050!meta_ptr, 1]
-.167 DA840020 common_code
+		                    sram[push, --, l0050!meta_ptr, 0, 1]
+.167 D8A40020 common_code
 	.%line 428 "F:\src\microace\include\Buf_h.uc" 1
 		                .endlocal
 	.%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -1532,7 +1581,7 @@
 		    			.local l0051!immed32_temp
 	.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		    			    immed[l0048!ignored, 32768, <<16]
-.168 0600C038 common_code
+.168 26000628 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		    			.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1553,7 +1602,7 @@
 .169 E22058C7 common_code
 	.%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	    			br!=0[l006_01#], defer[2]
-.170 22261226 common_code
+.170 022650B6 common_code
 	.%line 448 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		    			    alu_shf[l0052!valid_state,  l0048!ignored, or, 1, <<31]
@@ -1561,7 +1610,7 @@
 	.%line 451 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		    			    alu_shf[l0052!valid_state, l0052!valid_state, and~, 1, <<17]
-.172 9836F000 common_code
+.172 982007B0 common_code
 	.%line 454 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	    			            move(l0052!critsect_bit, @_slow_ingress_rcv_state_ctx0)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1583,18 +1632,18 @@
 		    			    .elif (in_slot_num == 1)
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	    			br[l006_end#], defer[1]
-.176 87E000C0 common_code
+.176 8FE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		    			            	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0052!valid_state]
-.177 0600C0B8 common_code
+.177 26001628 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	    			l006_01#: 
 	    	    			alu_shf[--,l0018!local_thread_num,-,1,0]
 .178 E2205C07 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	    			br!=0[l006_02#]
-.179 982007B0 common_code
+.179 982007A0 common_code
 	.%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	    			            move(l0052!critsect_bit, @_slow_ingress_rcv_state_ctx1)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1616,11 +1665,11 @@
 		    			    .elif (in_slot_num == 2)
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	    			br[l006_end#], defer[1]
-.183 8FE000C0 common_code
+.183 8DE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		    			            	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0052!valid_state]
-.184 0600C138 common_code
+.184 26002628 common_code
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	    			l006_02#: 
 	    	    			alu_shf[--,l0018!local_thread_num,-,2,0]
@@ -1636,23 +1685,23 @@
 		    			    .elif (in_slot_num == 3)
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	    			br[l006_end#], defer[1]
-.187 85E000C0 common_code
+.187 8BE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		    			            	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0052!valid_state]
-.188 0600C1B8 common_code
+.188 26003628 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	    			l006_03#: 
 	    	    			alu_shf[--,l0018!local_thread_num,-,3,0]
 .189 E2205F87 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	    			br!=0[l006_04#]
-.190 83E000C0 common_code
+.190 89E000C0 common_code
 	.%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	    			            move(@_slow_ingress_rcv_state_ctx3, l0052!valid_state)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		    			            	    alu[@_slow_ingress_rcv_state_ctx3, --, b,  l0052!valid_state]
-.191 DB400000 common_code
+.191 D9600000 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	    			            move
 	.%line 467 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1668,7 +1717,7 @@
 	    	    			l006_end#: 
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		    			    		    immed[_slow_ingress_buf_handle,   0]
-.192 DA200F00 common_code
+.192 D8200F00 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		    			    		.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -1705,11 +1754,11 @@
 	    	    		l007_start#: 
 	.%line 80 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		    		        ctx_arb[voluntary], defer[1]
-.194 222010A8 common_code
+.194 002010B8 common_code
 	.%line 79 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		    		        alu_shf[l0054!n, l0054!n, -, 1,0]
-.195 260000A8 common_code
+.195 06001038 common_code
 	.%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		    		    .until(n <= 0)
 	.%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1758,7 +1807,7 @@
 	.%line 274 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		            nop
-.204 383EC000 common_code
+.204 1A3E0600 common_code
 	.%line 276 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		        .endlocal
 	.%line 280 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -1788,10 +1837,10 @@
 	.%line 403 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		            ; Extract the rfifo element from the rcv_cntrl
 		                alu_shf[l0058!jump_val, --, b,   l0018!local_thread_num, <<1]
-.205 58206840 common_code
+.205 5A206840 common_code
 	.%line 404 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                jump[l0058!jump_val, m086_ctx0#], defer[2], targets
-.206 0B88F162 common_code
+.206 09A8F162 common_code
 	.%line 591 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		            alu_shf[l0057!rfifo, 0xf, and,  l0018!rcv_cntrl, >>10]
@@ -1808,7 +1857,7 @@
 		                m086_ctx0#:
 	.%line 407 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m086_end#], defer[1]
-.209 98F6F000 common_code
+.209 98E007B0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[state, --, b,  @_slow_ingress_rcv_state_ctx0]
@@ -1821,7 +1870,7 @@
 		                m086_ctx1#:
 	.%line 410 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m086_end#], defer[1]
-.211 98E007B0 common_code
+.211 98E007A0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[state, --, b,  @_slow_ingress_rcv_state_ctx1]
@@ -1834,7 +1883,7 @@
 		                m086_ctx2#:
 	.%line 413 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m086_end#], defer[1]
-.213 98F4F000 common_code
+.213 98E00790 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[state, --, b,  @_slow_ingress_rcv_state_ctx2]
@@ -1847,7 +1896,7 @@
 		                m086_ctx3#:
 	.%line 416 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                    br[m086_end#], defer[1]
-.215 98F2F000 common_code
+.215 98E00780 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                    	    alu[state, --, b,  @_slow_ingress_rcv_state_ctx3]
@@ -1867,7 +1916,7 @@
 		            m086_end#:
 	.%line 598 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	        br_bclr[l0018!rcv_cntrl,0,l008_01#], defer[1]
-.217 99200540 common_code
+.217 9938B000 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                	    alu[ l0000!dl_buffer_handle, --, b,  _slow_ingress_buf_handle]
@@ -1878,7 +1927,7 @@
 .219 E0206F17 common_code
 	.%line 601 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                br=0[main_no_discard_alloc_buffer#], guess_branch
-.220 98389000 common_code
+.220 9A389000 common_code
 	.%line 602 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                buf_dispose(l0000!dl_buffer_handle)
 	.%line 415 "F:\src\microace\include\Buf_h.uc" 1
@@ -1896,7 +1945,7 @@
 	.macro_ref 	                            move(l0059!meta_ptr,   l0000!dl_buffer_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                            	    alu[l0059!meta_ptr, --, b,    l0000!dl_buffer_handle]
-.221 A400103B common_code
+.221 A40000AB common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                            move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -1904,7 +1953,7 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 	                    buf_getmeta
 	.%line 427 "F:\src\microace\include\Buf_h.uc" 1
-		                    sram[push, --, l0059!meta_ptr, 0, 1]
+		                    sram[push, --, 0, l0059!meta_ptr, 1]
 .222 A40C00AA common_code
 	.%line 428 "F:\src\microace\include\Buf_h.uc" 1
 		                .endlocal
@@ -2027,7 +2076,7 @@
 	.end_macro_ref 	                        immed32
 	.%line 198 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 		                        alu_shf[l0057!buf_data_ptr, l0057!buf_data_ptr, +, l0065!header_pad, >>3]
-.234 18360600 common_code
+.234 3A36D000 common_code
 	.%line 199 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 		                    .endlocal
 	.%line 200 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
@@ -2044,7 +2093,7 @@
 		                    ; The sdram[r_fifo_rd] command wants rfifo addr, not slot
 		                    ; so convert the slot to addr by multiplying by 8
 		                    alu_shf[l0067!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
-.235 3E121000 common_code
+.235 1E120080 common_code
 	.%line 164 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 	.macro_ref 	                    dram_rfifo_read(l0057!buf_data_ptr, 0, l0067!rfifo_qwd_addr, 0, 8,  sig_done)
 	.%line 420 "F:\src\microace\include\ixpblocks\dram.uc" 1
@@ -2056,7 +2105,7 @@
 	.macro_ref 	                    	_dram_ind_wtok[r_fifo_rd, --, l0057!buf_data_ptr,  0, 8,   sig_done]
 	.%line 698 "F:\src\microace\include\ixpblocks\dram.uc" 0
 		                    		sdram[r_fifo_rd,  --,  l0057!buf_data_ptr,   0,  8], indirect_ref, sig_done
-.237 19B60600 common_code
+.237 3BB6D000 common_code
 	.%line 702 "F:\src\microace\include\ixpblocks\dram.uc" 1
 	.end_macro_ref 	                    	_dram_ind_wtok
 	.%line 487 "F:\src\microace\include\ixpblocks\dram.uc" 1
@@ -2082,7 +2131,7 @@
 	.%line 241 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 		                    ; Read in the dmac from the RFIFO
 		                    alu_shf[l0069!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
-.238 A40CD036 common_code
+.238 A40C06A6 common_code
 	.%line 242 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 	.macro_ref 	                    xbuf_alloc($eth_hdr, 4)
 	.%line 97 "F:\src\microace\include\ixpblocks\xbuf.uc" 0
@@ -2092,7 +2141,7 @@
 	.%line 116 "F:\src\microace\include\ixpblocks\xbuf.uc" 0
 	.end_macro_ref 	                    xbuf_alloc
 	.%line 243 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
-		                    r_fifo_rd[$l0070!eth_hdr0, l0069!rfifo_qwd_addr, 0, 2], ctx_swap
+		                    r_fifo_rd[$l0070!eth_hdr0, 0, l0069!rfifo_qwd_addr, 2], ctx_swap
 .239 9AA00840 common_code
 	.%line 244 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 	.macro_ref 	                    move(l0069!dmac_hi, $l0070!eth_hdr0)
@@ -2242,7 +2291,7 @@
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                                    immed[l0057!rx_stat, 2]
-.259 260025A2 common_code
+.259 0600C132 common_code
 	.%line 346 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 		                            .endif
 	.%line 347 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
@@ -2293,7 +2342,7 @@
 		                        m111_not_multicast#:
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                            immed[l0057!rx_stat, 1]
-.265 260015A2 common_code
+.265 0600C0B2 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                        .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -2348,7 +2397,7 @@
 .274 E2208AB7 common_code
 	.%line 375 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 		                            br!=0[m111_loop#], defer[1], guess_branch
-.275 DBA01F80 common_code
+.275 D9C01F80 common_code
 	.%line 373 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		                            immed[l0080!port_mask, 0x3f]
@@ -2376,7 +2425,7 @@
 .282 E2209247 common_code
 	.%line 385 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 		                            br!=0[m111_next#], defer[2]
-.283 282916C2 common_code
+.283 0828E8C2 common_code
 	.%line 386 "F:\src\dward\interface_ace\include\Ingress_h.uc" 0
 		                            alu_shf[l0080!cur_port, l0080!port_mask, and, $l0081!cur_entry1, >>10]
 .284 9E081048 common_code
@@ -2461,7 +2510,7 @@
 		                    m111_end#:
 	.%line 616 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                br!=0[main_no_discard_no_discard#], guess_branch
-.303 98389000 common_code
+.303 9A389000 common_code
 	.%line 619 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                ; Discard due to MAC filtering
 	.macro_ref 	                buf_dispose(l0000!dl_buffer_handle)
@@ -2480,7 +2529,7 @@
 	.macro_ref 	                            move(l0082!meta_ptr,   l0000!dl_buffer_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                            	    alu[l0082!meta_ptr, --, b,    l0000!dl_buffer_handle]
-.304 A400103B common_code
+.304 A40000AB common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                            move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -2488,7 +2537,7 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 	                    buf_getmeta
 	.%line 427 "F:\src\microace\include\Buf_h.uc" 1
-		                    sram[push, --, l0082!meta_ptr, 0, 1]
+		                    sram[push, --, 0, l0082!meta_ptr, 1]
 .305 F800D4A7 common_code
 	.%line 428 "F:\src\microace\include\Buf_h.uc" 1
 		                .endlocal
@@ -2523,7 +2572,7 @@
 .309 10FE7386 common_code
 	.%line 630 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                    alu_shf[state, state, or, l0057!cls_result, <<9]
-.310 0600C038 common_code
+.310 26000628 common_code
 	.%line 631 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                    _slowingress_writestate( l0018!local_thread_num, state, l0000!dl_buffer_handle)
 	.%line 447 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -2548,7 +2597,7 @@
 	.%line 451 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		                        alu_shf[l0084!valid_state, l0084!valid_state, and~, 1, <<17]
-.314 9836F000 common_code
+.314 982007B0 common_code
 	.%line 454 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                                move(l0084!critsect_bit, @_slow_ingress_rcv_state_ctx0)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -2570,18 +2619,18 @@
 		                        .elif (in_slot_num == 1)
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                    br[l012_end#], defer[1]
-.318 87E000C0 common_code
+.318 8FE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                                	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0084!valid_state]
-.319 0600C0B8 common_code
+.319 26001628 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    l012_01#: 
 	    	                    alu_shf[--,l0018!local_thread_num,-,1,0]
 .320 E220A307 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    br!=0[l012_02#]
-.321 982007B0 common_code
+.321 982007A0 common_code
 	.%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                                move(l0084!critsect_bit, @_slow_ingress_rcv_state_ctx1)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -2603,11 +2652,11 @@
 		                        .elif (in_slot_num == 2)
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                    br[l012_end#], defer[1]
-.325 8FE000C0 common_code
+.325 8DE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                                	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0084!valid_state]
-.326 0600C138 common_code
+.326 26002628 common_code
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    l012_02#: 
 	    	                    alu_shf[--,l0018!local_thread_num,-,2,0]
@@ -2623,23 +2672,23 @@
 		                        .elif (in_slot_num == 3)
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                    br[l012_end#], defer[1]
-.329 85E000C0 common_code
+.329 8BE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                                	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0084!valid_state]
-.330 0600C1B8 common_code
+.330 26003628 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    l012_03#: 
 	    	                    alu_shf[--,l0018!local_thread_num,-,3,0]
 .331 E220A687 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    br!=0[l012_04#]
-.332 83E000C0 common_code
+.332 89E000C0 common_code
 	.%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                                move(@_slow_ingress_rcv_state_ctx3, l0084!valid_state)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                                	    alu[@_slow_ingress_rcv_state_ctx3, --, b,  l0084!valid_state]
-.333 9B589000 common_code
+.333 99789000 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                                move
 	.%line 467 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -2687,7 +2736,7 @@
 .338 E220AC97 common_code
 	.%line 640 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                br!=0[main_no_discard_valid_mpacket#], guess_branch
-.339 D8200F00 common_code
+.339 DA200F00 common_code
 	.%line 641 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                rdy_bus_delay(30)
 	.%line 76 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -2709,11 +2758,11 @@
 	    	                l013_start#: 
 	.%line 80 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 		                        ctx_arb[voluntary], defer[1]
-.341 002010B8 common_code
+.341 222010A8 common_code
 	.%line 79 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                        alu_shf[l0086!n, l0086!n, -, 1,0]
-.342 06001038 common_code
+.342 260000A8 common_code
 	.%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                    .until(n <= 0)
 	.%line 81 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -2803,7 +2852,7 @@
 .351 1876330E common_code
 	.%line 653 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                    alu_shf[l0057!buf_data_ptr, l0057!buf_data_ptr, +, l0057!mpkt_count, <<3]
-.352 18360600 common_code
+.352 3A76D000 common_code
 	.%line 656 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                    ; Start the data transfer.
 	.macro_ref 	                    ingress_transferdata(l0057!buf_data_ptr, l0057!rfifo, sig_done)
@@ -2817,7 +2866,7 @@
 		                        ; The sdram[r_fifo_rd] command wants rfifo addr, not slot
 		                        ; so convert the slot to addr by multiplying by 8
 		                        alu_shf[l0093!rfifo_qwd_addr, --, b,  l0057!rfifo, <<3]
-.353 3E121000 common_code
+.353 1E120180 common_code
 	.%line 164 "F:\src\dward\interface_ace\include\Ingress_h.uc" 1
 	.macro_ref 	                        dram_rfifo_read(l0057!buf_data_ptr, 0, l0093!rfifo_qwd_addr, 0, 8,  sig_done)
 	.%line 420 "F:\src\microace\include\ixpblocks\dram.uc" 1
@@ -2852,7 +2901,7 @@
 .358 00E07306 common_code
 	.%line 664 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                    alu_shf[state, state, or, l0057!mpkt_count, <<0]
-.359 0600C038 common_code
+.359 26000628 common_code
 	.%line 665 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                    _slowingress_writestate( l0018!local_thread_num, state, l0000!dl_buffer_handle)
 	.%line 447 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -2877,7 +2926,7 @@
 	.%line 451 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		                        alu_shf[l0095!valid_state, l0095!valid_state, and~, 1, <<17]
-.363 9836F000 common_code
+.363 982007B0 common_code
 	.%line 454 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                                move(l0095!critsect_bit, @_slow_ingress_rcv_state_ctx0)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -2899,18 +2948,18 @@
 		                        .elif (in_slot_num == 1)
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                    br[l014_end#], defer[1]
-.367 87E001C0 common_code
+.367 8FE001C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                                	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0095!valid_state]
-.368 0600C0B8 common_code
+.368 26001628 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    l014_01#: 
 	    	                    alu_shf[--,l0018!local_thread_num,-,1,0]
 .369 E220BB87 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    br!=0[l014_02#]
-.370 982007B0 common_code
+.370 982007A0 common_code
 	.%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                                move(l0095!critsect_bit, @_slow_ingress_rcv_state_ctx1)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -2932,11 +2981,11 @@
 		                        .elif (in_slot_num == 2)
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                    br[l014_end#], defer[1]
-.374 8FE001C0 common_code
+.374 8DE001C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                                	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0095!valid_state]
-.375 0600C138 common_code
+.375 26002628 common_code
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    l014_02#: 
 	    	                    alu_shf[--,l0018!local_thread_num,-,2,0]
@@ -2952,23 +3001,23 @@
 		                        .elif (in_slot_num == 3)
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                    br[l014_end#], defer[1]
-.378 85E001C0 common_code
+.378 8BE001C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                                	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0095!valid_state]
-.379 0600C1B8 common_code
+.379 26003628 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    l014_03#: 
 	    	                    alu_shf[--,l0018!local_thread_num,-,3,0]
 .380 E220BF07 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                    br!=0[l014_04#]
-.381 83E001C0 common_code
+.381 89E001C0 common_code
 	.%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                                move(@_slow_ingress_rcv_state_ctx3, l0095!valid_state)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                                	    alu[@_slow_ingress_rcv_state_ctx3, --, b,  l0095!valid_state]
-.382 9B589000 common_code
+.382 99789000 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                                move
 	.%line 467 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -3001,7 +3050,7 @@
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                        immed[l0000!dl_buffer_handle, 0]
-.385 D8A00000 common_code
+.385 DA600000 common_code
 	.%line 668 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                .endlocal
 	.%line 669 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -3015,7 +3064,7 @@
 		            main_no_discard_restore_eop_state#:
 	.%line 674 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 		                immed[l0097!empty_state, 0]
-.386 0600C038 common_code
+.386 26000628 common_code
 	.%line 675 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                _slowingress_writestate( l0018!local_thread_num, l0097!empty_state, 0)
 	.%line 447 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -3032,7 +3081,7 @@
 .387 E220C5C7 common_code
 	.%line 453 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                br!=0[l015_01#], defer[2]
-.388 022650B6 common_code
+.388 222611A6 common_code
 	.%line 448 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		                    alu_shf[l0098!valid_state,  l0097!empty_state, or, 1, <<31]
@@ -3040,7 +3089,7 @@
 	.%line 451 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 		                    alu_shf[l0098!valid_state, l0098!valid_state, and~, 1, <<17]
-.390 9836F000 common_code
+.390 982007B0 common_code
 	.%line 454 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                            move(l0098!critsect_bit, @_slow_ingress_rcv_state_ctx0)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -3062,18 +3111,18 @@
 		                    .elif (in_slot_num == 1)
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                br[l015_end#], defer[1]
-.394 87E000C0 common_code
+.394 8FE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                            	    alu[@_slow_ingress_rcv_state_ctx0, --, b,  l0098!valid_state]
-.395 0600C0B8 common_code
+.395 26001628 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                l015_01#: 
 	    	                alu_shf[--,l0018!local_thread_num,-,1,0]
 .396 E220C907 common_code
 	.%line 458 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                br!=0[l015_02#]
-.397 982007B0 common_code
+.397 982007A0 common_code
 	.%line 459 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                            move(l0098!critsect_bit, @_slow_ingress_rcv_state_ctx1)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -3095,11 +3144,11 @@
 		                    .elif (in_slot_num == 2)
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                br[l015_end#], defer[1]
-.401 8FE000C0 common_code
+.401 8DE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                            	    alu[@_slow_ingress_rcv_state_ctx1, --, b,  l0098!valid_state]
-.402 0600C138 common_code
+.402 26002628 common_code
 	.%line 463 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                l015_02#: 
 	    	                alu_shf[--,l0018!local_thread_num,-,2,0]
@@ -3115,23 +3164,23 @@
 		                    .elif (in_slot_num == 3)
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 0
 	    	                br[l015_end#], defer[1]
-.405 85E000C0 common_code
+.405 8BE000C0 common_code
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		                            	    alu[@_slow_ingress_rcv_state_ctx2, --, b,  l0098!valid_state]
-.406 0600C1B8 common_code
+.406 26003628 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                l015_03#: 
 	    	                alu_shf[--,l0018!local_thread_num,-,3,0]
 .407 E220CC87 common_code
 	.%line 465 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	    	                br!=0[l015_04#]
-.408 83E000C0 common_code
+.408 89E000C0 common_code
 	.%line 466 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
 	.macro_ref 	                            move(@_slow_ingress_rcv_state_ctx3, l0098!valid_state)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 		                            	    alu[@_slow_ingress_rcv_state_ctx3, --, b,  l0098!valid_state]
-.409 DB400000 common_code
+.409 D9600000 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 	                            move
 	.%line 467 "F:\src\dward\interface_ace\include\SlowIngress_h.uc" 1
@@ -3329,16 +3378,16 @@
 .429 E220D827 common_code
 	.%line 63 "F:\src\dward\project\Dward_IngressDispatch.uc" 0
 		br!=0[l016_01#], defer[1]
-.430 D9600080 common_code
+.430 DB600080 common_code
 	.%line 38 "F:\src\dward\interface_ace\microblock\EthernetIngress.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
 			immed[l0000!dl_next_block, 1]
-.431 F8012087 common_code
+.431 F8014187 common_code
 	.%line 64 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			.continue
 	.%line 64 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			br[l001_cont#]
-.432 0600B0B8 common_code
+.432 260015A8 common_code
 	.%line 65 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.endif
 	.%line 67 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -3351,10 +3400,10 @@
 .433 E020DA07 common_code
 	.%line 67 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		br=0[l017_01#]
-.434 F8011F87 common_code
+.434 F8014087 common_code
 	.%line 68 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			br[dl_drop#]
-.435 F800E287 common_code
+.435 F8010387 common_code
 	.%line 69 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.else
 	.%line 69 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -3362,9 +3411,9 @@
 .436 3A000040 common_code
 	.%line 71 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	.macro_ref 		counter()
-	.%line 278 "F:\src\dward\project\Dward.uc" 1
+	.%line 367 "F:\src\dward\project\Dward.uc" 1
 			.local l0107!input_port l0107!exception_code l0107!stats_addr
-	.%line 279 "F:\src\dward\project\Dward.uc" 1
+	.%line 368 "F:\src\dward\project\Dward.uc" 1
 	.macro_ref 			dl_getinputport[l0107!input_port]
 	.%line 69 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		l017_01#: 
@@ -3372,31 +3421,34 @@
 	1#:
 	.%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
 					alu_shf[l0107!input_port, --, b, l0000!dl_reg1, >>24]
-.437 D9600080 common_code
+.437 DB600080 common_code
 	.%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_getinputport
-	.%line 280 "F:\src\dward\project\Dward.uc" 1
+	.%line 369 "F:\src\dward\project\Dward.uc" 1
 				immed[l0000!dl_next_block, 1]
 .438 A0606007 common_code
-	.%line 281 "F:\src\dward\project\Dward.uc" 1
+	.%line 370 "F:\src\dward\project\Dward.uc" 1
 	.macro_ref 			dl_setqueuenum[l0107!input_port]
 	.%line 435 "F:\src\dward\project\DispatchLoop_h.uc" 1
 					ld_field[l0000!dl_reg3, 0011, l0107!input_port,0]
-.439 D8205000 common_code
+.439 D8715680 common_code
 	.%line 436 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_setqueuenum
-	.%line 282 "F:\src\dward\project\Dward.uc" 1
-	.macro_ref 			immed32[l0107!stats_addr, 160]
+	.%line 371 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 			immed32[l0107!stats_addr, 73925293]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 				.local l0108!immed32_temp
-	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				    immed[l0107!stats_addr, 160]
-.440 3A200040 common_code
+	.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						immed_w0[l0107!stats_addr, 685]
+.440 D8743401 common_code
+	.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						immed_w1[l0107!stats_addr, 1128]
+.441 3A200040 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 				.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 			immed32
-	.%line 283 "F:\src\dward\project\Dward.uc" 1
+	.%line 372 "F:\src\dward\project\Dward.uc" 1
 	.macro_ref 			count_incrementpacketcounter[l0107!stats_addr]
 	.%line 16 "F:\src\dward\project\Dward-internal_h.uc" 1
 				.local l0109!index l0109!port
@@ -3404,78 +3456,508 @@
 	.macro_ref 				dl_getinputport(l0109!port)
 	.%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
 						alu_shf[l0109!port, --, b, l0000!dl_reg1, >>24]
-.441 A080108D common_code
+.442 A080308D common_code
 	.%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 				dl_getinputport
 	.%line 18 "F:\src\dward\project\Dward-internal_h.uc" 1
 					scratch[incr, --, l0107!stats_addr, l0109!port, 1]
-.442 0600B038 common_code
+.443 DC01552A common_code
 	.%line 20 "F:\src\dward\project\Dward-internal_h.uc" 1
 				.endlocal
 	.%line 21 "F:\src\dward\project\Dward-internal_h.uc" 1
 	.end_macro_ref 			count_incrementpacketcounter
+	.%line 375 "F:\src\dward\project\Dward.uc" 1
+				.local l0110!debug1 l0110!debug2 l0110!debug3
+	.%line 376 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 			tablelookup (l0110!debug1, l0110!debug2, l0110!debug3)
+	.%line 201 "F:\src\dward\project\Dward.uc" 1
+				.local l0111!relativebucketaddress
+	.%line 208 "F:\src\dward\project\Dward.uc" 1
+				.local l0112!flowtableindex
+	.%line 212 "F:\src\dward\project\Dward.uc" 1
+				.local $l0113!hashtableaddress $l0113!hashtableinfo
+	.%line 213 "F:\src\dward\project\Dward.uc" 1
+				.xfer_order $l0113!hashtableaddress $l0113!hashtableinfo
+	.%line 218 "F:\src\dward\project\Dward.uc" 1
+				.local l0114!hash1value l0114!hash2value
+	.%line 221 "F:\src\dward\project\Dward.uc" 1
+				.local l0115!hash l0115!mask
+	.%line 222 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 			hash [l0115!hash,  l0110!debug3]
+	.%line 69 "F:\src\dward\project\Dward.uc" 1
+				.local $l0116!hashvalue0 $l0116!hashvalue1
+	.%line 71 "F:\src\dward\project\Dward.uc" 1
+				.xfer_order $l0116!hashvalue0 $l0116!hashvalue1
+	.%line 77 "F:\src\dward\project\Dward.uc" 1
+				immed[$l0116!hashvalue0, 0xaaaa]
+.444 E00E2910 common_code
+	.%line 78 "F:\src\dward\project\Dward.uc" 0
+				csr[write, $l0116!hashvalue0, hash_multiplier_48_lo], defer[1], ctx_swap
+.445 02800030 common_code
+	.%line 194 "F:\src\dward\project\Dward.uc" 0
+	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
+				alu_shf[ l0110!debug2, --, b, 0,0]
+.446 9C2002C0 common_code
+	.%line 86 "F:\src\dward\project\Dward.uc" 1
+				alu[$l0116!hashvalue1, --, b,   l0110!debug3]
+.447 DAF08884 common_code
+	.%line 87 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 			immed32[$l0116!hashvalue0, 0x33331111]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0117!immed32_temp
+	.%line 108 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						immed_w0[l0117!immed32_temp, 4369]
+.448 DAF5998C common_code
+	.%line 109 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						immed_w1[l0117!immed32_temp, 13107]
+.449 9C0003C0 common_code
+	.%line 110 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						alu[$l0116!hashvalue0, --, b, l0117!immed32_temp]
+.450 E40C2010 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 			immed32
+	.%line 90 "F:\src\dward\project\Dward.uc" 1
+				hash1_48[$l0116!hashvalue0], ctx_swap
+.451 98A008C0 common_code
+	.%line 93 "F:\src\dward\project\Dward.uc" 1
+				alu[l0115!hash, --, b, $l0116!hashvalue1]
+.452 DA21FF8F common_code
+	.%line 95 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 97 "F:\src\dward\project\Dward.uc" 1
+	.end_macro_ref 			hash
+	.%line 225 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 			immed32[l0115!mask, 0x3fff]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0118!immed32_temp
+	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				    immed[l0115!mask, 0x3fff]
+.453 9AC850C2 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 			immed32
+	.%line 228 "F:\src\dward\project\Dward.uc" 1
+				alu[l0114!hash1value, l0115!hash, and, l0115!mask]
+.454 2A5850C2 common_code
+	.%line 230 "F:\src\dward\project\Dward.uc" 1
+				alu_shf[l0114!hash2value, l0115!mask, and, l0115!hash, >>14]
+.455 98800340 common_code
+	.%line 231 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 234 "F:\src\dward\project\Dward.uc" 1
+				alu[l0112!flowtableindex, --, b, l0114!hash1value]
+.456 DAE00300 common_code
+	.%line 239 "F:\src\dward\project\Dward.uc" 1
+				.local l0119!numberoftrials
+	.%line 240 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 			immed32 [l0119!numberoftrials, 6]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.local l0120!immed32_temp
+	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				    immed[l0119!numberoftrials, 6]
+.457 38364000 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+				.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 			immed32
+	.%line 242 "F:\src\dward\project\Dward.uc" 1
+				m173_searchloop#:
+	.%line 249 "F:\src\dward\project\Dward.uc" 1
+					alu_shf[l0111!relativebucketaddress, --, b, l0112!flowtableindex, <<3]
+.458 DA315504 common_code
+	.%line 252 "F:\src\dward\project\Dward.uc" 1
+					.local l0121!startinglocation
+	.%line 253 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 				immed32 [l0121!startinglocation, 58790570]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.local l0122!immed32_temp
+	.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+							immed_w0[l0121!startinglocation, 4778]
+.459 DA35C080 common_code
+	.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+							immed_w1[l0121!startinglocation, 897]
+.460 A42C1088 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 				immed32
+	.%line 254 "F:\src\dward\project\Dward.uc" 1
+					sram[read, $l0113!hashtableaddress, l0111!relativebucketaddress, l0121!startinglocation, 2], ctx_swap
+.461 DA240030 common_code
+	.%line 256 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 259 "F:\src\dward\project\Dward.uc" 1
+					.local l0123!bucketstatusbits
+	.%line 260 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 				immed32 [l0123!bucketstatusbits, 0xc0000000]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.local l0124!immed32_temp
+	.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					    immed[l0123!bucketstatusbits, 49152, <<16]
+.462 99E9A0C2 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 				immed32
+	.%line 261 "F:\src\dward\project\Dward.uc" 1
+					alu[status, $$hashtableinfo, and, l0123!bucketstatusbits]
+.463 0606F0B8 common_code
+	.%line 262 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 264 "F:\src\dward\project\Dward.uc" 1
+					.if (status != bucket_status_valid)
+	.%line 264 "F:\src\dward\project\Dward.uc" 1
+					alu_shf[--,status,-,1, <<31]
+.464 E020E987 common_code
+	.%line 264 "F:\src\dward\project\Dward.uc" 1
+					br=0[l018_01#]
+.465 F800F007 common_code
+	.%line 266 "F:\src\dward\project\Dward.uc" 1
+						br[m173_addentry#]
+.466 F800EB07 common_code
+	.%line 267 "F:\src\dward\project\Dward.uc" 1
+				    .elif ($hashtableaddress == addresstofind)
+	.%line 267 "F:\src\dward\project\Dward.uc" 1
+	    			br[l018_end#]
+.467 9E0922C8 common_code
+	.%line 267 "F:\src\dward\project\Dward.uc" 1
+	    			l018_01#: 
+	    			alu[--,$l0113!hashtableaddress,-,l0110!debug3]
+.468 E220EB07 common_code
+	.%line 267 "F:\src\dward\project\Dward.uc" 1
+	    			br!=0[l018_02#]
+.469 F800FD07 common_code
+	.%line 270 "F:\src\dward\project\Dward.uc" 1
+						br[m173_foundvalidentry#]
+.470 260013A8 common_code
+	.%line 271 "F:\src\dward\project\Dward.uc" 1
+					.endif
+	.%line 276 "F:\src\dward\project\Dward.uc" 1
+					.if (numberoftrials == 1)
+	.%line 271 "F:\src\dward\project\Dward.uc" 1
+					l018_02#: 
+					l018_end#: 
+	.%line 276 "F:\src\dward\project\Dward.uc" 1
+					alu_shf[--,l0119!numberoftrials,-,1,0]
+.471 E220ED07 common_code
+	.%line 276 "F:\src\dward\project\Dward.uc" 1
+					br!=0[l019_01#]
+.472 F800FE27 common_code
+	.%line 279 "F:\src\dward\project\Dward.uc" 0
+						br[m173_endmacrotablelookup#], defer[1]
+.473 028000B0 common_code
+	.%line 278 "F:\src\dward\project\Dward.uc" 0
+	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
+						alu_shf[ l0110!debug2, --, b, 1,0]
+.474 222013A8 common_code
+	.%line 280 "F:\src\dward\project\Dward.uc" 1
+					.endif
 	.%line 286 "F:\src\dward\project\Dward.uc" 1
-			.endlocal
+					.local l0125!temp
+	.%line 280 "F:\src\dward\project\Dward.uc" 1
+					l019_01#: 
+					l019_end#: 
 	.%line 287 "F:\src\dward\project\Dward.uc" 1
+					alu_shf[l0125!temp, l0119!numberoftrials, -, 1,0]
+.475 9AE000C0 common_code
+	.%line 288 "F:\src\dward\project\Dward.uc" 1
+					alu[l0119!numberoftrials, --, b, l0125!temp]
+.476 98A8414E common_code
+	.%line 289 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 293 "F:\src\dward\project\Dward.uc" 1
+					.local l0126!addedhash l0126!mask
+	.%line 294 "F:\src\dward\project\Dward.uc" 1
+					alu[l0126!addedhash, l0112!flowtableindex, +, l0114!hash2value]
+.477 DA21FF8F common_code
+	.%line 295 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 				immed32[l0126!mask, 0x3fff]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.local l0127!immed32_temp
+	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					    immed[l0126!mask, 0x3fff]
+.478 988850C2 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 				immed32
+	.%line 296 "F:\src\dward\project\Dward.uc" 1
+					alu[l0112!flowtableindex, l0126!addedhash, and, l0126!mask]
+.479 F800E487 common_code
+	.%line 297 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 300 "F:\src\dward\project\Dward.uc" 1
+					br[m173_searchloop#]
+.480 DA50DE0A common_code
+	.%line 306 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 308 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 317 "F:\src\dward\project\Dward.uc" 1
+					.local l0128!errorval
+	.%line 318 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 				sdramalloc (l0110!debug1, l0128!errorval)
+	.%line 111 "F:\src\dward\project\Dward.uc" 1
+						.local l0129!scratchinfomemoryarea
+	.%line 112 "F:\src\dward\project\Dward.uc" 1
+						.local $l0130!freelisthead $l0130!numofentriesused
+	.%line 113 "F:\src\dward\project\Dward.uc" 1
+						.xfer_order $l0130!freelisthead $l0130!numofentriesused
+	.%line 119 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 					immed32[l0129!scratchinfomemoryarea, 73935292]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						.local l0131!immed32_temp
+	.%line 311 "F:\src\dward\project\Dward.uc" 1
+				m173_addentry#:
+	.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+								immed_w0[l0129!scratchinfomemoryarea, 10684]
+.481 DA543401 common_code
+	.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+								immed_w1[l0129!scratchinfomemoryarea, 1128]
+.482 A48E0128 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+						.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 					immed32
+	.%line 125 "F:\src\dward\project\Dward.uc" 0
+						scratch[read, $l0130!freelisthead, 0, l0129!scratchinfomemoryarea, 2], defer[1], ctx_swap
+.483 9C4002C0 common_code
+	.%line 314 "F:\src\dward\project\Dward.uc" 0
+	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
+					alu[$l0113!hashtableaddress, --, b,  l0110!debug3]
+.484 060100BE common_code
+	.%line 128 "F:\src\dward\project\Dward.uc" 1
+						.if ($freelisthead == flow_entries_list_end)
+	.%line 128 "F:\src\dward\project\Dward.uc" 1
+						alu_shf[--,$l0130!freelisthead,+,1,0]
+.485 E220F407 common_code
+	.%line 128 "F:\src\dward\project\Dward.uc" 1
+						br!=0[l020_01#]
+.486 F800F8A7 common_code
+	.%line 131 "F:\src\dward\project\Dward.uc" 1
+						.else
+	.%line 131 "F:\src\dward\project\Dward.uc" 0
+						br[l020_end#], defer[1]
+.487 02200130 common_code
+	.%line 130 "F:\src\dward\project\Dward.uc" 0
+	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
+							alu_shf[ l0128!errorval, --, b, 2,0]
+.488 DAD0AAA2 common_code
+	.%line 147 "F:\src\dward\project\Dward.uc" 1
+							.local $$l0132!nextvalue1 $$l0132!nextvalue2 l0132!baselocation
+	.%line 148 "F:\src\dward\project\Dward.uc" 1
+							.xfer_order $$l0132!nextvalue1 $$l0132!nextvalue2
+	.%line 149 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 						immed32 [l0132!baselocation, 88115541]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+							.local l0133!immed32_temp
+	.%line 131 "F:\src\dward\project\Dward.uc" 1
+						l020_01#: 
+	.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+									immed_w0[l0132!baselocation, 35157]
+.489 DAD4A001 common_code
+	.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+									immed_w1[l0132!baselocation, 1344]
+.490 A00F0300 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+							.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 						immed32
+	.%line 150 "F:\src\dward\project\Dward.uc" 0
+							sdram[read, $$l0132!nextvalue1, $l0130!freelisthead, l0132!baselocation, 1], defer[1], ctx_swap
+.491 9C800840 common_code
+	.%line 136 "F:\src\dward\project\Dward.uc" 0
+	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
+							alu[$outmemorylocation, --, b, $l0130!freelisthead]
+.492 9C000C40 common_code
+	.%line 154 "F:\src\dward\project\Dward.uc" 1
+							alu[$l0130!freelisthead, --, b, $$l0132!nextvalue1]
+.493 02C110BE common_code
+	.%line 155 "F:\src\dward\project\Dward.uc" 1
+							.endlocal
+	.%line 158 "F:\src\dward\project\Dward.uc" 1
+							.local l0134!temp
+	.%line 159 "F:\src\dward\project\Dward.uc" 1
+							alu_shf[l0134!temp, $l0130!numofentriesused, +, 1,0]
+.494 9C200340 common_code
+	.%line 160 "F:\src\dward\project\Dward.uc" 1
+							alu[$l0130!numofentriesused, --, b, l0134!temp]
+.495 A48C0729 common_code
+	.%line 161 "F:\src\dward\project\Dward.uc" 1
+							.endlocal
+	.%line 164 "F:\src\dward\project\Dward.uc" 1
+						 	scratch[write, $l0130!freelisthead, 0, sratchinfomemoryarea, 2], ctx_swap
+.496 02200030 common_code
+	.%line 167 "F:\src\dward\project\Dward.uc" 1
+							alu_shf[ l0128!errorval, --, b, 0,0]
+.497 260000A8 common_code
+	.%line 169 "F:\src\dward\project\Dward.uc" 1
+						.endif
+	.%line 171 "F:\src\dward\project\Dward.uc" 1
+						.endlocal
+	.%line 172 "F:\src\dward\project\Dward.uc" 1
+						.endlocal
+	.%line 174 "F:\src\dward\project\Dward.uc" 1
+	.end_macro_ref 				sdramalloc
+	.%line 319 "F:\src\dward\project\Dward.uc" 1
+					.if (errorval != error_ok)
+	.%line 169 "F:\src\dward\project\Dward.uc" 1
+						l020_end#: 
+	.%line 319 "F:\src\dward\project\Dward.uc" 1
+					alu_shf[--,l0128!errorval,-,0,0]
+.498 E020FA07 common_code
+	.%line 319 "F:\src\dward\project\Dward.uc" 1
+					br=0[l021_01#]
+.499 F800FE07 common_code
+	.%line 320 "F:\src\dward\project\Dward.uc" 1
+						br[m173_endmacrotablelookup#]
+.500 D8A40020 common_code
+	.%line 321 "F:\src\dward\project\Dward.uc" 1
+					.endif
+	.%line 322 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 325 "F:\src\dward\project\Dward.uc" 1
+					.local l0135!temp
+	.%line 326 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 				immed32 [l0135!temp, 0x80000000]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.local l0136!immed32_temp
+	.%line 321 "F:\src\dward\project\Dward.uc" 1
+					l021_01#: 
+					l021_end#: 
+	.%line 102 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					    immed[l0135!temp, 32768, <<16]
+.501 9C685546 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 				immed32
+	.%line 327 "F:\src\dward\project\Dward.uc" 1
+					alu[$l0113!hashtableinfo, l0135!temp, or, ptrtotableentry]
+.502 DA315504 common_code
+	.%line 328 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 330 "F:\src\dward\project\Dward.uc" 1
+					.local l0137!baselocation
+	.%line 331 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 				immed32 [l0137!baselocation, 58790570]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.local l0138!immed32_temp
+	.%line 112 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+							immed_w0[l0137!baselocation, 4778]
+.503 DA35C080 common_code
+	.%line 113 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+							immed_w1[l0137!baselocation, 897]
+.504 A42C1089 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 				immed32
+	.%line 332 "F:\src\dward\project\Dward.uc" 1
+					sram[write, $l0113!hashtableaddress, l0111!relativebucketaddress, l0137!baselocation, 2], ctx_swap
+.505 F800FE07 common_code
+	.%line 333 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 338 "F:\src\dward\project\Dward.uc" 1
+					br[m173_endmacrotablelookup#]
+.506 DA21FF8F common_code
+	.%line 342 "F:\src\dward\project\Dward.uc" 1
+					.local l0139!mask
+	.%line 343 "F:\src\dward\project\Dward.uc" 1
+	.macro_ref 				immed32 [l0139!mask, 0x3fff]
+	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.local l0140!immed32_temp
+	.%line 340 "F:\src\dward\project\Dward.uc" 1
+				m173_foundvalidentry#:
+	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					    immed[l0139!mask, 0x3fff]
+.507 9A6930C2 common_code
+	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+					.endlocal
+	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
+	.end_macro_ref 				immed32
+	.%line 344 "F:\src\dward\project\Dward.uc" 1
+					alu[l0110!debug1, $l0113!hashtableinfo, and, l0139!mask]
+.508 260005A8 common_code
+	.%line 345 "F:\src\dward\project\Dward.uc" 1
+					.endlocal
+	.%line 349 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 350 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 351 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 355 "F:\src\dward\project\Dward.uc" 1
+	.end_macro_ref 			tablelookup
+	.%line 377 "F:\src\dward\project\Dward.uc" 1
+				.endlocal
+	.%line 379 "F:\src\dward\project\Dward.uc" 1
+			.endlocal
+	.%line 380 "F:\src\dward\project\Dward.uc" 1
 	.end_macro_ref 		counter
 	.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			.if (dl_next_block == ix_exception)
+	.%line 353 "F:\src\dward\project\Dward.uc" 1
+				m173_endmacrotablelookup#:
 	.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			alu_shf[--,l0000!dl_next_block,-,0,0]
-.443 E220E007 common_code
+.509 E2210107 common_code
 	.%line 72 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			br!=0[l018_01#]
-.444 DA000100 common_code
+			br!=0[l022_01#]
+.510 DA000100 common_code
 	.%line 73 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-				.local l0110!ace_tag
+				.local l0141!ace_tag
 	.%line 74 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	.macro_ref 			immed32[l0110!ace_tag, 2]
+	.macro_ref 			immed32[l0141!ace_tag, 2]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				.local l0111!immed32_temp
+				.local l0142!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				    immed[l0110!ace_tag, 2]
-.445 A9022007 common_code
+				    immed[l0141!ace_tag, 2]
+.511 A9022007 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 				.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 			immed32
 	.%line 75 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	.macro_ref 			dl_setacetag[l0110!ace_tag]
+	.macro_ref 			dl_setacetag[l0141!ace_tag]
 	.%line 196 "F:\src\dward\project\DispatchLoop_h.uc" 1
-					ld_field[l0000!dl_reg2, 1000, l0110!ace_tag, <<24]
-.446 F800E287 common_code
+					ld_field[l0000!dl_reg2, 1000, l0141!ace_tag, <<24]
+.512 F8010387 common_code
 	.%line 197 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_setacetag
 	.%line 76 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 				.endlocal
 	.%line 77 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 				br[dl_sasink#]
-.447 F800E287 common_code
+.513 F8010387 common_code
 	.%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			.elif (dl_next_block == 1)
 	.%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			br[l018_end#]
-.448 0600B0B8 common_code
+			br[l022_end#]
+.514 260015A8 common_code
 	.%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			l018_01#: 
+			l022_01#: 
 			alu_shf[--,l0000!dl_next_block,-,1,0]
-.449 E220E207 common_code
+.515 E2210307 common_code
 	.%line 78 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			br!=0[l018_02#]
-.450 F800F907 common_code
+			br!=0[l022_02#]
+.516 F8011A07 common_code
 	.%line 79 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 				br[dl_mesink#]
-.451 F800E287 common_code
+.517 F8010387 common_code
 	.%line 80 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			.else
 	.%line 80 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			br[l018_end#]
-.452 F8011F87 common_code
+			br[l022_end#]
+.518 F8014087 common_code
 	.%line 80 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			l018_02#: 
+			l022_02#: 
 	.%line 81 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 				br[dl_drop#]
-.453 BE202247 common_code
+.519 BE202247 common_code
 	.%line 82 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 			.endif
 	.%line 83 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
@@ -3483,95 +3965,95 @@
 	.%line 86 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	.macro_ref 	dl_sasink[ ]	;this macro is called whenever a microblock returns the value ix_exception
 	.%line 646 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		.local l0112!ace_tag l0112!full l0112!exception_code l0112!length
+		.local l0143!ace_tag l0143!full l0143!exception_code l0143!length
 	.%line 647 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getacetag[l0112!ace_tag]
+	.macro_ref 		dl_getacetag[l0143!ace_tag]
 	.%line 82 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-			l018_end#: 
+			l022_end#: 
 	.%line 83 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		l017_end#: 
 	.%line 85 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	dl_sasink#:
 	.%line 218 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				ld_field_w_clr[l0112!ace_tag, 0001, l0000!dl_reg2, >>24]
-.454 BE206347 common_code
+				ld_field_w_clr[l0143!ace_tag, 0001, l0000!dl_reg2, >>24]
+.520 BE206347 common_code
 	.%line 219 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getacetag
 	.%line 648 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getexceptioncode[l0112!exception_code]
+	.macro_ref 		dl_getexceptioncode[l0143!exception_code]
 	.%line 542 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				ld_field_w_clr[l0112!exception_code, 0001, l0000!dl_reg3, >>24]
-.455 3A600040 common_code
+				ld_field_w_clr[l0143!exception_code, 0001, l0000!dl_reg3, >>24]
+.521 3A600040 common_code
 	.%line 543 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getexceptioncode
 	.%line 649 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getbufferlength[l0112!length]
+	.macro_ref 		dl_getbufferlength[l0143!length]
 	.%line 175 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getbufferlength
 	.%line 653 "F:\src\dward\project\DispatchLoop_h.uc" 1
 			; Need to write one SRAM word in packet buffer meta data 
 			; containing <input_port, output_port, rxstat, offset>
-		.local l0113!input_port l0113!output_port l0113!offset l0113!rxstat $l0113!meta l0113!meta_ptr l0113!temp
+		.local l0144!input_port l0144!output_port l0144!offset l0144!rxstat $l0144!meta l0144!meta_ptr l0144!temp
 	.%line 654 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getinputport[l0113!input_port]
+	.macro_ref 		dl_getinputport[l0144!input_port]
 	.%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				alu_shf[l0113!input_port, --, b, l0000!dl_reg1, >>24]
-.456 2240603D common_code
+				alu_shf[l0144!input_port, --, b, l0000!dl_reg1, >>24]
+.522 2240603D common_code
 	.%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getinputport
 	.%line 655 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getqueuenum[l0113!output_port]
+	.macro_ref 		dl_getqueuenum[l0144!output_port]
 	.%line 456 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				alu_shf[l0113!output_port, 0, +16, l0000!dl_reg3,0]
-.457 B6200047 common_code
+				alu_shf[l0144!output_port, 0, +16, l0000!dl_reg3,0]
+.523 B6200047 common_code
 	.%line 457 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getqueuenum
 	.%line 656 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getbufferoffset[l0113!offset]
+	.macro_ref 		dl_getbufferoffset[l0144!offset]
 	.%line 130 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				ld_field_w_clr[l0113!offset, 0001, l0000!dl_reg1, >>16]
-.458 2220203C common_code
+				ld_field_w_clr[l0144!offset, 0001, l0000!dl_reg1, >>16]
+.524 2220203C common_code
 	.%line 131 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getbufferoffset
 	.%line 657 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getrxstat[l0113!rxstat]
+	.macro_ref 		dl_getrxstat[l0144!rxstat]
 	.%line 374 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				alu_shf[l0113!rxstat, 0, +8, l0000!dl_reg2,0]
-.459 A0201187 common_code
+				alu_shf[l0144!rxstat, 0, +8, l0000!dl_reg2,0]
+.525 A0201187 common_code
 	.%line 375 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getrxstat
 	.%line 658 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field[l0113!temp, 0001, l0113!input_port,0]
-.460 B8421107 common_code
+			ld_field[l0144!temp, 0001, l0144!input_port,0]
+.526 B8421107 common_code
 	.%line 659 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field[l0113!temp, 0010, l0113!output_port, <<8]
-.461 B0821087 common_code
+			ld_field[l0144!temp, 0010, l0144!output_port, <<8]
+.527 B0821087 common_code
 	.%line 660 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field[l0113!temp, 0100, l0113!rxstat, <<16]
-.462 A9021007 common_code
+			ld_field[l0144!temp, 0100, l0144!rxstat, <<16]
+.528 A9021007 common_code
 	.%line 661 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			ld_field[l0113!temp, 1000, l0113!offset, <<24]
-.463 9C181000 common_code
+			ld_field[l0144!temp, 1000, l0144!offset, <<24]
+.529 9C181000 common_code
 	.%line 662 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		move[$l0113!meta, l0113!temp]
+	.macro_ref 		move[$l0144!meta, l0144!temp]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				    alu[$l0113!meta, --, b,  l0113!temp]
-.464 98789000 common_code
+				    alu[$l0144!meta, --, b,  l0144!temp]
+.530 9B189000 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		move
 	.%line 663 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		buf_getmeta[l0113!meta_ptr, l0000!dl_buffer_handle]
+	.macro_ref 		buf_getmeta[l0144!meta_ptr, l0000!dl_buffer_handle]
 	.%line 215 "F:\src\microace\include\Buf_h.uc" 1
 			; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-	.macro_ref 		    _handle_getmeta(l0113!meta_ptr,  l0000!dl_buffer_handle)
+	.macro_ref 		    _handle_getmeta(l0144!meta_ptr,  l0000!dl_buffer_handle)
 	.%line 103 "F:\src\microace\include\Buf_h.uc" 1
 			    ; macro _Handle_GetMeta(
 			    ;               out_meta_ptr, 
 			    ;               in_handle)
-	.macro_ref 		        move(l0113!meta_ptr,   l0000!dl_buffer_handle)
+	.macro_ref 		        move(l0144!meta_ptr,   l0000!dl_buffer_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        	    alu[l0113!meta_ptr, --, b,    l0000!dl_buffer_handle]
-.465 A00E33B9 common_code
+			        	    alu[l0144!meta_ptr, --, b,    l0000!dl_buffer_handle]
+.531 A00E7429 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		        move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -3579,12 +4061,12 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		buf_getmeta
 	.%line 664 "F:\src\dward\project\DispatchLoop_h.uc" 0
-			sram[write, $l0113!meta, l0113!meta_ptr, 7, 1], defer[1], ctx_swap
-.466 22A0003D common_code
+			sram[write, $l0144!meta, 7, l0144!meta_ptr, 1], defer[1], ctx_swap
+.532 22A0003D common_code
 	.%line 174 "F:\src\dward\project\DispatchLoop_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 11 positions
-				alu_shf[l0112!length, 0, +16, l0000!dl_reg1,0]
-.467 D8A00000 common_code
+				alu_shf[l0143!length, 0, +16, l0000!dl_reg1,0]
+.533 DAE00000 common_code
 	.%line 665 "F:\src\dward\project\DispatchLoop_h.uc" 1
 		.endlocal
 	.%line 667 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -3592,102 +4074,102 @@
 	.%line 915 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_waitforseqnum
 	.%line 668 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		buf_sendtosa[l0112!full, l0000!dl_buffer_handle, l0112!ace_tag, l0112!exception_code, l0112!length]
+	.macro_ref 		buf_sendtosa[l0143!full, l0000!dl_buffer_handle, l0143!ace_tag, l0143!exception_code, l0143!length]
 	.%line 826 "F:\src\microace\include\Buf_h.uc" 1
 			; macro Buf_SendToSA[_full, _buf_handle, _ace_tag, _exception_code, _length]
-			    .local $l0114!prod $l0114!cons l0114!meta l0114!data $$l0114!ring_data1 $$l0114!ring_data2 l0114!prod l0114!ring_handle
+			    .local $l0145!prod $l0145!cons l0145!meta l0145!data $$l0145!ring_data1 $$l0145!ring_data2 l0145!prod l0145!ring_handle
 	.%line 827 "F:\src\microace\include\Buf_h.uc" 1
-			    .xfer_order $$l0114!ring_data1 $$l0114!ring_data2
+			    .xfer_order $$l0145!ring_data1 $$l0145!ring_data2
 	.%line 828 "F:\src\microace\include\Buf_h.uc" 1
-			    .xfer_order $l0114!prod $l0114!cons
+			    .xfer_order $l0145!prod $l0145!cons
 	.%line 830 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		    immed32[l0112!full, 0]
+	.macro_ref 		    immed32[l0143!full, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0115!immed32_temp
+			    .local l0146!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        immed[l0112!full, 0]
-.468 DD000000 common_code
+			        immed[l0143!full, 0]
+.534 DD000000 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 833 "F:\src\microace\include\Buf_h.uc" 1
 			    ;; initialize for simulation purposes
-	.macro_ref 		    immed32[$$l0114!ring_data1, 0]
+	.macro_ref 		    immed32[$$l0145!ring_data1, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0116!immed32_temp
+			    .local l0147!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        immed[$$l0114!ring_data1, 0]
-.469 DA200F80 common_code
+			        immed[$$l0145!ring_data1, 0]
+.535 DA200F80 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 834 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		    immed32[$$l0114!ring_data2, 0]
+	.macro_ref 		    immed32[$$l0145!ring_data2, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0117!immed32_temp
+			    .local l0148!immed32_temp
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 837 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Assume that the linker patches the ring handle
-	.macro_ref 		    immed32[l0114!ring_handle, 31]
+	.macro_ref 		    immed32[l0145!ring_handle, 31]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0118!immed32_temp
+			    .local l0149!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        immed[l0114!ring_handle, 31]
-.470 D8800000 common_code
+			        immed[l0145!ring_handle, 31]
+.536 D8800000 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 840 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Get address of ring meta data
-	.macro_ref 		    immed32[l0114!meta, 0]
+	.macro_ref 		    immed32[l0145!meta, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0119!immed32_temp
+			    .local l0150!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        immed[l0114!meta, 0]
-.471 189A408E common_code
+			        immed[l0145!meta, 0]
+.537 189A408E common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 841 "F:\src\microace\include\Buf_h.uc" 1
-			    alu_shf[l0114!meta, l0114!meta, +, l0114!ring_handle, <<2]
-.472 A40E413C common_code
+			    alu_shf[l0145!meta, l0145!meta, +, l0145!ring_handle, <<2]
+.538 A40E413C common_code
 	.%line 843 "F:\src\microace\include\Buf_h.uc" 0
-			    sram[read_lock, $l0114!prod, l0114!meta, 2, 2], defer[1], ctx_swap
-.473 DD200000 common_code
+			    sram[read_lock, $l0145!prod, l0145!meta, 2, 2], defer[1], ctx_swap
+.539 DD200000 common_code
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 4 positions
-			        immed[$$l0114!ring_data2, 0]
-.474 99400840 common_code
+			        immed[$$l0145!ring_data2, 0]
+.540 9A600840 common_code
 	.%line 846 "F:\src\microace\include\Buf_h.uc" 1
 			    ; If the ring is full, indicate so and return
-			    .local l0120!census
+			    .local l0151!census
 	.%line 847 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		        buf_getcensus[l0120!census, $l0114!prod, $l0114!cons]
+	.macro_ref 		        buf_getcensus[l0151!census, $l0145!prod, $l0145!cons]
 	.%line 961 "F:\src\microace\include\Buf_h.uc" 1
-			        .local l0121!prod_idx
+			        .local l0152!prod_idx
 	.%line 962 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		            move[l0121!prod_idx,  $l0114!prod]
+	.macro_ref 		            move[l0152!prod_idx,  $l0145!prod]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            	    alu[l0121!prod_idx, --, b,   $l0114!prod]
-.475 9828A8C8 common_code
+			            	    alu[l0152!prod_idx, --, b,   $l0145!prod]
+.541 9A5911C8 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		            move
 	.%line 963 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		            sub[l0120!census, l0121!prod_idx,  $l0114!cons]
+	.macro_ref 		            sub[l0151!census, l0152!prod_idx,  $l0145!cons]
 	.%line 259 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-	.macro_ref 		            alu_op[l0120!census,  l0121!prod_idx, -,   $l0114!cons]
+	.macro_ref 		            alu_op[l0151!census,  l0152!prod_idx, -,   $l0145!cons]
 	.%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            .local l0122!_tempa l0122!_tempb
+			            .local l0153!_tempa l0153!_tempb
 	.%line 213 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            	alu[l0120!census,   l0121!prod_idx,  -,    $l0114!cons]
-.476 1E0610B8 common_code
+			            	alu[l0151!census,   l0152!prod_idx,  -,    $l0145!cons]
+.542 3E061128 common_code
 	.%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			            .endlocal
 	.%line 216 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -3701,105 +4183,105 @@
 	.%line 848 "F:\src\microace\include\Buf_h.uc" 1
 			        .if (census == rm_ring_capacity)
 	.%line 848 "F:\src\microace\include\Buf_h.uc" 1
-	        		alu_shf[--,l0120!census,-,1, <<7]
-.477 E220F087 common_code
+	        		alu_shf[--,l0151!census,-,1, <<7]
+.543 E2211187 common_code
 	.%line 848 "F:\src\microace\include\Buf_h.uc" 1
-	        		br!=0[l019_01#]
-.478 A300413F common_code
+	        		br!=0[l023_01#]
+.544 A300413F common_code
 	.%line 849 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		            immed32[l0112!full, 1]
+	.macro_ref 		            immed32[l0143!full, 1]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            .local l0123!immed32_temp
+			            .local l0154!immed32_temp
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			            .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		            immed32
 	.%line 850 "F:\src\microace\include\Buf_h.uc" 1
-			            sram[unlock, --, l0114!meta, 2, 1], priority
-.479 F800F6A7 common_code
+			            sram[unlock, --, l0145!meta, 2, 1], priority
+.545 F80117A7 common_code
 	.%line 851 "F:\src\microace\include\Buf_h.uc" 0
-			            br[m187_end#], defer[1]
-.480 D8A00080 common_code
+			            br[m201_end#], defer[1]
+.546 DAE00080 common_code
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
-			                immed[l0112!full, 1]
-.481 D8600000 common_code
+			                immed[l0143!full, 1]
+.547 D8600000 common_code
 	.%line 852 "F:\src\microace\include\Buf_h.uc" 1
 			        .endif
 	.%line 853 "F:\src\microace\include\Buf_h.uc" 1
 			    .endlocal
 	.%line 856 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Get address of ring data
-	.macro_ref 		    immed32[l0114!data, 0]
+	.macro_ref 		    immed32[l0145!data, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0124!immed32_temp
+			    .local l0155!immed32_temp
 	.%line 852 "F:\src\microace\include\Buf_h.uc" 1
-	        		l019_01#: 
-	        		l019_end#: 
+	        		l023_01#: 
+	        		l023_end#: 
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        immed[l0114!data, 0]
-.482 1866308E common_code
+			        immed[l0145!data, 0]
+.548 1866308E common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 857 "F:\src\microace\include\Buf_h.uc" 1
-			    alu_shf[l0114!data, l0114!data, +, l0114!ring_handle, <<7]
-.483 D8203F80 common_code
+			    alu_shf[l0145!data, l0145!data, +, l0145!ring_handle, <<7]
+.549 D8203F80 common_code
 	.%line 859 "F:\src\microace\include\Buf_h.uc" 1
-			    .local l0125!temp
+			    .local l0156!temp
 	.%line 860 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		        immed32[l0125!temp, 127]
+	.macro_ref 		        immed32[l0156!temp, 127]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        .local l0126!immed32_temp
+			        .local l0157!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            immed[l0125!temp, 127]
-.484 9A181842 common_code
+			            immed[l0156!temp, 127]
+.550 9A181842 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			        .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		        immed32
 	.%line 861 "F:\src\microace\include\Buf_h.uc" 1
-			        alu[l0114!prod, $l0114!prod, and, l0125!temp]
-.485 9D389000 common_code
+			        alu[l0145!prod, $l0145!prod, and, l0156!temp]
+.551 9D389000 common_code
 	.%line 863 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		        move[$$l0114!ring_data2,  l0000!dl_buffer_handle]
+	.macro_ref 		        move[$$l0145!ring_data2,  l0000!dl_buffer_handle]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        	    alu[$$l0114!ring_data2, --, b,   l0000!dl_buffer_handle]
-.486 0020032C common_code
+			        	    alu[$$l0145!ring_data2, --, b,   l0000!dl_buffer_handle]
+.552 0020032C common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		        move
 	.%line 864 "F:\src\microace\include\Buf_h.uc" 1
-			        alu_shf[l0125!temp, 0, +8,  l0112!exception_code,0]
-.487 18221206 common_code
+			        alu_shf[l0156!temp, 0, +8,  l0143!exception_code,0]
+.553 18221206 common_code
 	.%line 865 "F:\src\microace\include\Buf_h.uc" 1
-			        alu_shf[l0125!temp, l0125!temp, or,  l0112!ace_tag, <<8]
-.488 10221286 common_code
+			        alu_shf[l0156!temp, l0156!temp, or,  l0143!ace_tag, <<8]
+.554 10221286 common_code
 	.%line 866 "F:\src\microace\include\Buf_h.uc" 1
-			        alu_shf[l0125!temp, l0125!temp, or,  l0112!length, <<16]
-.489 9D181000 common_code
+			        alu_shf[l0156!temp, l0156!temp, or,  l0143!length, <<16]
+.555 9D181000 common_code
 	.%line 867 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		        move[$$l0114!ring_data1, l0125!temp]
+	.macro_ref 		        move[$$l0145!ring_data1, l0156!temp]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        	    alu[$$l0114!ring_data1, --, b,  l0125!temp]
-.490 A00C3001 common_code
+			        	    alu[$$l0145!ring_data1, --, b,  l0156!temp]
+.556 A00C3001 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		        move
 	.%line 868 "F:\src\microace\include\Buf_h.uc" 1
-			        sdram[write, $$l0114!ring_data1, l0114!data, l0114!prod, 1], ctx_swap
-.491 040100BE common_code
+			        sdram[write, $$l0145!ring_data1, l0145!data, l0145!prod, 1], ctx_swap
+.557 040100BE common_code
 	.%line 869 "F:\src\microace\include\Buf_h.uc" 1
 			    .endlocal
 	.%line 872 "F:\src\microace\include\Buf_h.uc" 1
 			    ; increment and unlock the producer index
-	.macro_ref 		    add[$l0114!prod, $l0114!prod, 1]
+	.macro_ref 		    add[$l0145!prod, $l0145!prod, 1]
 	.%line 229 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-	.macro_ref 		    alu_op[$l0114!prod,  $l0114!prod, +,  1]
+	.macro_ref 		    alu_op[$l0145!prod,  $l0145!prod, +,  1]
 	.%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0127!_tempa l0127!_tempb
+			    .local l0158!_tempa l0158!_tempb
 	.%line 203 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    	alu_shf[$l0114!prod,   $l0114!prod,  +,   1,0]
-.492 A30C413D common_code
+			    	alu_shf[$l0145!prod,   $l0145!prod,  +,   1,0]
+.558 A30C413D common_code
 	.%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 216 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -3807,8 +4289,8 @@
 	.%line 230 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    add
 	.%line 873 "F:\src\microace\include\Buf_h.uc" 1
-			    sram[write_unlock, $l0114!prod, l0114!meta, 2, 1], priority, ctx_swap
-.493 06005038 common_code
+			    sram[write_unlock, $l0145!prod, l0145!meta, 2, 1], priority, ctx_swap
+.559 260003A8 common_code
 	.%line 876 "F:\src\microace\include\Buf_h.uc" 1
 			    .endlocal
 	.%line 877 "F:\src\microace\include\Buf_h.uc" 1
@@ -3816,31 +4298,31 @@
 	.%line 669 "F:\src\dward\project\DispatchLoop_h.uc" 1
 			.if (full != 0)
 	.%line 875 "F:\src\microace\include\Buf_h.uc" 1
-			    m187_end#:
+			    m201_end#:
 	.%line 669 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu_shf[--,l0112!full,-,0,0]
-.494 E020F887 common_code
+			alu_shf[--,l0143!full,-,0,0]
+.560 E0211987 common_code
 	.%line 669 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			br=0[l020_01#]
-.495 98389000 common_code
+			br=0[l024_01#]
+.561 9A189000 common_code
 	.%line 670 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.macro_ref 			buf_dispose[l0000!dl_buffer_handle]
 	.%line 415 "F:\src\microace\include\Buf_h.uc" 1
 				; macro Buf_Dispose(_buf_handle)
-				.local l0128!meta_ptr l0128!active_status $l0128!temp
+				.local l0159!meta_ptr l0159!active_status $l0159!temp
 	.%line 416 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 			    buf_getmeta[l0128!meta_ptr, l0000!dl_buffer_handle]
+	.macro_ref 			    buf_getmeta[l0159!meta_ptr, l0000!dl_buffer_handle]
 	.%line 215 "F:\src\microace\include\Buf_h.uc" 1
 				    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-	.macro_ref 			        _handle_getmeta(l0128!meta_ptr,  l0000!dl_buffer_handle)
+	.macro_ref 			        _handle_getmeta(l0159!meta_ptr,  l0000!dl_buffer_handle)
 	.%line 103 "F:\src\microace\include\Buf_h.uc" 1
 				        ; macro _Handle_GetMeta(
 				        ;               out_meta_ptr, 
 				        ;               in_handle)
-	.macro_ref 			            move(l0128!meta_ptr,   l0000!dl_buffer_handle)
+	.macro_ref 			            move(l0159!meta_ptr,   l0000!dl_buffer_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				            	    alu[l0128!meta_ptr, --, b,    l0000!dl_buffer_handle]
-.496 A400103B common_code
+				            	    alu[l0159!meta_ptr, --, b,    l0000!dl_buffer_handle]
+.562 A400002B common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 			            move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -3848,8 +4330,8 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 			    buf_getmeta
 	.%line 427 "F:\src\microace\include\Buf_h.uc" 1
-				    sram[push, --, l0128!meta_ptr, 0, 1]
-.497 F8012087 common_code
+				    sram[push, --, 0, l0159!meta_ptr, 1]
+.563 F8014187 common_code
 	.%line 428 "F:\src\microace\include\Buf_h.uc" 1
 				.endlocal
 	.%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -3867,36 +4349,36 @@
 	.%line 87 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.continue
 	.%line 671 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			l020_01#: 
-			l020_end#: 
+			l024_01#: 
+			l024_end#: 
 	.%line 87 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		br[l001_cont#]
-.498 38200040 common_code
+.564 3A200040 common_code
 	.%line 93 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		; we are going to send packets inbound on port 1 to 
 		;  outbound on port 2 and vice versa
-		.local l0129!outputport l0129!incomingport
+		.local l0160!outputport l0160!incomingport
 	.%line 94 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	.macro_ref 	dl_getinputport[l0129!incomingport]
+	.macro_ref 	dl_getinputport[l0160!incomingport]
 	.%line 89 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	dl_mesink#:
 	.%line 84 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu_shf[l0129!incomingport, --, b, l0000!dl_reg1, >>24]
-.499 06001038 common_code
+			alu_shf[l0160!incomingport, --, b, l0000!dl_reg1, >>24]
+.565 260000A8 common_code
 	.%line 85 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 	dl_getinputport
 	.%line 95 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.if (incomingport == 0)
 	.%line 95 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		alu_shf[--,l0129!incomingport,-,0,0]
-.500 E220FB87 common_code
+		alu_shf[--,l0160!incomingport,-,0,0]
+.566 E2211C87 common_code
 	.%line 95 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		br!=0[l021_01#]
-.501 F800FD27 common_code
+		br!=0[l025_01#]
+.567 F8011E27 common_code
 	.%line 96 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	.macro_ref 		immed32[l0129!outputport, 1]
+	.macro_ref 		immed32[l0160!outputport, 1]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			.local l0130!immed32_temp
+			.local l0161!immed32_temp
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -3904,26 +4386,26 @@
 	.%line 97 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.elif (incomingport == 1)
 	.%line 97 "F:\src\dward\project\Dward_IngressDispatch.uc" 0
-		br[l021_end#], defer[1]
-.502 DA000080 common_code
+		br[l025_end#], defer[1]
+.568 DA000080 common_code
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
-			    immed[l0129!outputport, 1]
-.503 060010B8 common_code
+			    immed[l0160!outputport, 1]
+.569 260010A8 common_code
 	.%line 97 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		l021_01#: 
-		alu_shf[--,l0129!incomingport,-,1,0]
-.504 E220FD07 common_code
+		l025_01#: 
+		alu_shf[--,l0160!incomingport,-,1,0]
+.570 E2211E07 common_code
 	.%line 97 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		br!=0[l021_02#]
-.505 DA000000 common_code
+		br!=0[l025_02#]
+.571 DA000000 common_code
 	.%line 98 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	.macro_ref 		immed32[l0129!outputport, 0]
+	.macro_ref 		immed32[l0160!outputport, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			.local l0131!immed32_temp
+			.local l0162!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    immed[l0129!outputport, 0]
-.506 A0606007 common_code
+			    immed[l0160!outputport, 0]
+.572 A0606007 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -3931,15 +4413,15 @@
 	.%line 99 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 		.endif
 	.%line 102 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-	.macro_ref 	dl_setoutputport[l0129!outputport]
+	.macro_ref 	dl_setoutputport[l0160!outputport]
 	.%line 477 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_setqueuenum[l0129!outputport]
+	.macro_ref 		dl_setqueuenum[l0160!outputport]
 	.%line 99 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
-		l021_02#: 
-		l021_end#: 
+		l025_02#: 
+		l025_end#: 
 	.%line 435 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				ld_field[l0000!dl_reg3, 0011, l0129!outputport,0]
-.507 B6206247 common_code
+				ld_field[l0000!dl_reg3, 0011, l0160!outputport,0]
+.573 B6206247 common_code
 	.%line 436 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_setqueuenum
 	.%line 478 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -3949,118 +4431,118 @@
 	.%line 106 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	.macro_ref 	dl_mesink[ ]	;this macro is called at the end of the dispatch loop to pass the packet onto the next microblock group
 	.%line 696 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		.local l0132!queue_grp l0132!queue_num l0132!full
+		.local l0163!queue_grp l0163!queue_num l0163!full
 	.%line 697 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getqueuegrp[l0132!queue_grp]
+	.macro_ref 		dl_getqueuegrp[l0163!queue_grp]
 	.%line 415 "F:\src\dward\project\DispatchLoop_h.uc" 1
-				ld_field_w_clr[l0132!queue_grp, 0001, l0000!dl_reg3, >>16]
-.508 2200603D common_code
+				ld_field_w_clr[l0163!queue_grp, 0001, l0000!dl_reg3, >>16]
+.574 2200603D common_code
 	.%line 416 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getqueuegrp
 	.%line 698 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		dl_getoutputport[l0132!queue_num]
+	.macro_ref 		dl_getoutputport[l0163!queue_num]
 	.%line 498 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 			dl_getqueuenum[l0132!queue_num]
+	.macro_ref 			dl_getqueuenum[l0163!queue_num]
 	.%line 456 "F:\src\dward\project\DispatchLoop_h.uc" 1
-					alu_shf[l0132!queue_num, 0, +16, l0000!dl_reg3,0]
-.509 D8202080 common_code
+					alu_shf[l0163!queue_num, 0, +16, l0000!dl_reg3,0]
+.575 D8202080 common_code
 	.%line 457 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_getqueuenum
 	.%line 499 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 		dl_getoutputport
 	.%line 699 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			immed[l0132!full, 65]
-.510 9E181048 common_code
+			immed[l0163!full, 65]
+.576 9E181048 common_code
 	.%line 700 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu[--, l0132!queue_num, -, l0132!full]
-.511 E0210E37 common_code
+			alu[--, l0163!queue_num, -, l0163!full]
+.577 E0212F37 common_code
 	.%line 701 "F:\src\dward\project\DispatchLoop_h.uc" 0
 			br=0[0x0201#], guess_branch, defer[1]
-.512 D8202080 common_code
+.578 D8202080 common_code
 	.%line 702 "F:\src\dward\project\DispatchLoop_h.uc" 0
-			immed[l0132!full, 65]
-.513 9E181048 common_code
+			immed[l0163!full, 65]
+.579 9E181048 common_code
 	.%line 703 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu[--, l0132!queue_num, -, l0132!full]
-.514 E0210E17 common_code
+			alu[--, l0163!queue_num, -, l0163!full]
+.580 E0212F17 common_code
 	.%line 704 "F:\src\dward\project\DispatchLoop_h.uc" 1
 			br=0[0x0201#], guess_branch
-.515 10620200 common_code
+.581 10620200 common_code
 	.%line 705 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		buf_enqueue_slow[l0132!full, l0132!queue_grp, l0132!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
+	.macro_ref 		buf_enqueue_slow[l0163!full, l0163!queue_grp, l0163!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
 	.%line 578 "F:\src\microace\include\Buf_h.uc" 1
-			    .local $l0133!prod $l0133!cons l0133!meta l0133!data $$l0133!ring_data1 $$l0133!ring_data2 l0133!prod l0133!ring_handle
+			    .local $l0164!prod $l0164!cons l0164!meta l0164!data $$l0164!ring_data1 $$l0164!ring_data2 l0164!prod l0164!ring_handle
 	.%line 579 "F:\src\microace\include\Buf_h.uc" 1
-			    .xfer_order $$l0133!ring_data1 $$l0133!ring_data2
+			    .xfer_order $$l0164!ring_data1 $$l0164!ring_data2
 	.%line 580 "F:\src\microace\include\Buf_h.uc" 1
-			    .xfer_order $l0133!prod $l0133!cons
+			    .xfer_order $l0164!prod $l0164!cons
 	.%line 587 "F:\src\microace\include\Buf_h.uc" 1
 			    ;; initialize for simulation purposes
 			    ;immed[$$ring_data1, 0]
 			   ; immed[$$ring_data2, 0]
 			    ; Calculate the ring_handle
-	.macro_ref 		    buf_getqueue[l0133!ring_handle,  l0132!queue_grp,  l0132!queue_num]
+	.macro_ref 		    buf_getqueue[l0164!ring_handle,  l0163!queue_grp,  l0163!queue_num]
 	.%line 987 "F:\src\microace\include\Buf_h.uc" 1
-			        alu_shf[l0133!ring_handle, --, b,   l0132!queue_grp, <<16]
-.516 9868304D common_code
+			        alu_shf[l0164!ring_handle, --, b,   l0163!queue_grp, <<16]
+.582 9868304D common_code
 	.%line 988 "F:\src\microace\include\Buf_h.uc" 1
-			        alu[l0133!ring_handle, l0133!ring_handle, +16,   l0132!queue_num]
-.517 DA400000 common_code
+			        alu[l0164!ring_handle, l0164!ring_handle, +16,   l0163!queue_num]
+.583 DA400000 common_code
 	.%line 989 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		    buf_getqueue
 	.%line 592 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Calculate the address of ring meta data
-	.macro_ref 		    immed32[l0133!meta, 0]
+	.macro_ref 		    immed32[l0164!meta, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0134!immed32_temp
+			    .local l0165!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        immed[l0133!meta, 0]
-.518 3A5A310E common_code
+			        immed[l0164!meta, 0]
+.584 3A5A310E common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 593 "F:\src\microace\include\Buf_h.uc" 1
-			    alu_shf[l0133!meta, l0133!meta, +, l0133!ring_handle, <<2]
-.519 A40E212C common_code
+			    alu_shf[l0164!meta, l0164!meta, +, l0164!ring_handle, <<2]
+.585 A40E212C common_code
 	.%line 595 "F:\src\microace\include\Buf_h.uc" 1
 	.macro_ref 			dl_waitforseqnum[ ]
 	.%line 915 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_waitforseqnum
 	.%line 596 "F:\src\microace\include\Buf_h.uc" 0
-				sram[read_lock, $l0133!prod, 2, l0133!meta, 2], defer[1], ctx_swap
-.520 D8200000 common_code
+				sram[read_lock, $l0164!prod, 2, l0164!meta, 2], defer[1], ctx_swap
+.586 D8200000 common_code
 	.%line 589 "F:\src\microace\include\Buf_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 3 positions
-				immed[l0132!full, 0]
-.521 99400840 common_code
+				immed[l0163!full, 0]
+.587 9AA00840 common_code
 	.%line 597 "F:\src\microace\include\Buf_h.uc" 1
 	.macro_ref 			dl_incrseqnum[ ]
 	.%line 950 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_incrseqnum
 	.%line 600 "F:\src\microace\include\Buf_h.uc" 1
 				; If the ring is full, indicate so and return
-				.local l0135!census
+				.local l0166!census
 	.%line 601 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 				buf_getcensus[l0135!census, $l0133!prod, $l0133!cons]
+	.macro_ref 				buf_getcensus[l0166!census, $l0164!prod, $l0164!cons]
 	.%line 961 "F:\src\microace\include\Buf_h.uc" 1
-					.local l0136!prod_idx
+					.local l0167!prod_idx
 	.%line 962 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 				    move[l0136!prod_idx,  $l0133!prod]
+	.macro_ref 				    move[l0167!prod_idx,  $l0164!prod]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-					    	    alu[l0136!prod_idx, --, b,   $l0133!prod]
-.522 98A8A8C8 common_code
+					    	    alu[l0167!prod_idx, --, b,   $l0164!prod]
+.588 9A7912C8 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				    move
 	.%line 963 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 				    sub[l0135!census, l0136!prod_idx,  $l0133!cons]
+	.macro_ref 				    sub[l0166!census, l0167!prod_idx,  $l0164!cons]
 	.%line 259 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-	.macro_ref 				    alu_op[l0135!census,  l0136!prod_idx, -,   $l0133!cons]
+	.macro_ref 				    alu_op[l0166!census,  l0167!prod_idx, -,   $l0164!cons]
 	.%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-					    .local l0137!_tempa l0137!_tempb
+					    .local l0168!_tempa l0168!_tempb
 	.%line 213 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-					    	alu[l0135!census,   l0136!prod_idx,  -,    $l0133!cons]
-.523 1E0650B8 common_code
+					    	alu[l0166!census,   l0167!prod_idx,  -,    $l0164!cons]
+.589 3E0611A8 common_code
 	.%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 					    .endlocal
 	.%line 216 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4074,89 +4556,89 @@
 	.%line 602 "F:\src\microace\include\Buf_h.uc" 1
 					.if (census == rm_ring_capacity)
 	.%line 602 "F:\src\microace\include\Buf_h.uc" 1
-					alu_shf[--,l0135!census,-,1, <<7]
-.524 E2210807 common_code
+					alu_shf[--,l0166!census,-,1, <<7]
+.590 E2212907 common_code
 	.%line 602 "F:\src\microace\include\Buf_h.uc" 1
-					br!=0[l022_01#]
-.525 A300212F common_code
+					br!=0[l026_01#]
+.591 A300212F common_code
 	.%line 604 "F:\src\microace\include\Buf_h.uc" 1
-						sram[unlock, --, 2, l0133!meta, 1], priority
-.526 F8010CA7 common_code
+						sram[unlock, --, 2, l0164!meta, 1], priority
+.592 F8012DA7 common_code
 	.%line 605 "F:\src\microace\include\Buf_h.uc" 0
-						br[m218_end#], defer[1]
-.527 D8200080 common_code
+						br[m232_end#], defer[1]
+.593 D8200080 common_code
 	.%line 603 "F:\src\microace\include\Buf_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 2 positions
-						immed[l0132!full, 1]
-.528 DA200000 common_code
+						immed[l0163!full, 1]
+.594 DA200000 common_code
 	.%line 606 "F:\src\microace\include\Buf_h.uc" 1
 					.endif
 	.%line 607 "F:\src\microace\include\Buf_h.uc" 1
 				.endlocal
 	.%line 610 "F:\src\microace\include\Buf_h.uc" 1
 				; Calculate the address of the ring data
-	.macro_ref 			immed32[l0133!data, 0]
+	.macro_ref 			immed32[l0164!data, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				.local l0138!immed32_temp
+				.local l0169!immed32_temp
 	.%line 606 "F:\src\microace\include\Buf_h.uc" 1
-					l022_01#: 
-					l022_end#: 
+					l026_01#: 
+					l026_end#: 
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				    immed[l0133!data, 0]
-.529 3A26308E common_code
+				    immed[l0164!data, 0]
+.595 3A26308E common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 				.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 			immed32
 	.%line 611 "F:\src\microace\include\Buf_h.uc" 1
-				alu_shf[l0133!data, l0133!data, +, l0133!ring_handle, <<7]
-.530 D8A03F80 common_code
+				alu_shf[l0164!data, l0164!data, +, l0164!ring_handle, <<7]
+.596 DA603F80 common_code
 	.%line 614 "F:\src\microace\include\Buf_h.uc" 1
 				; Write the ring data
-				.local l0139!temp
+				.local l0170!temp
 	.%line 615 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 				immed32[l0139!temp, 127]
+	.macro_ref 				immed32[l0170!temp, 127]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-					.local l0140!immed32_temp
+					.local l0171!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-					    immed[l0139!temp, 127]
-.531 98985842 common_code
+					    immed[l0170!temp, 127]
+.597 988901C2 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 					.endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				immed32
 	.%line 616 "F:\src\microace\include\Buf_h.uc" 1
-					alu[l0133!prod, $l0133!prod, and, l0139!temp]
-.532 9D389000 common_code
+					alu[l0164!prod, $l0164!prod, and, l0170!temp]
+.598 9D389000 common_code
 	.%line 618 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 				move($$l0133!ring_data2,  l0000!dl_buffer_handle)
+	.macro_ref 				move($$l0164!ring_data2,  l0000!dl_buffer_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-						    alu[$$l0133!ring_data2, --, b,   l0000!dl_buffer_handle]
-.533 9D180000 common_code
+						    alu[$$l0164!ring_data2, --, b,   l0000!dl_buffer_handle]
+.599 9D180000 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				move
 	.%line 619 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 				move($$l0133!ring_data1,  l0000!dl_reg1)
+	.macro_ref 				move($$l0164!ring_data1,  l0000!dl_reg1)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-						    alu[$$l0133!ring_data1, --, b,   l0000!dl_reg1]
-.534 A00C4081 common_code
+						    alu[$$l0164!ring_data1, --, b,   l0000!dl_reg1]
+.600 A00C4081 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 				move
 	.%line 620 "F:\src\microace\include\Buf_h.uc" 1
-					sdram[write, $$l0133!ring_data1, l0133!prod, l0133!data, 1], ctx_swap
-.535 040100BE common_code
+					sdram[write, $$l0164!ring_data1, l0164!prod, l0164!data, 1], ctx_swap
+.601 040100BE common_code
 	.%line 621 "F:\src\microace\include\Buf_h.uc" 1
 				.endlocal
 	.%line 624 "F:\src\microace\include\Buf_h.uc" 1
 				; Increment and unlock produce index
-	.macro_ref 			add($l0133!prod, $l0133!prod, 1)
+	.macro_ref 			add($l0164!prod, $l0164!prod, 1)
 	.%line 229 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-	.macro_ref 			alu_op[$l0133!prod,  $l0133!prod, +,  1]
+	.macro_ref 			alu_op[$l0164!prod,  $l0164!prod, +,  1]
 	.%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-				.local l0141!_tempa l0141!_tempb
+				.local l0172!_tempa l0172!_tempb
 	.%line 203 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-					alu_shf[$l0133!prod,   $l0133!prod,  +,   1,0]
-.536 A30C212D common_code
+					alu_shf[$l0164!prod,   $l0164!prod,  +,   1,0]
+.602 A30C212D common_code
 	.%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 				.endlocal
 	.%line 216 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4164,130 +4646,130 @@
 	.%line 230 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 			add
 	.%line 625 "F:\src\microace\include\Buf_h.uc" 1
-				sram[write_unlock, $l0133!prod, 2, l0133!meta, 1], priority, ctx_swap
-.537 DE000000 common_code
+				sram[write_unlock, $l0164!prod, 2, l0164!meta, 1], priority, ctx_swap
+.603 DE000000 common_code
 	.%line 633 "F:\src\microace\include\Buf_h.uc" 1
 			    .endlocal
 	.%line 634 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		buf_enqueue_slow
 	.%line 632 "F:\src\microace\include\Buf_h.uc" 1
-			    m218_end#:
+			    m232_end#:
 	.%line 706 "F:\src\dward\project\DispatchLoop_h.uc" 1
 			nop
-.538 F8011CA7 common_code
+.604 F8013DA7 common_code
 	.%line 708 "F:\src\dward\project\DispatchLoop_h.uc" 0
-			br[m214_done_enq#], defer[1]
-.539 DE000000 common_code
+			br[m228_done_enq#], defer[1]
+.605 DE000000 common_code
 	.%line 707 "F:\src\dward\project\DispatchLoop_h.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 			nop
-.540 10620200 common_code
+.606 10620200 common_code
 	.%line 710 "F:\src\dward\project\DispatchLoop_h.uc" 1
-	.macro_ref 		buf_enqueue_fast[l0132!full, l0132!queue_grp, l0132!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
+	.macro_ref 		buf_enqueue_fast[l0163!full, l0163!queue_grp, l0163!queue_num, l0000!dl_buffer_handle, l0000!dl_reg1]
 	.%line 495 "F:\src\microace\include\Buf_h.uc" 1
-			    .local $l0142!prod $l0142!cons l0142!meta l0142!data $$l0142!ring_data1 $$l0142!ring_data2 l0142!prod l0142!ring_handle
+			    .local $l0173!prod $l0173!cons l0173!meta l0173!data $$l0173!ring_data1 $$l0173!ring_data2 l0173!prod l0173!ring_handle
 	.%line 496 "F:\src\microace\include\Buf_h.uc" 1
-			    .xfer_order $$l0142!ring_data1 $$l0142!ring_data2
+			    .xfer_order $$l0173!ring_data1 $$l0173!ring_data2
 	.%line 497 "F:\src\microace\include\Buf_h.uc" 1
-			    .xfer_order $l0142!prod $l0142!cons
+			    .xfer_order $l0173!prod $l0173!cons
 	.%line 504 "F:\src\microace\include\Buf_h.uc" 1
 			    ;; initialize for simulation purposes
 			    ;immed[$$ring_data1, 0]
 			   ; immed[$$ring_data2, 0]
 			    ; Calculate the ring_handle
-	.macro_ref 		    buf_getqueue[l0142!ring_handle,  l0132!queue_grp,  l0132!queue_num]
+	.macro_ref 		    buf_getqueue[l0173!ring_handle,  l0163!queue_grp,  l0163!queue_num]
 	.%line 709 "F:\src\dward\project\DispatchLoop_h.uc" 1
 		0x0201#:
 	.%line 987 "F:\src\microace\include\Buf_h.uc" 1
-			        alu_shf[l0142!ring_handle, --, b,   l0132!queue_grp, <<16]
-.541 9868304D common_code
+			        alu_shf[l0173!ring_handle, --, b,   l0163!queue_grp, <<16]
+.607 9868304D common_code
 	.%line 988 "F:\src\microace\include\Buf_h.uc" 1
-			        alu[l0142!ring_handle, l0142!ring_handle, +16,   l0132!queue_num]
-.542 DA201000 common_code
+			        alu[l0173!ring_handle, l0173!ring_handle, +16,   l0163!queue_num]
+.608 DA201000 common_code
 	.%line 989 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		    buf_getqueue
 	.%line 507 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Check if we have space on the ring
-	.macro_ref 		    buf_queuefull[l0132!full, l0142!ring_handle]
+	.macro_ref 		    buf_queuefull[l0163!full, l0173!ring_handle]
 	.%line 1055 "F:\src\microace\include\Buf_h.uc" 1
-			    .local $l0143!prodcnt $l0143!conscnt l0143!addr l0143!tempa
+			    .local $l0174!prodcnt $l0174!conscnt l0174!addr l0174!tempa
 	.%line 1056 "F:\src\microace\include\Buf_h.uc" 1
-			    .xfer_order $l0143!prodcnt $l0143!conscnt
+			    .xfer_order $l0174!prodcnt $l0174!conscnt
 	.%line 1058 "F:\src\microace\include\Buf_h.uc" 1
-			        immed[l0143!addr, 32]
-.543 3A3E308E common_code
+			        immed[l0174!addr, 32]
+.609 3A3E308E common_code
 	.%line 1059 "F:\src\microace\include\Buf_h.uc" 1
-			        alu_shf[l0143!addr, l0143!addr, +,  l0142!ring_handle, <<1]
-.544 A48E00A8 common_code
+			        alu_shf[l0174!addr, l0174!addr, +,  l0173!ring_handle, <<1]
+.610 A48E00A8 common_code
 	.%line 1060 "F:\src\microace\include\Buf_h.uc" 0
-			        scratch[read, $l0143!prodcnt, 0, l0143!addr, 2], ctx_swap, defer[1]
-.545 D8A03C00 common_code
+			        scratch[read, $l0174!prodcnt, 0, l0174!addr, 2], ctx_swap, defer[1]
+.611 D8A03C00 common_code
 	.%line 1061 "F:\src\microace\include\Buf_h.uc" 0
-			        immed[l0143!tempa, 120]
-.546 9A200840 common_code
+			        immed[l0174!tempa, 120]
+.612 9A200840 common_code
 	.%line 1062 "F:\src\microace\include\Buf_h.uc" 1
-			        alu[l0143!addr, --, b, $l0143!prodcnt]
-.547 9A3910C8 common_code
+			        alu[l0174!addr, --, b, $l0174!prodcnt]
+.613 9A3910C8 common_code
 	.%line 1063 "F:\src\microace\include\Buf_h.uc" 1
-			        alu[l0143!addr, l0143!addr, -, $l0143!conscnt]
-.548 9E1850C8 common_code
+			        alu[l0174!addr, l0174!addr, -, $l0174!conscnt]
+.614 9E1850C8 common_code
 	.%line 1065 "F:\src\microace\include\Buf_h.uc" 1
-			        alu[--, l0143!addr, -, l0143!tempa]
-.549 E4211437 common_code
+			        alu[--, l0174!addr, -, l0174!tempa]
+.615 E4213537 common_code
 	.%line 1066 "F:\src\microace\include\Buf_h.uc" 0
-			        br<0[m235_end#], defer[1], guess_branch
-.550 D8200000 common_code
+			        br<0[m249_end#], defer[1], guess_branch
+.616 D8200000 common_code
 	.%line 1067 "F:\src\microace\include\Buf_h.uc" 0
-			        immed[l0132!full, 0]
-.551 D8200080 common_code
+			        immed[l0163!full, 0]
+.617 D8200080 common_code
 	.%line 1068 "F:\src\microace\include\Buf_h.uc" 1
-			        immed[l0132!full, 1]
-.552 60211CC0 common_code
+			        immed[l0163!full, 1]
+.618 60213DC0 common_code
 	.%line 1077 "F:\src\microace\include\Buf_h.uc" 1
 			    .endlocal
 	.%line 1078 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		    buf_queuefull
 	.%line 1076 "F:\src\microace\include\Buf_h.uc" 0
-			    m235_end#:
+			    m249_end#:
 	.%line 508 "F:\src\microace\include\Buf_h.uc" 0
-			    br!=byte[l0132!full, 0, 0, m233_full_end#], defer[2]
-.553 DA600000 common_code
+			    br!=byte[l0163!full, 0, 0, m247_full_end#], defer[2]
+.619 DA600000 common_code
 	.%line 511 "F:\src\microace\include\Buf_h.uc" 0
 			    ; Calculate the address of ring meta data
-	.macro_ref 		    immed32[l0142!meta, 0]
+	.macro_ref 		    immed32[l0173!meta, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
-			    .local l0144!immed32_temp
+			    .local l0175!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
-			        immed[l0142!meta, 0]
-.554 3A7A318E common_code
+			        immed[l0173!meta, 0]
+.620 3A7A318E common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 0
 	.end_macro_ref 		    immed32
 	.%line 512 "F:\src\microace\include\Buf_h.uc" 0
-			    alu_shf[l0142!meta, l0142!meta, +, l0142!ring_handle, <<2]
-.555 A02C21AC common_code
+			    alu_shf[l0173!meta, l0173!meta, +, l0173!ring_handle, <<2]
+.621 A02C21AC common_code
 	.%line 515 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Read and increment produce index
 	.macro_ref 			dl_waitforseqnum[ ]
 	.%line 915 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_waitforseqnum
 	.%line 516 "F:\src\microace\include\Buf_h.uc" 1
-			    sram[read_lock, $l0142!prod, 2, l0142!meta, 1], ctx_swap
-.556 044120BE common_code
+			    sram[read_lock, $l0173!prod, 2, l0173!meta, 1], ctx_swap
+.622 044120BE common_code
 	.%line 517 "F:\src\microace\include\Buf_h.uc" 1
 	.macro_ref 			dl_incrseqnum[ ]
 	.%line 950 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.end_macro_ref 			dl_incrseqnum
 	.%line 518 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		    add[$l0142!prod, $l0142!prod, 1]
+	.macro_ref 		    add[$l0173!prod, $l0173!prod, 1]
 	.%line 229 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-	.macro_ref 		    alu_op[$l0142!prod,  $l0142!prod, +,  1]
+	.macro_ref 		    alu_op[$l0173!prod,  $l0173!prod, +,  1]
 	.%line 184 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0145!_tempa l0145!_tempb
+			    .local l0176!_tempa l0176!_tempb
 	.%line 203 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    	alu_shf[$l0142!prod,   $l0142!prod,  +,   1,0]
-.557 A32021AD common_code
+			    	alu_shf[$l0173!prod,   $l0173!prod,  +,   1,0]
+.623 A32021AD common_code
 	.%line 215 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 216 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
@@ -4295,79 +4777,79 @@
 	.%line 230 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    add
 	.%line 519 "F:\src\microace\include\Buf_h.uc" 1
-			    sram[write_unlock, $l0142!prod, 2, l0142!meta, 1], priority ;,ctx_swap
-.558 DA400000 common_code
+			    sram[write_unlock, $l0173!prod, 2, l0173!meta, 1], priority ;,ctx_swap
+.624 DA400000 common_code
 	.%line 522 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Write the ring data
-	.macro_ref 		    immed32[l0142!data, 0]
+	.macro_ref 		    immed32[l0173!data, 0]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			    .local l0146!immed32_temp
+			    .local l0177!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        immed[l0142!data, 0]
-.559 3A46310E common_code
+			        immed[l0173!data, 0]
+.625 3A46310E common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			    .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		    immed32
 	.%line 523 "F:\src\microace\include\Buf_h.uc" 1
-			    alu_shf[l0142!data, l0142!data, +, l0142!ring_handle, <<7]
-.560 D8A03F80 common_code
+			    alu_shf[l0173!data, l0173!data, +, l0173!ring_handle, <<7]
+.626 DA203F80 common_code
 	.%line 525 "F:\src\microace\include\Buf_h.uc" 1
-			    .local l0147!temp
+			    .local l0178!temp
 	.%line 526 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		        immed32[l0147!temp, 127]
+	.macro_ref 		        immed32[l0178!temp, 127]
 	.%line 86 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        .local l0148!immed32_temp
+			        .local l0179!immed32_temp
 	.%line 97 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            immed[l0147!temp, 127]
-.561 98985942 common_code
+			            immed[l0178!temp, 127]
+.627 988920C2 common_code
 	.%line 116 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 			        .endlocal
 	.%line 117 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		        immed32
 	.%line 527 "F:\src\microace\include\Buf_h.uc" 1
-			        alu[l0142!prod, $l0142!prod, and, l0147!temp]   ; The read side of $prod has not been incremented
-.562 9D389000 common_code
+			        alu[l0173!prod, $l0173!prod, and, l0178!temp]   ; The read side of $prod has not been incremented
+.628 9D389000 common_code
 	.%line 528 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		        move[$$l0142!ring_data2,  l0000!dl_buffer_handle]
+	.macro_ref 		        move[$$l0173!ring_data2,  l0000!dl_buffer_handle]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        	    alu[$$l0142!ring_data2, --, b,   l0000!dl_buffer_handle]
-.563 9D180000 common_code
+			        	    alu[$$l0173!ring_data2, --, b,   l0000!dl_buffer_handle]
+.629 9D180000 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		        move
 	.%line 529 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		        move[$$l0142!ring_data1,  l0000!dl_reg1]
+	.macro_ref 		        move[$$l0173!ring_data1,  l0000!dl_reg1]
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			        	    alu[$$l0142!ring_data1, --, b,   l0000!dl_reg1]
-.564 A00C4101 common_code
+			        	    alu[$$l0173!ring_data1, --, b,   l0000!dl_reg1]
+.630 A00C4101 common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		        move
 	.%line 530 "F:\src\microace\include\Buf_h.uc" 1
-			        sdram[write, $$l0142!ring_data1, l0142!prod, l0142!data, 1], ctx_swap
-.565 DA201000 common_code
+			        sdram[write, $$l0173!ring_data1, l0173!prod, l0173!data, 1], ctx_swap
+.631 DA201000 common_code
 	.%line 531 "F:\src\microace\include\Buf_h.uc" 1
 			    .endlocal
 	.%line 534 "F:\src\microace\include\Buf_h.uc" 1
 			    ; Increment the enqueued count
-	.macro_ref 		    buf_increnqueuecnt[l0142!ring_handle]
+	.macro_ref 		    buf_increnqueuecnt[l0173!ring_handle]
 	.%line 1123 "F:\src\microace\include\Buf_h.uc" 1
-			    .local l0149!temp
+			    .local l0180!temp
 	.%line 1124 "F:\src\microace\include\Buf_h.uc" 1
-			        immed[l0149!temp, 32]
-.566 3A3E308E common_code
+			        immed[l0180!temp, 32]
+.632 3A3E308E common_code
 	.%line 1125 "F:\src\microace\include\Buf_h.uc" 1
-			        alu_shf[l0149!temp, l0149!temp, +, l0142!ring_handle, <<1]
-.567 A08000AD common_code
+			        alu_shf[l0180!temp, l0180!temp, +, l0173!ring_handle, <<1]
+.633 A08000AD common_code
 	.%line 1126 "F:\src\microace\include\Buf_h.uc" 1
-			        scratch[incr, --, 0, l0149!temp, 1]
-.568 F8011C87 common_code
+			        scratch[incr, --, 0, l0180!temp, 1]
+.634 F8013D87 common_code
 	.%line 1127 "F:\src\microace\include\Buf_h.uc" 1
 			    .endlocal
 	.%line 1128 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		    buf_increnqueuecnt
 	.%line 540 "F:\src\microace\include\Buf_h.uc" 1
-				br[m233_end#]
-.569 06001038 common_code
+				br[m247_end#]
+.635 06001038 common_code
 	.%line 543 "F:\src\microace\include\Buf_h.uc" 1
 	.macro_ref 			dl_waitandincrseqnum[ ]
 	.%line 878 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -4385,35 +4867,35 @@
 	.%line 547 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		buf_enqueue_fast
 	.%line 542 "F:\src\microace\include\Buf_h.uc" 1
-				m233_full_end#:
+				m247_full_end#:
 	.%line 545 "F:\src\microace\include\Buf_h.uc" 1
-				m233_end#:
+				m247_end#:
 	.%line 711 "F:\src\dward\project\DispatchLoop_h.uc" 1
-		m214_done_enq#:
+		m228_done_enq#:
 	.%line 712 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			alu_shf[--, l0132!full, -, 0,0]
-.570 E0211E97 common_code
+			alu_shf[--, l0163!full, -, 0,0]
+.636 E0213F97 common_code
 	.%line 713 "F:\src\dward\project\DispatchLoop_h.uc" 1
-			br=0[m214_end#], guess_branch
-.571 98789000 common_code
+			br=0[m228_end#], guess_branch
+.637 9A389000 common_code
 	.%line 714 "F:\src\dward\project\DispatchLoop_h.uc" 1
 	.macro_ref 		buf_dispose[l0000!dl_buffer_handle]
 	.%line 415 "F:\src\microace\include\Buf_h.uc" 1
 			; macro Buf_Dispose(_buf_handle)
-			.local l0150!meta_ptr l0150!active_status $l0150!temp
+			.local l0181!meta_ptr l0181!active_status $l0181!temp
 	.%line 416 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		    buf_getmeta[l0150!meta_ptr, l0000!dl_buffer_handle]
+	.macro_ref 		    buf_getmeta[l0181!meta_ptr, l0000!dl_buffer_handle]
 	.%line 215 "F:\src\microace\include\Buf_h.uc" 1
 			    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-	.macro_ref 		        _handle_getmeta(l0150!meta_ptr,  l0000!dl_buffer_handle)
+	.macro_ref 		        _handle_getmeta(l0181!meta_ptr,  l0000!dl_buffer_handle)
 	.%line 103 "F:\src\microace\include\Buf_h.uc" 1
 			        ; macro _Handle_GetMeta(
 			        ;               out_meta_ptr, 
 			        ;               in_handle)
-	.macro_ref 		            move(l0150!meta_ptr,   l0000!dl_buffer_handle)
+	.macro_ref 		            move(l0181!meta_ptr,   l0000!dl_buffer_handle)
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            	    alu[l0150!meta_ptr, --, b,    l0000!dl_buffer_handle]
-.572 A400303B common_code
+			            	    alu[l0181!meta_ptr, --, b,    l0000!dl_buffer_handle]
+.638 A40000AB common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		            move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -4421,8 +4903,8 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		    buf_getmeta
 	.%line 427 "F:\src\microace\include\Buf_h.uc" 1
-			    sram[push, --, l0150!meta_ptr, 0, 1]
-.573 F80120A7 common_code
+			    sram[push, --, 0, l0181!meta_ptr, 1]
+.639 F80141A7 common_code
 	.%line 428 "F:\src\microace\include\Buf_h.uc" 1
 			.endlocal
 	.%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -4437,16 +4919,16 @@
 			;.if (full != 0)
 			;	Buf_Dispose[dl_buffer_handle]
 			;.endif
-		m214_end#:
+		m228_end#:
 	.%line 107 "F:\src\dward\project\Dward_IngressDispatch.uc" 0
 		ingress_eop#:			; for simulation perf measurements
 	.%line 109 "F:\src\dward\project\Dward_IngressDispatch.uc" 0
 		br[l001_cont#], defer[1]
-.574 DE000000 common_code
+.640 DE000000 common_code
 	.%line 108 "F:\src\dward\project\Dward_IngressDispatch.uc" 0
 	; BRANCH LATENCY FILL OPTIMIZATION:  the uword below was "pushed" down 1 positions
 		nop
-.575 98389000 common_code
+.641 9A189000 common_code
 	.%line 112 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	.macro_ref 	dl_drop[ ]	;this macro is used by the dispatch loop to stop processing of a buffer
 	.%line 819 "F:\src\dward\project\DispatchLoop_h.uc" 1
@@ -4466,22 +4948,22 @@
 	.macro_ref 		buf_dispose[l0000!dl_buffer_handle]
 	.%line 415 "F:\src\microace\include\Buf_h.uc" 1
 			; macro Buf_Dispose(_buf_handle)
-			.local l0151!meta_ptr l0151!active_status $l0151!temp
+			.local l0182!meta_ptr l0182!active_status $l0182!temp
 	.%line 416 "F:\src\microace\include\Buf_h.uc" 1
-	.macro_ref 		    buf_getmeta[l0151!meta_ptr, l0000!dl_buffer_handle]
+	.macro_ref 		    buf_getmeta[l0182!meta_ptr, l0000!dl_buffer_handle]
 	.%line 215 "F:\src\microace\include\Buf_h.uc" 1
 			    ; macro Buf_GetMeta(out_meta_ptr, in_buf_handle)
-	.macro_ref 		        _handle_getmeta(l0151!meta_ptr,  l0000!dl_buffer_handle)
+	.macro_ref 		        _handle_getmeta(l0182!meta_ptr,  l0000!dl_buffer_handle)
 	.%line 103 "F:\src\microace\include\Buf_h.uc" 1
 			        ; macro _Handle_GetMeta(
 			        ;               out_meta_ptr, 
 			        ;               in_handle)
-	.macro_ref 		            move(l0151!meta_ptr,   l0000!dl_buffer_handle)
+	.macro_ref 		            move(l0182!meta_ptr,   l0000!dl_buffer_handle)
 	.%line 111 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	dl_drop#:
 	.%line 151 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
-			            	    alu[l0151!meta_ptr, --, b,    l0000!dl_buffer_handle]
-.576 A400103B common_code
+			            	    alu[l0182!meta_ptr, --, b,    l0000!dl_buffer_handle]
+.642 A400002B common_code
 	.%line 153 "F:\src\microace\include\ixpblocks\stdmac.uc" 1
 	.end_macro_ref 		            move
 	.%line 104 "F:\src\microace\include\Buf_h.uc" 1
@@ -4489,8 +4971,8 @@
 	.%line 216 "F:\src\microace\include\Buf_h.uc" 1
 	.end_macro_ref 		    buf_getmeta
 	.%line 427 "F:\src\microace\include\Buf_h.uc" 1
-			    sram[push, --, l0151!meta_ptr, 0, 1]
-.577 F8000F07 common_code
+			    sram[push, --, 0, l0182!meta_ptr, 1]
+.643 F8000F07 common_code
 	.%line 428 "F:\src\microace\include\Buf_h.uc" 1
 			.endlocal
 	.%line 429 "F:\src\microace\include\Buf_h.uc" 1
@@ -4502,13 +4984,13 @@
 	.%line 48 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	l001_cont#: 
 	br[l001_start#]
-.578 DE000000 common_code
+.644 DE000000 common_code
 	.%line 115 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	nop
-.579 DE000000 common_code
+.645 DE000000 common_code
 	.%line 116 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	nop
-.580 DE000000 common_code
+.646 DE000000 common_code
 	.%line 117 "F:\src\dward\project\Dward_IngressDispatch.uc" 1
 	nop
 +ucode_end
@@ -4517,7 +4999,7 @@
 
  SEGMENT ADDRESS RANGE STATISTICS
 
-Segment:  common_code_seg	address range:  0-580;  
+Segment:  common_code_seg	address range:  0-646;  
     includes pages:
 	common_code
 
@@ -4525,4 +5007,4 @@ Segment:  common_code_seg	address range:  0-580;
 
  PAGE ADDRESS RANGE STATISTICS
 
-Page:  common_code	address range:  0-580
+Page:  common_code	address range:  0-646
