@@ -183,7 +183,7 @@ table size doesn't matter for new connection establishment rates.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=\textwidth]{figures/connsResults/machineSetup.eps}
+\includegraphics[width=0.5\textwidth]{figures/connsResults/machineSetup.eps}
 \end{center} 
 \caption{Connection Establishment Testing Setup}
 \label{figConnMachSetup}
@@ -191,7 +191,7 @@ table size doesn't matter for new connection establishment rates.
 
 
 The test setup consisted of two machines with \idward{} in
-between (Figure \ref{figConnMachSetup}.  Machine one tried to
+between (Figure \ref{figConnMachSetup}).  Machine one tried to
 establish 20 TCP connections per second with machine eleven,
 which was running a daemon to accept these connections and black
 hole all of the data sent over them.  After pausing a second,
@@ -228,13 +228,21 @@ affect negligable.
 
 \subsection{Results}
 
-Figure blah shows the number of successful connections per second
-for different attack packet rates and different connection table
-sizes.  Notice that all of the connection table sizes allow the
-same number of connections per second.  This seems entirely
-counterintuitive, for a larger table will store more packets
-waiting to be confirmed good and therefore should allow more new
-connections through.
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/connsResults/connEstRates.eps}
+\end{center} 
+\caption{Average Number of Successfully Established Connections per Second}
+\label{figConnEstRates}
+\end{figure}
+
+Figure \ref{figConnEstRates} shows the number of successful
+connections per second for different attack packet rates and
+different connection table sizes.  Notice that all of the
+connection table sizes allow the same number of connections per
+second.  This seems entirely counterintuitive, for a larger table
+will store more packets waiting to be confirmed good and
+therefore should allow more new connections through.
 
 The 512K table size case is extremely intriguing.  The maximum
 packet rate for these tests is 70,000 pkts per second.
@@ -308,37 +316,74 @@ connections.  Maybe some other effects are being seen and real
 life traffic won't see this behavior.
 
 It is possible to determine the probability that a given number
-of good packets per second will make it through the rate
-limiting code.  The first observation is that the rate limiting
-code can be modelled as buckets that packets, both good and bad,
-are competing for.  During a full blown attack (meaning the flow
+of good packets per second will make it through the rate limiting
+code.  The first observation is that the rate limiting code can
+be modelled as buckets that packets, both good and bad, are
+competing for.  During a full blown attack (meaning the flow
 state isn't \state{SUSPICIOUS} \fixme{get this right?}) the rate
 limit is 2000 bytes per second.  The packets used for testing are
-60 bytes long.  $\frac{2000}{60} = 33.3$ \fixme {approx in
-latex?}, so the good and bad traffic are each competing for 34
-spots.  We will call the number of available spots $s$. Whichever
-traffic manages to get these spots will be let through during
-this one second interval.  Everything else is dropped.
+60 bytes long.  $\frac{2000}{60} \approx 33.3$, so the good and
+bad traffic are each competing for 34 spots.  We will call the
+number of available spots $s$. Whichever traffic manages to get
+these spots will be let through during this one second interval.
+Everything else is dropped.
 
 One can calculate the probability that $g$ good packets will make
 it into the $s$ while competing with $b$ other attack packets.
 The formula is:
 
 \begin{equation}
-\var{put it here!}
+\frac{\nchoosek{s}{n}
+\nchoosek{g}{n}
+\left( n! \right)
+\nchoosek{b}{s - n}
+\left( s - n \right) !
+\label{equConnectionProbs}}
+{\frac{\big(g+b\big) \displaystyle !}{\big(g+b-s\big)}}
 \end{equation}
 
+
+
+The top part represents the number of possible combinations
+containing $n$ good packets.  The bottom part is the total number
+of possible combinations.  Imagine trying to fill $s$ spots with
+$g$ good packets.  One would first choose which spots had the
+good packets, which yeilds the first term.  Next, choosing which
+good packets are being placed in these slots yields the second
+term, and placing these good packets in the chosen slots yeilds
+$n!$ combinations, which is the third term.  Now, the bad packets
+must be placed.  There spots have already been decided by the
+process of elimination, so they are chosen (the forth term) and
+placed (the fifth term).  Multiplying these together yeilds the
+number of possible combinations containing $n$ good packets.
+
+The bottom is just the total number of packet combinations.  The
+first spot will have $(g + b)$, the second $(g + b - 1)$, etc.,
+until the last spot will have $(g + b - s + 1)$.  This will fill
+all $s$ spots.  The product of these reduces to 
+$\frac{\left(g+b\right) !}{\left(g+b-s\right)}$, which is the
+total possible combinations in the case.
+
+
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/connsResults/randomConnDist.eps}
+\end{center} 
+\caption{Good Connection Probability Distribution}
+\label{figRandomConnDist}
+\end{figure}
+
 This has been plotted for some of the packet rates used during
-the tests in \fixme{blah}.  The highest point represents the most
-probable number of good packets that can make it through the rate
-limit.  Both the 100 packet per second and 500 packet per second
-curves have a hump in the middle, indicating that it is most
-probable that at least some connections will get through.  The
-other curves, including the ones not shown, peak at no
-connections getting through and fall asymptotically to zero.  In
-these cases we would expect that in general no connections can
-get through, and we see this in the probabilities below 1 in
-figure \fixme{good conns established}.
+the tests in figure \ref{figRandomConnDist}.  The highest point
+represents the most probable number of good packets that can make
+it through the rate limit.  Both the 100 packet per second and
+500 packet per second curves have a hump in the middle,
+indicating that it is most probable that at least some
+connections will get through.  The other curves, including the
+ones not shown, peak at no connections getting through and fall
+asymptotically to zero.  In these cases we would expect that in
+general no connections can get through, and we see this in the
+probabilities below 1 in figure \fixme{good conns established}.
 
 \fixme{mention that we are talking about connections to the
 outside in this test}
@@ -384,14 +429,34 @@ test setup, it gives a good idea of the problems associated with
 connection classification.  As mentioned above, for the tests we
 didn't allow TCP to resend the initial SYN.  If we allow it to do
 this, which it normally does, we would expect slightly higher
-success rates when establishing connections.   Figure blah shows
-some numbers supporting this.  Overall, though, good connections
-still have problems connecting during an attack.
+success rates when establishing connections.   Figure
+\ref{figConnEstRates10sec} shows
+some numbers supporting this.  This data was taken using a table
+of maximum size (512K entries) and a connection timeout of 10
+secs.  Twenty connections were attempted per second and the
+resulting nubmer of good connections per second established is
+shown.  A 10 second timeout allows two retries if the first SYN
+is dropped.  For attacks rates less than 10000 packets per second
+the connections did better, some significantly so.  Good
+connections are still affected to the point of inconviencing the
+user, even while allowing longer connection establishment times.
+
+\begin{figure}[tb]
+\begin{center}
+\includegraphics[width=0.5\textwidth]
+{figures/connsResults/connEstRates.10secondWaitTime.eps}
+\end{center} 
+\caption{Connection Establishment Rates With a 10 Second Timeout}
+\label{figConnEstRates10sec}
+\end{figure}
+
+
+\vspace{1.0in}
 
 
 
 
-
+Average Number of Successfully Established Connections per Second
 
 
 we didn't let TCP
