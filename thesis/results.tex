@@ -14,13 +14,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \dward{}, as discussed earlier, was originally implemented in a
-\linux{} based router.  Since \proj{} is a port of \dward{} to the
+\linux{}-based router.  Since \proj{} is a port of \dward{} to the
 \ixp{}, the testing phase of the project concerns 
 performance comparisons and not the fundamental behavior of the
 system.  The general system varies only in small modifications
 between the \linux{} and \ixp{} versions, so they should both
-control \ddos{} attacks in the same way.  The reader would like
-to know the overhead introduced into the system by \dward{}.
+control \ddos{} attacks in the same way.  A more interesting
+area of concern is the overhead introduced into the system by \dward{}.
 This overhead is best quantified through the latency
 introduced by the \dward{} code on both \ldward{} and \idward{},
 as well as whether either implementation causes a throughput
@@ -28,7 +28,7 @@ bottleneck.  These numbers give an overall picture of the
 tradeoffs associated with using the \ixp{} for \dward{}.
 
 One of the limitations of \ldward{} is the size of its connection
-table.  Since this was stored in the kernel it could only be of a
+table.  Since this was stored in the kernel, it could only be of a
 limited size.  The \ixp{} allows this table to be larger, and
 therefore extended tests concerning the connection table's
 behavior have
@@ -40,8 +40,8 @@ This section presents numbers suggesting that a limit of 50
 is a good choice.
 
 The graphs presented in the following sections have error bars
-calculated at 95\% confidence intervals, when appropriate.  If
-these cannot be seen then they are too small to be seen.  The
+calculated at 95\% confidence intervals, when appropriate.  Sometimes
+these are too small to be seen on the graphs.  The
 values reported are generally averages of enough tests run to
 make the number stastically meaningful.
 
@@ -55,28 +55,28 @@ make the number stastically meaningful.
 
 \begin{figure}[tb]
 \begin{center}
-\includegraphics[width=\graphWidth]{figures/latency/machineSetup.eps}
+\includegraphics[width=\figWidth]{figures/latency/machineSetup.eps}
 \caption{Test Setup}
 \label{figLatencyTestSetup}
 \end{center} 
 \end{figure}
 
-The latency of packets moving through the system shows the
-overhead introduced into system by \dward{}.  The test network is
+The latency of packets moving through a given \dward{} system shows the
+overhead introduced into the system by \dward{}.  The test network is
 shown in Figure \ref{figLatencyTestSetup}.  The upper part of the
 figure represents the test network used for the \idward{} testing
 and the bottom network is for \ldward{} testing.  They differ in
 the unit under test and the IP addresses assigned to the source
-and the victim.  Since \idward{} is a bridging implementation the
-two endpoints must be on the same subnet, whereas \ldward{}
+and the victim.  Since \idward{} is a bridging implementation, the
+two endpoints must be on the same subnet; \ldward{}
 requires the two testing machines to be on different networks.
-The \linux{} ping utility reports the round trip latency through
+The \linux{} ping utility reports the round-trip latency through
 the test setup, and the one-way latency is calculated from this.
 The \idward{} baseline is a set of test runs with the \dward{} code
 not enabled on the \ixp{} but the \ixp{} still bridging packets.  The
 \ldward{} baseline consists of a set of test runs with \ldward{}
 not enabled on the \linux{} box.  The packets, again, do not travel
-through \dward{} for this measurement.  These give the cost of
+through \dward{} for this measurement.  The baseline gives the cost of
 everything included in the test except for the respective
 \dward{} implementations.
 
@@ -98,8 +98,8 @@ increasing packet size, which suggests that something in
 \ldward{} is visiting every byte in the packet.  This is a
 mystery, because nothing in \ldward{} should be doing this.
 Since the baseline should isolate all of the other effects in the
-test setup this seems to be definitely \ldward{} specific.  Since
-this thesis concerns the behavior of the \ixp{} implementation it
+test setup, this seems to be definitely \ldward{}-specific.  Since
+this thesis concerns the behavior of the \ixp{} implementation, it
 is not too problematic that \ldward{} displays this odd
 behavior.
 
@@ -120,10 +120,10 @@ handled in the machines.
 
 \idward{} appears to do better than \ldward{}, but this is
 misleading because the two cannot be compared.  The two setups
-do different operations: the \ixp{} bridges and the \linux{} version
+do different operations: the \ixp{} bridges and the \linux{} 
 forwards.  These are two
 different operations and would be expected to take different
-times.
+lengths of time.
 
 \begin{figure}[tb]
 \begin{center}
@@ -136,7 +136,7 @@ times.
 Figure \ref{figProportionalLatency} shows the proportional
 overhead incurred by running \dward{} on the given platform.  It
 decreases with packet size, as one would expect, because the cost
-of \dward{} is admortized over a larger baseline latency.  Again,
+of \dward{} is amortized over a larger baseline latency.  Again,
 these two curves cannot be used to conclude that one platform is
 more efficient then the other, because the platforms are doing
 different operations.
@@ -153,14 +153,14 @@ The throughput measurements of the system identify bottlenecks.  The
 bottlenecks hopefully will be something other than the \dward{}
 code in each implementation.  Testing throughput involves testing each
 subsystem separately to determine which subsystem is the
-bottleneck.  The latency test setups, shown in figure
+bottleneck.  The latency test setups, shown in Figure
 \ref{figLatencyTestSetup}, were used.
 
 These tests used UDP traffic because TCP's congestion control
 mechanisms would be the bottleneck in these tests.  Anecdotal
 evidence suggests that at these data rates the TCP congestion
-window has a hard time staying open and, therefore, the resulting
-rate have so much variability that they are not a reliable
+window has a hard time staying open, and therefore the resulting
+rates have so much variability that they are not a reliable
 measure of throughput.  Iperf (\cite{iperf}) generates the
 throughput results by counting how many UDP packets sent by its
 client arrive at its server.  Each of these has a fixed UDP
@@ -182,7 +182,7 @@ The crossover data shows the upper bound on the number of packets
 per second 
 that can be sent and received by the testbed configuration.
 Notice that for small packets this is less than the
-theorectical maximum for 100BaseT ethernet, which is 100 Mbps.
+theorectical maximum for the 100BaseT ethernet, which is 100 Mbps.
 At this point the protocol headers contribute a huge amount of
 overhead, which is not shown in Figure \ref{figThroughput}.  In
 all of these test cases, the added overhead from the UDP header,
@@ -193,41 +193,42 @@ is still less than the theorectical maximum of 100 bps.  The
 \linux{} boxes used for generating and receiving the UDP packets in
 these tests cannot move packets at a faster rate.
 
-For the largest packet size, 1468 bytes, the test yield a
+For the largest packet size, 1468 bytes, the tests yield a
 crossover data throughput rate of 95.6 Mbps.  This translates
 into a wire speed of 99.7 Mbps, which is practically the
-theorectical maximum of 100 Mbps.  In this case, the bottleneck
+theoretical maximum of 100 Mbps.  In this case, the bottleneck
 is the ethernet segment and not the machines generating the
 packets.
 
 The \ixp{} bridge numbers show the throughput achieved through
 the \ixp{} bridging code without \dward{}.  The \idward{} numbers
-are within error of the \ixp{} bridging numbers, showing the the
+are within error of the \ixp{} bridging numbers, showing that the
 \dward{} code is not the bottleneck on the \ixp{} implementation.
-The same is true for the \linux{} implementation, except for the 128
-bytes packet case.  Here, throughput suffers about 3 Mbps because of
+The same is true for the \linux{} implementation, except for the 
+128-byte packet case.  Here, throughput suffers about 3 Mbps because of
 the \ldward{} code.
 
 Another interesting feature of this graph is the transistion
-between the 128 bytes packet case and the 256 bytes packet case.
-For smaller packet sizes the \ixp{} is more efficient and for
+between the 128-byte packet case and the 256-byte packet case.
+For smaller packet sizes the \ixp{} is more efficient, and for
 larger packet sizes the \linux{} forwarding code is more efficient.
 Since the \microengines{} do not have an operating system and
-they have been optimized for only passing packets they can handle
+they have been optimized for only passing packets, they can handle
 more packets per second.   The \ixp{} does not have the
 multiprogramming or the network stack layers seen in the \linux{}
 operating system.  The \ixp{} uses slower processors and a
 slower bus to memory, however, so it cannot handle as much data
-as the \linux{} machines.  For larger packet sizes less packets per
+as the \linux{} machines.  For larger packet sizes, less packets per
 second are needed to achieve the same throughput, and therefore
 the \linux{} machine's limitations are not the bottleneck.
 
-The numbers above show that \idward{} does not add a bottleneck
+The numbers presented in this section show that \idward{} 
+does not add a bottleneck
 to the \ixp{}.  Attempts to optimize for better throughput
 should therefore be directed at the \ixp{} bridging code, not
 \dward{}.  The \ixp{} does not seem to be able to run at line
 speed, but is quite close.  \ldward{} does not add a bottleneck
-except for packets around 128 bytes.
+except for packets of around 128 bytes.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -246,7 +247,7 @@ search process was in a loop and therefore was unsuccessful.
 Since this possibly has a very large running time, the \idward{}
 implementation limits the number of possible iterations to 50.
 At this point if the entry has not been found and no free bucket
-was found it cannot be placed in the table.
+is found, the entry cannot be placed in the table.
 
 To determine how many collisions 50 iterations produces in the
 table, the following test was used to determine how the table
@@ -257,17 +258,17 @@ address, source port, and destination port.  The source address
 was kept the same to insure that a fluke did not cuase the flow table to
 affect the test.  Each packet rate test was run for 60 seconds.  The
 test then waited 10 seconds for the connection table to clear,
-and started the next test.
+and then started the next test.
 
 Since \state{unknown} connnections are kept in the table for 5
 seconds before being deleted, the current number of entries in
 the table should be about 5 multiplied by the packet rate minus
 any collisions that occur.  The number of packets seen by
-\idward{} corresponds roughly with this model.  They do not
-follow it exactly because the statistics gathering methods are
+\idward{} corresponds roughly with this model.  It does not
+follow it exactly because the statistics-gathering methods are
 not synchronized with the deletion code or the attack generator
 filling the table.  The statistics are collected from a memory
-snapshot of the statics variables (not the whole table) each
+snapshot of the table variables (not the whole table) each
 second.  None of these events can be synchonized with each other,
 so finding the maximum number of packets in the table is rather
 difficult.  It is possible, though, to use the packet rates to
@@ -294,40 +295,40 @@ so the code and tests appear to be working correctly.
 Figure \ref{figTableTuningAll} shows the number of collisions for
 a given packet rate.  Each set represents the data for a given
 number of iterations.  Figure \ref{figTableTuning} does not
-include the 1 iteration case, so that the other values are drawn
+include the 1 iteration case, so the other values are drawn
 on a finer scale.  One can see that, with 50 iterations, the
 number of collisions is almost zero.  This works even for very
 large loads, meaning that the lookup function is finding empty
 spots even in the worst circumstances.
 
-These results were taken on a table of size with 64K entries
+These results were taken on a table of size 64K 
 because the packet generator can only produce 20,000 packets per
 second.  The table must be filled to a certain level to test
 loading characteristics, and this is achieved either through
 sending more packets, allowing them to stay in the table longer,
 or reducing the table size.  Reducing the table size keeps most
-of the system the same and therefore is a good choice.
+of the system unchanged, and therefore is a good choice.
 
 The number of connection interations should be tuned to the
 packet rate and table size.  The data shows that the largest
 size table, 512K entries, combined with a packet rate that keeps the
 table about 90\% full, would need 400 iterations for good performance.
-\dward{} currently uses 50 iterations for very large table sizes
+\dward{} currently uses 50 iterations for very large table sizes,
 and anecdotal evidence suggests that this is not a problem.
-Since the packet rate cannot fill this table the extra
-iterations aren't needed to find empty spots.
-Furthermore, the \ldward{} design specifies
-that the number of entries in the hash table should be reduced
-when it reaches 85\% of the hash table's size to 50\% percent of
-the size.  This is done using the algorithms explained in
-\ref{dataStructureDel}.  Since the table does not operate near the far
-reaches of its maximum capacity, the number of iterations does not
-need to be so high to catch the corner cases. This fact along
-with the anecdotal evidence suggests that 50 iterations is in
-general a good number to use, even for larger table sizes.
+Since the packet rate cannot fill this table, the extra
+iterations are not needed for finding empty spots.  Furthermore,
+the \ldward{} design specifies that when the number of entries in
+the hash table reaches 85\% of the hash table's size, it should
+be reduced to 50\% percent of the size.  This is done using the
+algorithms explained in Section \ref{dataStructureDel}.  Since
+the table does not operate near the far reaches of its maximum
+capacity, the number of iterations does not need to be so high to
+catch the corner cases. This fact, along with the anecdotal
+evidence, suggests that in general 50 iterations is a good number
+to use, even for larger table sizes.
 
 There are other forces at work concerning the connection hash
-table, and these ending up making the discussion above a rather
+table, and these end up making the discussion above a rather
 moot point.  Other bottlenecks in the system make the size and
 performance of the connection hash table inconsequential. These
 are discussed in the next section.
@@ -348,11 +349,11 @@ traffic priority during a connection.  The connection table
 allows \dward{} to pass traffic belonging to good connections
 while rate limiting the traffic belonging either to bad
 connections or connections that \dward{} currently knows nothing
-about.  The latter is the more interesting case, since good
-connections must pass through it at some point.  A newly added
-connection will be of type \state{unknown} and it must prove
-itself good before becoming \state{good}.  When the connection is
-first added all traffic look legitimate.
+about.  The latter case is more interesting, since a newly added
+connection will be of type \state{unknown}, and must prove
+itself good before being classified as \state{good}.  When the 
+connection is
+first added, all traffic looks legitimate.
 It is only in the future that \idward{} will have
 enough information to classify these connections.
 
@@ -366,8 +367,8 @@ These types of behavior determine how the system handles good
 connections and how well these do during an attack.
 
 The following results show how good connections that start during
-an attack are handled by \dward{}.  This data is \idward{}
-specific only in that \idward{} allowed larger connection table
+an attack are handled by \dward{}.  This data is \idward{}-specific 
+only in that \idward{} allows larger connection table
 sizes then \ldward{}.  The results are rather surprising, for the
 table size does not matter for new connection establishment rates.
 
@@ -381,7 +382,7 @@ table size does not matter for new connection establishment rates.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=\graphWidth]{figures/connsResults/machineSetup.eps}
+\includegraphics[width=\figWidth]{figures/connsResults/machineSetup.eps}
 \caption{Connection Establishment Test Setup}
 \label{figConnMachSetup}
 \end{center} 
@@ -406,11 +407,11 @@ because these retries did not have to be included in the
 probability estimates that follow.  Since this is slightly
 different from what a user (say, someone browsing web pages)
 would normally see, results under less contrived conditions are
-shown in \ref{figConnEstRates10sec}.
+shown in Figure \ref{figConnEstRates10sec}.
 
-While the source tried to establish good connections it also
-generated attack traffic.  This attack traffic consisted of 60
-byte TCP packets, including the IP header. These packets are the
+While the source tried to establish good connections, it also
+generated attack traffic.  This attack traffic consisted of 60-byte 
+TCP packets, including the IP header. These packets are the
 same size as TCP SYNs and therefore neither will be given an
 advantage.  Recall that the rate limiting in \dward{} is unfair
 because it gives priority to smaller packets.  Making the
@@ -437,64 +438,65 @@ connections per second for different attack packet rates and
 different connection table sizes.  Notice that all of the
 connection table sizes allow the same number of connections per
 second.  This seems entirely counterintuitive, for a larger table
-will store more packets waiting to be confirmed good and
-therefore should allow more new connections through.
+will store more packets waiting to be confirmed good, and
+therefore should allow more new connections.
 
-The very large table size cases are intriguing.  The maximum
+The very-large table size cases are intriguing.  The maximum
 packet rate was 20,000 pkts per second.  Unknown
 connections expire after five seconds, so the steady state number
 of used entries is approximately 80,000.  The table is set to
 start deleting unexpired entries that are \state{unknown} when
-the table is 85\% full, so, for tables of size 128K and above, no
+the table is 85\% full, so for tables of size 128K and above, no
 connections are ever removed before they could conceivably prove
 themselves good.  Something else must be causing these packets to
 be dropped.
 
-During an attack the outbound flow traffic is limited to a rate
-determined by the rules defined in \ref{flowClassification}.  It is
-this rate limiting that causes such poor connection establishment
-rates during the attack.  No matter how the table behaves, the
-SYN packets still have to compete with attack traffic for a few
-choice spots.  The relative rates of good versus bad traffic
-drastically reduce the probability that the good traffic will
-make it through.  Even the most favorable table does nothing to
-stop the packets from being dropped.  This is why the connection
-establishment rates are the same, no matter what the table size.
+During an attack the outbound traffic flow is limited to a rate
+determined by the rules defined in Section \ref{flowClassification}.  
+It is this rate limiting that causes
+such poor connection establishment rates during the attack.  No
+matter how the table behaves, the SYN packets still have to
+compete with attack traffic for a few choice spots.  The relative
+rates of good versus bad traffic drastically reduce the
+probability that the good traffic will make it through.  Even the
+most favorable table does nothing to stop the packets from being
+dropped.  This is why the connection establishment rates are the
+same, no matter what the table size.
 
 If the first SYN packet is lucky enough to make it through, the
 SYN + ACK reply from the server will trigger the classification
 code, and this connection will be classified as good.  All
 further traffic on it will be let through regardless of the
-attack.  It is unexpected, therefore, that the case of no connection
-table performs as well as the other cases.  No connection table
-means that every subsequent packet during the connection must
-compete like the SYN packet.  Therefore, one would not expect the
-probability of getting a connection through to be the same as the
-other chances.
+attack.  It is odd, therefore, that not using the connection
+table will yield the same results as using the connection table.
+No connection table means that every subsequent packet during the
+connection must compete like the SYN packet.  Therefore, one
+would not expect the probability of getting a connection through
+to be the same when using the connection table.
 
 Two things are happening here.  The first is that the total time
-for the three way handshake is so small compared to the
-rate limiting interval that if the SYN happened to get through,
+for the three-way handshake is so small compared to the
+rate-limiting interval, that if the SYN happened to get through,
 the ACK that is the third leg of the handshake will also most
 likely get through.  This results from the rate limiting giving
 priority to packets arriving early in the cycle.  It is much more
 pronounced at small packet rates because neither the attack
 generator nor the good connection generator is completely
 random.  This behavior has been seen in traces of the
-connection establishment establishment process.  Also, if
+connection establishment process.  Also, if
 \idward{} drops the third ACK of the TCP handshake, the
 connection will still function correctly.  The client is already
-in the established state and a subsequent ACK for a data packet
+in the established state, and a subsequent ACK for a data packet
 will move the server to established as well.  Since the
 measurements are taken from the client side, this connection is
-classified as established by the testing tools even if the three
-way handshake was not completed.
+classified as established by the testing tools even if the
+three-way handshake was not completed.
 
 It might seem odd to classify the above as a successful
 connection, since most likely moving data over it would be very
 difficult.  These tests are meant only to produce a baseline to
-show that the rate limiting is the bottleneck when establishing
-connections during the attack and that the size of the connection
+show that rate limiting is the bottleneck when establishing
+connections during the attack, and that the size of the connection
 table does not matter for connection establishment.  This does not
 mean that one would ever want to run \dward{} without the
 connection table.  A table of even a small size allows
@@ -503,25 +505,26 @@ established before the attack and those lucky enough to establish
 themselves during an attack. It just does not greatly influence
 getting these connections established in the first place.
 
-\subsection{Theorectical Analysis}
+\subsection{Theoretical Analysis}
 
 The above results do not leave much hope for good connections
-trying to establish themselves during the attack.  The astute
-reader will wonder if it really is that bad for these
-connections.  Maybe some other effects are being seen and real
-life traffic will not see this behavior.
+trying to establish themselves during an attack.  The astute
+reader will wonder if the environment really is that bad for
+these connections.  Maybe some other effects are being seen, and
+real-life traffic will not see this behavior.
 
 It is possible to determine the probability that a given number
-of good packets per second will make it through the rate limiting
-code.  The first observation is that the rate limiting code can
+of good packets per second will make it through the rate-limiting
+code.  The first observation is that the rate-limiting code can
 be modelled as buckets that packets, both good and bad, are
-competing for.  During this test the flow was classified as
-attack and was given a rate limit of 2000 bytes per second.  The
-packets used for testing are 60 bytes long.  $\frac{2000}{60}
-\approx 33.3$, so the good and bad traffic are each competing for
-33 spots.  Call the number of available spots $s$. Whichever
-traffic manages to get these spots will be let through during
-this one second interval.  Everything else is dropped.
+competing for.  During the new connection handling test the flow
+was classified as attack and was given a rate limit of 2000 bytes
+per second.  The packets used for testing are 60 bytes long.
+$\frac{2000}{60} \approx 33.3$, so the good and bad traffic are
+each competing for 33 spots.  Call the number of available spots
+$s$. Whichever traffic manages to get these spots will be let
+through during this one-second interval.  Everything else is
+dropped.
 
 One can calculate the probability that $g$ good packets will make
 it into the $s$ available spots while competing with $b$ other
@@ -547,7 +550,7 @@ good packets, which yields ${s \choose n}$ possible combinations.
 Next, choosing which good packets are being placed in these slots
 yields ${g \choose n}$ combinations, and placing these good
 packets in the chosen slots yeilds $n!$ combinations.  Now, the
-bad packets must be placed.  There spots have already been
+bad packets must be placed.  Their spots have already been
 selected by the process of elimination, so the packets themselves
 are chosen, yielding ${ b \choose s - n}$ combinations, and
 placed, yielding $\left( s - n \right) !$.  Multiplying these
@@ -574,55 +577,56 @@ total possible combinations in the case.
 
 \end{figure}
 
-This has been plotted for some of the packet rates used during
-the tests in figure \ref{figRandomConnDist}.  The highest point
-for each curve
-represents the most probable number of good packets that can make
-it through the rate limit.  Both the 100 packet per second and
-500 packet per second curves have a hump in the middle,
-indicating that it is most probable that at least some
+This has been plotted in Figure \ref{figRandomConnDist} for some
+of the packet rates used during the tests.  The highest point for
+each curve represents the most probable number of good packets
+that can make it through the rate limit.  Both the 
+100-packet-per-second and 500-packet-per-second curves 
+have a hump in the
+middle, indicating that it is most probable that at least some
 connections will get through.  The other curves, including the
 ones not shown, peak at no connections getting through and fall
-asymptotically to zero.  In these cases one would expect that in
+asymptotically to zero.  In these cases, we would expect that in
 general no connections can get through, which is the case in
-figure \ref{figConnEstRates}.
+Figure \ref{figConnEstRates}.
 
 One must be careful when comparing the number of established
 connections to the number of packets.  The analysis above tells
 the probability that a given number of packets will be passed.
-In the case of a connection table of any size only the first
+In the case of a connection table of any size, only the first
 packet of the connection will be rate limited.  The other will be
 part of the good connection and will always be passed.  So, it is
-valid for comparison to assume that the the number of connections
+valid for comparison to assume that the number of connections
 that can be established is the same as the number of good packets
-that will make it through the rate limiting bottleneck.
+that will make it through the rate-limiting bottleneck.
 
-The probabilities from figure \ref{figRandomConnDist} should
-suggest where the averages should fall in figure
+The probabilities from Figure \ref{figRandomConnDist} should
+suggest where the averages should fall in Figure
 \ref{figConnEstRates}, because the averages should clump around
 the areas of highest probability.  All of the data points appear
-to follow this trend, except for the 100 packet per second case.
-In this case one would assume, from figure
+to follow this trend, except for the 100-packet-per-second case.
+In this case one would assume, from Figure
 \ref{figRandomConnDist}, that the number of successfully
 established connections would be clustered around five or six,
 not three, as shown in the experimental data.
 
-Since there is no descepancy between the no table case and the
+Since there is no descepancy between the no-table case and the
 cases with different size tables, the assumption that one packet
-needs to get through for each good connection holds.  The 100
-packet per second case does not fit the model because the
-theoretical results in equation
+needs to get through for each good connection holds.  The 
+100-packet-per-second case does not fit the model because the
+theoretical results in Equation
 \ref{equGoodConnsProb} assume a random distribution of both
-attack traffic and good connections.  This is not the case for the
-test because we establish good connections every 50 \usec, not
-randomly, and the generator is not entirely random.  Since the
-rate limiting is unfair, the passed packets are chosen in the
-early part of a rate limit cycle, and the later connections never
-have a chance to compete.  This skews the selection towards the
+attack traffic and good connections.  This is not the case for
+the test because we establish good connections every 50 \usec,
+not randomly, and the generator is not entirely random.  Since
+the rate limiting is unfair, the passed packets are chosen in the
+early part of a rate-limit cycle, and the later connections never
+have a chance to compete.  This skews the selection toward the
 attack traffic and reduces the number of good connections that
-can be established.  This is also seen slightly in the 500 packet
-per second case, and larger attacks rates favor the attack traffic
-so much that the other oddities are lost in the noise.
+can be established.  This is also seen slightly in the
+500-packet-per-second case, and larger attacks rates favor the
+attack traffic so much that the other oddities are lost in the
+noise.
 
 Even though the theoretical model does not completely follow the
 test setup, it gives a good idea of the problems associated with
@@ -633,11 +637,11 @@ success rates when establishing connections.   Figure
 \ref{figConnEstRates10sec} shows
 some numbers supporting this.  This data was taken using a table
 of maximum size (512K entries) and a connection timeout of 10
-secs.  Twenty connections were attempted per second and the
+secs.  Twenty connections were attempted per second, and the
 resulting number of good connections per second established is
-shown.  A 10 second timeout allows two retries if the first SYN
-is dropped.  For attacks rates less than 10000 packets per second
-the connections did better, sometimes significantly so.  Good
+shown.  A 10-second timeout allows two retries if the first SYN
+is dropped.  For attacks rates less than 10000 packets per second,
+the connections did better---sometimes significantly so.  Good
 connections are still affected to the point of inconveniencing the
 user, even while allowing longer connection establishment times.
 
@@ -645,7 +649,7 @@ user, even while allowing longer connection establishment times.
 \begin{center}
 \includegraphics[width=\graphWidth]
 {figures/connsResults/connEstRates.10secondWaitTime.eps}
-\caption{Connection Establishment Rates With a 10 Second Timeout}
+\caption{Connection Establishment Rates With a 10-Second Timeout}
 \label{figConnEstRates10sec}
 \end{center} 
 
@@ -653,7 +657,7 @@ user, even while allowing longer connection establishment times.
 
 \section{Conclusion}
 
-The results above show that \idward{} adds very little latency
+These results show that \idward{} adds very little latency
 and does not cause a throughput bottleneck on the \ixp{}.  The
 latency is slightly better than the \ldward{} version of the
 \dward{}.  Establishing new connections during the test is

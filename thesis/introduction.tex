@@ -20,8 +20,8 @@ hosts for an attack.  These machines working in unison can send
 much more traffic toward a victim than one machine working alone.
 
 Researchers have developed \ddos{} defense systems that operate
-close to the victim and in the core.  \dward{}, an implementation of
-which is described in this thesis, takes a different approach.
+close to the victim and in the Internet's core.  \dward{} takes 
+a different approach.
 It stops the attack traffic close to the source, specifically at
 the exit router for a given subnet.  Stopping the attack close to
 the source reduces the amount of traffic that flows through the
@@ -42,8 +42,8 @@ implementation would perform on a full-blown production router.
 
 This thesis is organized as follows.  Chapter \ref{chapterDward}
 introduces the \dward{} system, and Chapter \ref{chapterIxp}
-introduces the \ixp{}.  Chapter \ref{chapterImplementation}
-discusses the design and implementation of \dward{} on the
+introduces the \ixp{}.  Chapter \ref{design} describes the general \idward{} design.  Chapter \ref{chapterImplementation}
+discusses the implementation of \dward{} on the
 \ixp{}, and Chapter \ref{chapterResults} discusses the
 performance of the system.  The thesis concludes with a
 discussion of possibilities for future work (Chapter

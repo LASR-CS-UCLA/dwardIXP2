@@ -19,6 +19,9 @@
     %   or the initials of up to three authors; no "+" for "et al.").
     % "key" always overrides anything else when generating a label.
 
+% modification by Greg Prier (5/03)
+    % volume number label is now caps.  
+
 ENTRY
   { address
     annote
@@ -342,7 +345,7 @@ FUNCTION {either.or.check}
 FUNCTION {format.bvolume}
 { volume empty$
     { "" }
-    { "volume" volume tie.or.space.connect
+    { "Volume" volume tie.or.space.connect
       series empty$
 	'skip$
 	{ " of " * series emphasize * }

@@ -31,14 +31,14 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\dedication     {To my family:\\
+\dedication     {\textbf{To my family:}\\
 		Dad, thanks for getting me interested
 		in science and engineering.\\
 		Mom, thanks for the green thumb and the home
 		cooking.\\
 		Jessica, Michelle, and Mike, thanks for the
-		good times and more to come.\\
-		And to my friends, \\ both at Mudd, UCLA, and
+		good times and the ones to come.\\
+		\textbf{And to my friends:} \\ Both at Mudd, UCLA, and
 		everywhere else, who have helped keep me sane 
 		through this adventure called life.  Keep up
 		the good work, and I look forward to many more
@@ -46,12 +46,12 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\acknowledgments {I would like to thank my advisor, Dr. Peter
+\acknowledgments {\indent I would like to thank my advisor, Dr. Peter
 Reiher, for his suggestions and wisdom concerning this project.
 He has given me encouragement along every part of my career here
 at UCLA.  I greatly appreciate his candid advice and comments.
 \\
-I have stood on the shoulders of giants while working on this
+\indent I have stood on the shoulders of giants while working on this
 project.  \jelena{} designed \dward{} and developed and built the
 Linux implementation of it.  She took countless hours explaining
 the protocol's nuances and how she implemented it in
@@ -61,19 +61,19 @@ also proved invaluable for those questions that only years of
 experience can answer.  Many other people contributed at weekly
 meetings and in general whenever problems came up.
 \\
-Last but not least, this thesis, or any of our labs' published
+\indent Last but not least, this thesis, or any of our lab's published
 papers, would not look as nice as they do 
 without the work of \janice{}.  Her proofreading is thorough,
 superb, and a perfect way to force the harried gradudate student to
 explain his ideas to the rest of the world.  I could not have made
 it through UCLA without her help.
 \\
-The explanation of \dward{} found in Chapter \ref{chapterDward}
+\indent The explanation of \dward{} found in Chapter \ref{chapterDward}
 and the discussion of flow and connection classification found in
 Sections
 \ref{flowClassification} and
 \ref{connectionClassification} is based on \cite{dwardICNP}.  This
-research is supported through DARPA under contract number N66001-01-1-8937.
+research was supported by DARPA under contract number N66001-01-1-8937.
 Intel donated the \ixp{} equipment under grant number 11656. }
 
 
@@ -101,8 +101,8 @@ router.
 \idward{} implements the \dward{} protocol on Intel's \ixp1200{}, 
 a programmable router.  This thesis describes the design,
 implementation, and performance of this implementation of
-\dward{}.  \idward{}'s performance in on par and, in certain
-instances, slightly better than that of the \linux{} version.
+\dward{}.  \idward{}'s performance is on par with, and in certain
+instances, slightly better than, that of the \linux{} version.
 \idward{} introduces a one-way packet latency of 5 \usec{} and
 introduces no bottlenecks into the system.  New connections do
 suffer when established during a \ddos{} attack, but this is
@@ -130,9 +130,13 @@ implementation.  }
 \input{futureWork}
 \input{conclusion}
 
+\begin{flushleft}
+
 %\bibliography {bib/network,bib/naming}    % bibliography references
 \bibliography {biblio,relatedwork}
 \bibliographystyle {uclathes}
+
+\end{flushleft}
 
 \end {document}
 

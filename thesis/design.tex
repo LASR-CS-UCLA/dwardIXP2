@@ -5,13 +5,13 @@
 \chapter{General \idward{} Design}
 \label{design}
 
-\proj{} uses three \aces{}, as shown in figure
+\proj{} uses three \aces{}, as shown in Figure
 \ref{figAceLayout}.  Two, Ingress and Egress, are provided by
 Intel and handle receiving and sending packets, respectively.
 These did not need any major modifications.  The third \ace{}
 implements the entire \dward{} functionality.  It is divided into
-two parts.  The packet handling module operates on packets.
-The data structure cleaning module removes expired entries from the
+two parts:  the packet handling module operates on packets;
+the data structure cleaning module removes expired entries from the
 data structures.  These two modules run on separate \microengines{},
 because for performance reasons cleaning the data structures
 should occur while the other \microengine{} is still forwarding
@@ -27,9 +27,9 @@ the \microengines{}.
 \end{figure}
 
 
-As for the slow path and fast path division discussed earlier,
+As for the slow-path and fast-path division discussed earlier,
 all of the main project code ended up on the \microengines{}.
-This occured for a few reasons.  \dward{}
+This occurred for several reasons.  \dward{}
 has to do a lot of work on each packet.  Very few operations can
 be thought of as exceptions, and even these do not take too long
 relatively speaking.  For example, adding new information to the
@@ -38,15 +38,15 @@ structures are hash tables, all of the information needed to add
 an entry to a data structure is available after determining that
 the value is not already in the table.  At this point, it makes
 more sense to take a little more time to add the data value then
-to ask the \strongarm{} to add it, which would require the
-\strongarm{} doing the complete search again.  
+to ask the \strongarm{} to add it, which would require that the
+\strongarm{} do the complete search again.  
 
 Along the same lines, cleaning the data structures could have
 been done in the slow path, but for synchonization issues it was
 easier to put this on a spare \microengine{}.  Keep in mind that
 half of the \microengines{} are not being used in the \idward{}
 design, so this is not too much of a tradeoff.  These tradeoffs
-will be further discussed in the implementation sections
+will be further discussed in the implementation Sections
 \ref{synchronization}.
 
 The above raises an interesting question concerning whether the
@@ -54,7 +54,7 @@ slow path and fast path terminology is still valid for systems
 such as the \ixp{}.  Remember that the slow path/fast path
 division arose because of the cost and benefit of working in
 hardware versus software.  It turns out that many of the costs of
-working in hardware are greatly reduced by the microengines.
+working in hardware are greatly reduced by the \microengines{}.
 Program size and a lack of floating point, multiplication, and
 division on the \microengines{} are the only real costs.  The
 clever programmer can work around these restrictions in most
@@ -69,7 +69,7 @@ close.
 In light of this closing gap, the terminology changes slightly.
 The fast path now consists of any operation that will operate on
 most of the packets.  The slow path is for exceptions and
-operations that do not operate on a per packet basis.  In this
+operations that do not operate on a per-packet basis.  In this
 division the fast path should be on the \microengines{} for
 performance reasons.  The slow path code does not have to
 automatically be on the \strongarm{}, though.  In the \proj{}
@@ -85,10 +85,10 @@ packets on the data link layer of the OSI network architecture
 at the network layer.  Since the data link layer is the second
 layer in the standard, switching packets here is often called
 layer 2 switching (or layer 2 forwarding, to make things even
-more confusing) and switching packets at the network layer is
+more confusing), and switching packets at the network layer is
 called layer 3 forwarding.  In practice, bridging means switching
-based on ethernet information while forwarding means switching
-from internet protocol (IP) information.
+based on ethernet information, while forwarding means switching
+from Internet protocol (IP) information.
 
 \ldward{}, the original \dward{} implementation, worked in the
 layer 3 forwarding area of the \linux{} software router.  This
@@ -96,7 +96,7 @@ choice was made for a variety of reasons, particularly ease of
 development.  \idward{} currently runs on an \ixp{} running in a
 simple bridging mode.  Only two interfaces are used.  All of the
 IP packets seen on one interface are received, sent through
-\idward{}, and then passed out the other interface, assuming they
+\idward{}, and then passed through the other interface, assuming they
 were not dropped because of rate limiting.  Since \idward{} only
 works with IP packets, all non-IP packets are automatically let
 through the system.  Passing non-IP packets makes \idward{} a
@@ -111,20 +111,20 @@ machines on the network reply unimpeded.
 
 Through the \ace{} framework others can add more advanced
 bridging and layer 3 forwarding to the \ixp{}.  Code to do this
-was supplied by Intel but there was concern that it would take a
+was supplied by Intel, but there was concern that it would take a
 very long time to get it running.  Avoiding this allows
 the developer to focus entirely on \idward{}.  Using a bridging
 implementation also makes \idward{} easier to use and deploy in
 existing networks.  One just has to put \idward{} inline between
 the exit router and whatever is upstream of it.  This generally
 involves swapping one cable for two.  This is much better than a
-forwarding solution, which requires that one set aside subnets
-and make configuration changes to the router already in place.
+forwarding solution, which requires setting aside subnets
+and makeing configuration changes to the router already in place.
 
 \section{File Layout}
 
 To give the reader an idea of how the project was organized,
-Table \ref{tableProjectFiles} gives a quick description of each
+Table \ref{tableProjectFiles} provides a quick description of each
 file and the approximate number of opcodes and lines of code in
 each file.  These line counts include comments.
 
@@ -139,7 +139,8 @@ each file.  These line counts include comments.
 
 \begin{tabular}{|p{1.9in}|p{0.75in}|p{2.5in}|}
 \hline
-File Name & Number of Lines & Description\\ \hline
+{\bfseries File Name} & {\bfseries Number of Lines} &
+{\bfseries Description}\\ \hline
 deletion.uc & 468 & Flow and connection deletion code \\
 Dward\_IngressDispatch.uc  & 355 & Packet handling dispatch loop \\
 Dward.uc & 1704 & Packet handling code \\
@@ -154,7 +155,7 @@ flowHash.uc & 935 & Flow hash table \\ \hline
 DwardControlBlock.h & 650 & Project header file \\
 DwardImportVars.h & 92 & Imported variables header file \\ \hline
 init.c & 685 & \strongarm{} core component \\ \hline \hline
-total & 7293 & \\ \hline
+Total & 7293 & \\ \hline
 \end{tabular}
 
 \caption{Project File Names and Line Counts}

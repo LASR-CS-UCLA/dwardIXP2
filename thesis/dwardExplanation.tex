@@ -29,7 +29,7 @@ filtering of the streams they deliver to their peers. Requests
 are usually initiated from the vicinity of the victim and
 propagated upstream toward the sources. Even when partially
 deployed, these mechanisms can significantly reduce attack volume
-and lessen the impact on the victim. Unfortunately, core routers
+and lessen the impact on a victim. Unfortunately, core routers
 can spare only limited resources for attack detection and
 response.  The routers use a very simple model of suspicious
 traffic, and therefore legitimate flows are often marked as
@@ -47,9 +47,9 @@ routers. The system should also be autonomous to eliminate the
 problems associated with cooperation between administrative
 domains.  \dward{} fills both of these requirements.  \dward{} is
 deployed at the source-end networks (stub network or an ISP
-network) and prevents their machines from participating in DDoS
+network) and prevents the source-end machines from participating in DDoS
 attacks. \dward{} is configured with a set of addresses whose
-outgoing traffic it should police---its
+outgoing traffic should be policed---its
 \emph{police address set}. This set identifies, for example, all
 machines in the stub network or all customers of an ISP. \dward{}
 monitors two-way traffic between the police address set and the
@@ -61,7 +61,7 @@ legitimate flows while severely limiting ill-behaved aggressive
 flows that are likely part of the attack. \dward{} strives to
 guarantee good service to legitimate traffic by profiling
 individual connections and serving those that are classified as
-good, regardless of the imposed rate-limit.
+good, regardless of the imposed rate limit.
 
 The \dward{} approach requires that many routers at different
 network entry points each independently run the system, since each
@@ -98,12 +98,12 @@ Attackers follow trends in the network security field and adjust
 their attacks to defeat current DDoS defense mechanisms. Spoofed
 source addresses are used to avoid trace back, and decoy packets
 and encryption confuse signature-based detection
-(e.g. Stacheldraht \cite{stacheldraht} encrypts its control
+(e.g., Stacheldraht \cite{stacheldraht} encrypts its control
 packets). In networks that deploy ingress\footnote{``Ingress'' in
 this case refers to traffic leaving the domain and entering the
 Internet's core, as defined in \cite{ingress}.} filtering to
 prevent spoofing, attackers choose to spoof packets with
-addresses from the local network. Thus they avoid the ingress
+addresses from the local network. Thus, they avoid the ingress
 filter and hide the identity of the compromised machines. DDoS
 attack code and automated tools for propagation and deployment
 can be easily downloaded from the Internet. Thus, even novice
@@ -129,11 +129,11 @@ and the rest of the Internet.  \dward{} assumes that all of the
 machines from the police address set use the source router as the
 ``exit router'' to reach a particular set of destination networks
 and to receive traffic from these destination networks. (This
-condition will not hold when the asymmetric routing is present,
-and this case is discussed in \cite{dwardICNP}.) The \dward{}
+condition will not hold when asymmetric routing is present,
+and this case is discussed in \cite{dwardICNP}.)  By policing
+the outgoing traffic flows, the \dward{}
 system is in a unique position to protect these networks from
-denial-of-service attacks originating at the source network, by
-policing the outgoing traffic flows.
+denial-of-service attacks originating at the source network.
 
 The local network must also use ingress filtering to limit the
 range of addresses that can be spoofed.  This is not an onerous
@@ -145,7 +145,7 @@ offers great security benefits.  An organization deploying
 between machines in the source network and the outside hosts.
 Through these observations, \dward{} monitors the behavior of each
 peer with whom the source network communicates, looking for signs
-of communication difficulties, such as a reduction in the number
+of communication difficulties such as reductions in the number
 of response packets or longer inter-arrival times. These
 difficulties can signal a denial-of-service attack or severe
 network congestion on the route to a peer.  \dward{} periodically
@@ -155,7 +155,7 @@ the comparison reveals the possibility of a DDoS attack, \dward{}
 responds by imposing a rate limit on the suspicious outgoing flow
 for this peer. The outcome of subsequent observation intervals
 either confirms or refutes this hypothesis. Upon confirmation,
-\dward{} restricts the allowed rate-limit further.  Refutation
+\dward{} restricts the allowed rate limit further.  Refutation
 would lead to a slow increase of the allowable traffic for the
 flow.
 
@@ -189,17 +189,18 @@ Network Protocols in 2002.
 
 Many other approaches have been proposed to stop \ddos{} attacks.
 Some of the more successful and popular are listed below. In
-almost all cases, the systems are compatible with D-WARD, and
+almost all cases, the systems are compatible with \dward{}, and
 combined use could offer synergistic protection from DDoS
 attacks.
 
 Most systems for combating DDoS attacks work on the victim side.
 Intrusion detection systems such as NetRanger \cite{cisco1}, NID
 \cite{nid}, SecureNet PRO \cite{SecureNet}, RealSecure \cite{iss},
-\cite{Emerald1} and NFR-NID \cite{nfr} could be used to detect
+Emerald \cite{Emerald1} and NFR-NID \cite{nfr} could be used to detect
 anomalies and attack signatures in outgoing traffic. Most of these
-systems do not take automated action to stop the attack. Intrusion
-detection system methods could be used to signal D-WARD that
+systems do not take automated action to stop the attack, but their 
+intrusion
+detection system methods could be used to signal \dward{} that
 certain traffic requires more analysis.
 
 Many commercial routers have built-in features such as logging
@@ -207,17 +208,17 @@ and IP accounting that can be used for characterizing and
 tracking common attacks \cite{cisco2}.  These features usually
 gather statistical data and offer no automated analysis or
 response.  However, current routers could easily be extended with
-D-WARD components, thus adding an analysis and response layer to
+\dward{} components, thus adding an analysis and response layer to
 an existing monitoring capability.  \idward{}'s performance
-suggests that this possible with low overhead and will not
-introduce a bottleneck into the system.
+suggests that this is possible with low overhead and without
+introducing a bottleneck into the system.
 
-In \cite{pushback1}, Floyd et al. have proposed to augment routers
+In \cite{pushback1}, Floyd et al. proposed to augment routers
 with the ability to detect and control flows that create
 congestion (frequently a sign of DDoS attacks). Flows are detected
 by monitoring the packets in the router queue and identifying
 high-bandwidth aggregates that are responsible for the majority of
-drops. The rate limit is then imposed on the aggregate. Pushback
+drops. A rate limit is then imposed on the aggregate. Pushback
 can be used to install rate limits at upstream routers if the
 congested router cannot control the aggregate itself.  This
 approach faces challenges related to augmentation of large numbers
@@ -246,7 +247,7 @@ contracts within a fixed memory budget. The attack is detected by
 abnormal packet ratio values, and offending flows are
 rate-limited. The system is designed so that it can operate as
 either a source-end or victim-end DDoS defense system. While the
-high-level design of this system has much in common with D-WARD,
+high-level design of this system has much in common with \dward{},
 the details are different. MULTOPS uses only the aggregate packet
 ratio to model normal flows. Non-TCP flows in a system using
 MULTOPS can either be misclassified as attack flows, or recognized
@@ -255,7 +256,7 @@ approach, harm is done to a legitimate flow, while in the second
 approach, sufficiently distributed attacks can successfully make use of
 the allowed transfer rate. \cite{multops} offers too
 few details on the rate-limiting mechanism and methods for removing
-rate limits to allow a full comparison with D-WARD.
+rate limits to allow a full comparison with \dward{}.
 
 Several systems combat DDoS attacks by using traceback mechanisms
 to locate attacking nodes (\cite{icmp-traceback},
@@ -270,7 +271,7 @@ spoofing source addresses in IP packets (\cite{ingress},
 \cite{save}, \cite{park}). While IP spoofing is not necessary in
 DDoS attacks, it helps attackers hide the identity of
 attacking machines so they can reuse them for future attacks.
-D-WARD and many other DDoS prevention mechanisms would benefit
+\dward{} and many other DDoS prevention mechanisms would benefit
 from more reliable packet source addresses.
 
 Protocol and application scrubbing \cite{scrub} (typically applied
@@ -279,11 +280,11 @@ remove ambiguities from transport and application protocols.
 Scrubbing can eliminate many vulnerability attacks that use
 protocol ambiguities to bypass intrusion detection systems. A
 protocol scrubber could be installed at the exit point of the
-source network and thus prevent vulnerability-based attacks
-originating from this network.
+source network, thus preventing vulnerability-based attacks from
+originating at this network.
 
 Other groups have designed and implemented networking protocols for the
-\ixp{}.  The LASR lab implemented another protocol, iSave,
+\ixp{}.  The LASR lab implemented another protocol, iSave
 \cite{ixpSave}, on these routers.  This thesis describes the
 first attempted port of \dward{} onto the
 \ixp{}.
@@ -297,13 +298,13 @@ systems are discussed in light of \ldward{} and \idward{}.  The
 hardware platforms are completely different, and therefore the
 implementations cannot be exactly the same.  This thesis
 discusses the differences and the design reasons for these
-differences and the performance differences seen between both
+differences, and the performance differences seen between both
 systems.
 
 In most cases \idward{} follows the \ldward{} whenever possible.
 For a complete description of the \ldward{} system and its
 ability to stop \ddos{} attacks, please see \cite{dwardICNP}.
-This thesis is more concerned with the overall performance
+This thesis is more concerned with the overall \idward{} performance
 relative to the Linux implementation and will not delve into exactly
 how \dward{} stops \ddos{} attacks.  This important topic is
 covered in the published work mentioned above.
