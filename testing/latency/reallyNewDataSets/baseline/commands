@@ -1,0 +1,11 @@
+use processbatch to get num files
+
+to get baseline absolute numbers, use:
+
+grep "" *.num | tr ":" " " | ~/stats -k 1 -mean 2 -confpm 2 95 | sed -e 's/\.//' | sed -e 's/bridge//' | sed -e 's/Bpayload\.num//' > ../ixpBaseline.graphInput 
+
+to get rtt numbers, use
+
+awk 'BEGIN { FS = " " } {  print $1, $2, $3, $2 / 2, $3 / 2} ' < ixpBaseline.graphInput > ixpBaseline.rtt.graphInput
+
+

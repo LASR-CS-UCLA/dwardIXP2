@@ -1,0 +1,26 @@
+#!/usr/bin/perl
+
+print "#size       avg             dev             error\n";
+
+foreach $i (`ls *.stddev`)
+  {
+    chomp ($i);
+$filename = $i;
+  #  ($dir,$filename) = split (/\//, $i);
+   $filename =~ s/Bpayload//;
+ 
+    @fileNameParts = split (/\./, $filename);
+
+    $size = $fileNameParts[$#fileNameParts - 1];
+
+    ($a, $b, $average) = split (/[\s]+/, `grep "average is" $i`);
+
+    ($a, $b, $c, $deviation) = split (/[\s]+/, 
+				      `grep "standard deviation is" $i`);
+    ($a, $b, $c, $stdError) = split (/[\s]+/, 
+				     `grep "standard error is" $i`);
+
+
+    printf "%u\t%12f\t%12f\t%12f\n", $size, $average, $deviation, $stdError;
+
+  }
