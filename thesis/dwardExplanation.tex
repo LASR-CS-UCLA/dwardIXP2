@@ -135,6 +135,12 @@ system is in a unique position to protect these networks from
 denial-of-service attacks originating at the source network, by
 policing the outgoing traffic flows.
 
+The local network must also use ingress filtering to limit the
+range of addresses that can be spoofed.  This is not an onerous
+requirement, since ingress filtering is quite easy to deploy and
+offers great security benefits.  An organization deploying
+\dward{} has no good reason not to deploy ingress filtering.
+
 \dward{} detects the attack by observing two-way communications
 between machines in the source network and the outside hosts.
 Through these observations, \dward{} monitors the behavior of each

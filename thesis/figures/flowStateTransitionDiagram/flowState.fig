@@ -74,7 +74,7 @@ Single
 4 1 0 50 0 0 20 0.0000 4 255 3585 4875 5175 Classification: Suspicious Slow\001
 4 1 0 50 0 0 20 0.0000 4 255 3495 4875 6975 Classification: Suspicious Fast\001
 4 1 0 50 0 0 20 0.0000 4 195 2490 6900 1575 Classification: Attack\001
-4 0 0 50 0 0 12 0.0000 4 180 2385 5700 2025 rl = 1/29(PreviousSendingRate)\001
+4 0 0 50 0 0 12 0.0000 4 180 2385 5700 2025 rl = 1/2*(PreviousSendingRate)\001
 4 1 0 50 0 0 20 0.0000 4 195 2595 2700 1575 Classification: Normal\001
 4 0 0 50 0 0 12 0.0000 4 135 900 2250 2025 no rate limit\001
 4 1 0 50 0 0 12 0.0000 4 180 3390 4875 5550 rl = rl + 2000 * (Bsent / (Bsent + Bdropped))\001
