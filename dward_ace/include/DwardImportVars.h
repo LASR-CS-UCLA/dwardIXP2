@@ -45,6 +45,8 @@
 // The starting location of the flow_table_memory_info structure
 #define _SCRATCH_STORAGE_AREA_LOCATION_STR "_SCRATCH_STORAGE_AREA_LOCATION"
 
+// the starting location of the connection hash table
+#define _CONN_TABLE_LOCATION_STR "_CONN_TABLE_LOCATION"
 
 #else
 // **********************************************************************
@@ -77,7 +79,10 @@
 
 .import_var _FLOW_TABLE_STARTING_LOCATION
 
+.import_var _CONN_TABLE_LOCATION
+
 //.import_var _FLOW_TABLE_MEMORY_INFO_LOCATION
+
 
 #endif
 

@@ -39,6 +39,8 @@
 #include "Debug_h.uc"
 #include "IPv4Functions.uc"
 
+#include "connHash.uc"
+
 //////////////////////////////////////////////////////////////////////////////
 // IMPORTED VARIABLES (static control block)
 //////////////////////////////////////////////////////////////////////////////
@@ -423,7 +425,6 @@ searchLoop#:
 		//  are looking for
 		br[foundValidEntry#]
 	.endif
-
 	
 	// compare to 1 because we do the decrement after the check,
 	//  not before
@@ -464,6 +465,12 @@ searchLoop#:
 // add an entry into the table
 addEntry#:
 
+	// FIX ME?????????????????????????????????????????
+	//!!!!!!!!!!!!!!!!
+	// we won't be adding into the deleted entries, so they
+	//  are lost.  deleting also might not work.....!!!!!!!
+
+
 	// set address
 	alu[$hashTableAddress, --, B, addressToFind]
 	
@@ -479,12 +486,12 @@ addEntry#:
 
 	// calculate the offset to the start of the entry 
 	//  that we want
-	.local chunkAddress
-	immed32[chunkAddress, _FLOW_TABLE_ENTRIES_LOCATION]
-	alu_shf[chunkAddress, chunkAddress, +, ptrToFlowTableEntry, <<4]
+	.local chunkAddress1
+	immed32[chunkAddress1, _FLOW_TABLE_ENTRIES_LOCATION]
+	alu_shf[chunkAddress1, chunkAddress1, +, ptrToFlowTableEntry, <<4]
 
 	// zero the stats part of the block
-	zeroStats (chunkAddress)
+	zeroStats (chunkAddress1)
 
 	// allocate 8 bytes of registers to load zeros in memory.  I would 
 	//  like to use larger chunks but we don't have the registers at this
@@ -500,7 +507,7 @@ addEntry#:
 	// FIX ME: there has to be a cleaner way to do this
 
 	// initialize the connection counts to zero
-	sdram[write, $$zero0, chunkAddress, 10, 2], sig_done
+	sdram[write, $$zero0, chunkAddress1, 10, 2], sig_done
 	waitForSdram ()
 
 	// initialize the rate limiting stuff
@@ -522,7 +529,7 @@ addEntry#:
 	immed32 ($$zero2, 0)
 	immed32 ($$zero3, FLOW_NORMAL)
 	
- 	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
+ 	sdram[write, $$zero0, chunkAddress1, 12, 2], ordered
 
 	// FIX ME
 	// Dirty hack for debugging, so that we can figure out
@@ -538,7 +545,7 @@ addEntry#:
 	immed32[$$tzero2, 0]
 	alu[$$tzero3, --, B, addressToFind]
 
-	sdram[write, $$tzero0, chunkAddress, 14, 2], sig_done
+	sdram[write, $$tzero0, chunkAddress1, 14, 2], sig_done
 
 	.endlocal //tzero ...
 
@@ -548,7 +555,7 @@ addEntry#:
 	waitForSdram ()
 	
 	.endlocal //zero ...
-	.endlocal // chunkAddress
+	.endlocal // chunkAddress1
 
 
 	// load this location into the hash bucket

@@ -277,6 +277,13 @@ IMPORTANT NOTE:
    initFlowTableEntries ();
 
    initFlowTable ();
+
+   allocAndPatch(thisAce, RM_SDRAM, (char **)&connectionEntries,
+		 CONN_ENTRY_SIZE * CONN_TABLE_SIZE,
+		 _CONN_TABLE_LOCATION_STR);
+
+   initConnTable ();
+
    allocAndPatch (thisAce, RM_SCRATCH, (char **)&scratchStorageArea,
 		  sizeof (scratchStorageArea_t),
 		  _SCRATCH_STORAGE_AREA_LOCATION_STR);
@@ -372,7 +379,8 @@ allocAndPatch (myAce * thisAce,
 	strcpy(linkerVar.name,	variableName);
 	linkerVar.value=offset;
 	printf("\t Patching symbol:ME %d , name = %s, value= 0x%x type = %u\n", 
-	       linkerVar.meNumber, linkerVar.name, linkerVar.value, memoryType);
+	       linkerVar.meNumber, linkerVar.name, linkerVar.value, 
+	       memoryType);
 	ECK(RmUengPatchSymbols(linkerVar.meNumber, &linkerVar, 1));
    }
 
@@ -410,6 +418,18 @@ initFlowTable (void)
     }
 }
 
+void
+initConnTable (void)
+{
+  int curr;
+
+  for (curr = 0; curr < CONN_TABLE_SIZE; curr++)
+    {
+      // set peerIP to zero, signifying that it is 
+      //  empty
+      connectionEntries[curr].peerIP = 0;
+    }
+}
 
 char *
 intIPtoDotIP (uint32_t intIP, char * dotIP)
@@ -576,6 +596,34 @@ my_tick(ix_event *bev)
 
 	}
     }
+
+  /***********************************************************/
+  /*                                                         */
+  /*                   Print Connection Stuff                */
+  /*                                                         */
+  /***********************************************************/
+
+  for (i = 0; i < CONN_TABLE_SIZE; i++)
+    {
+      if (connectionEntries[i].peerIP != 0)
+	{
+	  /* it is a valid entry */
+	  printf ("peerIP: %u  localIP: %u  peerPt: %hu  localPt: %hu"
+		  " state: %u\n",
+		  connectionEntries[i].peerIP,
+		  connectionEntries[i].localIP,
+		  connectionEntries[i].peerPort,
+		  connectionEntries[i].localPort,
+		  connectionEntries[i].state);
+	  printf ("  sent: %u   recv: %u  time_hi: %u,  time_lo: %u\n",
+		  connectionEntries[i].packetsSent,
+		  connectionEntries[i].packetsRecv,
+		  connectionEntries[i].timeStamp_hi,
+		  connectionEntries[i].timeStamp_lo);
+
+	} //if
+    } //for
+
 
  /* Printing counts of packets for each port and then the sum */
   for (i=0; i< 4; i++)

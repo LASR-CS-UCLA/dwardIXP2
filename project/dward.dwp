@@ -26,6 +26,10 @@ PATH = ..\..\microace\include\Common.h
 # End Source File
 
 # Begin Source File
+PATH = .\connHash.uc
+# End Source File
+
+# Begin Source File
 PATH = ..\..\..\include\ix/asl/constants.h
 # End Source File
 
@@ -329,6 +333,7 @@ DEFINE = FAST_PORT2=65
 DEFINE = _FLOW_TABLE_STARTING_LOCATION=2240
 DEFINE = _SCRATCH_STORAGE_AREA_LOCATION=176
 DEFINE = _FLOW_TABLE_ENTRIES_LOCATION=4096
+DEFINE = _CONN_TABLE_LOCATION=20480
 EDIT_OVERRIDE = FALSE
 COMMAND_LINE = 
 # End Assembler Settings

@@ -127,6 +127,8 @@ ix_error my_tick(ix_event *evp);
 void initFlowTableEntries (void);
 void initFlowTable (void);
 
+void initConnTable (void);
+
 /*
  * allocate data for a memory area and then patch this
  */

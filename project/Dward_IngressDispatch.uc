@@ -45,7 +45,7 @@ EthernetIngress_Init[]
 Counter_Init[]
 
 // for testing stuff only
-//br[testing#]
+br[testing#]
 nop
 nop
 
@@ -149,8 +149,93 @@ DL_GetThreadID [threadID]
 ///   testing stuff
 ////////////////////////////////////////////////////
 
-testMath ()
+//testMath ()
 
+.local ad er pIP lIP pPt lPt keeper
+
+immed32 (pIP, 1)
+immed32 (lIP, 2)
+immed32 (pPt, 2)
+immed32 (lPt, 3)
+
+connLookup(ad, er, pIP, lIP, pPt, lPt)
+
+alu[keeper, --, B, ad]
+
+alu[ad, ad, or, 0]
+nop
+
+immed32 (pIP, 2)
+immed32 (lIP, 2)
+immed32 (pPt, 2)
+immed32 (lPt, 3)
+
+connLookup (ad, er, pIP, lIP, pPt, lPt)
+
+alu[ad, ad, or, 0]
+nop
+
+connLookup (ad, er, pIP, lIP, pPt, lPt)
+
+alu[ad, ad, or, 0]
+nop
+
+
+;; delete the first one
+
+.local $$x0 $$x1
+.xfer_order $$x0 $$x1
+immed32($$x0, 0)
+immed32 ($$x1, 0)
+sdram[write, $$x0, keeper, 0, 1]
+.endlocal //$$x0...
+
+connLookup (ad, er, pIP, lIP, pPt, lPt)
+
+
+immed32 (pIP, 1)
+immed32 (lIP, 2)
+immed32 (pPt, 15)
+immed32 (lPt, 3)
+
+connLookup(ad, er, pIP, lIP, pPt, lPt)
+
+.endlocal
+
+#ifdef UNDEF
+
+.local loc
+immed32(loc, _CONN_TABLE_LOCATION)
+
+.local $$x0 $$x1 $$x2 $$x3 $$x4 $$x5 $$x6 $$x7 
+.xfer_order $$x0 $$x1 $$x2 $$x3 $$x4 $$x5 $$x6 $$x7 
+
+.local address
+
+alu[address, --, B, 0]
+
+.while (address < 18)
+
+immed32($$x0, 1)
+immed32($$x1, 2)
+immed32($$x2, 3)
+immed32($$x3, 4)
+immed32($$x4, 5)
+immed32($$x5, 6)
+immed32($$x6, 7)
+immed32($$x7, 8)
+
+sdram[write, $$x0, loc, address, 4]
+
+alu[address, address, +, 4]
+
+.endw
+
+.endlocal //address
+.endlocal //$$x0
+.endlocal //loc
+
+#endif
 
 
 

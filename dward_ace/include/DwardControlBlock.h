@@ -53,6 +53,7 @@
 // We keep a behaving flow in the suspicious phase for a given period
 //  of time before for observation.  specify that time below.  the
 //  units are in units of 287.5 ms. (yeah, I know, deal with it :) )
+// 69 = 20 sec
 #define SUSPICIOUS_OBSERVATION_INT 69
 
 // We move from suspicious and fast increasing back into normal
@@ -272,6 +273,57 @@ flowTableEntries_t * flowTableEntries;
 #define FLOW_ATTACK          0x40000000
 #define FLOW_SUSPICIOUS_SLOW 0x80000000
 #define FLOW_SUSPICIOUS_FAST 0xc0000000
+
+/***************************************************************************/
+/*                                                                         */
+/*                          Connection Hash Table                          */
+/*                                                                         */
+/***************************************************************************/
+
+// size of an entry in the connection hash table in bytes
+#define CONN_ENTRY_SIZE 32
+
+// number of entries in the connection hash table.
+//  this is chosen such that we use 25*10^6 B of memory
+#define CONN_TABLE_SIZE 781250
+
+#ifndef MICROCODE
+
+// Each entry is laid out at follows.  If peerIP is zero, this entry is
+//  empty.  If not, it is filled as follows:
+typedef struct _connectionEntry_t
+{
+  /* used buckets - current state of the flow (good, bad, transient)
+     empty buckets - whether the entry is empty or deleted - 4 bytes */
+  uint32_t state;		/* offset 0 */
+
+  /* uniquely identifies the flow - 12 bytes */
+  uint32_t peerIP;		
+  uint32_t localIP;		/* offset 1 */
+  uint16_t peerPort;		
+  uint16_t localPort;
+
+  /* number of packets sent and received - 8 bytes */
+  uint32_t packetsSent;		/* offset 2 */
+  uint32_t packetsRecv;
+  
+  /* time when last updated - 8 bytes */
+  uint32_t timeStamp_hi;	/* offset 3 */
+  uint32_t timeStamp_lo;
+
+} connectionEntry_t __attribute__((packed));
+
+// a pointer to the connections in memory
+connectionEntry_t * connectionEntries;
+
+#endif
+
+// the state value in the conn entries can have the following values
+#define CONN_ENTRY_EMPTY 0
+#define CONN_ENTRY_DELETED 1
+#define CONN_ENTRY_GOOD 2
+#define CONN_ENTRY_BAD 3
+#define CONN_ENTRY_UNKNOWN 4
 
 /***************************************************************************/
 /*                                                                         */
