@@ -41,7 +41,10 @@ ix_init(int argc, char **argv, ix_ace **acep)
   /* Set a timestamp value to represent an elapsed time of a specified
      number of seconds and nanoseconds */
   // ECK(ix_time_set(thisAce->tick->period, 0 , 666666666));
- ECK(ix_time_set(thisAce->tick->period, 2, 0));
+
+  // ECK(ix_time_set(thisAce->tick->period, 2, 0));
+  ECK(ix_time_set(thisAce->tick->period, 
+		  PRINT_INTERVAL_SECONDS, PRINT_INTERVAL_NANOSECONDS));
  
   
   /* Initialize the microace portion */
@@ -306,7 +309,10 @@ IMPORTANT NOTE:
 
    scratchStorageArea->tracked_deleted = 0;
    scratchStorageArea->connection_misses = 0;
-
+   scratchStorageArea->fullDeletionRuns = 0;
+   scratchStorageArea->totalNumberDeletions = 0;
+   
+   
    return 0;
 }
 
@@ -449,9 +455,11 @@ initConnTable (void)
 
   for (curr = 0; curr < CONN_TABLE_SIZE; curr++)
     {
-      // set peerIP to zero, signifying that it is 
-      //  empty
-      connectionEntries[curr].peerIP = 0;
+      // set state to deleted, 
+      //   we could set to empty, but we want the
+      //   table to reach steady state for testing
+      //   purposes
+      connectionEntries[curr].state = CONN_ENTRY_DELETED;
     }
 
   scratchStorageArea->connNumberOfEntriesUsed = 0;
@@ -524,6 +532,7 @@ my_tick(ix_event *bev)
    */
 
   printf ("-----FLOWS-------------------------\n");
+  printf ("DON'T TRUST ANY OF THIS!  IT IS MISLEADING!\n");
 
   /*
    * a flowAddress field of zero means an empty entry
@@ -594,7 +603,9 @@ my_tick(ix_event *bev)
 
   for (i = 0; i < CONN_TABLE_SIZE; i++)
     {
-      if (connectionEntries[i].state != 0)
+
+      if ((connectionEntries[i].state != CONN_ENTRY_EMPTY) &&
+	  (connectionEntries[i].state != CONN_ENTRY_DELETED))
 	{
 	  intIPtoDotIP (connectionEntries[i].peerIP, ipAddress);
 	  intIPtoDotIP (connectionEntries[i].localIP, ipAddress1);
@@ -648,6 +659,9 @@ my_tick(ix_event *bev)
   printf ("tracked deleted: %u   connection lookup collisions: %u\n",
 	  scratchStorageArea->tracked_deleted,
 	  scratchStorageArea->connection_misses);
+  printf ("full deletion rounds: %u   total conn deletions: %u\n", 
+	  scratchStorageArea->fullDeletionRuns,
+	  scratchStorageArea->totalNumberDeletions);
 
   fflush (stdout);
 

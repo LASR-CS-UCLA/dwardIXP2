@@ -86,10 +86,6 @@ alu[outResult2, --, B, $hashVal3]
 /////////////////////////////////////////////////////////////////
 
 
-// how many collisions are allowed before we bail and return
-//  an error
-#define MAX_CONN_HASH_THRESHOLD 10
-
 // Look up a peer address, local address, and port combination.
 //  return the quadword address in sdram where this entry is
 //  is found.  This ISN'T the index into the array; it is a value

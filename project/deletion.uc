@@ -29,7 +29,7 @@
 	.local entriesThresh
 	immed32 (entriesThresh, CONN_TABLE_STOP_CLEANING_THRESH)
 					
-	.while (pass < 3) && (numOfUsedEntries > entriesThresh)
+	.while ((pass < 3) && (numOfUsedEntries > entriesThresh)) || (pass == 0)
 
 	.local currentEntry
 	immed32 (currentEntry, 0)
@@ -43,7 +43,7 @@
 	.local upperLimit
 	immed32 (upperLimit, CONN_TABLE_SIZE)
 
-	.while (currentEntry < 	upperLimit) && (numOfUsedEntries > entriesThresh)
+	.while (currentEntry < 	upperLimit) && ((numOfUsedEntries > entriesThresh) || (pass == 0))
 
 		;; register allocation trick.  We need the first two throughout this
 		;;  macro and need the other only through the time check below.  We 
@@ -103,11 +103,11 @@
 		alu[entryTime_hi, entryTime_hi, +carry, $$timeStamp_hi]
 
 		.if ($currentTime_hi > entryTime_hi)
-			;; The entry isn't old enough
-			br[connLeaveIt#]
-		.elif ($currentTime_hi < entryTime_hi)
-			;; Entry is old so remove it
+			;; The entry has expired
 			br[connRemoveIt#]
+		.elif ($currentTime_hi < entryTime_hi)
+			;; Entry hasn't expired
+			br[connLeaveIt#]
 		.else
 			;; equal, so check lo bits
 			;; this is unneeded in the current implementation
@@ -115,11 +115,11 @@
 			;;  and therefore the difference will show in the
 			;;  high bits.  We put it in anyhow for completeness
 			.if ($currentTime_lo > entryTime_lo)
-				;; The entry isn't old enough
-				br[connLeaveIt#]
-			.elif ($currentTime_lo < entryTime_lo)
-				;; Entry is old so remove it
+				;; The entry has expired
 				br[connRemoveIt#]
+			.elif ($currentTime_lo < entryTime_lo)
+				;; Entry is young
+				br[connLeaveIt#]
 			.else
 				;; they are equal, which should never happen,
 				;;  but if it does leave it
@@ -154,6 +154,13 @@ connRemoveIt#:
 		.endif 
 
 		.endlocal // trackSrc trackDst
+
+		;; track total number of deletions
+		.local scrAddr
+		immed32 (scrAddr, _SCRATCH_STORAGE_AREA_LOCATION)
+			
+		scratch[incr, --, scrAddr, 16, 1], no_signal
+		.endlocal //scrAddr
 
 		.endlocal // $$localIP ports.....
 
@@ -352,11 +359,11 @@ connLeaveIt#:
 		alu[entryTime_hi, age_hi, +carry, $$timeToBeat_hi]
 
 		.if ($currentTime_hi > entryTime_hi)
-			;; The entry isn't old enough
-			br[flowLeaveIt#]
-		.elif ($currentTime_hi < entryTime_hi)
-			;; Entry is old so remove it
+			;; The entry is old enough
 			br[flowRemoveIt#]
+		.elif ($currentTime_hi < entryTime_hi)
+			;; Entry is not expired
+			br[flowLeaveIt#]
 		.else
 			;; equal, so check lo bits
 			;; this is unneeded in the current implementation
@@ -365,10 +372,10 @@ connLeaveIt#:
 			;;  high bits.  We put it in anyhow for completeness
 			.if ($currentTime_lo > entryTime_lo)
 				;; The entry isn't old enough
-				br[flowLeaveIt#]
+				br[flowRemoveIt#]
 			.elif ($currentTime_lo < entryTime_lo)
 				;; Entry is old so remove it
-				br[flowRemoveIt#]
+				br[flowLeaveIt#]
 			.else
 				;; they are equal, which should never happen,
 				;;  but if it does leave it

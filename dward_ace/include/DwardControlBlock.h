@@ -12,6 +12,10 @@
 #include <stdint.h>
 #endif
 
+
+//#define NO_DWARD
+#undef NO_DWARD
+
 //////////////////////////////////////////////////////////////////////////////
 // Constants
 #define COUNT_MAX_NUM_INTERFACES                         16
@@ -298,6 +302,10 @@ flowTableEntries_t * flowTableEntries;
 #define CONN_TABLE_SIZE 524288
 #define CONN_TABLE_SIZE_MASK 0x7ffff
 
+// how many collisions are allowed before we bail and return
+//  an error
+#define MAX_CONN_HASH_THRESHOLD 50
+
 #ifndef MICROCODE
 
 // Each entry is laid out at follows.  If peerIP is zero, this entry is
@@ -357,7 +365,8 @@ connectionEntry_t * connectionEntries;
 //  one cleaning cycle to the next.  It is independent of the length of
 //  time that the cleaning takes.  Don't make it more than 17 secs.
 // 4 s = 932000000 cycles
-#define DATA_STRUCTURE_CLEAN_PERIOD 932000000
+//#define DATA_STRUCTURE_CLEAN_PERIOD 932000000
+#define DATA_STRUCTURE_CLEAN_PERIOD 233000000
 
 // How many entries we collect before we start cleaning the
 //  table.  Guess 95% for now
@@ -391,8 +400,11 @@ connectionEntry_t * connectionEntries;
 
 // Transient connections are deleted after this long
 // (6, 2190196224) = 120 s
-#define DELETE_TRANS_CONNS_TIME_HI 6
-#define DELETE_TRANS_CONNS_TIME_LO 2190196224
+//#define DELETE_TRANS_CONNS_TIME_HI 6
+//#define DELETE_TRANS_CONNS_TIME_LO 2190196224
+#define DELETE_TRANS_CONNS_TIME_HI 0
+//#define DELETE_TRANS_CONNS_TIME_LO 1165000000
+#define DELETE_TRANS_CONNS_TIME_LO 1165000000
 
 // Good connections are deleted after this long
 // (6, 2190196224) = 120 s
@@ -452,6 +464,9 @@ typedef struct _scratch_memory_patched_vars
   uint32_t tracked_deleted;
   uint32_t connection_misses;	/* offset 14 */
 
+  uint32_t fullDeletionRuns;
+
+  uint32_t totalNumberDeletions;
 } scratchStorageArea_t;
 
 scratchStorageArea_t * scratchStorageArea;
@@ -502,6 +517,11 @@ scratchStorageArea_t * scratchStorageArea;
 // if want to see info about the connections define this
 //#define PRINT_CONNECTIONS
 #undef PRINT_CONNECTIONS
+
+// how often we print out stats
+#define PRINT_INTERVAL_SECONDS 2
+#define PRINT_INTERVAL_NANOSECONDS 0
+
 
 //////////////////////////////////////////////////////////////////////////////
 

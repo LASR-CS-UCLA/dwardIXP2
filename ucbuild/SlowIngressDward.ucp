@@ -24692,6 +24692,26 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .line 37 "F:\SRC\DWARD\PROJECT\Dward.uc"
 
 .line 1 "F:\SRC\DWARD\dward_ace\include\DwardImportVars.h"
@@ -26153,6 +26173,26 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .line 12 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 .line 1 "F:\SRC\DWARD\dward_ace\include\DwardImportVars.h"
@@ -26633,10 +26673,6 @@
 
 
 
-
-
-
-
 .line 47 "F:\SRC\DWARD\PROJECT\Dward.uc"
 
 
@@ -26654,6 +26690,26 @@
 
 
 .line 1 "F:\SRC\DWARD\dward_ace\include\DwardControlBlock.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -34279,30 +34335,33 @@ l001_start#:
 		immed[dl_next_block, 1]
 .end_macro_ref 	ethernetingress
 .line 65 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+
+	ctx_arb[voluntary]
+
 	.if (dl_buffer_handle == ix_buffer_null)
-.line 65 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 68 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	alu[--,dl_buffer_handle,-,0]
-.line 65 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 68 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br!=0[l013_01#]
 		.continue
-.line 66 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 69 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 		br[l001_cont#]
 	.endif
-.line 67 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 70 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l013_01#: 
-.line 67 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 70 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l013_end#: 
 
 	.if (dl_next_block != 1)
-.line 69 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 72 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	alu[--,dl_next_block,-,1]
-.line 69 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 72 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br=0[l014_01#]
 		br[DL_Drop#]
 	.endif
-.line 71 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 74 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l014_01#: 
-.line 71 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 74 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l014_end#: 
 
 .macro_ref     Counter()
@@ -34368,7 +34427,7 @@ l001_start#:
 
 
 .end_macro_ref     counter
-.line 74 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 77 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 
 
@@ -34381,6 +34440,7 @@ l001_start#:
     br[FarEntry#]
 .segment 1
     FarEntry#:
+
 
 .macro_ref 	dwardIt()
 .line 225 "F:\SRC\DWARD\PROJECT\Dward.uc"
@@ -42872,7 +42932,7 @@ l001_start#:
 		;;  field from the packet.  localIPAddress has whether we 
 		;;  added or found this entry
 .macro_ref 		connLookup(connEntryAddress, errorCode, coreIPAddress, localIPAddress, ports, IPtype)
-.line 118 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 114 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 
 		alu[ errorCode, --, B, 0]
@@ -42934,7 +42994,7 @@ l001_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 146 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 142 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 
 
@@ -42981,7 +43041,7 @@ l001_start#:
 		.endlocal
 
 .end_macro_ref 		hash96bits
-.line 154 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 150 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 		;; reduce the hash to fit the table size
 
@@ -43021,7 +43081,7 @@ l001_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 160 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 156 "F:\SRC\DWARD\PROJECT\connHash.uc"
 		alu[hash1Value, mask, and, hash1Value]
 		alu[hash2Value, mask, and, hash2Value]
 		.endlocal
@@ -43032,15 +43092,15 @@ l001_start#:
 		;;  the hashing algorithm.  Either way, this will fix it
 
 		.if (hash2value == 0)
-.line 169 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 165 "F:\SRC\DWARD\PROJECT\connHash.uc"
 		alu[--,hash2Value,-,0]
-.line 169 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 165 "F:\SRC\DWARD\PROJECT\connHash.uc"
 		br!=0[l040_01#]
 			alu[hash2Value, --, B, 1]
 		.endif
-.line 171 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 167 "F:\SRC\DWARD\PROJECT\connHash.uc"
 		l040_01#: 
-.line 171 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 167 "F:\SRC\DWARD\PROJECT\connHash.uc"
 		l040_end#: 
 
 		;; at this point hash1Value and hash2Values have valid
@@ -43054,7 +43114,7 @@ l001_start#:
 
 
 		.local numberOfTrials
-.macro_ref 		immed32 (numberOfTrials, 10)
+.macro_ref 		immed32 (numberOfTrials, 50)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 		.local immed32_temp
 
@@ -43067,7 +43127,7 @@ l001_start#:
 
 
 
-		    immed[numberOfTrials, 10]
+		    immed[numberOfTrials, 50]
 
 
 
@@ -43088,7 +43148,7 @@ l001_start#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 185 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 181 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 		M353_searchLoop#:
 
@@ -43140,7 +43200,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 203 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 199 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			sdram[read, $$entryState, startingLocation, relativeBucketAddress, 2], sig_done
 .macro_ref 			waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
@@ -43149,7 +43209,7 @@ l001_start#:
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 205 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 201 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			.endlocal
 
 			.local cstate
@@ -43188,75 +43248,75 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 210 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 206 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[cstate, cstate, and, $$entryState]
 
 			.if (cstate == conn_entry_empty)
-.line 212 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 208 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[--,cstate,-,0]
-.line 212 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 208 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			br!=0[l041_01#]
 
 
 
 
 				.if (freebucketindex == 0xffffffff)
-.line 217 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 213 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				alu[--,freeBucketIndex,+,1]
-.line 217 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 213 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				br!=0[l042_01#]
 					alu[freeBucketIndex, --, B, currTableIndex]
 				.endif
-.line 219 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 215 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l042_01#: 
-.line 219 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 215 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l042_end#: 
 
 				br[M353_addEntry#]
 			.endif
-.line 222 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 218 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l041_01#: 
-.line 222 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 218 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l041_end#: 
 
 			.if (cstate == conn_entry_deleted)
-.line 224 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 220 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[--,cstate,-,1]
-.line 224 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 220 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			br!=0[l043_01#]
 				;; grab the first free entry in the chain, 
 				;;  not the last
 				.if (freebucketindex == 0xffffffff)
-.line 227 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 223 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				alu[--,freeBucketIndex,+,1]
-.line 227 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 223 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				br!=0[l044_01#]
 					;; save this bucket as free
 					alu[freeBucketIndex, --, B, currTableIndex]
 				.endif
-.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 226 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l044_01#: 
-.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 226 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l044_end#: 
 			.else
-.line 231 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 227 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			br[l043_end#]
-.line 231 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 227 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l043_01#: 
 				;; figure out if this is the entry to we are looking for
 
 				.if ($$entrypeerip == peerip) && ($$entrylocalip == localip) && ($$entryports == ports)
-.line 234 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				alu[--,$$entryPeerIP,-,coreIPAddress]
-.line 234 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				br!=0[l045_01#]
-.line 234 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				alu[--,$$entryLocalIP,-,localIPAddress]
-.line 234 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				br!=0[l045_01#]
-.line 234 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				alu[--,$$entryPorts,-,ports]
-.line 234 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 230 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				br!=0[l045_01#]
 					;; we have found it
 
@@ -43269,13 +43329,13 @@ l001_start#:
 					alu[ localIPAddress, --, B, 0]
 					br[M353_foundValidEntry#]
 				.endif
-.line 245 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 241 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l045_01#: 
-.line 245 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 241 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l045_end#: 
 
 			.endif
-.line 247 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 243 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l043_end#: 
 
 			.endlocal
@@ -43285,24 +43345,24 @@ l001_start#:
 
 
 			.if (numberoftrials == 1)
-.line 255 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 251 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[--,numberOfTrials,-,1]
-.line 255 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 251 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			br!=0[l046_01#]
 
 				;; check freeBucketIndex to see if we found a 
 				;;  free entry to put it into.  if so, use
 				;;  it
 				.if (freebucketindex != 0xffffffff)
-.line 260 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 256 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				alu[--,freeBucketIndex,+,1]
-.line 260 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 256 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				br=0[l047_01#]
 					br[M353_addEntry#]
 				.endif
-.line 262 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 258 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l047_01#: 
-.line 262 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 258 "F:\SRC\DWARD\PROJECT\connHash.uc"
 				l047_end#: 
 
 
@@ -43313,9 +43373,9 @@ l001_start#:
 
 				br[M353_endmacroTableLookup#]
 			.endif
-.line 271 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 267 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l046_01#: 
-.line 271 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 267 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			l046_end#: 
 
 
@@ -43367,7 +43427,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 289 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 285 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[currTableIndex, mask, and, currTableIndex]
 			.endlocal
 
@@ -43446,7 +43506,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 334 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 330 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[$$entryState, st, or,  IPtype]
 
 
@@ -43469,7 +43529,7 @@ l001_start#:
 				nop
 				nop
 .end_macro_ref 			waitforfbi
-.line 350 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 346 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[$$timeStamp_lo, --, B, $currentTime_lo]
 			alu[$$timeStamp_hi, --, B, $currentTime_hi]
 
@@ -43511,7 +43571,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 358 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 354 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			sdram[write, $$entryState, startingLocation, relativeBucketAddress, 4], sig_done
 .macro_ref 			waitForSdram()
 .line 25 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
@@ -43520,7 +43580,7 @@ l001_start#:
 				nop
 				nop
 .end_macro_ref 			waitforsdram
-.line 360 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 356 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			.endlocal
 
 			.endlocal
@@ -43564,7 +43624,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 370 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 366 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 .macro_ref 			downNumOfEntries ()
 .line 259 "F:\SRC\DWARD\PROJECT\signalHelpers.uc"
@@ -43642,7 +43702,7 @@ l001_start#:
 				.endlocal
 
 .end_macro_ref 			downnumofentries
-.line 372 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 368 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 			scratch[incr, --, startingLocation, 3, 1]
 
@@ -43707,7 +43767,7 @@ l001_start#:
 				.endlocal
 
 .end_macro_ref 			upnumofentries
-.line 376 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 372 "F:\SRC\DWARD\PROJECT\connHash.uc"
 
 			.endlocal
 
@@ -43752,7 +43812,7 @@ l001_start#:
 
 			.endlocal
 .end_macro_ref 			immed32
-.line 387 "F:\SRC\DWARD\PROJECT\connHash.uc"
+.line 383 "F:\SRC\DWARD\PROJECT\connHash.uc"
 			alu[connEntryAddress, startingLocation, +, relativeBucketAddress]
 			.endlocal
 
@@ -48123,7 +48183,10 @@ l001_start#:
 
 	.endlocal
 .end_macro_ref 	dwardit
-.line 88 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 92 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+
+
+
 
     nop
     br[NearReturn#]
@@ -48133,19 +48196,19 @@ l001_start#:
 
 
 	.if (dl_next_block == packet_pass)
-.line 96 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 103 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	alu[--,dl_next_block,-,4]
-.line 96 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 103 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br!=0[l108_01#]
 		br[DL_MESink#]
 	.else
-.line 98 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 105 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br[l108_end#]
-.line 98 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 105 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l108_01#: 
 		br[DL_Drop#]
 	.endif
-.line 100 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 107 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l108_end#: 
 
 DL_MESink#:
@@ -48157,11 +48220,11 @@ DL_MESink#:
 .line 84 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		alu_shf[incomingPort, --, B, dl_reg1, >>24]
 .end_macro_ref 	dl_getinputport
-.line 108 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 115 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	.if (incomingport == 0)
-.line 108 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 115 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	alu[--,incomingPort,-,0]
-.line 108 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 115 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br!=0[l109_01#]
 .macro_ref 		immed32[outputPort, 1]
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
@@ -48197,15 +48260,15 @@ DL_MESink#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 110 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 117 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	.elif (incomingport == 1)
-.line 110 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 117 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br[l109_end#]
-.line 110 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 117 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l109_01#: 
-.line 110 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 117 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	alu[--,incomingPort,-,1]
-.line 110 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 117 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br!=0[l109_02#]
 .macro_ref 		immed32[outputPort, 0]
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
@@ -48241,11 +48304,11 @@ DL_MESink#:
 
 		.endlocal
 .end_macro_ref 		immed32
-.line 112 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 119 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	.endif
-.line 112 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 119 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l109_02#: 
-.line 112 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 119 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l109_end#: 
 
 .macro_ref 	DL_SetOutputPort[outputPort]
@@ -48256,7 +48319,7 @@ DL_MESink#:
 .end_macro_ref 		dl_setqueuenum
 .line 478 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .end_macro_ref 	dl_setoutputport
-.line 115 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 122 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 
 
@@ -48264,7 +48327,7 @@ DL_MESink#:
 .line 435 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 		ld_field[dl_reg3, 0011, outputPort]
 .end_macro_ref 	dl_setqueuenum
-.line 119 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 126 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 	.endlocal
 
@@ -48987,10 +49050,10 @@ DL_MESink#:
 	M478_end#:
 	.endlocal
 .end_macro_ref 	dl_mesink
-.line 123 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 130 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	nop
 	.continue
-.line 124 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 131 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br[l001_cont#]
 
 DL_Drop#:
@@ -49077,14 +49140,14 @@ DL_Drop#:
 .end_macro_ref 		buf_dispose
 .line 821 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 .end_macro_ref 	dl_drop
-.line 128 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 135 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 .endw
 .line 61 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 l001_cont#: 
 .line 61 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 br[l001_start#]
-.line 129 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 136 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 nop
 nop
@@ -49106,30 +49169,30 @@ testing#:
 .line 583 "F:\SRC\DWARD\PROJECT\DispatchLoop_h.uc"
 	ld_field_w_clr[threadID, 0001, dl_reg4, >>16]
 .end_macro_ref dl_getthreadid
-.line 147 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 154 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 .if (threadid != 0)
-.line 148 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 155 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 alu[--,threadID,-,0]
-.line 148 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 155 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 br=0[l111_01#]
 	.while (1)
-.line 149 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 156 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l112_start#: 
 		ctx_arb[voluntary]
 		nop		; segment br prob fix
 		nop		; segment br prob fix
 	.endw
-.line 149 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 156 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	l112_cont#: 
-.line 149 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 156 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	br[l112_start#]
-.line 153 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 160 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 	
 .endif
-.line 154 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 161 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 l111_01#: 
-.line 154 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 161 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 l111_end#: 
 .endlocal
 
@@ -49174,7 +49237,7 @@ l111_end#:
 
 .endlocal
 .end_macro_ref immed32
-.line 165 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 172 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 .macro_ref immed32 (localIP, 0x83b3bb6b)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .local immed32_temp
@@ -49209,7 +49272,7 @@ l111_end#:
 
 .endlocal
 .end_macro_ref immed32
-.line 166 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 173 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 .macro_ref immed32 (ports, 0x001682b5)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .local immed32_temp
@@ -49244,7 +49307,7 @@ l111_end#:
 
 .endlocal
 .end_macro_ref immed32
-.line 167 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 174 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 .macro_ref Hash96Bits(outResult1, outResult2, peerIP, localIP, ports)
 .line 50 "F:\SRC\DWARD\PROJECT\connHash.uc"
@@ -49285,7 +49348,7 @@ alu[ outResult2, --, B, $hashVal3]
 .endlocal
 
 .end_macro_ref hash96bits
-.line 169 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 176 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 nop
 nop
@@ -49325,7 +49388,7 @@ nop
 
 .endlocal
 .end_macro_ref immed32
-.line 175 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 182 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 .macro_ref immed32 (localIP, 0x83b3bb6b)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .local immed32_temp
@@ -49360,7 +49423,7 @@ nop
 
 .endlocal
 .end_macro_ref immed32
-.line 176 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 183 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 .macro_ref immed32 (ports, 0x0)
 .line 86 "F:\SRC\microace\include\ixpblocks\stdmac.uc"
 .local immed32_temp
@@ -49395,7 +49458,7 @@ nop
 
 .endlocal
 .end_macro_ref immed32
-.line 177 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 184 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 .macro_ref Hash96Bits(outResult1, outResult2, peerIP, localIP, ports)
 .line 50 "F:\SRC\DWARD\PROJECT\connHash.uc"
@@ -49436,7 +49499,7 @@ alu[ outResult2, --, B, $hashVal3]
 .endlocal
 
 .end_macro_ref hash96bits
-.line 179 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 186 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 nop
 nop
@@ -49638,17 +49701,17 @@ nop
 
 
 .while (1)
-.line 379 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 386 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 l113_start#: 
 ctx_arb[voluntary]
 nop		; segment br prob fix
 nop		; segment br prob fix
 .endw
-.line 379 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 386 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 l113_cont#: 
-.line 379 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 386 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 br[l113_start#]
-.line 383 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
+.line 390 "F:\SRC\DWARD\PROJECT\Dward_IngressDispatch.uc"
 
 
 

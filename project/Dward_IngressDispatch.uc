@@ -62,6 +62,9 @@ nop
 	ctx_arb[voluntary]
 
 	EthernetIngress[ ]
+
+	ctx_arb[voluntary]
+
 	.if (dl_buffer_handle == IX_BUFFER_NULL)
 		.continue
 	.endif
@@ -83,8 +86,12 @@ nop
     br[FarEntry#]
 .segment 1
     FarEntry#:
-	
+
+#ifndef NO_DWARD	
 	dwardIt()
+#else
+	alu[dl_next_block, --, B, PACKET_PASS]
+#endif
 
     nop
     br[NearReturn#]

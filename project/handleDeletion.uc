@@ -98,7 +98,7 @@
 	.local limit
 	immed32 (limit, CONN_TABLE_CLEANING_THRESH)
 
-	.if ($numConnEntries >= limit) || ($cleanEntries == 1)
+//	.if ($numConnEntries >= limit) || ($cleanEntries == 1)
 
 		alu[limit, --, B, $numConnEntries]
 
@@ -143,7 +143,7 @@
 
 		.endlocal // original		
 
-	.endif
+//	.endif
 	.endlocal // limit
 
 	.endlocal // $numConnEntries
@@ -215,9 +215,14 @@
 	waitForScratch ()
 	scratch[write, $zero, scratchAddress, 4, 1], sig_done
 	waitForScratch ()
+
+	;; update that we completed a loop run
+    scratch[incr, --, scratchAddress, 15, 1], no_signal
+
 	.endlocal // zero
 
 	.endlocal //scratchAddress
+
 	
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;;
