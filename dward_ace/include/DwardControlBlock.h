@@ -68,6 +68,13 @@
 #define LOWEST_POSSIBLE_RATE_LIMIT 2000
 
 
+
+// When a connection entry is hopelessly out of date 
+// (6, 2190196224) = 120 s
+#define CONN_INACTIVITY_RESET_TIME_HI 6
+#define CONN_INACTIVITY_RESET_TIME_LO 2190196224
+
+
 /***************************************************************************/
 /*                                                                         */
 /*                         Flow Hash Table Stuff                           */
@@ -379,7 +386,6 @@ scratchStorageArea_t * scratchStorageArea;
 #define ERROR_OK 0
 #define ERROR_NOT_FOUND 1
 #define ERROR_FULL 2
-#define ERROR_WRONG_TYPE 3
 
 //////////////////////////////////////////////////////////////////////////////
 

@@ -111,7 +111,10 @@ alu[outResult2, --, B, $hashVal3]
 //  outError: ERROR_OK if everything went fine and 
 //            ERROR_NOT_FOUND if we didn't find the entry
 //  peerIP:   core ip address
-//  localIP:  subnet ip address
+//  localIP:  INPUT:
+//            subnet ip address
+//            OUTPUT:
+//            1 if we added this entry, 0 if we found it
 //  ports:    INPUT:
 //            the ports as follows (localPort | (peerPort << 16))
 //            in other words, localPort is the low 16 bits,
@@ -234,8 +237,12 @@ searchLoop#:
 			;; we have found it
 
 			;; record this for sending out
+			;;  yes, this is overloaded
 			alu[ports, --, B, $$entryState]
-
+			
+			;; record that we found this entry
+			;;  Yes, this is overloaded like heck
+			alu[localIP, --, B, 0]
 			br[foundValidEntry#]
 		.endif
 
@@ -341,6 +348,8 @@ addEntry#:
 
 	.endlocal //$$entryState ....
 
+	;; record that we had to added this entry
+	alu[localIP, --, B, 1]
 
 foundValidEntry#:
 

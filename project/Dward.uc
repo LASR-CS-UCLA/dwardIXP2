@@ -611,34 +611,60 @@ endmacroTableLookup#:
 // start, offset, and length are all in bytes
 
 
-// We need to keep track of whether this packet came from the 
-//  core or from the local subnet.  This will be controlled
-//  via incoming interface.  Interface 0 is from the core and
-//  interface 1 is from the local subnet.
+// We need to keep track of a bunch of random info concerning
+//  packets.  This is done in the register packetInfo.  We use
+//  the bit fields below for the info.  This register is set
+//  to zero in the very beginning.  Then, each field is set
+//  once.  If a field must be reset then it has to be done
+//  without messing everything else up.  Since we assume
+//  that the fields we are setting are zero, we take shortcuts.
+//  If you end up reseting stuff please be careful.
+
+// direction of the packet
+#define PACKET_DIRECTION_MASK 0x1
 #define PACKET_INBOUND 0	// from the core
 #define PACKET_OUTBOUND 1	// from the subnet
-#define PACKET_UNHANDLED 3	// packet not handled in this
-				//  version
+
+// whether we added a connection or not
+#define PACKET_CONN_ADDED_MASK 0x2
+#define PACKET_YES_ADDED_CONN 0x0	//yes
+#define PACKET_NO_ADDED_CONN 0x2	//no
+
+// whether to drop or pass it
+#define PACKET_DROP_MASK 0x12
+#define PACKET_UNKNOWN 0x0
+#define PACKET_PASS  0x4
+#define PACKET_DROP 0x8
 
 #macro dwardIt()
-.local packetDirection   ;data_ptr
+.local packetInfo
 
-	// packetDirection is where this packet came from.  Either
+	;; start out with this zeroed
+	alu[packetInfo, --, B, 0]
+
+	// packetInfo is where this packet came from.  Either
 	//  inbound from core or outbound from local subnet
 	.local incomingPort
+	.local dir
+
 	DL_GetInputPort[incomingPort]
-        .if (incomingPort == 0)
-                immed32[packetDirection, PACKET_INBOUND]
-        .elif (incomingPort == 1)
-                immed32[packetDirection, PACKET_OUTBOUND]
+    .if (incomingPort == 0)
+		;; never drop an inbound packet
+		immed32 (dir, PACKET_PASS)
+		alu[packetInfo, --, B, dir]
+    	immed32[dir, PACKET_INBOUND]
+    .elif (incomingPort == 1)
+        immed32[dir, PACKET_OUTBOUND]	
 	.else
 		// not working with other ports currently
 		//  so drop these packets if they come into
 		//  the ixp
-		immed32[packetDirection, PACKET_UNHANDLED]
 		br[drop#]
     .endif
-	
+
+	alu[packetInfo, packetInfo, or, dir]
+
+	.endlocal // dir					
 	.endlocal // incomingPort
 
     ; Get a pointer to the packet data.  We don't handle the offset 
@@ -769,14 +795,20 @@ ip_packet#:
 // 	alu_shf[totalLength, totalLength, +, headerLength, <<2]
 //	.endlocal //headerLength
 
+	.local info
+	immed32 (info, PACKET_DIRECTION_MASK)
+	alu[info, packetInfo, and, info]
+
 	// get the correct flow address to do the table lookup
-    .if (packetDirection == PACKET_INBOUND)
+    .if (info == PACKET_INBOUND)
 		alu[coreIPAddress, --, B, sourceIP]
 		alu[localIPAddress, --, B, destIP]
 	.else
 		alu[coreIPAddress, --, B, destIP]
 		alu[localIPAddress, --, B, sourceIP]
 	.endif
+
+	.endlocal // info
 
 	.endlocal //sourceIP destIP
 
@@ -853,22 +885,396 @@ ip_packet#:
 
 	;; this is tricky!  Because of a lack of registers we are
 	;;  overloading like heck.  ports has the value of the state
-	;;  field from the packet
+	;;  field from the packet.  localIPAddress has whether we 
+	;;  added or found this entry
 	connLookup(connEntryAddress, errorCode, coreIPAddress, localIPAddress, ports, IPtype)
 
-;; compare ports to ip type to make sure that we have the correct protocol
-;;  yeah, it is messed :)
+	.if (errorCode != ERROR_OK)
+		// if we have an error on the lookup we want to
+		//  skip the connnection processing stuff
+		// This probably means that the connection
+		//  table is full.  In this case we assume it
+		//  is bad or transient and go on
+		// FIX ME: branch somewhere!
+		
+		br[noConnectionFound#]
+	.endif
 
-finish this up......!!!!!!!!
+	.endlocal //errorCode
 
-figure out the port numbers.....
-
-
-	.endlocal // errorCode
+	.local added
 	
+	.if (localIPAddress == 1)
+		;; the entry was added.  Record this so that the flow
+		;;  stuff can track it later
+		immed32 (added, PACKET_YES_ADDED_CONN)
+	.else
+		;; entry wasn't added
+		immed32 (added, PACKET_NO_ADDED_CONN)
+	.endif
+
+	alu[packetInfo, packetInfo, or, added]
+	
+	.endlocal // added
+
+	;; check the the protocol type of this conn is the same as
+	;;  the protocol type in this packet.  jump to no connection
+	;;  information if it isn't
+
+	.local connState
+	;; get the bits that represent the protocol type
+	immed32 (connState, CONN_TYPE_MASK)
+	alu[connState, connState, and, ports]
+
+	.if (connState != IPtype)
+		;; not the connection we are looking for, so jump
+		;;  jump to the no connection handling code
+		br[noConnectionFound#]		
+	.endif
+
+	.endlocal // connState
+
 	.endlocal // IPtype
 
-	.endlocal //sourceIP destIP
+	.endlocal // coreIPAddress localIPAddress
+
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;             Connection Check
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	// get the current time 
+	.local $currentTime_lo, $currentTime_hi
+	.xfer_order $currentTime_lo, $currentTime_hi
+
+	.local $$packetsSent $$packetsRecv $$savedTimeHi $$savedTimeLo
+	.xfer_order $$packetsSent $$packetsRecv $$savedTimeHi $$savedTimeLo
+
+	sdram[read, $$packetsSent, connEntryAddress, 2, 2], sig_done
+	waitForSdram()
+
+	// the time at which the timers will have expired
+	.local expiredHi expiredLo
+
+	; Read current time
+	csr[read, $currentTime_lo, cycle_cnt], sig_done
+	waitForFBI ()
+
+	;; if the entry is too old then completely reset it
+	;;  the statistics are no longer valid
+
+	;; amount to add to the entry to see if it is too
+	;;  old
+	.local addensHi addensLo
+
+	immed32 (addensHi, CONN_INACTIVITY_RESET_TIME_HI)
+	immed32 (addensLo, CONN_INACTIVITY_RESET_TIME_LO)
+	
+	alu[expiredLo, $$savedTimeLo, +, addensLo]
+	alu[expiredHi, $$savedTimeHi, +carry, addensHi]
+	.endlocal //addensHi addensLo
+
+	;; Compare times
+	.if ($currentTime_hi > expiredHi)
+		br[completeConnReset#]
+	.elif ($currentTime_hi < expiredHi)
+		nop
+	.else
+		;; compare lo word
+		.if ($currentTime_lo > expiredLo)
+			br [completeConnReset#]
+		.endif
+	.endif
+
+	;; at this point we know that the connection info
+	;;  isn't hopelessly out of date.  We now need to
+	;;  find if it is time to recalculate the flow 
+	;;  state
+	.local addensLo
+
+	immed32 (addensLo, RATE_LIMIT_RESOLUTION)
+	
+	alu[expiredLo, $$savedTimeLo, +, addensLo]
+	alu[expiredHi, $$savedTimeHi, +carry, 0]
+	.endlocal // addensLo
+
+	;; Compare times
+	.if ($currentTime_hi > expiredHi)
+		br[connStatsReset#]
+	.elif ($currentTime_hi < expiredHi)
+		nop
+	.else
+		;; compare lo word
+		.if ($currentTime_lo > expiredLo)
+			br [connStatsReset#]
+		.endif
+	.endif
+
+	;; at this point, we don't have to reset the
+	;;  the connection.  We can look at the state
+	;;  and decide if we pass the packet (it is
+	;;  good), or we don't know
+	
+	;; look at the state (ports reg) and figure out if 
+	;;  we can reset it.  put the info into packetInfo
+	.local cstate
+	immed32 (cstate, CONN_ENTRY_MASK)
+	alu[cstate, cstate, or, ports]
+
+	.if (cstate == CONN_ENTRY_GOOD)
+		;; pass this packet, baby!
+		.local pass
+		immed32 (pass, PACKET_PASS)
+		alu[packetInfo, packetInfo, or, pass]
+		.endlocal //pass
+	.endif
+	;; else, we don't know at this point so leave it 
+	;;  be
+
+	.endlocal // cstate
+
+	.endlocal // $$expiredHi ....
+
+	;; we need to update the connection statistics.
+	;;  these consist of the two fields for packets
+	;;  sent and recieved.  Nothing else
+	
+	.local dir
+	immed32 (dir, PACKET_DIRECTION_MASK)
+	alu[dir, packetInfo, and, dir]
+
+	.local choice
+	immed32 (choice, PACKET_INBOUND)
+	.if (dir == choice)
+		;; packet is inbound
+		alu[$$packetsSent, --, B, $$packetsSent]
+		alu[$$packetsRecv, $$packetsRecv, +, totalLength]
+	.else
+		;; packet is outbound
+		alu[$$packetsSent, $$packetsSent, +, totalLength]
+		alu[$$packetsRecv, --, B, $$packetsRecv]
+	.endif
+
+	.endlocal // choice
+	.endlocal // dir
+	
+	sdram[write, $$packetsSent, connEntryAddress, 2, 1], sig_done
+	waitForSdram()
+
+	;; jump around the code below
+	br[noConnectionFound#]
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;  Decide if a Connection is Good, Bad, or Ugly
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	;; only run this if we need to reset the stats and
+	;;  figure out what the new connection state is
+
+	;; FIX ME. the first time, we might have to wait 
+	;;  longer before running this.  I am a little 
+	;;  confused how all of the connection stuff works
+
+connStatsReset#:
+	
+	;; whether it is good, bad, or unknown
+	.local protocolState	
+
+	;; if the conn is transient then we need a 
+	;;  certain number of packets per time period
+	;;  to get it out of the transient phase
+	.local entryType choice
+	immed32 (entryType, CONN_ENTRY_MASK)
+	alu[entryType, protocolState, and, entryType]
+
+	immed32 (choice, CONN_ENTRY_UNKNOWN)
+	.if (entryType == choice) && ($$packetsSent < 3) && ($$packetsRecv < 1)
+		;; not enough packets to classify, so 
+		;;  reset everything but don't classify it
+
+		br[doneHandlingConnProtocol#]
+	.endif
+	
+	.endlocal // entryType choice
+
+	;; first, get the protocol type
+
+	;; ports should still be good at this point 
+	;;  (I hope :) ) 
+	.local protocol
+	immed32 (protocol, CONN_TYPE_MASK)
+	alu[protocol, protocol, or, ports]
+
+	.local choice
+
+	immed32 (choice, CONN_TYPE_TCP)
+	.if (protocol == choice)
+		br[handleTCPconn#]
+	.endif
+
+	immed32 (choice, CONN_TYPE_ICMP)
+	.if (protocol == choice)
+		br[handleICMPconn#]
+	.endif
+
+	.endlocal // choice
+	.endlocal // protocol
+
+	;; currently, do nothing for udp
+
+	br[doneHandlingConnProtocol#]
+
+handleTCPconn#:
+	.local rightSide
+
+	;; multiply rec packets by 3
+	alu[rightSide, --, B, $$packetsRecv]
+	alu_shf[rightSide, rightSide, +, $$packetsRecv, <<1]
+
+	.if ($$packetsSent > rightSide)
+		immed32 (protocolState, CONN_ENTRY_BAD)
+	.else
+		immed32 (protocolState, CONN_ENTRY_GOOD)
+
+		.local pass
+		immed32 (pass, PACKET_PASS)
+		alu[packetInfo, packetInfo, or, pass]
+		.endlocal //pass
+
+		;; need to do some checking to 
+	.endif
+	
+	;; what about the transient time .... how long is
+	;;  it considered transient??????
+
+	;; overload, again
+	immed32 (rightSide, CONN_TYPE_TCP)
+	alu[protocolState, protocolState, or, rightSide] 
+
+	.endlocal // rightSide
+
+	br[doneHandlingConnProtocol#]
+handleICMPconn#:
+	.local rightSide
+
+	;; multiply rec packets by 3
+	alu[rightSide, --, B, $$packetsRecv]
+	alu_shf[rightSide, rightSide, +, $$packetsRecv, >>3]
+
+	.if ($$packetsSent > rightSide)
+		immed32 (protocolState, CONN_ENTRY_BAD)
+	.else
+		immed32 (protocolState, CONN_ENTRY_GOOD)
+
+		.local pass
+		immed32 (pass, PACKET_PASS)
+		alu[packetInfo, packetInfo, or, pass]
+		.endlocal //pass
+
+		;; need to do some checking to 
+	.endif
+	
+	;; what about the transient time .... how long is
+	;;  it considered transient??????
+
+	;; overload, again
+	immed32 (rightSide, CONN_TYPE_ICMP)
+	alu[protocolState, protocolState, or, rightSide] 
+
+	.endlocal // rightSide
+
+	br[doneHandlingConnProtocol#]
+
+
+	;; only run this code if we need to completely
+	;;  reset the connection.  This means the state
+	;;  goes back to unknown and the stats are reset
+completeConnReset#:
+
+	;; ports has the previous state value.  Reset the
+	;;  type field without reseting the protocol field
+
+	.local val mask
+	immed32 (val, 0xffffffff)
+	immed32 (mask, CONN_ENTRY_MASK)
+	alu[val, val, xor, mask]
+
+	;; reset the entry bits
+	alu[protocolState, protocolState, and, val]
+
+	;; set the entry bits to UNKNOWN
+	immed32 (val, CONN_ENTRY_UNKNOWN)
+	alu[protocolState, protocolState, or, val]
+	
+	.endlocal //val mask
+
+doneHandlingConnProtocol#:
+
+	;; now, we need to write all of this back out
+
+	;; write out state info
+
+	.if (ports != protocolState)
+		;; the state has changed so we need to write 
+		;;   this out.  We need to read the data first
+		;;   so that we don't overwrite the peerIP field
+
+		.local $$stateField $$peerIP
+		.xfer_order $$stateField $$peerIP
+
+		sdram[read, $$stateField, connEntryAddress, 0, 1], sig_done
+		waitForSdram()
+
+		alu[$$stateField, --, B, protocolState]
+		alu[$$peerIP, --, B, $$peerIP]
+
+		sdram[write, $$stateField, connEntryAddress, 0, 1], sig_done
+		waitForSdram ()
+
+		.endlocal // $$stateField $$peerIP
+	.endif
+
+
+	;; write out packet stats and timestamp	
+
+	alu[$$packetsSent, --, B, 0]
+	alu[$$packetsRecv, --, B, 0]
+	alu[$$savedTimeHi, --, B, $currentTime_hi]
+	alu[$$savedTimeLo, --, B, $currentTime_lo]
+
+	sdram[write, $$packetsSent, connEntryAddress, 2, 2], sig_done
+	waitForSdram()
+
+	.endlocal // $$packetsSent ....
+
+	.endlocal // protocolState
+		
+	.endlocal // $currentTime_lo ....
+
+	
+
+noConnectionFound#:
+
+	;; at this point, we have finished checking the connection.
+	;;  packetInfo has been updated to reflect whether we 
+	;;  pass this packet.  The connection stats have been updated.
+	;;  We now more onto working with the flows.
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;      End of the connection checking code
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;              Flow Checking
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 	// rate limit for this flow
 	.local rateLimit flowClassification
@@ -1266,10 +1672,6 @@ endOfStateHandling#:
 
 noreset#:
 
-	// 1 if we are going to drop the packet, 0 if we
-	//  don't, 2 if we don't know yet
-	.local dropPacket
-
 
 
 
@@ -1286,13 +1688,20 @@ noreset#:
 
 	alu[actualClass, classMask, AND, flowClassification]
 
-	;; never drop for normal flows; we don't know yet for 
-	;;  the others
-	.if (actualClass == FLOW_NORMAL)
-		alu[dropPacket, --, B, 0]
-	.else
-		alu[dropPacket, --, B, 2]
+	;; check to see if we have already decided to drop this
+	;;  packet
+	.local info
+	immed32 (info, PACKET_DROP_MASK)
+	alu[info, info, and, packetInfo]
+
+	;; never drop for normal flows; only set the pass if we
+	;;  haven't set to drop
+	.if (actualClass == FLOW_NORMAL) && (info == PACKET_UNKNOWN)
+		immed32 (info, PACKET_PASS)
+		alu[packetInfo, packetInfo, or, info]
 	.endif
+
+	.endlocal // info
 	
 	.endlocal //actualClass ...
 
@@ -1342,12 +1751,18 @@ noreset#:
 	//
 	/////////////////////////////////////////////////////////
 
+	.local direction
+	immed32 (direction, PACKET_DIRECTION_MASK)
+	alu[direction, packetInfo, and, direction]
+
 	// Depending on the packets direction we need to update
 	//  different sets of stats
-    .if (packetDirection == PACKET_INBOUND)
+    .if (direction == PACKET_INBOUND)
 
-		; never drop for inbound packet
-		alu[dropPacket, --, B, 0]
+		.endlocal // direction
+
+		;; never drop for inbound packet.  This is taken
+		;; care of in the first lines of this macro
 
 		.if (resetStats == 1)
 			alu[$$received_from, --, B, 1]
@@ -1396,13 +1811,21 @@ noreset#:
 		;  need to write the data out to memory first
 		;; if packet is over rate limit and we haven't decided 
 		;;  before what do
-		.if (temp_sent_bytes > rateLimit) && (dropPacket == 2)
+		.local past
+		immed32 (past, PACKET_DROP_MASK)
+		alu[past, packetInfo, and, past]
+
+		.if (temp_sent_bytes > rateLimit) && (past == PACKET_UNKNOWN)
 			; drop the packet
-			alu[dropPacket, --, B, 1]
+			immed32 (past, PACKET_DROP)
 		.else
 			; pass the packet
-			alu[dropPacket, --, B, 0]
+			immed32 (past, PACKET_PASS)
 		.endif
+
+		alu[packetInfo, packetInfo, or, past]
+		
+		.endlocal // past
 
 		.endlocal ;; temp_sent_bytes
 	.endif
@@ -1417,13 +1840,17 @@ noreset#:
 
 	.endlocal // $$received_from $$received_bytes ...
 
-	.if (dropPacket == 0)
+	.local act
+	immed32 (act, PACKET_DROP_MASK)
+	alu[act, packetInfo, and, act]
+
+	.if (act == PACKET_PASS)
 		br[pass#]
 	.else
 		br[drop#]
 	.endif
 
-	.endlocal // dropPacket
+	.endlocal // act
 
 	.endlocal // resetStats
 
@@ -1439,7 +1866,7 @@ noreset#:
 
 	.endlocal // totalLength
 
-	.endlocal // packetDirection
+	.endlocal // packetInfo
 
 pass#:
 	; We passed

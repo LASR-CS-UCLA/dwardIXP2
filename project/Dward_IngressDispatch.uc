@@ -47,7 +47,7 @@ EthernetIngress_Init[]
 Counter_Init[]
 
 // for testing stuff only
-br[testing#]
+//br[testing#]
 nop
 nop
 
@@ -162,36 +162,43 @@ DL_GetThreadID [threadID]
 
 .endlocal
 
-#ifdef UNDEF
+
 //testMath ()
 
-.local ad er pIP lIP pPt lPt keeper
+#ifdef UNDEF
+
+.local ad er pIP lIP pt ty keeper
 
 immed32 (pIP, 1)
 immed32 (lIP, 2)
-immed32 (pPt, 2)
-immed32 (lPt, 3)
+immed32 (pt, 2)
+immed32 (ty, CONN_TYPE_TCP)
 
-connLookup(ad, er, pIP, lIP, pPt, lPt)
+connLookup(ad, er, pIP, lIP, pt, ty)
 
 alu[keeper, --, B, ad]
 
-alu[ad, ad, or, 0]
+
 nop
 
-immed32 (pIP, 2)
+
+immed32 (pIP, 1)
 immed32 (lIP, 2)
-immed32 (pPt, 2)
-immed32 (lPt, 3)
+immed32 (pt, 89)
+immed32 (ty, CONN_TYPE_UDP)
 
-connLookup (ad, er, pIP, lIP, pPt, lPt)
+connLookup(ad, er, pIP, lIP, pt, ty)
 
-alu[ad, ad, or, 0]
+
 nop
 
-connLookup (ad, er, pIP, lIP, pPt, lPt)
+//immed32 (pIP, 1)
+//immed32 (lIP, 2)
+//immed32 (pt, 89)
+//immed32 (ty, CONN_TYPE_UDP)
 
-alu[ad, ad, or, 0]
+//connLookup(ad, er, pIP, lIP, pt, ty)
+
 nop
 
 
@@ -199,24 +206,41 @@ nop
 
 .local $$x0 $$x1
 .xfer_order $$x0 $$x1
-immed32($$x0, 0)
+immed32($$x0, 1)
 immed32 ($$x1, 0)
 sdram[write, $$x0, keeper, 0, 1]
 .endlocal //$$x0...
 
-connLookup (ad, er, pIP, lIP, pPt, lPt)
+immed32 (pIP, 1)
+immed32 (lIP, 2)
+immed32 (pt, 89)
+immed32 (ty, CONN_TYPE_UDP)
+
+connLookup(ad, er, pIP, lIP, pt, ty)
+
+immed32 (pIP, 1)
+immed32 (lIP, 23)
+immed32 (pt, 89)
+immed32 (ty, CONN_TYPE_UDP)
+
+connLookup(ad, er, pIP, lIP, pt, ty)
 
 
 immed32 (pIP, 1)
 immed32 (lIP, 2)
-immed32 (pPt, 15)
-immed32 (lPt, 3)
+immed32 (pt, 2)
+immed32 (ty, CONN_TYPE_TCP)
 
-connLookup(ad, er, pIP, lIP, pPt, lPt)
+connLookup(ad, er, pIP, lIP, pt, ty)
+
+nop
+nop
 
 .endlocal
 
+#endif
 
+#ifdef UNDEF
 
 .local loc
 immed32(loc, _CONN_TABLE_LOCATION)
