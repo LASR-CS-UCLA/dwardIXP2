@@ -1,0 +1,57 @@
+make cooked file:
+
+ grep -E "connNum|collisions" 50.iterations.dump > 50.master
+
+use xemacs to break the different groups into cooked files.
+
+look for the connection count going to zero.
+
+work with collisions:
+
+get the collision data separated:
+
+207 > foreach i ( `ls *.cooked` )
+foreach? grep collisions $i | mycol 7 | tail +6 | head -55 > $i.running
+foreach? end
+
+
+find the differences:
+
+213 > foreach i ( `ls *.running` )
+foreach? ~/dataAnalysis/subtract < $i | tail +2 > $i.diffs
+foreach? end
+
+Find the stats:
+
+281 > grep "" *.diffs | tr ":" " " | ~/stats -k 1 -mean 3 -confpm 3 95 | mycol 1 3 4 | sed -e 's/\./ /' | sed -e 's/percent/ /' | mycol 2 4 5 | sort -n > graphInput
+
+we want to use the pktsizes, not percentages, for the x axis. paste the 
+../pktsizes file to each graphinput file above.
+
+create symlinks for easy graphing.
+
+
+
+
+
+
+
+if you want to look at the conns numbers (WHICH YOU HAVE TO BE VERY 
+CAREFUL WITH!), then use this:
+
+why do you have to be careful?  You aren't catching them at their
+max, so that numbers will be odd...have to correct for this...
+
+strip out the number of connections:
+
+198 > foreach i ( `ls *.cooked` )
+foreach? grep connNumber $i | mycol 3 | tail +6 | head -55 > $i.numConns
+foreach? end
+
+Calculate the number of conns:
+
+grep "" *.numConns | tr ":" " " | ~/stats -k 1 -mean 2 -confpm 2 95 > numConns.g
+raphInput
+
+
+
