@@ -1,0 +1,131 @@
+\documentclass [MS] {uclathes}
+
+\input {commands}                         % personal LaTeX macros
+\usepackage{epsfig}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Usually things live in separate flies.
+%
+% \input {prelim}                           % preliminary page info
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                                                      %
+%                          PRELIMINARY PAGES                           %
+%                                                                      %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title          {\idward{}: Implementing \dward{} on the \ixp{}}
+\author         {Gregory Kenneth Prier}
+\department     {Computer Science}
+% Note:  degreeyear should be optional, but as of  5-Feb-96
+% it seems required or you get a year of ``2''.   -johnh
+\degreeyear     {2003}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chair          {change this Jack W.\ Carlyle}
+\member         {Mario Gerla}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\dedication     {To my family:\\
+		Dad, thanks for getting me interested
+		in science and engineering\\
+		Mom, thanks for the green thumb and the home
+		cooking\\
+		Jessica, Michelle, and Mike, thanks for the
+		good times and more to come\\
+		And to my friends, both at Mudd, UCLA and
+		everywhere else, who have helped keep me sane 
+		through this adventure called life.  Keep up
+		the good work, and I look forward to many more
+		good times ahead.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\acknowledgments {I would like to thank my advisor, Dr. Peter
+Reiher, for his suggestions and wisdom concerning this project.
+He has given me encouragement along every part of my career here
+at UCLA.  I greatly appreciate his candid advice and comments.
+\\
+I have stood on the shoulders of giants while working on this
+project.  \jelena{} designed \dward{} and developed and built the
+Linux implementation of it.  She took countless hours explaining
+the protocol's nuances and how she implemented it in
+\linux{}.  Without \mike{}'s help in setting up the \ixp{} I
+might never have gotten the project off the ground.  \scott{}
+also proved invaluable for those questions that only years of
+experience can answer.  Many other people contributed at weekly
+meetings and in general whenever problems came up.
+\\
+Last but not least, this thesis, or any of our labs published
+papers, wouldn't look as nice as they do 
+without the work of \janice{}.  Her proofreading is thorough,
+superb, and a perfect way to force the harried gradudate student to
+explain his ideas to the rest of the world.  I couldn't have made
+it through UCLA without her help.
+\\
+This research is supported through.........
+}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\abstract       {
+Distributed denial-of-service attacks (\ddos{}) are comprised of packet
+streams from disparate sources. These streams converge on the
+victim, consuming some key resource and rendering it unavailable
+to legitimate clients.  These attacks are currently causing
+massive problems on today's Internet, and forcasts suggest
+that the attacks will only get worse. \dward{} was designed to
+stop these attacks at the source network, thereby exploiting the
+lack of aggregation in the traffic and removing the attack
+traffic from the network as soon as possible.  The protocol was
+originally implemented in a \linux{} based software router.
+
+\idward{} implements the \dward{} protocol on Intel's \ixp1200{}.
+This thesis describes the design, implementation, and performance
+of this implementation of \dward{}.  \idward{}'s
+performance in on par and, in certain instances, slightly better
+than that of the linux version.  \idward{} introduces a one-way
+packet latency of 5 \usec and introduces no bottlenecks into the
+system.  The parameters chosen for \idward{} follow those used
+for the \linux{} version, and justification is provided when they
+differ.  On the minus side, new connections suffer when
+established during a \ddos{} attack, but this is problem with the
+\dward{} protocol, not the \idward{} implementation.
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\begin {document}
+\makeintropages
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Ordinarily each chapter (at least) is in a separate file.
+%
+
+\input{introduction}
+\input{dwardExplanation}
+\input{ixpFacts}
+\input{design}
+\input{implementation}
+\input{results}
+\input{futureWork}
+\input{conclusion}
+
+%\bibliography {bib/network,bib/naming}    % bibliography references
+%\bibliographystyle {thesis}
+
+\end {document}
+
