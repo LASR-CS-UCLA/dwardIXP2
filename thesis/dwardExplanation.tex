@@ -4,11 +4,10 @@
 
 % description of dward
 
-chapter dward
+\chapter {\dward{}}
 
 footnote that this came from the icnp paper?
 
-\section{Introduction}
 Distributed denial-of-service attacks are comprised of packet
 streams from disparate sources. These streams converge on the
 victim, consuming some key resource and rendering it unavailable
@@ -161,31 +160,63 @@ D-WARD restricts the allowed rate-limit further.  Refutation
 would lead to a slow increase of the allowable traffic for the
 flow.
 
+The two-way communications are organized at two different
+granularities: flows and connections.  Flows are defined as all
+of the traffic between all hosts on the source network and a
+given host outside of the host network.  A connection represents
+the traffic between a given machine and port combination in the
+source network and a given machine and port combination outside
+of the source network.  A given flow is composed of a bunch of
+connections, as shown in figure \fixme{blah}.  Please notice that
+\idward{}'s conception of a flow is different from the
+terminology used for many network applications, such as TCP.
+Many applications define flows as the traffic on what \dward{}
+defines as a connection.  \dward{} uses a more encompassing
+definition.
+
 The D-WARD system detects the attack and responds to it
 autonomously, without communication with other routers or human
 intervention.  No secure communication and cooperation amoung
 nodes or organization entities is needed.
 
-\section{Flows and Connections}
-
-\dward{} uses information about flows and connections to control
-\ddos{} attacks.  Flows are defined as all of the traffic between
-all hosts on the source network and a given host outside of the
-host network.  A connection represents the traffic between a
-given machine and port combination in the source network and a
-given machine and port combination outside of the source network.
-As mentioned above, the bi-directional traffic allows \dward{} to
-identify and rate limit limit \ddos{} attacks.
-
 \section{Other Information}
 
-Details and performance results concerning the \dward{} system
-have been pulished in the ICNP \fixme{real name?}.  Please refer
-to the \ref{dward-icnp} for a more detailed discussion of the
-system behavior.
+\dward{} was originally conceived by Jelena Mirkovic \fixme{her
+last name latexed}, a Ph.D. student in the Laboratory for
+Advanced Systems Research (LASR) at the University of California,
+Los Angeles.  The design work and implementation of the first
+version was completed in the spring of 2002.  This version,
+called \ldward{}, runs on a Linux software router.  This work was
+published in \fixme{icnp confer nmae} in \fixme{which
+year?}.\fixme{other referens?}  A
+half year before Intel also gave LASR a grant to
+setup. investigate, and develop software for a couple of
+programmable routers, known as \ixp{}s.  
 
-\fixme{other papers?}
+This thesis discusses the design, implementation, and performance
+of \dward{} on the \ixp{}.  The \ixp{} implementation of \dward{}
+is called \idward{}.  System characteristics attributed to
+\dward{} hold for both systems, while differences between the
+systems are discussed in light of \ldward{} and \idward{}.  The
+hardware platforms are completely different, and therefore the
+implementations cannot be exactly the same.  This thesis
+discusses the differences and the design reasons for these
+differences and the performance differences seen between both
+systems.
 
+In most cases \idward{} follows the \ldward{} whenever possible.
+For a complete description of the \ldward{} system and its
+ability to stop \ddos{} attacks, please see \ref{dwardICNP}.
+This thesis is more concerned with the overall performance
+relative to the Linux implementation and won't delve into exactly
+how \dward{} stops \ddos{} attacks.  Rest assured, this is
+convered in the published work mentioned above.
 
-\fixme{mention that there is a linux version and we call this
-linux dward?}
+This thesis continues as follows.  Chapter blah gives a
+description of the features of the \ixp{} that have a direct
+bearing on the \idward{} design, implementation, and
+performance.  Chapter blah discusses the implementation of
+\idward{}, and chapter blah discuess the performance of the
+system.  Chapter blah mentions some future work that should be
+persued, and chapter blah concludes the paper.
+

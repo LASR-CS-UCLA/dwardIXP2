@@ -5,7 +5,7 @@
 
 % description of the implementation of dward on the ixp
 
-\section{implementation}
+\chapter{Implementation}
 
 This chapter, as the title suggests, discusses the implementation
 of \proj{} on the \ixp{}.  It starts with a discussion of the
@@ -839,6 +839,8 @@ how this occurs.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Synchronization}
+
+\fixme{do we explain the tradeoffs and why we avoid swapping ourselves out?}
 
 The \ixp{} has a non preemptive scheduling paradigm.  The current
 thread must explicitely give up control of the processor.  This
