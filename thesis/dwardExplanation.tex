@@ -185,17 +185,107 @@ of California, Los Angeles.  The design work and implementation
 of the first version was completed in the spring of 2002.  This
 version, called \ldward{}, runs on a Linux software router.  This
 work was published in the IEEE International Conference on
-Network Protocols in 2002.  This paper (\cite{dwardICNP})
-enumerates other approaches to preventing
-\ddos{} attacks.  It suffices to say that many other solutions
-have been proposed but \dward{} is unique in that it works
-entirely from the source side of the network.
+Network Protocols in 2002.
 
-\fixme{explain related work....}
+Many other approaches have been proposed to stop \ddos{} attacks.
+Some of the more successful and popular are listed below. In
+almost all cases, the systems are compatible with D-WARD, and
+combined use could offer synergistic protection from DDoS
+attacks.
 
-The LASR lab implemented another protocol,
-iSave, \cite{ixpSave}, on these routers.  This
-thesis describes the first attempted port of \dward{} onto the
+Most systems for combating DDoS attacks work on the victim side.
+Intrusion detection systems such as NetRanger \cite{cisco1}, NID
+\cite{nid}, SecureNet PRO \cite{SecureNet}, RealSecure \cite{iss},
+\cite{Emerald1} and NFR-NID \cite{nfr} could be used to detect
+anomalies and attack signatures in outgoing traffic. Most of these
+systems do not take automated action to stop the attack. Intrusion
+detection system methods could be used to signal D-WARD that
+certain traffic requires more analysis.
+
+Many commercial routers have built-in features such as logging
+and IP accounting that can be used for characterizing and
+tracking common attacks \cite{cisco2}.  These features usually
+gather statistical data and offer no automated analysis or
+response.  However, current routers could easily be extended with
+D-WARD components, thus adding an analysis and response layer to
+an existing monitoring capability.  \idward{}'s performance
+suggests that this possible with low overhead and will not
+introduce a bottleneck into the system.
+
+In \cite{pushback1}, Floyd et al. have proposed to augment routers
+with the ability to detect and control flows that create
+congestion (frequently a sign of DDoS attacks). Flows are detected
+by monitoring the packets in the router queue and identifying
+high-bandwidth aggregates that are responsible for the majority of
+drops. The rate limit is then imposed on the aggregate. Pushback
+can be used to install rate limits at upstream routers if the
+congested router cannot control the aggregate itself.  This
+approach faces challenges related to augmentation of large numbers
+of routers, handling legacy routers, and cooperation among
+different administrative domains. Since the rate limit is imposed
+at the aggregate traffic close to the victim, legitimate flows
+suffer collateral damage \cite{pushback2}.
+
+Secure Overlay Services (SOS) \cite{sos} prevent denial-of-service
+attacks on critical servers by routing requests from previously
+authenticated clients to those servers via an overlay network. All
+other requests are filtered by the overlay. SOS is a
+distributed system that offers excellent protection to the
+specified target at the cost of modifying client systems to make
+them aware
+of the overlay and use it to access the target. Additionally,
+large numbers of overlay nodes are required to make the system
+resilient to DoS attacks.
+
+MULTOPS \cite{multops} proposes a heuristic and a data-structure
+that network devices can use to detect DDoS attacks. Each network
+device maintains a multi-level tree, monitoring certain traffic
+characteristics and storing data in nodes corresponding to subnet
+prefixes. The tree expands and
+contracts within a fixed memory budget. The attack is detected by
+abnormal packet ratio values, and offending flows are
+rate-limited. The system is designed so that it can operate as
+either a source-end or victim-end DDoS defense system. While the
+high-level design of this system has much in common with D-WARD,
+the details are different. MULTOPS uses only the aggregate packet
+ratio to model normal flows. Non-TCP flows in a system using
+MULTOPS can either be misclassified as attack flows, or recognized
+as special and rate-limited to a fixed value. In the first
+approach, harm is done to a legitimate flow, while in the second
+approach, sufficiently distributed attacks can successfully make use of
+the allowed transfer rate. \cite{multops} offers too
+few details on the rate-limiting mechanism and methods for removing
+rate limits to allow a full comparison with D-WARD.
+
+Several systems combat DDoS attacks by using traceback mechanisms
+to locate attacking nodes (\cite{icmp-traceback},
+\cite{traceback-savage}). These systems provide information about
+the identity of attacking machines, but do not stop
+DDoS attacks. The complexity of a traceback mechanism is large if
+the attack is distributed, and the mechanism must be resilient to
+attacks.
+
+Several filtering mechanisms have been proposed to prevent
+spoofing source addresses in IP packets (\cite{ingress},
+\cite{save}, \cite{park}). While IP spoofing is not necessary in
+DDoS attacks, it helps attackers hide the identity of
+attacking machines so they can reuse them for future attacks.
+D-WARD and many other DDoS prevention mechanisms would benefit
+from more reliable packet source addresses.
+
+Protocol and application scrubbing \cite{scrub} (typically applied
+at the entry point to a victim network) have been proposed to
+remove ambiguities from transport and application protocols.
+Scrubbing can eliminate many vulnerability attacks that use
+protocol ambiguities to bypass intrusion detection systems. A
+protocol scrubber could be installed at the exit point of the
+source network and thus prevent vulnerability-based attacks
+originating from this network.
+
+Other groups have designed and implemented networking protocols for the
+\ixp{}.  The LASR lab implemented another protocol, iSave,
+\cite{ixpSave}, on these routers.  This thesis describes the
+first attempted port of \dward{} onto the
 \ixp{}.
 
 This thesis discusses the design, implementation, and performance

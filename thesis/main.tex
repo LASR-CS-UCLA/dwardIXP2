@@ -68,8 +68,12 @@ superb, and a perfect way to force the harried gradudate student to
 explain his ideas to the rest of the world.  I could not have made
 it through UCLA without her help.
 \\
-This research is supported through.........
-}
+The explanation of \dward{} found in Chapter \ref{chapterDward}
+and the discussion of flow and connection classification found in
+Sections
+\ref{flowClassification} and
+\ref{connectionClassification} is based on \cite{dwardICNP}.  This
+research is supported through DARPA under contract number N66001-01-1-8937. }
 
 
 
@@ -81,29 +85,28 @@ This research is supported through.........
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \abstract       {
-Distributed denial-of-service attacks (\ddos{}) are comprised of packet
-streams from disparate sources. These streams converge on the
-victim, consuming some key resource and rendering it unavailable
-to legitimate clients.  These attacks are currently causing
-massive problems on today's Internet, and forecasts suggest
-that the attacks will only get worse. \dward{} was designed to
-stop these attacks at the source network, thereby exploiting the
-lack of aggregation in the traffic and removing the attack
-traffic from the network as soon as possible.  The protocol was
-originally implemented in a \linux{}-based software router.
+Distributed denial-of-service attacks (\ddos{}) are comprised of
+packet streams from disparate sources. These streams converge on
+the victim, consuming some key resource and rendering it
+unavailable to legitimate clients.  These attacks are currently
+causing massive problems on today's Internet, and forecasts
+suggest that the attacks will only get worse. \dward{} was
+designed to stop these attacks at the source network, thereby
+exploiting the attack traffic's lack of aggregation and removing
+the attack traffic from the network as soon as possible.  The
+protocol was originally implemented in a \linux{}-based software
+router.
 
-\idward{} implements the \dward{} protocol on Intel's \ixp1200{}, a programmable router.
-This thesis describes the design, implementation, and performance
-of this implementation of \dward{}.  \idward{}'s
-performance in on par and, in certain instances, slightly better
-than that of the \linux{} version.  \idward{} introduces a one-way
-packet latency of 5 \usec{} and introduces no bottlenecks into the
-system.  The parameters chosen for \idward{} follow those used
-for the \linux{} version, and justification is provided when these
-differ.  New connections do suffer when
-established during a \ddos{} attack, but this is problem with the
-\dward{} protocol, not the \idward{} implementation.
-}
+\idward{} implements the \dward{} protocol on Intel's \ixp1200{}, 
+a programmable router.  This thesis describes the design,
+implementation, and performance of this implementation of
+\dward{}.  \idward{}'s performance in on par and, in certain
+instances, slightly better than that of the \linux{} version.
+\idward{} introduces a one-way packet latency of 5 \usec{} and
+introduces no bottlenecks into the system.  New connections do
+suffer when established during a \ddos{} attack, but this is
+problem with the \dward{} protocol, not the \idward{}
+implementation.  }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -127,7 +130,7 @@ established during a \ddos{} attack, but this is problem with the
 \input{conclusion}
 
 %\bibliography {bib/network,bib/naming}    % bibliography references
-\bibliography {biblio}
+\bibliography {biblio,relatedwork}
 \bibliographystyle {uclathes}
 
 \end {document}

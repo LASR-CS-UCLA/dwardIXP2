@@ -38,9 +38,10 @@ clustering compared to sequential chaining and like methods.
 
 To double hash, the lookup routine calculates two separate hash
 values for a given data item.  These values need to be
-sufficiently random enough to prevent clustering.  Call the first
-hash value $\var{hash1}$ and the second value $\var{hash2}$.  The
-hash table locations are calculated as $\var{location} = \left(
+sufficiently random enough to prevent clustering.  Without loss
+of generality, call the first hash value $\var{hash1}$ and the
+second value $\var{hash2}$.  The hash table locations are
+calculated as $\var{location} = \left(
 \left(\var{hash1} * i + \var{hash2}\right) \bmod \var{tableSize} \right)$ for $i = 1, 2, 3, \ldots$.  Each successive hash value gives a location to
 check.  The lookup can either continue until the item is found or
 can be limited to a certain number of successive tries.
@@ -279,7 +280,7 @@ the current software setup.  A good deal of this is used by
 \linux{} on the \strongarm{}.}.  The nearest powers of 2,
 however, are $2^{19} = 524288$ and $2^{20} = 1048576$.  This
 gives a maximum table size of $524288$.  In practice, this size
-does not matter as much as one would think.  See section
+does not matter as much as one would think.  See Section
 \ref{resultsNewConn} for details.
 
 The hash algorithm will tolerate 50 collisions before giving up.
@@ -463,12 +464,26 @@ operation. Many applications that communicate through UDP
 generate a relatively constant packet rate, but the maximum rate
 depends heavily on the underlying application.  UDP traffic also
 usually occupies a small percentage of all network traffic and is
-conducted via a few connections. These observations to suggest defining
-UDP flow model as a set of thresholds: $n_{conn}$---an
+conducted via a few connections. These observations to suggest
+defining UDP flow model as a set of thresholds: $n_{conn}$---an
 upper bound on the number of allowed connections per destination
 and $p_{conn}$---a lower bound on the number of allowed packets
-per connection.  The model classifies a flow as an attack when at
-least one of these thresholds has been breached.
+per connection.  \dward{} uses $n_{conn} = 100$ and $p_{conn} =
+1$. The model classifies a flow as an attack when at least one of
+these thresholds has been breached.
+
+A naive attempt at spoofing will use a different connection per
+packet, because the local address and ports will vary.
+$n_{conn}$ limits the total number of different connections,
+forcing an attacker to reuse them to avoid being caught.
+$p_{conn}$ forces all of the connections to be active, so the
+attacker must track which connections have been used.  This model
+isn't ideal, though, because it takes only a little work to get
+around it.  If the attacker spoofs the same set of addresses and
+keeps under the thresholds he will not be detected.  A huge set
+of attacks fall into this category.  This model is better than
+nothing, but hopefully future work on \dward{} will find better
+models that are harder to circumnavigate.
 
 \subsubsection{ICMP Behavior}
 
@@ -655,7 +670,7 @@ The UDP flow classification models rely upon an accurate count of
 the number of connections that have been established for a given
 flow.  Whenever a connection is added to or deleted from the
 connection table the appropriate flow statistics must be updated
-as well.  This will be addressed in section \ref{dataStructureDel}.
+as well.  This will be addressed in Section \ref{dataStructureDel}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -665,7 +680,7 @@ as well.  This will be addressed in section \ref{dataStructureDel}.
 
 \section{Packet Handling}
 
-As mentioned in section \ref{design}, one \microengine{} runs the
+As mentioned in Section \ref{design}, one \microengine{} runs the
 \idward{} packet handling code.  This process begins when the
 packet arrives on one of the two interfaces associated with
 \idward{}.  The \microengine{} reads this packet from the
@@ -722,7 +737,7 @@ If \idward{} found the connection in the connection table, \idward{}
 must check to see whether the connection 
 needs to be updated.  If the connection has
 not been checked in the last observation interval, the
-classification code discussed in section
+classification code discussed in Section
 \ref{connectionClassification} is used to determine if the connection 
 behaved.  The timestamp is also updated to reflect that this
 connection was last updated at the current time.  Next, the state
@@ -744,7 +759,7 @@ Since reads to memory are more efficient if done in blocks,
 classification.  The rate limit and flow classification are
 stored in registers that are changed as need be throughout the
 code.  \idward{} determines if the flow state needs to be
-recalculated, as explained in section \ref{flowClassification}.
+recalculated, as explained in Section \ref{flowClassification}.
 If either a new rate limit or flow state is calculated these are
 written out to memory.
 
@@ -1014,7 +1029,7 @@ processing code will be changing these.  Protecting these is
 potentially problematic, since at first glance the deletion
 code should maintain a critical section throughout the entire
 time that it scans the table.  Since this operation takes at
-least 100 \msec{}s (see section \ref{dataStructureDel}), it is unacceptable to
+least 100 \msec{}s (see Section \ref{dataStructureDel}), it is unacceptable to
 force the packet processing code to wait for the cleaning
 operation to complete.
 
