@@ -22,3 +22,6 @@ foreach $i (`ls -d $prefix*`)
 
     `cd $i ; sort -n $i | ../../scripts/stripDifferentSets $i ; ../../scripts/collate > $i.collated`;
   }
+
+`grep "" $prefix*/*.collated | tr ":" " " | ~/stats -k 1 -mean 3 -confpm 3 95 > $prefix.graphInput`;
+ 

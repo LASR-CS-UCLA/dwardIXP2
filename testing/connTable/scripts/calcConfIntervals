@@ -1,0 +1,7 @@
+#!/bin/tcsh
+
+# run from "root" directory
+
+foreach i ( `ls */*.collated` )
+cat $i | mycol 2 | stddev > $i:r.stddev
+end
