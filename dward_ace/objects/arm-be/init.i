@@ -19537,9 +19537,24 @@ typedef unsigned long long int	uintmax_t;
  
  
  
+ 
 
 
  
+ 
+ 
+ 
+
+
+ 
+ 
+
+
+ 
+ 
+ 
+
+
  
  
  
@@ -19658,32 +19673,34 @@ typedef struct _flow_table_entries
    
   uint32_t received_from;            
    
-  uint32_t received_bytes;           
+  uint32_t sent_to;                  
 
    
-  uint32_t sent_to;                  
+  uint32_t received_bytes;           
    
   uint32_t sent_bytes;               
 
    
+
+   
   uint32_t TCP_received_from;
-  uint32_t TCP_received_bytes;
   uint32_t TCP_sent_to;
+  uint32_t TCP_received_bytes;	 
   uint32_t TCP_sent_bytes;
 
   uint32_t UDP_received_from;
-  uint32_t UDP_received_bytes;
   uint32_t UDP_sent_to;
+  uint32_t UDP_received_bytes;	 
   uint32_t UDP_sent_bytes;
 
   uint32_t ICMP_received_from;
-  uint32_t ICMP_received_bytes;
   uint32_t ICMP_sent_to;
+  uint32_t ICMP_received_bytes;	 
   uint32_t ICMP_sent_bytes;
 
   uint32_t OTHER_received_from;
-  uint32_t OTHER_received_bytes;
   uint32_t OTHER_sent_to;
+  uint32_t OTHER_received_bytes;  
   uint32_t OTHER_sent_bytes;
 
    
@@ -19698,18 +19715,13 @@ typedef struct _flow_table_entries
   uint32_t timeToBeat_lo;
   uint32_t timeToBeat_hi;
   uint32_t rateLimit;
-  uint32_t doubleWord27;
+  uint32_t flowClassification;    
+                                  
 
-   
-
-
-  uint32_t classification;    
-
-   
-  uint32_t compliant;                     
-
+  uint32_t doubleWord28;    
+  uint32_t doubleWord29;
   uint32_t doubleWord30;
-  uint32_t doubleWord31;
+  uint32_t flowAddress;
 
 } flowTableEntries_t __attribute__((packed));
 
@@ -19742,6 +19754,16 @@ flowTableEntries_t * flowTableEntries;
  
  
  
+
+
+ 
+ 
+ 
+ 
+ 
+
+
+
 
 
  
@@ -20459,7 +20481,7 @@ my_tick(ix_event *bev)
 
 	  printf ( 
 		   "%2d            Recv pkts   Recv byts   Snt pkts "
-		   "    Snt byts\n", i);
+		   "    Snt byts   (IPhdr + proto)\n");
 	  printf ( "%s %12d %12d %12d %12d\n", 
 		   "General:",
 		   flowTableEntries[i].received_from,
@@ -20501,22 +20523,23 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].OTHER_conns);
 
 
-	  printf ( "time lo:%u time hi:%u  rateLimit: %u\n",
+	  printf ( "time lo: %u time hi: %u  rateLimit: %u  class: %x\n",
 		   flowTableEntries[i].timeToBeat_lo,
 		   flowTableEntries[i].timeToBeat_hi,
-		   flowTableEntries[i].rateLimit);
+		   flowTableEntries[i].rateLimit,
+		   flowTableEntries[i].flowClassification);
 
 	   
 
 
-	  intIPtoDotIP (flowTableEntries[i].doubleWord31, ipAddress);
-	  printf ( "%u  %s\n", flowTableEntries[i].doubleWord31, ipAddress);
+	  intIPtoDotIP (flowTableEntries[i].flowAddress, ipAddress);
+	  printf ( "%s\n", ipAddress);
 
 	}
     }
 
   
-  for (i=0; i< 16 ; i++)
+  for (i=0; i< 4; i++)
   {
         printf("Count for port %d = %d\n",i, stats[i].count);
  
@@ -20534,18 +20557,18 @@ my_tick(ix_event *bev)
   fflush (stdout );
 
    
-  do {	ix_error	__e;	__e = ( ix_time_add(then, &bev->when, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 596	, "ix_time_add(then, &bev->when, ev->period)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_add(then, &bev->when, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 597	, "ix_time_add(then, &bev->when, ev->period)"	);	}	} while (0) ;
   then->nsec -= then->nsec % ev->period->nsec;
 
    
 
-  do {	ix_error	__e;	__e = ( ix_time_curr(curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 601	, "ix_time_curr(curr)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_curr(curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 602	, "ix_time_curr(curr)"	);	}	} while (0) ;
   less = 0;
-  do {	ix_error	__e;	__e = ( ix_time_compare(then, &less, curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 603	, "ix_time_compare(then, &less, curr)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_time_compare(then, &less, curr) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 604	, "ix_time_compare(then, &less, curr)"	);	}	} while (0) ;
   if(less)
-    do {	ix_error	__e;	__e = ( ix_time_add(then, then, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 605	, "ix_time_add(then, then, ev->period)"	);	}	} while (0) ;
+    do {	ix_error	__e;	__e = ( ix_time_add(then, then, ev->period) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 606	, "ix_time_add(then, then, ev->period)"	);	}	} while (0) ;
   
-  do {	ix_error	__e;	__e = ( ix_event_schedule(acep->base->cap, acep->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 607	, "ix_event_schedule(acep->base->cap, acep->tick->base, then)"	);	}	} while (0) ;
+  do {	ix_error	__e;	__e = ( ix_event_schedule(acep->base->cap, acep->tick->base, then) );	if (__e) {	return ix_error_new(0, 0, __e,	"failure encountered in source file %s:\n"	"%d:\t%s"	, "source/init.c"	, 608	, "ix_event_schedule(acep->base->cap, acep->tick->base, then)"	);	}	} while (0) ;
   return 0;
 
 } 

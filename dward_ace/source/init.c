@@ -518,7 +518,7 @@ my_tick(ix_event *bev)
 
 	  printf ( 
 		   "%2d            Recv pkts   Recv byts   Snt pkts "
-		   "    Snt byts\n", i);
+		   "    Snt byts   (IPhdr + proto)\n");
 	  printf ( "%s %12d %12d %12d %12d\n", 
 		   "General:",
 		   flowTableEntries[i].received_from,
@@ -560,22 +560,23 @@ my_tick(ix_event *bev)
 		   flowTableEntries[i].OTHER_conns);
 
 
-	  printf ( "time lo:%u time hi:%u  rateLimit: %u\n",
+	  printf ( "time lo: %u time hi: %u  rateLimit: %u  class: %x\n",
 		   flowTableEntries[i].timeToBeat_lo,
 		   flowTableEntries[i].timeToBeat_hi,
-		   flowTableEntries[i].rateLimit);
+		   flowTableEntries[i].rateLimit,
+		   flowTableEntries[i].flowClassification);
 
 	  /* find the string form of the ip so that we can print it
 	   * out
 	   */
-	  intIPtoDotIP (flowTableEntries[i].doubleWord31, ipAddress);
-	  printf ( "%u  %s\n", flowTableEntries[i].doubleWord31, ipAddress);
+	  intIPtoDotIP (flowTableEntries[i].flowAddress, ipAddress);
+	  printf ( "%s\n", ipAddress);
 
 	}
     }
 
  /* Printing counts of packets for each port and then the sum */
-  for (i=0; i< COUNT_MAX_NUM_INTERFACES; i++)
+  for (i=0; i< 4; i++)
   {
         printf("Count for port %d = %d\n",i, stats[i].count);
  

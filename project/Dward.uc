@@ -518,9 +518,10 @@ addEntry#:
 
 	// rate limiting doesn't start out until the flow 
 	// becomes not normal, so start it at zero for now
-	// FIX ME: when we do classification this should 
-	//  change
-	immed32($$zero2, DEBUG_STARTING_RATE_LIMIT)
+	// set the classification to normal for starting out
+	immed32 ($$zero2, 0)
+	immed32 ($$zero3, FLOW_NORMAL)
+	
  	sdram[write, $$zero0, chunkAddress, 12, 2], ordered
 
 	// FIX ME
@@ -629,7 +630,9 @@ endmacroTableLookup#:
 		//  the ixp
 		immed32[packetDirection, PACKET_UNHANDLED]
 		br[drop#]
-        .endif
+    .endif
+	
+	.endlocal // incomingPort
 
     ; Get a pointer to the packet data.  We don't handle the offset 
     ; correctly so the packet MUST be word aligned within the buffer.
@@ -643,7 +646,22 @@ endmacroTableLookup#:
         Debug_Assert(data_offset & 0x7 == 0)
     .endlocal
 
-	.local sourceIP destIP totalLength
+	.local totalLength
+
+	// calculate the offset to the start of the entry 
+	//  that we want
+	.local chunkAddress
+
+	//  the offset (in 8 byte chunks) from the start of 
+	//   the structure to the flow specific info	
+	.local offsetToProtocolInfo
+
+
+	.local sourceIP destIP
+
+	// a pointer (memory address) to the sdram memory area
+	//  for this flow
+	.local IndexToFlowInfo
 
 	// for the flow classification, we only work from core
 	//  side addresses.  Since the packet could have arrived
@@ -651,10 +669,8 @@ endmacroTableLookup#:
 	//  core side address.
 	.local flowAddress
 
-
 	// the ip packet type field
 	.local IPtype
-
 
     ; Read the last 6 bytes of the ethernet header
     ; and the first 26 bytes of the IP header.  This is because SDRAM reads
@@ -743,6 +759,8 @@ ip_packet#:
 // 	alu_shf[totalLength, totalLength, +, headerLength, <<2]
 //	.endlocal //headerLength
 
+
+
 	// get the correct flow address to do the table lookup
     .if (packetDirection == PACKET_INBOUND)
 		alu[flowAddress, --, B, sourceIP]
@@ -750,15 +768,10 @@ ip_packet#:
 		alu[flowAddress, --, B, destIP]
 	.endif
 
-
-	
 	xbuf_extract(IPtype, $$ip_header, 6, IP_TYPE_OFFSET, 1)
 
 	xbuf_free [$$ip_header]
 
-	// a pointer (memory address) to the sdram memory area
-	//  for this flow
-	.local IndexToFlowInfo
 
 	// whether we had an error on the lookup
 	.local errorCode
@@ -779,15 +792,9 @@ ip_packet#:
 	//  entries data structure.  We need to read
 	//  these values into registers
 
-	// calculate the offset to the start of the entry 
-	//  that we want
-	.local chunkAddress
 	immed32[chunkAddress, _FLOW_TABLE_ENTRIES_LOCATION]
 	alu_shf[chunkAddress, chunkAddress, +, IndexToFlowInfo, <<4]
 
-	//  the offset (in 8 byte chunks) from the start of 
-	//   the structure to the flow specific info	
-	.local offsetToProtocolInfo
 
 	.if (IPtype == IP_TYPE_TCP)
 		immed32[offsetToProtocolInfo, 2]
@@ -799,15 +806,28 @@ ip_packet#:
 		immed32[offsetToProtocolInfo, 8]
 	.endif
 
+	.endlocal // IPtype
+
+	.endlocal // flowAddress
+
+	.endlocal // IndexToFlowInfo
+
+	.endlocal //sourceIP destIP
+
 	// rate limit for this flow
-	.local rateLimit
+	.local rateLimit flowClassification
+
+	//  might need this to figure out when to change states
+	;; this is the current time, concatenated together,
+	;;  and shifted 26 bits.  resolution is something on the
+	;;  order of 1/4 of a second (287.5 ms to 1 decimal place)
+	.local shiftedTime
 
 	// 1 if we need to reset the stats, 0 is we don't
 	.local resetStats
 
-	// 1 if we are going to drop the packet, 0 if we
-	//  don't
-	.local dropPacket
+	;; assume don't need to reset until proven otherwise	
+	alu[resetStats, --, B, 0]
 
 	/////////////////////////////////////////////////////
 	// 
@@ -818,13 +838,14 @@ ip_packet#:
 
 	// we need to read the rate limiting information from
 	//  the entry
-	.local $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$doubleWord28
-	.xfer_order $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$doubleWord28
+	.local $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$flowClass
+	.xfer_order $$timeToBeat_lo, $$timeToBeat_hi, $$transRateLimit, $$flowClass
 
 	sdram[read, $$timeToBeat_lo, chunkAddress, 12, 2], sig_done
 	waitForSdram ()
 
 	alu[rateLimit, --, B, $$transRateLimit]
+	alu[flowClassification, --, B, $$flowClass]
 
 	// get the current time 
 	.local $currentTime_lo, $currentTime_hi
@@ -850,6 +871,8 @@ ip_packet#:
 		br[noreset#]
 	.endif
 
+	dbl_shf[shiftedTime, time_hi, time_lo, >>26]
+
 	.endlocal //time_lo...
 
 	; Reset timer
@@ -872,7 +895,316 @@ reset#:
 
 	.endlocal //$$timeToBeat_lo
 
+	////////////////////////////////////////////////////////
+	//
+	//            Decide on New Rate Limit
+	//
+	/////////////////////////////////////////////////////////
+
+	// At this point we decide on the new rate limit.
+	//  We do this only when we have reset the stats.
+	//  We can't do it earlier because we need the data
+	//  from memory, which is first available here
+
+#define BEHAVING_NORMAL 1
+#define BEHAVING_ATTACK 0
+
+	.local genSentBytes
+
+	.local droppedBytes
+
+	;; current behavior of this flow
+	.local currentBehavior
+
+	;; assume normal until proven otherwise	
+	immed32(currentBehavior, BEHAVING_NORMAL)
+
+	;; first, need to figure out how it has behaved
+	;; we then use this info to decide what to do with
+	;;  the rate limit
+	
+	;; FIX ME: can optimize memory accesses through here!
+		
+
+	;; General stats
+	.local $$tgenRecPackets $$tgenSentPackets $$tgenRecBytes $$tgenSentBytes
+	.xfer_order $$tgenRecPackets $$tgenSentPackets $$tgenRecBytes $$tgenSentBytes
+
+	sdram[read, $$tgenRecPackets, chunkAddress, 0, 2], sig_done
+	waitForSdram ()
+
+;;	alu[genRecPackets, --, B, $$tgenRecPackets]
+;;	alu[genSentPackets, --, B, $$tgenSentPackets]
+;;	alu[genRecBytes, --, B, $$tgenRecBytes]
+	alu[genSentBytes, --, B, $$tgenSentBytes]
+
+	.endlocal //$$tgenRecPackets ....
+
+	;; TCP trans regs
+	.local $$tcpRecPackets $$tcpSentPackets
+	.xfer_order $$tcpRecPackets $$tcpSentPackets	
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;        check tcp
+	;;  calculate the ratio of sent / rec and figure
+	;; out if > 3
+	sdram[read, $$tcpRecPackets, chunkAddress, 2, 1], sig_done
+	waitForSdram ()
+	
+	.local rightSide
+
+	;; multiply rec packets by 3
+	alu[rightSide, --, B, $$tcpRecPackets]
+	alu_shf[rightSide, rightSide, +, $$tcpRecPackets, <<1]
+
+	.if ($$tcpSentPackets > rightSide)
+		alu[currentBehavior, --, B, BEHAVING_ATTACK]
+	.endif
+
+	.endlocal // rightSide
+
+	.endlocal // $$tcpRecPackets $$tcpSentPackets
+
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;     check udp
+	;;  FIX ME: do this at some point!
+
+;;	.elif (IPtype == IP_TYPE_UDP)
+;;		immed32[offsetToProtocolInfo, 4]
+
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;        check icmp
+	;;  calculate the ratio of sent / rec and figure
+	;; out if > 1.125
+
+	.local $$icmpRecPackets $$icmpSentPackets
+	.xfer_order $$icmpRecPackets $$icmpSentPackets	
+	
+	sdram[read, $$icmpRecPackets, chunkAddress, 6, 1], sig_done
+	waitForSdram ()
+	
+	.local rightSide
+
+	;; multiply rec packets by 1.125
+	alu[rightSide, --, B, $$icmpRecPackets]
+	alu_shf[rightSide, rightSide, +, $$icmpRecPackets, >>3]
+
+	.if ($$icmpSentPackets > rightSide)
+		alu[currentBehavior, --, B, BEHAVING_ATTACK]
+	.endif
+
+	.endlocal // rightSide
+
+	.endlocal // $$icmpRecPackets $$icmpSentPackets
+
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;  Figure out flow classification
+
+
+	alu[droppedBytes, genSentBytes, -, rateLimit]
+
+//#ifdef UNDEF
+
+	.if (droppedBytes < 0)
+		alu[droppedBytes, --, B, 0]
+	.endif
+
+	.local actualClass classMask
+	immed32(classMask, 0xc0000000)
+
+	alu[actualClass, classMask, AND, flowClassification]
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;   Flow State Transistion Machine
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	.if (actualClass == FLOW_NORMAL)
+		.if (currentBehavior == BEHAVING_ATTACK)
+			br[newAttack#]
+		.endif
+			;; else, do nothing because still normal
+			br[endOfStateHandling#]
+	.elif (actualClass == FLOW_ATTACK)
+		.if (currentBehavior == BEHAVING_ATTACK)
+			br[oldAttack#]
+		.else  // currentBehavior == BEHAVING_NORMAL
+			br[suspiciousSlow#]
+		.endif 
+	.elif (actualClass == FLOW_SUSPICIOUS_SLOW)
+		.if (currentBehavior == BEHAVING_ATTACK)
+			;; change classification
+			immed32 (flowClassification, FLOW_ATTACK)
+			
+			br[oldAttack#]
+		.else	// flow is normal
+			;; have to figure out if it has been in the
+			;;  corner long enough
+		
+			;; get the timer value from the classification
+			;;  field
+			.local timeToBeat mask
+			immed32 (mask, 0x3fffffff)
+			alu[timeToBeat, --, B, 0]
+			alu[timeToBeat, flowClassification, and, mask]
+			
+			.local interval
+			immed32 (interval, SUSPICIOUS_OBSERVATION_INT)
+			alu[timeToBeat, timeToBeat, +, interval]
+			.endlocal //interval
+
+			.if (shiftedTime > timeToBeat)
+				;; yee-haw!  We are now to suspicious fast
+				immed32(flowClassification, FLOW_SUSPICIOUS_FAST)
+
+				br[suspiciousFast#]
+			.endif	
+				
+			.endlocal // timeToBeat mask
+								
+			br[suspiciousSlow#]
+		.endif
+	.elif (actualClass == FLOW_SUSPICIOUS_FAST)
+		.if (currentBehavior == BEHAVING_ATTACK)
+			;; change classification
+			immed32 (flowClassification, FLOW_ATTACK)
+			
+			br[oldAttack#]			
+		.else // currentBehavior == BEHAVING_NORMAL
+			;; compare rate limit to back to normal threshold
+			
+			.local thresh
+			immed32 (thresh, BACK_TO_NORMAL_THRESHOLD)
+
+			.if (rateLimit > thresh)
+				;; we are back to normal
+				immed32 (flowClassification, FLOW_NORMAL)
+				br[endOfStateHandling#]
+			.endif
+			.endlocal // thresh
+
+			br[suspiciousFast#]			
+		.endif
+	.else // error
+		.while (1)
+			nop
+			nop
+		.endw
+	.endif
+
+	.endlocal // actualClass classMask
+
+//#endif
+
+.endlocal //currentBehavior
+
+newAttack#:
+	;; grab 1/2 of the previous sent rate
+	alu_shf[rateLimit, --, B, genSentBytes, >>1]
+
+	;; change the classification to attack
+	immed32(flowClassification, FLOW_ATTACK)
+	
+	br[endOfStateHandling#]
+	
+oldAttack#:
+	;; cut the flow down some more
+
+	;; first, find the minimum of the current rate limit
+	;;  and the actual rate
+	.if (rateLimit > genSentBytes)
+		alu[rateLimit, --, B, genSentBytes]
+	.endif
+
+	;; divide this by 2
+	alu_shf[rateLimit, --, B, rateLimit, >>1]
+
+	;; run this value through the AoverAplusB converter
+	AoverAplusB (rateLimit, rateLimit, genSentBytes, droppedBytes)
+
+	;; now, rateLimit has the new rate limit
+	br[endOfStateHandling#]
+
+suspiciousSlow#:
+	;; slowly bump up the allowed rate limit
+	.local addens
+	immed32 (addens, RATELIMIT_INCREASE_RATE)
+	AoverAplusB (addens, addens, genSentBytes, droppedBytes)
+
+	alu[rateLimit, rateLimit, +, addens]
+	.endlocal //addens
+
+	br[endOfStateHandling#]
+
+suspiciousFast#:
+	;; quickly bump up the allowed rate limit
+
+	.local addens
+	alu_shf[addens, --, B, rateLimit, >>1]
+
+	AoverAplusB (addens, addens, genSentBytes, droppedBytes)
+
+	alu[rateLimit, rateLimit, +, addens]
+
+ 	.endlocal //addens
+
+	br[endOfStateHandling#]
+				
+endOfStateHandling#:
+
+
+	.endlocal //droppedBytes
+
+
+	.endlocal //genSentBytes 
+
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;   End of Flow State Transistion Machine
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;  Write new state and rate limit out to memory
+
+	.local $$tRateLimit $$tClass
+	.xfer_order $$tRateLimit $$tClass
+
+	alu[$$tRateLimit, --, B, rateLimit]
+	alu[$$tClass, --, B, flowClassification]
+
+	sdram[write, $$tRateLimit, chunkAddress, 13, 1], sig_done
+	waitForSdram ()
+
+	.endlocal //$tRateLimit $$tClass
+
 noreset#:
+
+	// 1 if we are going to drop the packet, 0 if we
+	//  don't, 2 if we don't know yet
+	.local dropPacket
+
+	;; figure out flow classification
+	.local actualClass classMask
+	immed32(classMask, 0xc0000000)
+
+	alu[actualClass, classMask, AND, flowClassification]
+
+	;; never drop for normal flows; we don't know yet for 
+	;;  the others
+	.if (actualClass == FLOW_NORMAL)
+		alu[dropPacket, --, B, 0]
+	.else
+		alu[dropPacket, --, B, 2]
+	.endif
+	
+	.endlocal //actualClass ...
 
 	// put this up here because ran out of transfer regs 
 	// below
@@ -880,35 +1212,45 @@ noreset#:
 		zeroStats (chunkAddress)
 	.endif
 
-
 	// registers to store the high level flow information in
-	.local $$received_from $$received_bytes $$sent_to $$sent_bytes
-	.xfer_order $$received_from $$received_bytes $$sent_to $$sent_bytes
+	.local $$received_from $$sent_to $$received_bytes $$sent_bytes
+	.xfer_order $$received_from $$sent_to $$received_bytes $$sent_bytes
 	
-	.local $$p_received_from $$p_received_bytes $$p_sent_to $$p_sent_bytes
-	.xfer_order $$p_received_from $$p_received_bytes $$p_sent_to $$p_sent_bytes
+	.local $$p_received_from $$p_sent_to 
+	.xfer_order $$p_received_from $$p_sent_to 
 
-	// read the high level flow information in the
-	//  first four 32 bits records for a total of 16 bytes
-	sdram[read, $$received_from, chunkAddress, 0, 2], sig_done
-	waitForSdram ()
+	;; only have to read the value when we are not reseting them
+	;;  because a reset overwrites all of the old values anyhow
+	.if (resetStats == 0)
+		// read the high level flow information in the
+		//  first four 32 bits records for a total of 16 bytes
+		sdram[read, $$received_from, chunkAddress, 0, 2], sig_done
+		waitForSdram ()
 
-	// FIX ME : We can optimize these memory accesses, even in our niave 
-	//  implementation!!!!!!!!!!!
+		// FIX ME : We can optimize these memory accesses, even in our niave 
+		//  implementation!!!!!!!!!!!
 
-	// read the protocol specific info.  the read is started at 
-	//  the correct offset for this protocol.  The code at this
-	//  this point can treat all protocols the same
- 	sdram[read, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
-	waitForSdram ()
+		// read the protocol specific info.  the read is started at 
+		//  the correct offset for this protocol.  The code at this
+		//  this point can treat all protocols the same
+	 	sdram[read, $$p_received_from, chunkAddress, offsetToProtocolInfo, 1], sig_done
+		waitForSdram ()
 
-	// FIX ME: if we don't need both the going to coming info
-	//  for rate limiting then only read the parts of the packets
-	//  that we need.  Now we read more data then we need.
+		// FIX ME: if we don't need both the going to coming info
+		//  for rate limiting then only read the parts of the packets
+		//  that we need.  Now we read more data then we need.
+	.endif	
 
 	// at this point the flow data is loaded into the $$received_from
 	//  and $$p_received_from
 
+
+
+	/////////////////////////////////////////////////////////
+	//
+	//           Update stats
+	//
+	/////////////////////////////////////////////////////////
 
 	// Depending on the packets direction we need to update
 	//  different sets of stats
@@ -921,22 +1263,18 @@ noreset#:
 			alu[$$received_from, --, B, 1]
 			alu[$$received_bytes, --, B, totalLength]
 			alu[$$p_received_from, --, B, 1]
-			alu[$$p_received_bytes, --, B, totalLength]
 
 			alu[$$sent_to, --, B, 0]
 			alu[$$sent_bytes, --, B, 0]
 			alu[$$p_sent_to, --, B, 0]
-			alu[$$p_sent_bytes, --, B, 0]
 		.else
 			alu[$$received_from, $$received_from, +, 1]
 			alu[$$received_bytes, $$received_bytes, +, totalLength]
 			alu[$$p_received_from, $$p_received_from, +, 1]
-			alu[$$p_received_bytes, $$p_received_bytes, +, totalLength]
 
 			alu[$$sent_to, $$sent_to, or, 0]
 			alu[$$sent_bytes, $$sent_bytes, or, 0]
 			alu[$$p_sent_to, $$p_sent_to, or, 0]
-			alu[$$p_sent_bytes, $$p_sent_bytes, or, 0]
 		.endif
 
 	.else
@@ -946,31 +1284,29 @@ noreset#:
 			alu[$$received_from, --, B, 0]
 			alu[$$received_bytes, --, B, 0]
 			alu[$$p_received_from, --, B, 0]
-			alu[$$p_received_bytes, --, B, 0]
 
 			alu[$$sent_to, --, B, 1]
 			alu[$$sent_bytes, --, B, totalLength]
 			alu[$$p_sent_to, --, B, 1]
-			alu[$$p_sent_bytes, --, B, totalLength]
 
 			alu[temp_sent_bytes, --, B, totalLength]
 		.else
 			alu[$$received_from, $$received_from, or, 0]
 			alu[$$received_bytes, $$received_bytes, or, 0]
 			alu[$$p_received_from, $$p_received_from, or, 0]
-			alu[$$p_received_bytes, $$p_received_bytes, or, 0]
 
 			alu[$$sent_to, $$sent_to, +, 1]
 			alu[$$sent_bytes, $$sent_bytes, +, totalLength]
 			alu[$$p_sent_to, $$p_sent_to, +, 1]
-			alu[$$p_sent_bytes, $$p_sent_bytes, +, totalLength]
 
 			alu[temp_sent_bytes, $$sent_bytes, +, totalLength]
 		.endif
 
 		; we can't just branch to the correct label because we 
 		;  need to write the data out to memory first
-		.if (temp_sent_bytes > rateLimit)
+		;; if packet is over rate limit and we haven't decided 
+		;;  before what do
+		.if (temp_sent_bytes > rateLimit) && (dropPacket == 2)
 			; drop the packet
 			alu[dropPacket, --, B, 1]
 		.else
@@ -981,15 +1317,10 @@ noreset#:
 		.endlocal ;; temp_sent_bytes
 	.endif
 
-
-
-	// FIX ME: We really need to decide if the packet is 
-	//  over the limits at this point... do this later
-
 	// write this data out to memory
 	sdram[write, $$received_from, chunkAddress, 0, 2], sig_done
 	waitForSdram ()
- 	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 2], sig_done
+ 	sdram[write, $$p_received_from, chunkAddress, offsetToProtocolInfo, 1], sig_done
 	waitForSdram ()
 
 	.endlocal //$$p_received_from $$p_received_bytes ...
@@ -1002,50 +1333,33 @@ noreset#:
 		br[drop#]
 	.endif
 
-
-
 	.endlocal // dropPacket
 
 	.endlocal // resetStats
 
-	.endlocal // rateLimit
+	.endlocal // shiftedTime
+
+	.endlocal // rateLimit flowClassification
 
 	.endlocal // offsetToProtocolInfo
 
 	.endlocal // chunkAddress
 
-	.endlocal // IPtype
+	.endlocal // totalLength
 
-	.endlocal // IndexToFlowInfo
-
-	.endlocal // flowAddress
-
-	.endlocal // sourceIP destIP totalLength
-
-//	xbuf_free ($$ip_header)
-
-	.endlocal // incomingPort
-
-//	xbuf_free[$$ip_header]
-
-	.endlocal // data_ptr packetDirection
-
-	// for now pass all packets
-	br[pass#]
-
-
+	.endlocal // packetDirection
 
 pass#:
-        ; We passed
-        immed32[dl_next_block, PASS_PACKET]
-        br[end#]
+	; We passed
+    immed32[dl_next_block, PASS_PACKET]
+    br[end#]
 
 drop#:
     immed32[dl_next_block, DROP_PACKET]
     br[end#]
 
 end#:
-//    xbuf_free[$$ip_header]
+
 
 #endm
 

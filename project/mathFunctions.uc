@@ -16,23 +16,26 @@
 ;; inputValue	value to reduced
 ;; inputA		A in the above equation
 ;; inputB		B in the above equation
-#macro AoverAplusB (result, inputValue, inputA, inputB)
+#macro AoverAplusB (outResult, inputValue, inputA, inputB)
 
 	;; C	denominator
 	;; reducingValue	the value to be added, if needed,
 	;;  				to the result on each interation
 	;; outputMask		which digit currently working on
-	.local A C reducingValue outputMask
+	;; result			declared here so that we don't have
+	;;					register overlap when outResult is
+	;;					inputValue
+	.local A C reducingValue outputMask result
 
 	;; check boundary conditions
 	.if (inputA == 0)
 		alu[result, --, B, 0]
-		br[end#]
+		br[endC#]
 	.endif
 
 	.if (inputB == 0)
 		alu[result, --, B, inputA]
-		br[end#]
+		br[endC#]
 	.endif
 
 	;; initialize registers
@@ -69,8 +72,11 @@
 		alu_shf[reducingValue, --, B, reducingValue, >>1]
 	.endw
 
+endC#:
+
+	alu[outResult, --, B, result]
+
 	.endlocal // A C ....
-end#:
 
 #endm  //AoverAplusB
 

@@ -46,6 +46,20 @@
 // FIX ME
 #define DEBUG_STARTING_RATE_LIMIT 8000000
 
+// in the suspicious phase the rate limit is slowly increased.  This
+//  constant defines how much it increases each second.  units are Bps
+#define RATELIMIT_INCREASE_RATE 2000
+
+// We keep a behaving flow in the suspicious phase for a given period
+//  of time before for observation.  specify that time below.  the
+//  units are in units of 287.5 ms. (yeah, I know, deal with it :) )
+#define SUSPICIOUS_OBSERVATION_INT 69
+
+// We move from suspicious and fast increasing back into normal
+//  when the rate limit has increased to a certain point.  This point
+//  is defined below in Bps
+#define BACK_TO_NORMAL_THRESHOLD 1000000 
+
 /***************************************************************************/
 /*                                                                         */
 /*                         Flow Hash Table Stuff                           */
@@ -158,33 +172,35 @@ typedef struct _flow_table_entries
 {
   /* Number of packets received from this address */
   uint32_t received_from;            
-  /* Number of bytes received from this address */
-  uint32_t received_bytes;           
-
   /* Number of packets sent to this address */
   uint32_t sent_to;                  
+
+  /* Number of bytes received from this address */
+  uint32_t received_bytes;           
   /* Number of bytes sent to this address */
   uint32_t sent_bytes;               
 
+  /* byte info is currently not used!!!!!!!!!!! */
+
   /* Per protocol statistcs */
   uint32_t TCP_received_from;
-  uint32_t TCP_received_bytes;
   uint32_t TCP_sent_to;
+  uint32_t TCP_received_bytes;	/* not updated on ixp */
   uint32_t TCP_sent_bytes;
 
   uint32_t UDP_received_from;
-  uint32_t UDP_received_bytes;
   uint32_t UDP_sent_to;
+  uint32_t UDP_received_bytes;	/* not updated on ixp */
   uint32_t UDP_sent_bytes;
 
   uint32_t ICMP_received_from;
-  uint32_t ICMP_received_bytes;
   uint32_t ICMP_sent_to;
+  uint32_t ICMP_received_bytes;	/* not updated on ixp */
   uint32_t ICMP_sent_bytes;
 
   uint32_t OTHER_received_from;
-  uint32_t OTHER_received_bytes;
   uint32_t OTHER_sent_to;
+  uint32_t OTHER_received_bytes; /* not updated on ixp */
   uint32_t OTHER_sent_bytes;
 
   /* number of connections per protocol */
@@ -199,18 +215,13 @@ typedef struct _flow_table_entries
   uint32_t timeToBeat_lo;
   uint32_t timeToBeat_hi;
   uint32_t rateLimit;
-  uint32_t doubleWord27;
+  uint32_t flowClassification;   // hi two bits for status,
+                                 //  rest for timer
 
-  /* The current classification of this flow.  This determines how
-   * good behavior is treated.
-   */
-  uint32_t classification;   // 3 bits
-
-  /* How long the flow has been compliant, in seconds */
-  uint32_t compliant;                    // 8 bits
-
+  uint32_t doubleWord28;    
+  uint32_t doubleWord29;
   uint32_t doubleWord30;
-  uint32_t doubleWord31;
+  uint32_t flowAddress;
 
 } flowTableEntries_t __attribute__((packed));
 
@@ -244,6 +255,16 @@ flowTableEntries_t * flowTableEntries;
 //  Null (0) won't work because these are offsets and 0 is valid.  So,
 //  we will use something huge that can never be accessed
 #define FLOW_ENTRIES_LIST_END 0xffffffff
+
+// the flowClassification field of the entry is divided into two 
+//  parts.  The first two bits consist of the current state of the
+//  flow.  The other bits represent a timer for how long this flow
+//  has been good.  This timer is only used for certain states.
+// The defines below represent the states of the flow
+#define FLOW_NORMAL          0x00000000
+#define FLOW_ATTACK          0x40000000
+#define FLOW_SUSPICIOUS_SLOW 0x80000000
+#define FLOW_SUSPICIOUS_FAST 0xc0000000
 
 /***************************************************************************/
 /*                                                                         */

@@ -170,6 +170,8 @@
 
     wait_for_signal#:
     ctx_arb[inter_thread]
+	nop
+	nop
 #endm
 
 

@@ -45,7 +45,7 @@ EthernetIngress_Init[]
 Counter_Init[]
 
 // for testing stuff only
-br[testing#]
+//br[testing#]
 nop
 nop
 
