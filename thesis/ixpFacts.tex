@@ -329,9 +329,17 @@ The \ixp{} also provides a hardware based clock that the
 \microengines{} can access to get the current time.  This time is
 a count of the number of \strongarm{} clock cycles since the
 machine booted.  This is a 64 bit value, and with a cycle rate of
-233 \unitsmegahertz{} the time should wrap after about 80 years
-\fixme{check timestamp overflow this and ref}.  This value is
-used for timestamps stored in the data structures.
+232 \unitsmegahertz{} the time should wrap after about 2510
+years.\footnote{This value is different from the values noted in
+the \ixp{} documentation \cite{progRef}.  For the 166
+\unitsmegahertz{} processor, the documentation states that the
+timestamp values will overflow after 83 years.  No justification
+is given for this value.  Anecdotal evidence suggests that the counter is indeed incremented once for each \strongarm{} clock cycle, so
+83 years appears to be an error.  The value
+of 2510 years was derived from \fixme{add math}
+}  
+This value is used for timestamps stored in the
+data structures.
 
 This timer is reset every time the \microcode{} is loaded onto the
 \microengines{}.  This causes some interesting timer related
