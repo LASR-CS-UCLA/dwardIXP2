@@ -1,0 +1,45 @@
+All of the data files are located in dwardIXP2/thesis/figures/tableTuning, 
+which is in cvs on lever.
+
+In general, *.gnuplot files are gnuplot input files
+*.eps are eps, which is the form of ps that latex likes
+*.fig were created in xfig
+*.graphInput are the numbers we are graphing
+
+If one does gnuplot blah.gnuplot, then the correct eps file is
+generated.
+
+I list the gnuplot files below.  These will link to the actual data files,
+which should have the same names, except for extensions.
+
+If worse come to worse, the thesis source refers to these files, so it
+is relatively easy to work backwards and figure out which files
+correspond to which graphs.
+
+
+./connsResults/connEstRates.gnuplot	<- for the connection est data
+					   1 sec. wait time.  From the
+					   experiments
+./connsResults/connEst.10secondwaitTime.gnuplot	<- experimental data from
+						   with 10 second wait time
+./connsResults/randomConnDist.gnuplot	<- what the theoretical dist.
+					   looks like. This corresponds
+					   to the theoretical discussion
+					   section in results
+
+./latency/baseline/baseline.gnuplot	<- measurements of the baseline.
+					   this is the control.  no dward
+					   is being used.  rtt
+./latency/baseline/baseline.oneway.gnuplot <- same as previous except one-way
+
+				
+./latency/diffFromBaseline/diffFromBaseline.gnuplot		<- the added 
+./latency/diffFromBaseline/diffFromBaseline.oneway.gnuplot	   latency
+./latency/proportionalOverhead/proportionalOverhead.gnuplot	
+								
+./throughput/throughput.gnuplot		<- throughput bottlenecks
+./throughput/throughput.lines.gnuplot
+
+./tableTuning/connHashInterations.gnuplot	<- corresponds to the is-the-
+./tableTuning/connHashInterations.all.gnuplot	   hash-table good section of
+						   the results
