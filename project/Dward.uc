@@ -68,7 +68,7 @@
 #define IP_SOURCE_ADDRESS_OFFSET 12
 #define IP_DEST_ADDRESS_OFFSET 16
 #define IP_LENGTH 2
-#define IP_HEADER_LENGTH 1
+#define IP_HEADER_VERSION_LENGTH 0
 #define IP_TYPE_OFFSET 9
 
 // values for the type field in ethernet packets
@@ -814,16 +814,155 @@ ip_packet#:
 
 	xbuf_extract(IPtype, $$ip_header, 6, IP_TYPE_OFFSET, 1)
 
-	xbuf_free [$$ip_header]
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;
+	;;                   Get the Ports 
+	;;
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	.if (IPtype == IP_TYPE_TCP)
+		br[getPortsTCPUDP#]				
+	.elif (IPtype == IP_TYPE_UDP)
+		br[getPortsTCPUDP#]
+	.else
+		br[getPortsOTHER#]
+	.endif
 
 
+	;; run this code to get udp or tcp ports numbers
+	;;  Luckily, these are stored at the beginning of
+	;;  the transport layer header, so we can pull
+	;;  them with the same code
 
-	// for ports, do something like this: 
-//	alu[ports, --, B, localPort]
-//	alu_shf[ports, ports, or, peerPort, <<16]
+	;; assume that the packet is complete enough to 
+	;;  get the ports.  We might have to read more 
+	;;  memory if the first read didn't grab enough 
+	;;  of the packet.  This will occur if there are
+	;;  ip options.
+getPortsTCPUDP#:
+
+	.local headerLength
 	
-	// FIX ME : for now..........
-	alu[ports, --, B, 1]	
+	;; get one byte at the start of the ip header
+	xbuf_extract (headerLength, $$ip_header, 6, IP_HEADER_VERSION_LENGTH, 1)	
+
+	;; most sig. four nibbles (16 bits) are version, least
+	;;  sig 2 bytes are the header
+	;;  length (in words), so grab the lower 16 bits
+	.local mask
+	immed32 (mask, 0xffff)
+	alu[headerLength, headerLength, and, mask]
+
+	.endlocal //mask
+
+	;; to get bytes, multiply by 4
+	alu_shf[headerLength, --, B, headerLength, <<2]
+
+	;; check to see if the port values are in memory
+	;;  We have 26 bytes from the start of the ip header
+	;;  in memory.  We need to find if the start of the 
+	;;  ip payload is in memory or not.  We want the 
+	;;  first 4 bytes of this payload, so we check to
+	;;  see if we have more than 22 bytes of header.
+	;;  If not, we have the values in registers.  If not,
+	;;  we need to read them from memory.
+
+	;; originally, I wanted to use xbuf_extracts for all
+	;;  of this.  This is a assemble time construct,
+	;;  though, which means that one can't send registers
+	;;  as the byte offset arguments.  So, I am stuck 
+	;;  special casing stuff.  Not too happy about it... :(
+
+	.local twoPorts
+			
+	.if (headerLength == 20)
+		;; read the two ports into a register.
+		xbuf_extract (twoPorts, $$ip_header, 6, 20, 4)
+	.elif (headerLength == 22)
+		;; read the two ports into a register
+		xbuf_extract (twoPorts, $$ip_header, 6, 22, 4)
+	.else
+		;; have to go out to memory
+
+		;; assume that data_ptr is the start of the packet
+		;;  and that it is quad-word aligned
+
+		;; The byte offset where the port info is located
+		;;  in the data we are about to read
+		.local remainder
+
+		;; find the start of the ip payload in bytes
+		;;  relative to the beginning of the eth packet
+		.local ipPayloadByteOffset
+		alu[ipPayloadByteOffset, headerLength, +, 14]
+	
+		;; load the remainder with the part of the offset
+		;;  the we need to remove to make it quad-word
+		;;  aligned.  Mask it to get the last 3 bits
+		alu[remainder, ipPayloadByteOffset, and, 0x3]
+
+		;; divide the byte offset by 8 to get a quad-word
+		;;  sdram address
+		alu_shf[ipPayloadByteOffset, --, B, ipPayloadByteOffset, >>3]
+
+		;; read 8 bytes from memory.  Because the ip header
+		;;  is a multiple of 4, the ports must be offset
+		;;  on byte 2 or byte 6, so we don't have to worry
+		;;  that a remainder of 7 would force us to be one
+		;;  byte short.
+		sdram[read, $$ip_header[0], data_ptr, ipPayloadByteOffset, 1], sig_done
+		waitForSdram ()
+
+		.if (remainder == 2)
+			;; extract, starting at remainder, 4 bytes
+			xbuf_extract (twoPorts, $$ip_header, 0, 2, 4)
+		.elif (remainder == 6)
+			xbuf_extract (twoPorts, $$ip_header, 0, 6, 4)
+		.else
+			.while (1)
+			.endw
+		.endif
+
+		.endlocal //ipPayloadByteOffset
+
+		.endlocal // remainder
+	.endif 
+
+	;; get the port order right
+	.local info
+	immed32 (info, PACKET_DIRECTION_MASK)
+	alu[info, packetInfo, and, info]
+
+	;; local port is in the lower 16 bits of port.  Since
+	;;  destination is in the lower 2 bytes of twoPorts,
+	;;  we don't need to flip the ports if the packet is
+	;;  inbound.
+    .if (info == PACKET_OUTBOUND)
+		;; put lower 16 into high 16 of ports
+		alu_shf[ports, --, B, twoPorts, <<16]
+
+		;; put the upper 16 into the lower 16 of ports
+		alu_shf[ports, ports, or, twoPorts, >>16]
+	.endif
+	
+	.endlocal //info
+
+	.endlocal // twoPorts
+
+	.endlocal //headerLength	
+
+	br[endGetPorts#]
+
+
+	;; all other protocol types currently handled by
+	;;  the code (ie. icmp) don't use ports.  Set the
+	;;  ports to zero.
+getPortsOTHER#:
+	alu[ports, --, B, 0]
+
+endGetPorts#:
+
+	xbuf_free ($$ip_header)
 
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;;
